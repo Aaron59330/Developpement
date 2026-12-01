@@ -110,3 +110,25 @@ html .shell .n-top,html .shell .n-top *{color:#fff!important}
 html .shell .n-top small,html .shell .n-top p{color:rgba(255,255,255,.65)!important}
 html .shell .n-top svg{stroke:#fff!important}
 html .shell .eyebrow,html .shell .nav-label,html .shell .item small,html .shell .head p,html .shell .head small{color:rgba(255,255,255,.82)!important}
+/* ═══ AERO FINAL : même rendu que aero_glass (verre neutre, texte blanc, rouge seulement en petits accents) ═══ */
+html .shell,html .shell *,html #modal *,html #confirm *,html .box *{font-family:"SF Pro Display","Inter","Segoe UI",system-ui,-apple-system,sans-serif!important}
+html .shell .nav-label::before,html .shell .eyebrow::before,html .shell .stat::before,html .box h2::after{display:none!important}
+html .shell .nav-label,html .shell .eyebrow{font-size:11px!important;letter-spacing:1.4px!important;text-transform:uppercase!important;font-weight:600!important;color:rgba(255,255,255,.72)!important}
+html .shell .nav-item,html .shell .nav[data-a]{font-size:14px!important;font-weight:500!important;text-transform:none!important;letter-spacing:0!important;border:1px solid transparent!important;border-radius:12px!important;background:transparent!important;color:rgba(255,255,255,.75)!important;box-shadow:none!important}
+html .shell .nav-item.on,html .shell .nav-item.active,html .shell .nav[data-a].on{color:#fff!important;border-color:rgba(255,59,71,.7)!important;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03))!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 0 18px rgba(255,59,71,.25)!important}
+html .shell .nav-item.on::before,html .shell .nav-item.active::before{display:none!important}
+html .shell .nav-item .count,html .shell .count:not(.plain){background:#ff3b47!important;color:#fff!important;border:0!important;border-radius:10px!important;font-weight:800!important}
+html .shell .head h1,html .shell .head h2{text-transform:none!important;font-size:24px!important;font-weight:800!important;letter-spacing:-.3px!important}
+html .shell .head p,html .shell .head small,html .shell .item small{font-size:13px!important;text-transform:none!important;letter-spacing:0!important;color:rgba(255,255,255,.62)!important}
+html .shell .stat{border-left:1px solid rgba(255,255,255,.09)!important;border-image:none!important;border-radius:16px!important}
+html .shell .stat .v{font-weight:800!important;letter-spacing:-1px}
+html .shell .item b{font-size:15px!important;font-weight:600!important;text-transform:none!important}
+html .shell .item:hover,html .shell .card:hover{border-color:rgba(255,59,71,.6)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 8px 22px rgba(0,0,0,.25)!important}
+html .shell button.primary,html .shell button.pri,html .box button.primary,html #modal button.primary,html #confirm button.primary,html .shell .side-foot button,html .shell .side-foot .primary{background:linear-gradient(160deg,#ff7a82,#ff3b47 55%,#a3131c)!important;color:#fff!important;border:1px solid rgba(255,255,255,.35)!important;box-shadow:0 8px 24px rgba(255,59,71,.45),inset 0 1px 0 rgba(255,255,255,.5)!important;text-shadow:none!important;font-weight:700!important;text-transform:none!important;letter-spacing:0!important;font-size:14px!important;border-radius:13px!important}
+html .shell button:not(.primary):not(.pri):not(.nav-item):not(.side-foot button),html .box .row button:not(.primary){background:linear-gradient(160deg,rgba(255,255,255,.18),rgba(255,255,255,.05))!important;border:1px solid rgba(255,255,255,.2)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35)!important;color:#fff!important;border-radius:13px!important;font-weight:700!important;text-transform:none!important}
+html .box .row button{font-size:14px!important;height:44px!important}
+html .shell input,html .shell select,html .shell textarea,html #modal input,html #modal select,html #modal textarea{background:rgba(0,0,0,.25)!important;border:1px solid rgba(255,255,255,.15)!important;box-shadow:inset 0 2px 6px rgba(0,0,0,.25)!important;border-radius:13px!important}
+html .shell input:focus,html .shell select:focus,html .shell textarea:focus,html #modal input:focus,html #modal select:focus{border-color:#ff3b47!important;box-shadow:0 0 0 3px rgba(255,59,71,.45)!important}
+html .box h2{text-transform:none!important;font-size:19px!important;font-weight:800!important}
+html .box .tile.on,html .box .tile.sel{border-color:rgba(255,59,71,.75)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 0 16px rgba(255,59,71,.22)!important;background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.03))!important}
+html ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.3)!important}
