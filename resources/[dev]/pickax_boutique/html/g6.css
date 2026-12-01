@@ -4,7 +4,7 @@
 @font-face{font-family:'G6';font-weight:600;src:url(fonts/barlow-semi-condensed-latin-600-normal.woff2)}
 @font-face{font-family:'G6';font-weight:700;src:url(fonts/barlow-semi-condensed-latin-700-normal.woff2)}
 body{background:transparent}
-#root.edrp{--g-a:#a14d8f;--g-b:#3d1f55;--g-pink:#e0679f;--ed-a:#e0679f;--ed-b:#b84a82;--ed-rgb:224,103,159;--ed-gold:#f6c453;--muted:rgba(243,233,245,.55);
+#root.edrp{--g-a:#a14d8f;--g-b:#3d1f55;--g-pink:#ff3b47;--ed-a:#ff3b47;--ed-b:#a3131c;--ed-rgb:255,59,71;--ed-gold:#f6c453;--muted:rgba(243,233,245,.55);
  --ed-row:rgba(255,255,255,.07);--ed-line:rgba(255,255,255,.16);
  position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-width:none!important;border:0!important;border-radius:0!important;
  grid-template-columns:420px 1fr!important;grid-template-rows:108px minmax(0,1fr)!important;
@@ -55,7 +55,7 @@ body{background:transparent}
 #root.edrp .card{background:rgba(0,0,0,.28)!important;border:2px solid transparent!important;border-radius:0!important}
 #root.edrp .card::before{display:none!important}
 #root.edrp .card:hover{background:rgba(255,255,255,.14)!important;border-color:#fff!important}
-#root.edrp .pic{background:radial-gradient(ellipse at 50% 85%,rgba(224,103,159,.35),transparent 70%),rgba(0,0,0,.22)!important;border-radius:0!important}
+#root.edrp .pic{background:radial-gradient(ellipse at 50% 85%,rgba(255,59,71,.35),transparent 70%),rgba(0,0,0,.22)!important;border-radius:0!important}
 #root.edrp .pic svg{color:rgba(255,255,255,.55)!important}
 #root.edrp .info h3{font-size:24px!important;font-weight:700!important;letter-spacing:.01em!important}
 #root.edrp .info .meta{font-size:18px!important;color:var(--muted)!important}
@@ -71,7 +71,7 @@ body{background:transparent}
 #modal .sheet{background:linear-gradient(160deg,#6a2f78,#2c1640)!important;border:0!important;border-radius:0!important;font-family:'G6',sans-serif!important}
 #modal .sheet *{font-family:'G6',sans-serif!important}
 #modal .sheet h2{font-size:38px!important}
-#modal .sheet .kind{color:var(--g-pink,#e0679f)!important;font-size:19px!important}
+#modal .sheet .kind{color:var(--g-pink,#ff3b47)!important;font-size:19px!important}
 #modal .sheet .btn.pri{background:#fff!important;color:#2a1238!important;border-radius:0!important;font-size:22px!important;text-transform:uppercase}
 #modal .sheet .btn:not(.pri){background:rgba(255,255,255,.12)!important;border:0!important;border-radius:0!important;color:#fff!important}
 #modal .sheet .pill{background:rgba(0,0,0,.35)!important;border:0!important;border-radius:0!important}
@@ -88,7 +88,7 @@ body{background:transparent}
 #root.edrp .hrow{display:flex;gap:14px;padding:20px 34px;overflow-x:auto;height:calc(100% - 150px);scrollbar-width:none}
 #root.edrp .hc{flex:0 0 330px;position:relative;overflow:hidden;background:#1a0f26;border:3px solid transparent;cursor:pointer;transition:border-color .12s,transform .12s;animation:hcin .35s both}
 #root.edrp .hc:hover{border-color:#fff;transform:translateY(-4px)}
-#root.edrp .hc .pic{position:absolute!important;inset:0;height:100%!important;border-radius:0!important;background:radial-gradient(ellipse at 50% 60%,rgba(224,103,159,.4),rgba(20,8,30,.9) 80%)!important;display:flex;align-items:center;justify-content:center}
+#root.edrp .hc .pic{position:absolute!important;inset:0;height:100%!important;border-radius:0!important;background:radial-gradient(ellipse at 50% 60%,rgba(255,59,71,.4),rgba(20,8,30,.9) 80%)!important;display:flex;align-items:center;justify-content:center}
 #root.edrp .hc .pic img{width:130%;max-width:none;height:auto;object-fit:contain;filter:drop-shadow(0 18px 30px rgba(0,0,0,.6))}
 #root.edrp .hc .pic svg{width:46%;height:auto}
 #root.edrp .hc .hl{position:absolute;left:0;right:0;bottom:0;height:78px;padding:10px 20px;background:linear-gradient(90deg,rgba(20,10,35,.92),rgba(20,10,35,.55));text-align:left;display:flex;flex-direction:column;justify-content:center}
@@ -114,19 +114,19 @@ body{background:transparent}
 #root.edrp{background:linear-gradient(180deg,rgba(24,10,34,.55),rgba(10,6,18,.72))!important;backdrop-filter:blur(16px) saturate(1.2);-webkit-backdrop-filter:blur(16px) saturate(1.2)}
 #root.edrp .tn-tabs button{background:transparent!important;color:rgba(243,233,245,.7)!important;border-bottom:2px solid transparent!important}
 #root.edrp .tn-tabs button:hover{background:rgba(255,255,255,.08)!important;color:#fff!important}
-#root.edrp .tn-tabs button.on{background:rgba(224,103,159,.18)!important;color:#fff!important;border-bottom-color:var(--g-pink)!important}
-#root.edrp .lr.on{background:linear-gradient(90deg,rgba(224,103,159,.3),rgba(224,103,159,.05))!important;color:#fff!important;box-shadow:inset 3px 0 0 var(--g-pink)!important}
+#root.edrp .tn-tabs button.on{background:rgba(255,59,71,.18)!important;color:#fff!important;border-bottom-color:var(--g-pink)!important}
+#root.edrp .lr.on{background:linear-gradient(90deg,rgba(255,59,71,.3),rgba(255,59,71,.05))!important;color:#fff!important;box-shadow:inset 3px 0 0 var(--g-pink)!important}
 #root.edrp .lr.on .ico{color:var(--g-pink)!important}
-#root.edrp .lp-foot button:first-child,#root.edrp .btn.pri,#modal .sheet .btn.pri{background:linear-gradient(90deg,#e0679f,#9a4fc0)!important;color:#fff!important}
-#root.edrp .mini,#root.edrp .card .mini,#root.edrp .price .mini{background:rgba(224,103,159,.9)!important;color:#fff!important}
-#root.edrp .sort button.on{background:rgba(224,103,159,.22)!important;color:#fff!important;box-shadow:inset 0 -2px 0 var(--g-pink)}
+#root.edrp .lp-foot button:first-child,#root.edrp .btn.pri,#modal .sheet .btn.pri{background:linear-gradient(90deg,#ff3b47,#a3131c)!important;color:#fff!important}
+#root.edrp .mini,#root.edrp .card .mini,#root.edrp .price .mini{background:rgba(255,59,71,.9)!important;color:#fff!important}
+#root.edrp .sort button.on{background:rgba(255,59,71,.22)!important;color:#fff!important;box-shadow:inset 0 -2px 0 var(--g-pink)}
 #root.edrp .card,#root.edrp .search,#root.edrp .sort button{background:rgba(255,255,255,.055)!important;border:1px solid rgba(255,255,255,.1)!important;border-radius:6px!important}
-#root.edrp .card:hover{background:rgba(255,255,255,.1)!important;border-color:rgba(224,103,159,.6)!important}
-#root.edrp .pic{background:radial-gradient(ellipse at 50% 85%,rgba(224,103,159,.22),transparent 70%)!important}
+#root.edrp .card:hover{background:rgba(255,255,255,.1)!important;border-color:rgba(255,59,71,.6)!important}
+#root.edrp .pic{background:radial-gradient(ellipse at 50% 85%,rgba(255,59,71,.22),transparent 70%)!important}
 #root.edrp .pill,#root.edrp .price .pill,#root.edrp .bal{background:rgba(255,255,255,.07)!important;border-radius:4px!important}
 #root.edrp .bal .plus{background:var(--g-pink)!important;color:#fff!important;border-radius:4px!important}
 #root.edrp .hc{background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.12)!important}
-#root.edrp .hc .pic{background:radial-gradient(ellipse at 50% 70%,rgba(224,103,159,.3),transparent 70%)!important}
+#root.edrp .hc .pic{background:radial-gradient(ellipse at 50% 70%,rgba(255,59,71,.3),transparent 70%)!important}
 #root.edrp .hc:hover{border-color:var(--g-pink)!important}
 #root.edrp .hc .hl{background:linear-gradient(0deg,rgba(12,6,20,.9),transparent)!important}
 #modal .sheet{background:linear-gradient(180deg,rgba(40,18,56,.85),rgba(16,8,26,.92))!important;backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.14)!important;border-radius:10px!important}
@@ -148,7 +148,7 @@ body{background:transparent}
 #modal .sheet .kind{color:rgba(255,255,255,.6)!important}
 #root.edrp .sort button.on{border-color:rgba(255,255,255,.4)!important}
 /* ═══ v5 : verre dépoli ═══ */
-#root.edrp{background:radial-gradient(70% 55% at 0% 0%,rgba(224,103,159,.20),transparent 62%),radial-gradient(60% 55% at 100% 100%,rgba(120,90,210,.16),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03))!important;backdrop-filter:blur(30px) saturate(1.5) brightness(.7)!important;-webkit-backdrop-filter:blur(30px) saturate(1.5) brightness(.7)!important}
+#root.edrp{background:radial-gradient(70% 55% at 0% 0%,rgba(255,59,71,.20),transparent 62%),radial-gradient(60% 55% at 100% 100%,rgba(255,255,255,.16),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.03))!important;backdrop-filter:blur(30px) saturate(1.5) brightness(.7)!important;-webkit-backdrop-filter:blur(30px) saturate(1.5) brightness(.7)!important}
 #root.edrp .lp{background:rgba(0,0,0,.14)!important;border-right:1px solid rgba(255,255,255,.12)!important}
 #root.edrp .card,#root.edrp .hc{background:rgba(255,255,255,.08)!important;border:1px solid rgba(255,255,255,.14)!important;border-radius:14px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.12)}
 #root.edrp .card:hover,#root.edrp .hc:hover{background:rgba(255,255,255,.14)!important}
@@ -157,10 +157,10 @@ body{background:transparent}
 #root.edrp .tn-tabs button{border-radius:10px!important}
 #root.edrp .lr{border-radius:10px!important;border-bottom-color:transparent!important}
 #root.edrp .lr.on{background:rgba(255,255,255,.16)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2)!important}
-#modal .sheet{background:radial-gradient(70% 55% at 0% 0%,rgba(224,103,159,.16),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.06))!important;backdrop-filter:blur(34px) saturate(1.5) brightness(.65)!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:18px!important}
-#root.edrp{background:radial-gradient(70% 55% at 0% 0%,rgba(224,103,159,.18),transparent 62%),radial-gradient(60% 55% at 100% 100%,rgba(120,90,210,.14),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03)),rgba(14,8,22,.46)!important}
+#modal .sheet{background:radial-gradient(70% 55% at 0% 0%,rgba(255,59,71,.16),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.13),rgba(255,255,255,.06))!important;backdrop-filter:blur(34px) saturate(1.5) brightness(.65)!important;border:1px solid rgba(255,255,255,.22)!important;border-radius:18px!important}
+#root.edrp{background:radial-gradient(70% 55% at 0% 0%,rgba(255,59,71,.18),transparent 62%),radial-gradient(60% 55% at 100% 100%,rgba(255,255,255,.14),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03)),rgba(28,28,34,.46)!important}
 #root.edrp .info .meta,#root.edrp .hero p,#root.edrp .lr{color:rgba(255,255,255,.72)!important}
-#modal .sheet{background:radial-gradient(70% 55% at 0% 0%,rgba(224,103,159,.14),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05)),rgba(14,8,22,.55)!important}
+#modal .sheet{background:radial-gradient(70% 55% at 0% 0%,rgba(255,59,71,.14),transparent 62%),linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.05)),rgba(28,28,34,.55)!important}
 /* ═══ v6 : boutons rangés — prix en haut, action pleine largeur dessous ═══ */
 #root.edrp .card .price{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important}
 #root.edrp .card .price .pill{width:100%;justify-content:flex-start;height:40px;padding:0 14px!important;font-size:24px!important;background:transparent!important;border:0!important;padding-left:0!important}
@@ -201,35 +201,40 @@ body{background:transparent}
 #root.edrp .lp-logo{width:120px!important;margin:0 auto 8px!important}
 #root.edrp .lp-hero{padding:14px 22px 4px!important}
 /* ═══ v8 : petits détails bleu GTA 6 ═══ */
-#root.edrp{--g-blue:#46d0e8}
+#root.edrp{--g-blue:#ff7a82}
 #root.edrp .tn-title b i{color:var(--g-blue)}
 #root.edrp .lr.on{box-shadow:inset 3px 0 0 var(--g-blue),inset 0 1px 0 rgba(255,255,255,.2)!important}
 #root.edrp .lr.on .n{background:var(--g-blue)!important;color:#06222a!important}
 #root.edrp .lp-label::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--g-blue);margin-right:8px;vertical-align:middle;box-shadow:0 0 8px var(--g-blue)}
 #root.edrp .sort button.on{box-shadow:inset 0 -2px 0 var(--g-blue)!important}
-#root.edrp .card:hover,#root.edrp .hc:hover{border-color:var(--g-blue)!important;box-shadow:0 0 0 1px var(--g-blue),0 10px 30px rgba(70,208,232,.18)!important}
+#root.edrp .card:hover,#root.edrp .hc:hover{border-color:var(--g-blue)!important;box-shadow:0 0 0 1px var(--g-blue),0 10px 30px rgba(255,122,130,.18)!important}
 #root.edrp .card .dtag,#root.edrp .dbadge{background:var(--g-blue)!important;color:#06222a!important}
 #root.edrp .search:focus-within{border-color:var(--g-blue)!important}
 #root.edrp .hc .hl small,#root.edrp .hcount b{color:var(--g-blue)!important}
 #root.edrp .lp-id b{color:var(--g-blue)}
-#root.edrp ::-webkit-scrollbar-thumb,#root.edrp .scroll::-webkit-scrollbar-thumb{background:rgba(70,208,232,.5)!important}
-#modal .sheet .kind{color:#46d0e8!important}
+#root.edrp ::-webkit-scrollbar-thumb,#root.edrp .scroll::-webkit-scrollbar-thumb{background:rgba(255,122,130,.5)!important}
+#modal .sheet .kind{color:#ff7a82!important}
 /* ═══ v9 : duo rose + bleu GTA 6 en petits détails ═══ */
-#root.edrp{--g-duo:linear-gradient(135deg,#e0679f,#46d0e8)}
+#root.edrp{--g-duo:linear-gradient(135deg,#ff3b47,#ff7a82)}
 #root.edrp .tn-title b i{background:var(--g-duo);-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
 #root.edrp .lr{position:relative}
 #root.edrp .lr.on{box-shadow:inset 0 1px 0 rgba(255,255,255,.2)!important}
-#root.edrp .lr.on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(180deg,#e0679f,#46d0e8)}
+#root.edrp .lr.on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:3px;background:linear-gradient(180deg,#ff3b47,#ff7a82)}
 #root.edrp .lr.on .n{background:var(--g-duo)!important;color:#fff!important}
-#root.edrp .lp-label::before{background:var(--g-duo)!important;box-shadow:0 0 8px rgba(224,103,159,.6)!important}
+#root.edrp .lp-label::before{background:var(--g-duo)!important;box-shadow:0 0 8px rgba(255,59,71,.6)!important}
 #root.edrp .sort button{position:relative}
 #root.edrp .sort button.on{box-shadow:none!important}
 #root.edrp .sort button.on::after{content:"";position:absolute;left:12px;right:12px;bottom:0;height:2px;background:var(--g-duo)}
-#root.edrp .card:hover,#root.edrp .hc:hover{box-shadow:0 0 0 1px #46d0e8,0 10px 30px rgba(224,103,159,.22)!important}
+#root.edrp .card:hover,#root.edrp .hc:hover{box-shadow:0 0 0 1px #ff7a82,0 10px 30px rgba(255,59,71,.22)!important}
 #root.edrp .card .dtag,#root.edrp .dbadge{background:var(--g-duo)!important;color:#fff!important}
-#root.edrp .lp-id b{color:#46d0e8}#root.edrp .lp-id span{color:#e0679f}
-#root.edrp .hc .hl small{color:#e0679f!important}#root.edrp .hcount b{color:#46d0e8!important}
-#root.edrp ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(224,103,159,.55),rgba(70,208,232,.55))!important}
-#root.edrp .bal .c{box-shadow:0 0 0 2px rgba(224,103,159,.4)}
+#root.edrp .lp-id b{color:#ff7a82}#root.edrp .lp-id span{color:#ff3b47}
+#root.edrp .hc .hl small{color:#ff3b47!important}#root.edrp .hcount b{color:#ff7a82!important}
+#root.edrp ::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(255,59,71,.55),rgba(255,122,130,.55))!important}
+#root.edrp .bal .c{box-shadow:0 0 0 2px rgba(255,59,71,.4)}
 #root.edrp .card .price .pill i{background:#f6c453!important}
-#modal .sheet .kind{background:var(--g-duo,linear-gradient(135deg,#e0679f,#46d0e8));-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+#modal .sheet .kind{background:var(--g-duo,linear-gradient(135deg,#ff3b47,#ff7a82));-webkit-background-clip:text;background-clip:text;color:transparent!important;-webkit-text-fill-color:transparent}
+
+/* ═══ LIQUID GLASS (aero_glass) : verre à reflets, liseré biseauté, accent rouge #ff3b47 — modifie --g6-pink/--g6-blue ou les valeurs ci-dessus pour changer ═══ */
+#root.edrp{background:linear-gradient(160deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.07) 38%,rgba(255,255,255,.03) 60%,rgba(255,255,255,.10) 100%),rgba(28,28,34,.42)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:22px!important;box-shadow:0 24px 60px rgba(0,0,0,.38),0 2px 6px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 40px rgba(255,255,255,.05)!important;backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%)}
+#modal .sheet{background:linear-gradient(160deg,rgba(255,255,255,.20) 0%,rgba(255,255,255,.07) 38%,rgba(255,255,255,.03) 60%,rgba(255,255,255,.10) 100%),rgba(28,28,34,.42)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:22px!important;box-shadow:0 24px 60px rgba(0,0,0,.38),0 2px 6px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 40px rgba(255,255,255,.05)!important;backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%)}
+#root.edrp .card,#root.edrp .hc{background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.02))!important;border:1px solid rgba(255,255,255,.09)!important;border-radius:18px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.18)!important}
