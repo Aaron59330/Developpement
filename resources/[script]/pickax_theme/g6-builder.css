@@ -109,3 +109,4 @@ html .shell .nav-item.on,html .shell .nav-item.active{background:linear-gradient
 html .shell .n-top,html .shell .n-top *{color:#fff!important}
 html .shell .n-top small,html .shell .n-top p{color:rgba(255,255,255,.65)!important}
 html .shell .n-top svg{stroke:#fff!important}
+html .shell .eyebrow,html .shell .nav-label,html .shell .item small,html .shell .head p,html .shell .head small{color:rgba(255,255,255,.82)!important}

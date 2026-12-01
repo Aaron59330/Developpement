@@ -4,7 +4,7 @@
 @font-face{font-family:'G6';font-weight:600;src:url(fonts/barlow-semi-condensed-latin-600-normal.woff2)}
 @font-face{font-family:'G6';font-weight:700;src:url(fonts/barlow-semi-condensed-latin-700-normal.woff2)}
 body{background:transparent}
-#root.edrp{--g-a:#a14d8f;--g-b:#3d1f55;--g-pink:#ff3b47;--ed-a:#ff3b47;--ed-b:#a3131c;--ed-rgb:255,59,71;--ed-gold:#f6c453;--muted:rgba(243,233,245,.55);
+#root.edrp{--g-a:#a14d8f;--g-b:#3d1f55;--g-pink:#ff3b47;--ed-a:#ff3b47;--ed-b:#a3131c;--ed-rgb:255,59,71;--ed-gold:#f6c453;--muted:rgba(255,255,255,.8);
  --ed-row:rgba(255,255,255,.07);--ed-line:rgba(255,255,255,.16);
  position:fixed!important;inset:0!important;width:100vw!important;height:100vh!important;max-width:none!important;border:0!important;border-radius:0!important;
  grid-template-columns:420px 1fr!important;grid-template-rows:108px minmax(0,1fr)!important;

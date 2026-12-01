@@ -2,7 +2,7 @@
    Se charge APRÈS edrp-ui.css. Couleurs : --g6-pink / --g6-blue (ici seulement). */
 @font-face{font-family:'G6';font-weight:500;src:url(fonts/barlow-semi-condensed-latin-500-normal.woff2)}
 @font-face{font-family:'G6';font-weight:700;src:url(fonts/barlow-semi-condensed-latin-700-normal.woff2)}
-html:root{--g6-pink:#ff3b47;--g6-blue:#ff7a82;--g6-duo:linear-gradient(135deg,#ff3b47,#ff7a82);--g6-dim:rgba(243,233,245,.6);
+html:root{--g6-pink:#ff3b47;--g6-blue:#ff7a82;--g6-duo:linear-gradient(135deg,#ff3b47,#ff7a82);--g6-dim:rgba(255,255,255,.82);
  --fx-a:#ff3b47;--fx-b:#a3131c;--fx-rgb:255,59,71;--fx-line:rgba(255,255,255,.14);--fx-glass:rgba(255,255,255,.07);
  --pk-accent:#ff3b47!important;--pk-accent-rgb:255,59,71!important;--pk-accent-light:#ff9aa1!important;--pk-accent-dark:#a3131c!important;
  --acc:#ff3b47!important;--acc-rgb:255,59,71!important;--acc2:#a3131c!important;--accent:#ff3b47!important;--accent-rgb:255,59,71!important;
