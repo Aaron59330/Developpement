@@ -1,0 +1,50 @@
+/* ═══ STYLE PRO — HUD, boussole, notifications, menu contextuel, compteur : graphite uni, filets fins, texte Inter, accent sable ═══ */
+html:root{--pro-accent:#c8a76a;--pro-bg:#131313;--pro-line:#262626;--pro-t1:#f2f3f5;--pro-t2:#a0a6b2;--pro-t3:#6c7380;
+ --pk-accent:#c8a76a!important;--pk-accent-rgb:200,167,106!important}
+html *{font-family:"Inter","SF Pro Text","Segoe UI",system-ui,sans-serif!important}
+/* hud2 : carte serveur / métier / argent */
+html .card{background:var(--pro-bg)!important;border:1px solid var(--pro-line)!important;border-radius:8px!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important;padding:10px 14px 10px 12px!important}
+html .card::after{width:2px!important;background:var(--pro-accent)!important;opacity:.9}
+html .server{font-size:17px!important;font-weight:700!important;letter-spacing:.02em!important;color:var(--pro-t1)!important;text-shadow:none!important}
+html .discord{font-size:12px!important;color:var(--pro-t3)!important;letter-spacing:0!important}
+html .chip{font-size:13px!important;font-weight:500!important;color:var(--pro-t1)!important}
+html .chip svg{stroke:var(--pro-t3)!important}
+html .jobicon{background:rgba(255,255,255,.05)!important;border:1px solid var(--pro-line)!important;border-radius:8px!important}
+html .jobicon svg{stroke:var(--pro-accent)!important}
+html .jobname{font-size:16px!important;font-weight:600!important;color:var(--pro-t1)!important}
+html .jobgrade{font-size:13px!important;color:var(--pro-t3)!important}
+html .tag{font-size:11px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;border-radius:4px!important;background:rgba(255,255,255,.06)!important;color:var(--pro-t2)!important}
+html .tag.on{background:rgba(200,167,106,.16)!important;color:var(--pro-accent)!important}
+html .row{height:28px!important}
+html .row .lbl{font-size:12px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;color:var(--pro-t3)!important}
+html .row .state{font-size:16px!important;font-weight:600!important}
+html .row.cash .ico svg,html .row.black .ico svg,html .row.bank .ico svg{stroke:var(--pro-t2)!important}
+/* hud1 : jauges rondes + barre de vie */
+html .hud-element{background:var(--pro-bg)!important;box-shadow:inset 0 0 0 1px var(--pro-line),0 4px 14px rgba(0,0,0,.45)!important}
+html .hud-circle{box-shadow:none!important}
+html .hud-circle .progress{stroke:var(--pro-accent)!important}
+html .hud-icon{color:var(--pro-t1)!important}
+html .hh-bar{background:rgba(255,255,255,.1)!important;border-radius:4px!important;height:9px!important}
+html .hh-fill{background:var(--pro-accent)!important;box-shadow:none!important;border-radius:4px!important}
+html .hh-ghost{border-radius:4px!important}
+html .hh-ticks{display:none!important}
+html .hh-val{font-weight:600!important;font-size:11px!important}
+/* boussole */
+html .strip{background:var(--pro-bg)!important;border:1px solid var(--pro-line)!important;border-radius:8px!important}
+html .t.n span{color:var(--pro-accent)!important;text-shadow:none!important}
+html .caret{filter:none!important;border-top-color:var(--pro-accent)!important}
+html .deg span{color:var(--pro-accent)!important}
+html .where{font-weight:500!important;color:var(--pro-t2)!important}
+/* notifications */
+html:root{--radius:6px;--icon-radius:6px;--counter-radius:6px;--side-line-width:2px;--panel-rgb:19,19,19;--panel-alpha:.97;--accent:#c8a76a;--accent-rgb:200,167,106;--blue-text:#c8a76a;--success:#7bc99a;--error:#e57a7a;--warning:#e2c26b;--title-weight:600;--message-weight:500;--title-size:13px;--message-size:13px}
+html .notify{border:1px solid var(--pro-line)!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important;backdrop-filter:none!important}
+/* menu contextuel */
+html .panel{background:var(--pro-bg)!important;border:1px solid var(--pro-line)!important;border-radius:8px!important;box-shadow:0 12px 36px rgba(0,0,0,.5)!important;padding:4px!important}
+html .row:hover{background:rgba(255,255,255,.05)!important}
+html .notification{background:var(--pro-bg)!important;border:1px solid var(--pro-line)!important;border-left:2px solid var(--pro-accent)!important;border-radius:6px!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important}
+html .notification::after{background:var(--pro-accent)!important;height:2px!important;opacity:.7!important}
+html .notify-header{color:var(--pro-t1)!important}
+html .notify-icon{border-radius:6px!important}
+html .srv{overflow:hidden}
+html .discord{font-size:11px!important;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+html .server{font-size:16px!important}

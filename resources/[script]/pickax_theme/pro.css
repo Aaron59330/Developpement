@@ -152,3 +152,7 @@ html .shell .head{padding:20px 28px 14px!important;border-bottom:0!important;bac
 html .shell .head .tile,html .shell .head [class*=icon],html .shell .head>div:first-child:not(:only-child) svg{display:none}
 html .shell .side-foot button,html .shell .side-foot button *{color:#17130a!important}
 html .shell .side-foot button svg{stroke:#17130a!important}
+/* variables d'accent des anciens styles (edrp-ui, boutique) : tout passe au sable */
+html:root{--a:#c8a76a!important;--a2:rgba(200,167,106,.16)!important;--ar:200,167,106!important;--accl:#d6b87d!important;--accv:#a88a4f!important;--acc2:#a88a4f!important;--pk-accent-light:#d6b87d!important;--pk-accent-dark:#a88a4f!important}
+html #root.edrp{--ed-a:#c8a76a;--ed-b:#a88a4f;--ed-rgb:200,167,106;--acc:#c8a76a;--acc-rgb:200,167,106}
+html h1,html h2,html h3,html h4{text-transform:none!important;letter-spacing:-.01em!important}

@@ -150,7 +150,7 @@ function sidebar(cats) {
     <div class="foot">${S.data.boutiqueId ? `<div class="idcard"><small>Mon code boutique</small><b>#${esc(S.data.boutiqueId)}</b><span>Unique, lié à ton compte</span></div>` : ''}${S.data.link ? `<button data-a="link"><span class="ico">${ic('link', 16)}</span> Acheter des coins</button>` : ''}${S.data.staff ? `<button data-a="classic"><span class="ico">${ic('gear', 16)}</span> Ancien menu</button>` : ''}</div></aside>`;
 }
 const coinsBox = () => `<div class="coins"><span class="c">C</span><div><small>Mon solde</small><b id="pts">${fmt(S.points)}</b></div></div><button class="xbtn" data-a="close" title="Fermer (Échap)">${ic('x')}</button>`;
-const heroBar = (icon, title, sub, color) => `<div class="hero"><div class="wm">${ic(icon)}</div><div class="ht"><div class="hi" style="--cc:${color}">${ic(icon, 26)}</div><div><h1><span>BOUTIQUE</span> <em>${esc(String(title).toUpperCase())}</em>${S.data && S.data.boutiqueId ? `<b class="hcode"><small>CODE</small> #${esc(S.data.boutiqueId)}</b>` : ''}</h1><p>${esc(String(sub).toUpperCase())}</p></div></div></div>`;
+const heroBar = (icon, title, sub, color) => `<div class="hero"><div class="wm">${ic(icon)}</div><div class="ht"><div class="hi" style="--cc:${color}">${ic(icon, 26)}</div><div><h1><span>BOUTIQUE</span> <em>${esc(String(title))}</em>${S.data && S.data.boutiqueId ? `<b class="hcode"><small>CODE</small> #${esc(S.data.boutiqueId)}</b>` : ''}</h1><p>${esc(String(sub))}</p></div></div></div>`;
 
 
 function topbar() {
@@ -181,7 +181,7 @@ function topnav(cats) {
 function leftPanel() {
   const row = (id, icon, label, val, on) => `<button class="lr ${S.view === id ? 'on' : ''}" data-a="view" data-v="${id}"><span class="ico">${ic(icon, 15)}</span><span class="lb">${label}</span>${val || ''}</button>`;
   const sv = window.PICKAX_SERVER || {};
-  return `<aside class="lp"><div class="lp-hero"><small>${esc(sv.name || 'BOUTIQUE')}</small><h2>MA BOUTIQUE</h2>${S.data.boutiqueId ? `<div class="lp-id"><span>CODE</span><b>#${esc(S.data.boutiqueId)}</b></div>` : ''}
+  return `<aside class="lp"><div class="lp-hero"><small>${esc(sv.name || 'BOUTIQUE')}</small><h2>Ma boutique</h2>${S.data.boutiqueId ? `<div class="lp-id"><span>CODE</span><b>#${esc(S.data.boutiqueId)}</b></div>` : ''}
       <div class="lp-big"><b id="cartN">${cartCount()}</b><small>article${cartCount() > 1 ? 's' : ''} au panier</small></div></div>
     <nav class="lp-rows">
       ${row('cart', 'cart', 'Panier', `<span class="n" id="cartBadge" style="${cartCount() ? '' : 'display:none'}">${cartCount()}</span>`)}
