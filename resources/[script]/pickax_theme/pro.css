@@ -1,8 +1,8 @@
 /* ═══ STYLE « PRO » (test) — sobre, texte épuré : graphite uni, filets fins, phrases normales, un seul accent discret ═══
    Pas encore branché. Pour l'essayer sur un écran : ajouter  <link rel="stylesheet" href="https://cfx-nui-pickax_theme/pro.css">
    APRÈS edrp-ui.css / edrp-builder.css dans son index.html (et 'pro.css' dans fxmanifest files). Couleur : --pro-accent. */
-html:root{--pro-accent:#3b82f6;--pro-bg:#101216;--pro-bg2:#0d0f13;--pro-card:#14171c;--pro-line:#23262d;--pro-line2:#343944;--pro-t1:#f2f3f5;--pro-t2:#a0a6b2;--pro-t3:#6c7380;
- --pk-accent:#3b82f6!important;--pk-accent-rgb:59,130,246!important;--accent:#3b82f6!important;--accent-rgb:59,130,246!important;--acc:#3b82f6!important;--acc-rgb:59,130,246!important;--fx-a:#3b82f6;--fx-b:#3b82f6;--fx-rgb:59,130,246;--eb-a:#3b82f6;--eb-b:#3b82f6;--eb-rgb:59,130,246;--line:#23262d!important}
+html:root{--pro-accent:#c8a76a;--pro-bg:#131313;--pro-bg2:#0f0f0f;--pro-card:#181818;--pro-line:#262626;--pro-line2:#363636;--pro-t1:#f2f3f5;--pro-t2:#a0a6b2;--pro-t3:#6c7380;
+ --pk-accent:#c8a76a!important;--pk-accent-rgb:200,167,106!important;--accent:#c8a76a!important;--accent-rgb:200,167,106!important;--acc:#c8a76a!important;--acc-rgb:200,167,106!important;--fx-a:#c8a76a;--fx-b:#c8a76a;--fx-rgb:200,167,106;--eb-a:#c8a76a;--eb-b:#c8a76a;--eb-rgb:200,167,106;--line:#23262d!important}
 html,html body,html #root,html #root *,html #modal *,html #confirm *,html #wrap *,html #wrap{font-family:"Inter","SF Pro Text","Segoe UI",system-ui,-apple-system,sans-serif!important;text-transform:none!important;letter-spacing:0!important}
 /* fenêtres */
 html #root > :is(.shell,.win,.cn,.jm2,.panel,.gx,.cp-wrap,.app,.sheet,.wrap,.gb,.eb,.sb,.ib,.tun-view),html #root > div:only-child:not(.hidden),html .win,html #win,html #lab,html:root #root > .shell,#root.edrp{background:var(--pro-bg)!important;background-image:none!important;border:1px solid var(--pro-line)!important;border-radius:14px!important;box-shadow:0 30px 80px rgba(0,0,0,.55)!important;backdrop-filter:none!important}
@@ -18,7 +18,7 @@ html .shell .nav-label::before,html .shell .eyebrow::before,html .shell .stat::b
 /* navigation */
 html .shell .nav-item,html .shell .nav[data-a],#root.edrp .lr{height:38px!important;padding:0 12px!important;font-size:14px!important;font-weight:500!important;color:var(--pro-t2)!important;background:transparent!important;border:0!important;border-radius:9px!important;box-shadow:none!important}
 html .shell .nav-item:hover,#root.edrp .lr:hover{background:rgba(255,255,255,.04)!important;color:var(--pro-t1)!important}
-html .shell .nav-item.on,html .shell .nav-item.active,html .shell .nav[data-a].on,#root.edrp .lr.on{background:rgba(59,130,246,.16)!important;color:var(--pro-t1)!important;box-shadow:none!important}
+html .shell .nav-item.on,html .shell .nav-item.active,html .shell .nav[data-a].on,#root.edrp .lr.on{background:rgba(200,167,106,.16)!important;color:var(--pro-t1)!important;box-shadow:none!important}
 html .shell .nav-item.on::before,#root.edrp .lr.on::before{display:none!important}
 html .shell .nav-item svg,#root.edrp .lr .ico{color:var(--pro-t3)!important;stroke:currentColor}
 html .shell .nav-item.on svg,#root.edrp .lr.on .ico{color:var(--pro-t1)!important}
@@ -38,12 +38,12 @@ html .shell .item .tile svg{color:var(--pro-t2)!important;stroke:currentColor}
 #root.edrp .pic{background:radial-gradient(ellipse at 50% 80%,rgba(255,255,255,.06),transparent 70%)!important}
 /* boutons */
 html :is(.pri,.primary,.btn.pri,button.pri,.go,.cta,.ok,.save,.buy,.validate,.btn-primary,.b-pri),html .shell button.primary,html .box button.primary,html #modal button.primary,html .shell .side-foot button,#root.edrp .card .price .mini,#root.edrp .lp-foot button:first-child,#root.edrp .btn.pri,#modal .sheet .btn.pri{background:var(--pro-accent)!important;color:#fff!important;border:0!important;border-radius:10px!important;box-shadow:none!important;text-shadow:none!important;font-weight:600!important;font-size:14px!important}
-html :is(.pri,.primary,.go,.buy,.save):hover,#root.edrp .card .price .mini:hover{background:#5b94f7!important}
+html :is(.pri,.primary,.go,.buy,.save):hover,#root.edrp .card .price .mini:hover{background:#d6b87d!important}
 html :is(.btn,.sec,button.sec,.ghost,.gbtn,.b-sec):not(.pri):not(.primary):not(.on),html .shell button:not(.primary):not(.pri):not(.nav-item):not(.close):not(.xbtn),html .box .row button:not(.primary),#root.edrp .lp-foot button:not(:first-child),#root.edrp .btn:not(.pri),#modal .sheet .btn:not(.pri){background:transparent!important;border:1px solid var(--pro-line2)!important;color:var(--pro-t1)!important;border-radius:10px!important;box-shadow:none!important;font-weight:500!important;font-size:14px!important}
 html :is(.xbtn,.close,.x,button.x){background:transparent!important;border:1px solid var(--pro-line)!important;border-radius:9px!important}
 /* champs */
 html :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea),#root.edrp .search{background:var(--pro-bg2)!important;border:1px solid var(--pro-line)!important;border-radius:10px!important;box-shadow:none!important;color:var(--pro-t1)!important;font-size:14px!important}
-html :is(input,select,textarea):focus{border-color:var(--pro-line2)!important;box-shadow:0 0 0 3px rgba(59,130,246,.25)!important}
+html :is(input,select,textarea):focus{border-color:var(--pro-line2)!important;box-shadow:0 0 0 3px rgba(200,167,106,.25)!important}
 /* barres, badges, fenêtres */
 html :is(.bar > i,.progress > i,.prog > i,.fill,.meter > i,.pb > i,.bar i){background:var(--pro-accent)!important;box-shadow:none!important}
 html :is(.badge,.dtag),#root.edrp .card .dtag{background:var(--pro-accent)!important;color:#fff!important;border-radius:6px!important}
@@ -82,11 +82,11 @@ html #wrap[data-style] .it,html #wrap[data-style] .it.off{box-shadow:none!import
 html #wrap[data-style] .it:not(.act){background:transparent!important}
 
 /* ═══ couleur principale : lignes actives, menu personnel + bannière ═══ */
-html #wrap[data-style] .it.act{background:rgba(59,130,246,.18)!important;color:#fff!important;box-shadow:inset 3px 0 0 var(--pro-accent)!important}
+html #wrap[data-style] .it.act{background:rgba(200,167,106,.18)!important;color:#fff!important;box-shadow:inset 3px 0 0 var(--pro-accent)!important}
 html #wrap[data-style] .it.act .arr,html #wrap[data-style] .it.act svg{color:#fff!important}
 html #wrap[data-style] .box.on{background:var(--pro-accent)!important;border-color:var(--pro-accent)!important}
 html #wrap[data-style] .box.on::after{border-color:#fff!important}
-html #wrap[data-style] .it.act .lst i{color:#8db6fb!important}
+html #wrap[data-style] .it.act .lst i{color:#e0c690!important}
 html #wrap #banner{display:block!important;width:100%!important;margin:0 0 6px!important;aspect-ratio:4/1;object-fit:cover;border-radius:13px 13px 0 0;clip-path:none!important}
 html #wrap #menu{padding:0 8px 10px!important;overflow:hidden}
 html #wrap[data-style] .head{padding:8px 12px 8px!important}
@@ -96,3 +96,27 @@ html #wrap[data-style] .pill{color:var(--pro-t2)!important;border:1px solid var(
 html #dlg::before{background:var(--pro-accent)!important;height:3px!important}
 html .dl-actions button.primary{background:var(--pro-accent)!important;color:#fff!important;border:0!important}
 html .dl-actions button.primary kbd{background:rgba(255,255,255,.22)!important;color:#fff!important}
+
+/* ═══ v2 : plus sobre, moins « généré » : gris neutre, accent sable discret, aucun dégradé ni halo, coins plus carrés ═══ */
+html #root > :is(.shell,.win,.cn,.jm2,.panel,.gx,.cp-wrap,.app,.sheet,.wrap,.gb,.eb,.sb,.ib,.tun-view),html:root #root > .shell,#root.edrp,html #wrap .card,html #dlg,html #ch{border-radius:10px!important;box-shadow:0 18px 50px rgba(0,0,0,.5)!important}
+html :is(.card,.panel,.box,.tile,.stat,.item),html .shell .stat,html .shell .item,#root.edrp .card{border-radius:8px!important}
+html .shell .nav-item,#root.edrp .lr,html #wrap[data-style] .it{border-radius:6px!important}
+html :is(.pri,.primary,.btn.pri,button.pri,.go,.cta,.ok,.save,.buy,.validate),html .shell button.primary,html .shell .side-foot button,#root.edrp .card .price .mini,#root.edrp .lp-foot button,#root.edrp .btn.pri,#modal .sheet .btn.pri,html #root.edrp .mini,html #root.edrp .bal .plus,html .dl-actions button.primary{background:var(--pro-accent)!important;color:#17130a!important;border-radius:6px!important;font-weight:600!important}
+html #root.edrp .mini svg{color:#17130a!important;stroke:#17130a!important}
+html .dl-actions button.primary kbd{background:rgba(0,0,0,.15)!important;color:#17130a!important}
+html .shell .nav-item.on,html .shell .nav-item.active,#root.edrp .lr.on{background:rgba(255,255,255,.06)!important;box-shadow:inset 2px 0 0 var(--pro-accent)!important}
+html .shell .nav-item.on::before,#root.edrp .lr.on::before{display:none!important}
+html #wrap[data-style] .it.act{background:rgba(255,255,255,.07)!important;box-shadow:inset 2px 0 0 var(--pro-accent)!important}
+html #wrap[data-style] .it.act .lst i{color:var(--pro-accent)!important}
+html #wrap[data-style] .box.on{background:var(--pro-accent)!important;border-color:var(--pro-accent)!important}
+html #wrap[data-style] .box.on::after{border-color:#17130a!important}
+html #wrap[data-style] .pill{border:0!important;background:transparent!important;color:var(--pro-t3)!important}
+html #wrap[data-style] .desc{border:1px solid var(--pro-line)!important;border-left:2px solid var(--pro-accent)!important;border-radius:8px!important}
+html #wrap .desc::after{display:none!important}
+html #wrap #banner{border-radius:8px 8px 0 0!important;margin:0 0 4px!important}
+html #wrap #menu{padding:0 8px 10px!important}
+html :is(.badge,.dtag),#root.edrp .card .dtag{background:var(--pro-accent)!important;color:#17130a!important;border-radius:4px!important}
+html :is(input,select,textarea):focus{box-shadow:none!important;border-color:var(--pro-accent)!important}
+html :is(.bar > i,.progress > i,.prog > i,.fill,.meter > i,.pb > i,.bar i){background:var(--pro-accent)!important}
+html ::-webkit-scrollbar-thumb{background:#333!important}
+html #wrap .sep *,html #wrap .ttl *{color:var(--pro-accent)!important}
