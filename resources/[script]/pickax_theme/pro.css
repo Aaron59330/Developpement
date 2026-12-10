@@ -78,3 +78,5 @@ html #wrap[data-style] .box.on{background:#f2f3f5!important;border-color:#f2f3f5
 html #wrap[data-style] .box.on::after{border-color:#0c0d10!important}
 html #wrap,html #dlg,html #ch{--card-bg:var(--pro-bg)!important}
 html #wrap .card,html #dlg,html #ch{background:var(--pro-bg)!important;border:1px solid var(--pro-line)!important;border-radius:14px!important;box-shadow:0 30px 80px rgba(0,0,0,.55)!important}
+html #wrap[data-style] .it,html #wrap[data-style] .it.off{box-shadow:none!important;outline:0!important;border:0!important;background-image:none!important}
+html #wrap[data-style] .it:not(.act){background:transparent!important}
