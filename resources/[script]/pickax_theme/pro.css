@@ -177,3 +177,6 @@ html .nav[data-a]:not(button):not(a){display:flex!important;align-items:center!i
 html .nav[data-a]:not(button):not(a).on{background:rgba(255,255,255,.06)!important;color:var(--pro-t1)!important;box-shadow:inset 2px 0 0 var(--pro-accent)!important}
 html .nav[data-a]:not(button):not(a) .n{margin-left:auto;background:transparent!important;color:var(--pro-t3)!important;font-size:12px!important;padding:0!important}
 html .nav[data-a]:not(button):not(a) span:first-child svg{width:16px;height:16px}
+/* logo BlueBay : retiré de toutes les interfaces (il reste sur le HUD et la bannière du menu personnel) */
+html img[data-pk-logo],html .plogo,html .tn-logo,html .cn-logo,html .shell .side .profile.logo-only,html .shell .side .profile:has(.plogo){display:none!important}
+html .shell .side{padding-top:10px!important}
