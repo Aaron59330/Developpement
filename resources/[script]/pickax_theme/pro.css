@@ -173,7 +173,7 @@ html :is(.head p,.ttl p,.top small,.ttl small){font-size:13px!important;font-wei
 html svg.ico,html .tile svg,html .nav-item svg,html .lr svg{width:16px;height:16px}
 html .win img.logo,html .top img[data-pk-logo]{border-radius:0!important}
 /* navigation des écrans à « .nav » simple (enchères, outils de base…) */
-html .nav:not(button):not(a){display:flex!important;align-items:center!important;gap:10px!important;height:38px!important;padding:0 12px!important;border:0!important;background:transparent!important;color:var(--pro-t2)!important;font-size:14px!important;font-weight:500!important}
-html .nav:not(button):not(a).on{background:rgba(255,255,255,.06)!important;color:var(--pro-t1)!important;box-shadow:inset 2px 0 0 var(--pro-accent)!important}
-html .nav:not(button):not(a) .n{margin-left:auto;background:transparent!important;color:var(--pro-t3)!important;font-size:12px!important;padding:0!important}
-html .nav:not(button):not(a) span:first-child svg{width:16px;height:16px}
+html .nav[data-a]:not(button):not(a){display:flex!important;align-items:center!important;gap:10px!important;height:38px!important;padding:0 12px!important;border:0!important;background:transparent!important;color:var(--pro-t2)!important;font-size:14px!important;font-weight:500!important}
+html .nav[data-a]:not(button):not(a).on{background:rgba(255,255,255,.06)!important;color:var(--pro-t1)!important;box-shadow:inset 2px 0 0 var(--pro-accent)!important}
+html .nav[data-a]:not(button):not(a) .n{margin-left:auto;background:transparent!important;color:var(--pro-t3)!important;font-size:12px!important;padding:0!important}
+html .nav[data-a]:not(button):not(a) span:first-child svg{width:16px;height:16px}
