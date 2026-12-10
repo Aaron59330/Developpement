@@ -172,3 +172,11 @@ body.drag-outfit-off .panel.left .slot:not(.has), body.drag-outfit-off .panel.le
 #app .weight-bar { background: #17171a !important; }
 #app .count, #app .wt { color: #fff !important; }
 #app #logo { filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .6)); }
+
+/* cohérence avec les autres écrans : arrondis 12 (panneaux) / 8 (cases, champs, boutons) / 10 (menu clic droit) */
+:root { --r-slot: 8px; }
+#app .slot, #app .slot.outfit, #app .tenue-slot, #hotbar .slot, #drag-ghost { border-radius: 8px !important; }
+#app .search input, #app .search, #app .rail button, #app .amount, #app .amount input, #app .hex { border-radius: 8px !important; }
+#app .panel::before { border-radius: 12px !important; }
+#ctx .ctx-list, #tooltip { border-radius: 10px !important; }
+#ctx .ctx-item { border-radius: 6px !important; }

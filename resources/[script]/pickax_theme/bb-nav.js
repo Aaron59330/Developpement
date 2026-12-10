@@ -15,7 +15,7 @@
   var timer = null;
 
   function enhance() {
-    var nav = document.querySelector('.shell .side .nav');
+    var nav = document.querySelector('.shell .side .nav:not([data-a])');
     if (!nav || nav.getAttribute('data-bb') === '1') return;
     var kids = Array.prototype.slice.call(nav.children);
     var groups = [], cur = null;
@@ -61,7 +61,7 @@
   }
 
   function apply() {
-    var nav = document.querySelector('.shell .side .nav');
+    var nav = document.querySelector('.shell .side .nav:not([data-a])');
     if (!nav) return;
     var q = norm(query.trim());
     Array.prototype.forEach.call(nav.querySelectorAll('.bbg'), function (wrap) {

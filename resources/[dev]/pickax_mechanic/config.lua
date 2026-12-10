@@ -47,13 +47,13 @@ Config.Shop = {
 -- ═════════════════════════════ ÉTAT DU VÉHICULE ═════════════════════════════
 -- Chaque véhicule (par plaque) a un état par composant (0-100 %), enregistré en base. Le moteur et la carrosserie tiennent aussi compte des dégâts réels subis.
 Config.Components = {
-    engine       = { label = 'Moteur',           icon = '⚙' },
-    oil          = { label = 'Huile / filtres',  icon = '🛢' },
-    transmission = { label = 'Boîte de vitesses', icon = '⛓' },
-    brakes       = { label = 'Freins',           icon = '◉' },
-    tires        = { label = 'Pneus',            icon = '◯' },
-    suspension   = { label = 'Suspension',       icon = '≋' },
-    body         = { label = 'Carrosserie',      icon = '▭' },
+    engine       = { label = 'Moteur',           icon = '' },
+    oil          = { label = 'Huile / filtres',  icon = '' },
+    transmission = { label = 'Boîte de vitesses', icon = '' },
+    brakes       = { label = 'Freins',           icon = '' },
+    tires        = { label = 'Pneus',            icon = '' },
+    suspension   = { label = 'Suspension',       icon = '' },
+    body         = { label = 'Carrosserie',      icon = '' },
 }
 Config.ComponentOrder = { 'engine', 'oil', 'transmission', 'brakes', 'tires', 'suspension', 'body' }
 

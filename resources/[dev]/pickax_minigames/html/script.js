@@ -344,7 +344,7 @@ const Placement = {
   render() {
     const el = document.getElementById('placement'), t = this.targets[this.i], c = getPath(t.root, t.path), has = c && c.x != null;
     el.innerHTML = `<div class="eyebrow">Mode placement · ${this.i + 1}/${this.targets.length}</div><b>${esc(t.label)}</b>
-      <div class="coords ${has ? 'ok' : ''}">${has ? `✔ ${c.x}, ${c.y}, ${c.z}` : '⚠ position non définie'}</div>
+      <div class="coords ${has ? 'ok' : ''}">${has ? `✓ ${c.x}, ${c.y}, ${c.z}` : 'Position non définie'}</div>
       <div class="dots">${this.targets.map((x, k) => { const cc = getPath(x.root, x.path); return `<i class="${cc && cc.x != null ? 'set' : ''} ${k === this.i ? 'cur' : ''}"></i>`; }).join('')}</div>
       <div class="keys"><span><kbd>Entrée</kbd> Enregistrer ma position ici</span><span><kbd>←</kbd><kbd>→</kbd> Changer de cible</span><span><kbd>Retour</kbd> Revenir au menu</span></div>`;
     el.classList.remove('hidden');

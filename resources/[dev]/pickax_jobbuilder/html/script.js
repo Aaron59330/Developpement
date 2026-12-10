@@ -276,7 +276,7 @@ const Placement = {
     const el = document.getElementById('placement'), t = this.targets[this.i], c = getPath(t.root, t.path);
     const has = c && c.x != null;
     el.innerHTML = `<div class="eyebrow">Mode placement · ${this.i + 1}/${this.targets.length}</div><b>${esc(t.label)}</b>
-      <div class="coords ${has ? 'ok' : ''}">${has ? `✔ ${c.x}, ${c.y}, ${c.z}` : '⚠ position non définie'}</div>
+      <div class="coords ${has ? 'ok' : ''}">${has ? `✓ ${c.x}, ${c.y}, ${c.z}` : 'Position non définie'}</div>
       <div class="dots">${this.targets.map((x, k) => { const cc = getPath(x.root, x.path); return `<i class="${cc && cc.x != null ? 'set' : ''} ${k === this.i ? 'cur' : ''}"></i>`; }).join('')}</div>
       <div class="keys"><span><kbd>Entrée</kbd> Enregistrer ma position ici</span><span><kbd>←</kbd><kbd>→</kbd> Changer de cible</span><span><kbd>Retour</kbd> Revenir au menu</span></div>`;
     el.classList.remove('hidden');
@@ -754,7 +754,7 @@ const Builder = {
   /* Onglet Personnaliser (commun à tous les builders) : blip · marker · couleur des menus */
   tab_custom() {
     const b = this.cur.job.blip, s = this.cur.job.settings;
-    const status = b.enabled && !(b.coords && b.coords.x != null) ? chip('⚠ position manquante : le blip ne s\'affichera pas', 'bad nodot') : (b.enabled ? chip('Blip actif', 'ok') : chip('Désactivé', 'mute'));
+    const status = b.enabled && !(b.coords && b.coords.x != null) ? chip('Position manquante : le blip ne s\'affichera pas', 'bad nodot') : (b.enabled ? chip('Blip actif', 'ok') : chip('Désactivé', 'mute'));
     return BBMap.customizeTab({ noun: 'de ce job',
       blip: BBMap.blipCard({ base: 'job.blip', b, title: 'Blip du job sur la carte', labelHint: 'Par défaut : nom du job', hint: status, defSprite: 478,
         extra: `<div class="mt">${coordField('job.blip.coords', b.coords, { tp: true })}</div>` }),
@@ -2450,7 +2450,7 @@ const Ems = {
     const P = this.pat.patient, E = this.pat.entries, adm = this.d.perms.admin;
     return `<div class="card"><div class="card-h"><div class="t">${ic('user', 16)} ${esc(P.firstname + ' ' + P.lastname)}</div><div class="row" style="gap:8px">${P.blood ? chip('Groupe ' + P.blood, 'info') : chip('Groupe inconnu', 'mute')}</div></div>
       <div class="grid3"><div class="stat"><div class="eyebrow">Naissance</div><div class="s" style="font-size:14px;color:var(--text)">${esc(P.birthdate || '—')}</div></div><div class="stat"><div class="eyebrow">Entrées</div><div class="v">${E.length}</div></div><div class="stat"><div class="eyebrow">Soins payés</div><div class="v">${money(this.pat.paid)}</div></div></div>
-      ${P.allergies ? `<p class="hint mt" style="color:var(--danger)">⚠ Allergies : ${esc(P.allergies)}</p>` : ''}
+      ${P.allergies ? `<p class="hint mt" style="color:var(--danger)">Allergies : ${esc(P.allergies)}</p>` : ''}
       <p class="hint mt" style="white-space:pre-wrap">${esc(P.notes || 'Aucune note.')}</p>
       <div class="row wrap mt"><button data-a="patEdit">${ic('edit', 15)} Modifier</button>${this.d.perms.care ? `<button data-a="patCare">${ic('dollar', 15)} Facturer un soin</button>` : ''}${adm ? `<button class="danger" data-a="patDel">${ic('trash', 15)} Supprimer</button>` : ''}</div></div>
       <div class="card"><div class="card-h"><div class="t">Ajouter une entrée</div></div>

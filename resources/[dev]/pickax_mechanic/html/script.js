@@ -10,10 +10,10 @@ const toast = (m, bad) => { const t = $('toast'); t.textContent = m; t.style.bor
 /* ═════════════════ Diagnostic ═════════════════ */
 function renderDiag() {
   const d = D.data, tool = d.tool;
-  $('ttl').textContent = `Diagnostic — ${D.name}`; $('sub').textContent = `Plaque ${d.plate} · ${d.km} km au compteur`; $('logo').textContent = '🔧';
+  $('ttl').textContent = `Diagnostic — ${D.name}`; $('sub').textContent = `Plaque ${d.plate} · ${d.km} km au compteur`; $('logo').innerHTML = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.5-6.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></svg>';
   const avg = Math.round(d.order.reduce((s, k) => s + d.cond[k], 0) / d.order.length);
   $('body').innerHTML = `<div class="top"><span class="chip">État général : ${avg} %</span>${tool ? `<span class="chip" style="${tool.have ? '' : 'color:var(--bad)'}">Outil : ${esc(tool.item)} ${tool.have ? '✓' : '✗ manquant'}</span>` : ''}<span class="mut" style="align-self:center">Les pièces s'achètent au magasin de pièces — stock limité.</span></div>
-  <div class="grid">${d.order.map(k => { const c = d.components[k], p = d.cond[k], rep = d.repairs[k]; return `<div class="card"><h4><span class="ic">${c.icon}</span>${esc(c.label)}<span style="margin-left:auto;color:${col(p)}">${p} %</span></h4>
+  <div class="grid">${d.order.map(k => { const c = d.components[k], p = d.cond[k], rep = d.repairs[k]; return `<div class="card"><h4><span class="ic"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.5a4 4 0 0 0-5 5L3 18l3 3 6.5-6.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5z"/></svg></span>${esc(c.label)}<span style="margin-left:auto;color:${col(p)}">${p} %</span></h4>
     <div class="pbar"><i style="width:${p}%;background:${col(p)}"></i></div>
     ${rep ? `<div class="parts">${rep.parts.map(x => `<div><span>${esc(x.label)} ×${x.need}</span><span class="${x.have >= x.need ? 'ok' : 'bad'}">${x.have} en poche</span></div>`).join('')}</div>
     <button class="btn sm" data-c="${k}" ${rep.can && (!tool || tool.have) ? '' : 'disabled'}>${esc(rep.label)}</button>` : ''}</div>`; }).join('')}</div>`;

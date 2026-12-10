@@ -212,7 +212,7 @@ const Hud = {
     el.classList.remove('hidden');
     if (d.conflict) {
       const c = d.conflict, m = Math.floor(c.left / 60), sec = String(c.left % 60).padStart(2, '0');
-      el.insertAdjacentHTML('beforeend', `<div class="conf"><span>⚔ Affrontement · ${esc(c.ownerLabel)} <b>${c.owner}</b> – <b>${c.intruder}</b> ${esc(c.intruderLabel)}</span><span><b>${m}:${sec}</b></span></div>`);
+      el.insertAdjacentHTML('beforeend', `<div class="conf"><span>Affrontement · ${esc(c.ownerLabel)} <b>${c.owner}</b> – <b>${c.intruder}</b> ${esc(c.intruderLabel)}</span><span><b>${m}:${sec}</b></span></div>`);
     }
   },
   objective(d) {
@@ -257,7 +257,7 @@ const Placement = {
     const el = document.getElementById('placement'), t = this.targets[this.i], c = getPath(t.root, t.path);
     const has = c && c.x != null;
     el.innerHTML = `<div class="eyebrow">Mode placement · ${this.i + 1}/${this.targets.length}</div><b>${esc(t.label)}</b>
-      <div class="coords ${has ? 'ok' : ''}">${has ? `✔ ${c.x}, ${c.y}, ${c.z}` : '⚠ position non définie'}</div>
+      <div class="coords ${has ? 'ok' : ''}">${has ? `✓ ${c.x}, ${c.y}, ${c.z}` : 'Position non définie'}</div>
       <div class="dots">${this.targets.map((x, k) => { const cc = getPath(x.root, x.path); return `<i class="${cc && cc.x != null ? 'set' : ''} ${k === this.i ? 'cur' : ''}"></i>`; }).join('')}</div>
       <div class="keys"><span><kbd>Entrée</kbd> Enregistrer ma position ici</span><span><kbd>←</kbd><kbd>→</kbd> Changer de cible</span><span><kbd>Retour</kbd> Revenir au menu</span></div>`;
     el.classList.remove('hidden');
@@ -514,7 +514,7 @@ const Builder = {
   /* Onglet Personnaliser (commun à tous les builders) : blip · marker · couleur des menus */
   tab_custom() {
     const g = this.cur.gang, b = g.blip, s = g.settings, acc = s.ui_accent, hexOf = c => '#' + c.map(n => Math.round(n).toString(16).padStart(2, '0')).join('');
-    const status = b.enabled && !(b.coords && b.coords.x != null) ? chip('⚠ position manquante : le blip ne s\'affichera pas', 'bad nodot') : (b.enabled ? chip('Blip actif', 'ok') : chip('Désactivé', 'mute'));
+    const status = b.enabled && !(b.coords && b.coords.x != null) ? chip('Position manquante : le blip ne s\'affichera pas', 'bad nodot') : (b.enabled ? chip('Blip actif', 'ok') : chip('Désactivé', 'mute'));
     const cm = this.catalog.coreMarker || {};
     return BBMap.customizeTab({ noun: 'de ce gang',
       blip: BBMap.blipCard({ base: 'gang.blip', b, title: 'Blip du gang sur la carte (QG)', labelHint: 'Par défaut : nom du gang', hint: status, defSprite: 310,

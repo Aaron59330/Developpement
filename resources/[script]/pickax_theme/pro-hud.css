@@ -48,3 +48,12 @@ html .notify-icon{border-radius:6px!important}
 html .srv{overflow:hidden}
 html .discord{font-size:11px!important;overflow:hidden;text-overflow:ellipsis;max-width:150px}
 html .server{font-size:16px!important}
+/* cohérence : mêmes arrondis que les écrans (cartes 10, pastilles 6, icônes 8, fenêtres 12) */
+html .card{border-radius:10px!important}
+html .jobicon,html .notify-icon{border-radius:8px!important}
+html .tag,html .notify-repeat{border-radius:6px!important}
+html .strip{border-radius:10px!important}
+html .notification{border-radius:10px!important}
+html .panel{border-radius:10px!important}
+html .row{border-radius:8px!important}
+html .hh-bar,html .hh-fill,html .hh-ghost{border-radius:5px!important}

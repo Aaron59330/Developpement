@@ -19,24 +19,24 @@ end
 
 --  Textes
 Config.Texts = {
-    playersConnecting = "👥 Joueurs en connexion : %s/%s",
+    playersConnecting = "Joueurs en connexion : %s/%s",
     estimatedTime = "⏳ Temps d’attente estimé : %s sec",
-    waitingListTitle = "📋 Liste des joueurs dans la liste d'attente",
+    waitingListTitle = "Liste des joueurs dans la liste d'attente",
     playHint = "Clique sur **Jouer** pour entrer en jeu",
 }
 
 --  Boutons
 Config.Buttons = {
     play = {
-        title = "🎮 Jouer",
+        title = "Jouer",
         action = "play"
     },
     discord = {
-        title = "💬 Discord",
+        title = "Discord",
         url = Config.DiscordURL
     },
     shop = {
-        title = "🛒 Boutique",
+        title = "Boutique",
         url = Config.ShopURL
     }
 }

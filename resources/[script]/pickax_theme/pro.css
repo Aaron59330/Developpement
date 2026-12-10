@@ -156,3 +156,24 @@ html .shell .side-foot button svg{stroke:#17130a!important}
 html:root{--a:#c8a76a!important;--a2:rgba(200,167,106,.16)!important;--ar:200,167,106!important;--accl:#d6b87d!important;--accv:#a88a4f!important;--acc2:#a88a4f!important;--pk-accent-light:#d6b87d!important;--pk-accent-dark:#a88a4f!important}
 html #root.edrp{--ed-a:#c8a76a;--ed-b:#a88a4f;--ed-rgb:200,167,106;--acc:#c8a76a;--acc-rgb:200,167,106}
 html h1,html h2,html h3,html h4{text-transform:none!important;letter-spacing:-.01em!important}
+/* ═══ COHÉRENCE : mêmes arrondis, mêmes images, mêmes tailles de texte partout ═══
+   fenêtres 12 · cartes 10 · boutons / champs / lignes / onglets 8 · pastilles 6 · images et icônes 8 */
+html:root{--pro-r-win:12px;--pro-r-card:10px;--pro-r-ctl:8px;--pro-r-chip:6px;--pro-r-img:8px}
+html #root > :is(.shell,.win,.cn,.jm2,.panel,.gx,.cp-wrap,.app,.sheet,.wrap,.gb,.eb,.sb,.ib,.tun-view),html #root > div:only-child:not(.hidden),html .win,html #win,html #lab,html:root #root > .shell,#root.edrp,html #wrap .card,html #dlg,html #ch,html :is(#modal,.modal,.dialog,.sheet,#confirm > *,.confirm),html body #confirm .box,html body #modal .box,#modal .sheet{border-radius:var(--pro-r-win)!important}
+html :is(.card,.panel,.box,.stat,.kpi,.item,.block,.group,.sect,.section,.pane,.cell,.hc),html .shell .stat,html .shell .item,html .shell .card,#root.edrp .card,html #wrap .desc{border-radius:var(--pro-r-card)!important}
+html :is(button,.btn,.pri,.primary,.sec,.ghost,.gbtn,.go,.buy,.save,.tab,.chip,.sort button,.filter button,.seg > *,input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,.search,.nav-item,.lr,.it,.row,.xbtn,.close,.x,.bal,.pill),html .shell .nav-item,#root.edrp .lr,#root.edrp .mini,#root.edrp .search,#root.edrp .sort button,#root.edrp .tn-tabs button,#root.edrp .bal,html #wrap[data-style] .it,html .dl-actions button,html .shell button.icon{border-radius:var(--pro-r-ctl)!important}
+html :is(.badge,.dtag,.tag,.count,.kbd,kbd,.lp-id),html .shell .count,#root.edrp .lr .n,#root.edrp .card .dtag,html #wrap[data-style] .pill{border-radius:var(--pro-r-chip)!important}
+/* images, miniatures et pastilles d'icônes : même arrondi */
+html :is(img:not(.plogo):not([data-pk-logo]),.pic,.thumb,.img,.tile,.avatar,.ph,.ico,.jobicon,.ic,.hex),html .shell .tile,html .shell .item .tile,#root.edrp .pic,html .win img,html .shell img{border-radius:var(--pro-r-img)!important}
+html .pic img,html .thumb img,html .img img{border-radius:0!important}
+html input[type=checkbox],html .box.on,html #wrap .box{border-radius:5px!important}
+/* texte : mêmes échelles (titre 22, sous-titre 14, corps 14, détail 13, étiquette 12) */
+html :is(.head h1,.head h2,.ttl h1,.top h1){font-size:22px!important;font-weight:600!important}
+html :is(.head p,.ttl p,.top small,.ttl small){font-size:13px!important;font-weight:400!important;color:var(--pro-t3)!important}
+html svg.ico,html .tile svg,html .nav-item svg,html .lr svg{width:16px;height:16px}
+html .win img.logo,html .top img[data-pk-logo]{border-radius:0!important}
+/* navigation des écrans à « .nav » simple (enchères, outils de base…) */
+html .nav:not(button):not(a){display:flex!important;align-items:center!important;gap:10px!important;height:38px!important;padding:0 12px!important;border:0!important;background:transparent!important;color:var(--pro-t2)!important;font-size:14px!important;font-weight:500!important}
+html .nav:not(button):not(a).on{background:rgba(255,255,255,.06)!important;color:var(--pro-t1)!important;box-shadow:inset 2px 0 0 var(--pro-accent)!important}
+html .nav:not(button):not(a) .n{margin-left:auto;background:transparent!important;color:var(--pro-t3)!important;font-size:12px!important;padding:0!important}
+html .nav:not(button):not(a) span:first-child svg{width:16px;height:16px}
