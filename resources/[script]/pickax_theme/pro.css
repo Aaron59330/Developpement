@@ -1,8 +1,8 @@
 /* ═══ STYLE « PRO » (test) — sobre, texte épuré : graphite uni, filets fins, phrases normales, un seul accent discret ═══
    Pas encore branché. Pour l'essayer sur un écran : ajouter  <link rel="stylesheet" href="https://cfx-nui-pickax_theme/pro.css">
    APRÈS edrp-ui.css / edrp-builder.css dans son index.html (et 'pro.css' dans fxmanifest files). Couleur : --pro-accent. */
-html:root{--pro-accent:#5b8def;--pro-bg:#101216;--pro-bg2:#0d0f13;--pro-card:#14171c;--pro-line:#23262d;--pro-line2:#343944;--pro-t1:#f2f3f5;--pro-t2:#a0a6b2;--pro-t3:#6c7380;
- --pk-accent:#5b8def!important;--pk-accent-rgb:91,141,239!important;--accent:#5b8def!important;--accent-rgb:91,141,239!important;--acc:#5b8def!important;--acc-rgb:91,141,239!important;--fx-a:#5b8def;--fx-b:#5b8def;--fx-rgb:91,141,239;--eb-a:#5b8def;--eb-b:#5b8def;--eb-rgb:91,141,239;--line:#23262d!important}
+html:root{--pro-accent:#3b82f6;--pro-bg:#101216;--pro-bg2:#0d0f13;--pro-card:#14171c;--pro-line:#23262d;--pro-line2:#343944;--pro-t1:#f2f3f5;--pro-t2:#a0a6b2;--pro-t3:#6c7380;
+ --pk-accent:#3b82f6!important;--pk-accent-rgb:59,130,246!important;--accent:#3b82f6!important;--accent-rgb:59,130,246!important;--acc:#3b82f6!important;--acc-rgb:59,130,246!important;--fx-a:#3b82f6;--fx-b:#3b82f6;--fx-rgb:59,130,246;--eb-a:#3b82f6;--eb-b:#3b82f6;--eb-rgb:59,130,246;--line:#23262d!important}
 html,html body,html #root,html #root *,html #modal *,html #confirm *,html #wrap *,html #wrap{font-family:"Inter","SF Pro Text","Segoe UI",system-ui,-apple-system,sans-serif!important;text-transform:none!important;letter-spacing:0!important}
 /* fenêtres */
 html #root > :is(.shell,.win,.cn,.jm2,.panel,.gx,.cp-wrap,.app,.sheet,.wrap,.gb,.eb,.sb,.ib,.tun-view),html #root > div:only-child:not(.hidden),html .win,html #win,html #lab,html:root #root > .shell,#root.edrp{background:var(--pro-bg)!important;background-image:none!important;border:1px solid var(--pro-line)!important;border-radius:14px!important;box-shadow:0 30px 80px rgba(0,0,0,.55)!important;backdrop-filter:none!important}
@@ -18,7 +18,7 @@ html .shell .nav-label::before,html .shell .eyebrow::before,html .shell .stat::b
 /* navigation */
 html .shell .nav-item,html .shell .nav[data-a],#root.edrp .lr{height:38px!important;padding:0 12px!important;font-size:14px!important;font-weight:500!important;color:var(--pro-t2)!important;background:transparent!important;border:0!important;border-radius:9px!important;box-shadow:none!important}
 html .shell .nav-item:hover,#root.edrp .lr:hover{background:rgba(255,255,255,.04)!important;color:var(--pro-t1)!important}
-html .shell .nav-item.on,html .shell .nav-item.active,html .shell .nav[data-a].on,#root.edrp .lr.on{background:rgba(255,255,255,.07)!important;color:var(--pro-t1)!important;box-shadow:none!important}
+html .shell .nav-item.on,html .shell .nav-item.active,html .shell .nav[data-a].on,#root.edrp .lr.on{background:rgba(59,130,246,.16)!important;color:var(--pro-t1)!important;box-shadow:none!important}
 html .shell .nav-item.on::before,#root.edrp .lr.on::before{display:none!important}
 html .shell .nav-item svg,#root.edrp .lr .ico{color:var(--pro-t3)!important;stroke:currentColor}
 html .shell .nav-item.on svg,#root.edrp .lr.on .ico{color:var(--pro-t1)!important}
@@ -37,13 +37,13 @@ html .shell .item .tile,html .shell .tile,#root.edrp .pic{background:rgba(255,25
 html .shell .item .tile svg{color:var(--pro-t2)!important;stroke:currentColor}
 #root.edrp .pic{background:radial-gradient(ellipse at 50% 80%,rgba(255,255,255,.06),transparent 70%)!important}
 /* boutons */
-html :is(.pri,.primary,.btn.pri,button.pri,.go,.cta,.ok,.save,.buy,.validate,.btn-primary,.b-pri),html .shell button.primary,html .box button.primary,html #modal button.primary,html .shell .side-foot button,#root.edrp .card .price .mini,#root.edrp .lp-foot button:first-child,#root.edrp .btn.pri,#modal .sheet .btn.pri{background:#f2f3f5!important;color:#0c0d10!important;border:0!important;border-radius:10px!important;box-shadow:none!important;text-shadow:none!important;font-weight:600!important;font-size:14px!important}
-html :is(.pri,.primary,.go,.buy,.save):hover,#root.edrp .card .price .mini:hover{background:#fff!important}
+html :is(.pri,.primary,.btn.pri,button.pri,.go,.cta,.ok,.save,.buy,.validate,.btn-primary,.b-pri),html .shell button.primary,html .box button.primary,html #modal button.primary,html .shell .side-foot button,#root.edrp .card .price .mini,#root.edrp .lp-foot button:first-child,#root.edrp .btn.pri,#modal .sheet .btn.pri{background:var(--pro-accent)!important;color:#fff!important;border:0!important;border-radius:10px!important;box-shadow:none!important;text-shadow:none!important;font-weight:600!important;font-size:14px!important}
+html :is(.pri,.primary,.go,.buy,.save):hover,#root.edrp .card .price .mini:hover{background:#5b94f7!important}
 html :is(.btn,.sec,button.sec,.ghost,.gbtn,.b-sec):not(.pri):not(.primary):not(.on),html .shell button:not(.primary):not(.pri):not(.nav-item):not(.close):not(.xbtn),html .box .row button:not(.primary),#root.edrp .lp-foot button:not(:first-child),#root.edrp .btn:not(.pri),#modal .sheet .btn:not(.pri){background:transparent!important;border:1px solid var(--pro-line2)!important;color:var(--pro-t1)!important;border-radius:10px!important;box-shadow:none!important;font-weight:500!important;font-size:14px!important}
 html :is(.xbtn,.close,.x,button.x){background:transparent!important;border:1px solid var(--pro-line)!important;border-radius:9px!important}
 /* champs */
 html :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea),#root.edrp .search{background:var(--pro-bg2)!important;border:1px solid var(--pro-line)!important;border-radius:10px!important;box-shadow:none!important;color:var(--pro-t1)!important;font-size:14px!important}
-html :is(input,select,textarea):focus{border-color:var(--pro-line2)!important;box-shadow:0 0 0 3px rgba(91,141,239,.25)!important}
+html :is(input,select,textarea):focus{border-color:var(--pro-line2)!important;box-shadow:0 0 0 3px rgba(59,130,246,.25)!important}
 /* barres, badges, fenêtres */
 html :is(.bar > i,.progress > i,.prog > i,.fill,.meter > i,.pb > i,.bar i){background:var(--pro-accent)!important;box-shadow:none!important}
 html :is(.badge,.dtag),#root.edrp .card .dtag{background:var(--pro-accent)!important;color:#fff!important;border-radius:6px!important}
@@ -55,14 +55,14 @@ html #root.edrp :is(.lp-hero h2,.hero h1,.hero h1 *,.main h1,.main h1 *,.mini,.m
 html #root.edrp .lp-hero h2{font-size:22px!important;font-weight:600!important;margin:4px 0 10px!important}
 html #root.edrp .lp-hero small{font-size:13px!important;color:var(--pro-t3)!important;letter-spacing:0!important;text-transform:none!important}
 html #root.edrp .lp-big b{font-size:44px!important;font-weight:600!important}
-html #root.edrp .mini{font-size:14px!important;font-weight:600!important;color:#0c0d10!important;background:#f2f3f5!important}
-html #root.edrp .mini svg{color:#0c0d10!important;stroke:#0c0d10!important}
+html #root.edrp .mini{font-size:14px!important;font-weight:600!important;color:#fff!important;background:var(--pro-accent)!important}
+html #root.edrp .mini svg{color:#fff!important;stroke:#fff!important}
 html #root.edrp .sort button.on,html #root.edrp .tn-tabs button.on{background:rgba(255,255,255,.08)!important;box-shadow:none!important;border:0!important}
 html #root.edrp .tn-tabs{background:transparent!important;border:0!important}
-html #root.edrp .bal .plus{background:#f2f3f5!important;color:#0c0d10!important}
+html #root.edrp .bal .plus{background:var(--pro-accent)!important;color:#fff!important}
 html #root.edrp .lp-id{background:transparent!important;border:1px solid var(--pro-line)!important}
 html #root.edrp .pill{background:transparent!important;border:0!important}
-html #root.edrp .lp-foot button{background:#f2f3f5!important;color:#0c0d10!important}
+html #root.edrp .lp-foot button{background:var(--pro-accent)!important;color:#fff!important}
 /* menu personnel (pickax_ui) */
 html #wrap[data-style] .it{background:transparent!important;border:0!important;border-radius:9px!important;height:40px!important;font-size:14px!important;font-weight:500!important;color:var(--pro-t2)!important}
 html #wrap[data-style] .it.act{background:rgba(255,255,255,.08)!important;color:var(--pro-t1)!important;box-shadow:none!important}
@@ -80,3 +80,19 @@ html #wrap,html #dlg,html #ch{--card-bg:var(--pro-bg)!important}
 html #wrap .card,html #dlg,html #ch{background:var(--pro-bg)!important;border:1px solid var(--pro-line)!important;border-radius:14px!important;box-shadow:0 30px 80px rgba(0,0,0,.55)!important}
 html #wrap[data-style] .it,html #wrap[data-style] .it.off{box-shadow:none!important;outline:0!important;border:0!important;background-image:none!important}
 html #wrap[data-style] .it:not(.act){background:transparent!important}
+
+/* ═══ couleur principale : lignes actives, menu personnel + bannière ═══ */
+html #wrap[data-style] .it.act{background:rgba(59,130,246,.18)!important;color:#fff!important;box-shadow:inset 3px 0 0 var(--pro-accent)!important}
+html #wrap[data-style] .it.act .arr,html #wrap[data-style] .it.act svg{color:#fff!important}
+html #wrap[data-style] .box.on{background:var(--pro-accent)!important;border-color:var(--pro-accent)!important}
+html #wrap[data-style] .box.on::after{border-color:#fff!important}
+html #wrap[data-style] .it.act .lst i{color:#8db6fb!important}
+html #wrap #banner{display:block!important;width:100%!important;margin:0 0 6px!important;aspect-ratio:4/1;object-fit:cover;border-radius:13px 13px 0 0;clip-path:none!important}
+html #wrap #menu{padding:0 8px 10px!important;overflow:hidden}
+html #wrap[data-style] .head{padding:8px 12px 8px!important}
+html #wrap .desc::after{display:block!important;background:var(--pro-accent)!important}
+html #wrap[data-style] .desc{border-left:3px solid var(--pro-accent)!important}
+html #wrap[data-style] .pill{color:var(--pro-t2)!important;border:1px solid var(--pro-line2)!important;border-radius:8px!important;padding:3px 9px!important}
+html #dlg::before{background:var(--pro-accent)!important;height:3px!important}
+html .dl-actions button.primary{background:var(--pro-accent)!important;color:#fff!important;border:0!important}
+html .dl-actions button.primary kbd{background:rgba(255,255,255,.22)!important;color:#fff!important}
