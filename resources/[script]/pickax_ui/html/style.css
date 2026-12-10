@@ -1,6 +1,6 @@
 :root { --g1: var(--pk-accent-light, #fdcb8f); --g2: var(--pk-accent-dark, #b68c5a); }
 :root {
-  --card-bg: rgba(22, 23, 28, .94);
+  --card-bg: rgba(24, 24, 24, .94);
   --card-border: rgba(255, 255, 255, .08);
   --card-shadow: 0 30px 90px rgba(0, 0, 0, .55);
   --r-btn: 12px;
@@ -16,7 +16,7 @@
   --act-border: rgba(255, 255, 255, .85);
   --act-text: #fff;
   --box-on: #fff;
-  --box-tick: #16171c;
+  --box-tick: #181818;
   --accent: var(--pk-accent,#fdc27d);
   --accent-rgb: var(--pk-accent-rgb,253,194,125);
   --zoom: 1;
@@ -153,7 +153,7 @@ h2 + .irow, .ih + .irow, .irow:first-child { border-top: 0; }
 
 
 /* ===== Style « Arcade » (néon à la couleur du serveur) : même format de menu, habillage des builders ===== */
-  --card-bg: radial-gradient(520px 260px at 0 0, rgba(var(--accent-rgb), .12), transparent 70%), rgba(22, 23, 28, .96);
+  --card-bg: radial-gradient(520px 260px at 0 0, rgba(var(--accent-rgb), .12), transparent 70%), rgba(24, 24, 24, .96);
   --card-border: rgba(var(--accent-rgb), .6);
   --card-shadow: 0 30px 90px rgba(0, 0, 0, .7), 0 0 26px rgba(var(--accent-rgb), .25);
   --r-card: 6px; --r-btn: 3px;
@@ -263,19 +263,19 @@ h2 + .irow, .ih + .irow, .irow:first-child { border-top: 0; }
 #ctxcur svg { width: 100%; height: 100%; fill: #fff; stroke: #111; stroke-width: 1.4; stroke-linejoin: round; }
 
 /* ═══ Menu personnel : style « charbon » (même taille et même fonctionnement) : panneau gris sombre, tuiles en dégradé avec liseré clair, sélection cerclée à la couleur du serveur ═══ */
-:root { --card-bg: radial-gradient(ellipse 100% 70% at 50% 18%, #2d2d2f 0%, #1e1e20 62%, #151516 100%); --card-border: #3b3b3d; --card-shadow: inset 0 0 60px rgba(0, 0, 0, .5), 0 18px 50px rgba(0, 0, 0, .6); --r-card: 6px; --r-btn: 4px; --act-bg: linear-gradient(180deg, #4a4a4d 0%, #313134 55%, #28282a 100%); --act-border: var(--accent); }
+:root { --card-bg: radial-gradient(ellipse 100% 70% at 50% 18%, #2d2d2f 0%, #1e1e20 62%, #151516 100%); --card-border: #3b3b3d; --card-shadow: inset 0 0 60px rgba(0, 0, 0, .5), 0 18px 50px rgba(0, 0, 0, .6); --r-card: 6px; --r-btn: 4px; --act-bg: linear-gradient(180deg, #4a4a4d 0%, #323232 55%, #28282a 100%); --act-border: var(--accent); }
 .card { background: var(--card-bg); }
 .head { border-bottom: 1px solid #343436; }
 .ttl h1 { font-weight: 800; } .ttl p { color: #a9a9ae; }
-.pill { background: linear-gradient(180deg, #3b3b3d, #262628); border: 0; box-shadow: inset 0 0 0 1px #404043; border-radius: 4px; color: #e4e4e7; }
-.it { background: linear-gradient(180deg, #3b3b3d 0%, #262628 55%, #1f1f21 100%); border: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), inset 0 0 0 1px #404043, 0 2px 5px rgba(0, 0, 0, .4); color: #f2f2f3; margin-bottom: 5px; }
-.it:hover { background: linear-gradient(180deg, #46464a 0%, #2e2e31 55%, #252527 100%); }
-.it.act { background: linear-gradient(180deg, #4a4a4d 0%, #313134 55%, #28282a 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18),inset 0 0 0 1px var(--accent); color: #fff; }
+.pill { background: linear-gradient(180deg, #3b3b3d, #262628); border: 0; box-shadow: inset 0 0 0 1px #414141; border-radius: 4px; color: #e4e4e7; }
+.it { background: linear-gradient(180deg, #3b3b3d 0%, #262628 55%, #1f1f21 100%); border: 0; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), inset 0 0 0 1px #414141, 0 2px 5px rgba(0, 0, 0, .4); color: #f2f2f3; margin-bottom: 5px; }
+.it:hover { background: linear-gradient(180deg, #474747 0%, #2f2f2f 55%, #252527 100%); }
+.it.act { background: linear-gradient(180deg, #4a4a4d 0%, #323232 55%, #28282a 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18),inset 0 0 0 1px var(--accent); color: #fff; }
 .it.act::before { display: none; }
 .it .rt { color: #a9a9ae; } .it.act .rt { color: #e4e4e7; }
 .it .badge, .it .arr { color: #cfcfd4; } .it.act .badge { color: var(--accent); }
 .arr { background: rgba(255, 255, 255, .08); }
-.box { background: #17171a; border: 1px solid #4a4a4d; border-radius: 4px; } .box.on { background: var(--accent); border-color: var(--accent); } .box.on::after { border-color: #fff; }
+.box { background: #181818; border: 1px solid #4a4a4d; border-radius: 4px; } .box.on { background: var(--accent); border-color: var(--accent); } .box.on::after { border-color: #fff; }
 .sep { color: #8d8d92; } .sep::after { background: #343436; } .ln { border-bottom-color: #343436; }
 .desc { background: var(--card-bg); border-color: #3b3b3d; border-radius: 6px; box-shadow: inset 0 0 40px rgba(0, 0, 0, .45), 0 10px 30px rgba(0, 0, 0, .5); }
 .keys { border-top-color: #343436; color: #8d8d92; } .keys b { color: #cfcfd4; }
@@ -283,9 +283,9 @@ h2 + .irow, .ih + .irow, .irow:first-child { border-top: 0; }
 #dlg, #dlgwrap .card { background: var(--card-bg); }
 
 /* Bandeau de description sous le menu personnel : rendu d'origine (fond sombre uni, coins arrondis, trait de couleur en bas) */
-.desc { background: rgba(22, 23, 28, .94); border: 1px solid rgba(255, 255, 255, .08); border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
+.desc { background: rgba(24, 24, 24, .94); border: 1px solid rgba(255, 255, 255, .08); border-radius: 12px; box-shadow: 0 20px 60px rgba(0, 0, 0, .5); }
 .desc::after { height: 2px; background: var(--accent); }
-#wrap[data-style] .desc, #wrap .desc { border-left: 1px solid rgba(255, 255, 255, .08); border-radius: 12px; background: rgba(22, 23, 28, .94); }
+#wrap[data-style] .desc, #wrap .desc { border-left: 1px solid rgba(255, 255, 255, .08); border-radius: 12px; background: rgba(24, 24, 24, .94); }
 
 /* Petites fenêtres (saisie, choix, confirmation) : rendu d'origine, hors style charbon */
-#dlgwrap .card, #chwrap .card, #dlg { background: rgba(22, 23, 28, .94); border: 1px solid rgba(255, 255, 255, .08); border-radius: 18px; box-shadow: 0 30px 90px rgba(0, 0, 0, .55); }
+#dlgwrap .card, #chwrap .card, #dlg { background: rgba(24, 24, 24, .94); border: 1px solid rgba(255, 255, 255, .08); border-radius: 18px; box-shadow: 0 30px 90px rgba(0, 0, 0, .55); }

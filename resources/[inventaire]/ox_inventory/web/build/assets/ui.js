@@ -286,7 +286,7 @@
     const base = hslToRgb(hsl.h, hsl.s, hsl.l);
     const light = hslToRgb(hsl.h, hsl.s, Math.min(.85, hsl.l + .1));
     const dark = hslToRgb(hsl.h, hsl.s, Math.max(.12, hsl.l - .12));
-    const bg = hslToRgb(hsl.h, Math.min(.45, hsl.s), .08);
+    const bg = hslToRgb(hsl.h, 0, .08);
     root.setProperty('--accent', toHex(base));
     root.setProperty('--accent-2', toHex(light));
     root.setProperty('--accent-light', toHex(hslToRgb(hsl.h, hsl.s, Math.min(.85, hsl.l + .06))));

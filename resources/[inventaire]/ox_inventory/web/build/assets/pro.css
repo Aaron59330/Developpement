@@ -4,7 +4,7 @@
   --line: rgba(255, 255, 255, .075); --card: rgba(255, 255, 255, .028); --card-h: rgba(var(--ar), .075); }
 
 /* fond : voile très sombre, légère lueur de la couleur du serveur en haut */
-#app #backdrop { background: radial-gradient(90% 70% at 50% 0%, rgba(var(--ar), .07), transparent 60%), radial-gradient(120% 100% at 50% 50%, rgba(6, 7, 10, .78), rgba(2, 3, 5, .94)) !important; }
+#app #backdrop { background: radial-gradient(90% 70% at 50% 0%, rgba(var(--ar), .07), transparent 60%), radial-gradient(120% 100% at 50% 50%, rgba(8, 8, 8, .78), rgba(3, 3, 3, .94)) !important; }
 
 /* en-têtes */
 #app .panel-title h2 { font-size: 12px !important; font-weight: 700 !important; letter-spacing: .16em !important; text-transform: uppercase; color: #eceef3 !important; }
@@ -66,8 +66,8 @@
 #app .cloth-col .slot, #app .tenue-row .slot.outfit { border-radius: 12px !important; }
 
 /* info-bulle, menu contextuel */
-#app #tooltip, #tooltip { background: rgba(12, 13, 17, .96) !important; border: 1px solid var(--line) !important; border-radius: 12px !important; box-shadow: 0 16px 40px rgba(0, 0, 0, .55) !important; }
-.ctx-list { background: rgba(12, 13, 17, .97) !important; border: 1px solid var(--line) !important; border-radius: 12px !important; box-shadow: 0 16px 40px rgba(0, 0, 0, .55) !important; }
+#app #tooltip, #tooltip { background: rgba(14, 14, 14, .96) !important; border: 1px solid var(--line) !important; border-radius: 12px !important; box-shadow: 0 16px 40px rgba(0, 0, 0, .55) !important; }
+.ctx-list { background: rgba(14, 14, 14, .97) !important; border: 1px solid var(--line) !important; border-radius: 12px !important; box-shadow: 0 16px 40px rgba(0, 0, 0, .55) !important; }
 .ctx-item:hover { background: rgba(var(--pk-accent-rgb, 253, 194, 125), .14) !important; color: var(--pk-accent, #fdc27d) !important; }
 
 /* défilement */
@@ -138,7 +138,7 @@ body.drag-outfit-off .panel.left .slot:not(.has), body.drag-outfit-off .panel.le
 #app .slot .count:empty { display: none !important; }
 
 /* ── Menu contextuel de l'inventaire : en-tête, icônes, contours ── */
-#ctx .ctx-list { min-width: 214px !important; padding: 7px !important; border-radius: 16px !important; background: linear-gradient(160deg, rgba(24, 25, 31, .985), rgba(11, 12, 16, .985)) !important;
+#ctx .ctx-list { min-width: 214px !important; padding: 7px !important; border-radius: 16px !important; background: linear-gradient(160deg, rgba(27, 27, 27, .985), rgba(13, 13, 13, .985)) !important;
   border: 1px solid rgba(var(--pk-accent-rgb, 253, 194, 125), .45) !important; box-shadow: 0 0 0 1px rgba(0, 0, 0, .6),0 18px 48px rgba(0, 0, 0, .65) !important; animation: ctxPop .14s ease-out; }
 @keyframes ctxPop { from { opacity: 0; transform: translateY(5px) scale(.97); } to { opacity: 1; transform: none; } }
 #ctx .ctx-head { display: flex; align-items: center; gap: 10px; padding: 7px 8px 10px; margin-bottom: 5px; border-bottom: 1px solid rgba(255, 255, 255, .09); }
@@ -160,16 +160,16 @@ body.drag-outfit-off .panel.left .slot:not(.has), body.drag-outfit-off .panel.le
 #app .slot .count, #app .slot.hasnum .count, #hotbar .slot .count { background: transparent !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; padding: 0 !important; border-radius: 0 !important; text-shadow: 0 1px 3px rgba(0,0,0,.9) !important; }
 
 /* ═══ Style charbon (tuiles grises en dégradé, liseré clair, sélection à la couleur du serveur) — mise en page inchangée ═══ */
-#app { --line: #404043; }
+#app { --line: #414141; }
 #app .panel-head::after { background: linear-gradient(90deg, var(--a) 0, var(--a) 46px, #343436 46px) !important; }
-#app .hex { background: linear-gradient(180deg, #3b3b3d, #232325) !important; border: 0 !important; box-shadow: inset 0 0 0 1px #404043 !important; border-radius: 4px !important; }
-#app .slot { background: linear-gradient(180deg, #3b3b3d 0%, #262628 55%, #1f1f21 100%) !important; border: 0 !important; border-radius: 4px !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), inset 0 0 0 1px #404043, 0 2px 5px rgba(0, 0, 0, .4) !important; }
+#app .hex { background: linear-gradient(180deg, #3b3b3d, #232325) !important; border: 0 !important; box-shadow: inset 0 0 0 1px #414141 !important; border-radius: 4px !important; }
+#app .slot { background: linear-gradient(180deg, #3b3b3d 0%, #262628 55%, #1f1f21 100%) !important; border: 0 !important; border-radius: 4px !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), inset 0 0 0 1px #414141, 0 2px 5px rgba(0, 0, 0, .4) !important; }
 #app .slot:not(.has) { background: linear-gradient(180deg, #2e2e30 0%, #1f1f21 100%) !important; box-shadow: inset 0 0 0 1px #343436 !important; }
-#app .slot:hover, #app .slot.over { background: linear-gradient(180deg, #4a4a4d 0%, #313134 55%, #28282a 100%) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18),inset 0 0 0 1px var(--a) !important; }
-#app .search input { background: linear-gradient(180deg, #2a2a2c, #1c1c1e) !important; border: 0 !important; box-shadow: inset 0 0 0 1px #3d3d40, inset 0 0 10px rgba(0, 0, 0, .35) !important; border-radius: 4px !important; }
-#app .rail button, #app .rail .btn { background: linear-gradient(180deg, #3b3b3d, #232325) !important; border: 0 !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), inset 0 0 0 1px #404043 !important; border-radius: 4px !important; }
+#app .slot:hover, #app .slot.over { background: linear-gradient(180deg, #4a4a4d 0%, #323232 55%, #28282a 100%) !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18),inset 0 0 0 1px var(--a) !important; }
+#app .search input { background: linear-gradient(180deg, #2a2a2c, #1c1c1e) !important; border: 0 !important; box-shadow: inset 0 0 0 1px #3e3e3e, inset 0 0 10px rgba(0, 0, 0, .35) !important; border-radius: 4px !important; }
+#app .rail button, #app .rail .btn { background: linear-gradient(180deg, #3b3b3d, #232325) !important; border: 0 !important; box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), inset 0 0 0 1px #414141 !important; border-radius: 4px !important; }
 #app .rail .active, #app .rail button.active { box-shadow: inset 0 0 0 1px var(--a) !important; }
-#app .weight-bar { background: #17171a !important; }
+#app .weight-bar { background: #181818 !important; }
 #app .count, #app .wt { color: #fff !important; }
 #app #logo { filter: drop-shadow(0 4px 14px rgba(0, 0, 0, .6)); }
 

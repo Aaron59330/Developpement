@@ -10,10 +10,10 @@
   --accent-rgb: 123, 75, 184;
   --accent-light-rgb: 148, 97, 214;
   --accent-dark-rgb: 91, 47, 150;
-  --bg-rgb: 18, 12, 30;
+  --bg-rgb: 20, 20, 20;
   --accent-soft: rgba(var(--accent-rgb), .35);
   --accent-glow: rgba(var(--accent-light-rgb), .55);
-  --slot-bg: rgba(8, 8, 12, .36);
+  --slot-bg: rgba(9, 9, 9, .36);
   --slot-border: rgba(255, 255, 255, .14);
   --slot-border-width: 1px;
   --panel-text: #fff;

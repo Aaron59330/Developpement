@@ -8,7 +8,7 @@
 .cb .cb2-ico:hover { border-color: rgba(255, 255, 255, .35); }
 .cb .cb2-ico.on { background: var(--cba); border-color: var(--cba); color: var(--cbi); }
 .cb .cb2-main { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; overflow-y: auto; padding-right: 4px; scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .15) transparent; }
-.cb .cb2-top { position: sticky; top: 0; z-index: 2; background: var(--card-bg, #121216); padding-bottom: 4px; display: flex; align-items: center; gap: 10px; }
+.cb .cb2-top { position: sticky; top: 0; z-index: 2; background: var(--card-bg, #131313); padding-bottom: 4px; display: flex; align-items: center; gap: 10px; }
 .cb .cb2-top h3 { flex: 1; font-size: 17px; font-weight: 600; margin: 0; letter-spacing: -.01em; }
 .cb .cb2-search { display: flex; align-items: center; gap: 6px; width: 118px; padding: 0 10px; height: 32px; border-radius: 99px; border: 1px solid var(--line, rgba(255, 255, 255, .1)); background: rgba(255, 255, 255, .04); color: var(--muted, #8d8d96); }
 .cb .cb2-search input { border: 0; background: transparent; padding: 0; height: 100%; width: 100%; font-size: 12.5px; color: inherit; outline: none; box-shadow: none; }

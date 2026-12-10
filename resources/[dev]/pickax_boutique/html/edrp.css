@@ -1,13 +1,13 @@
 /* ═════════════ Boutique — style « launcher » : noir profond, accent bleu, navigation en haut, panneau de compte en biais ═════════════
    Couleur : --ed-a / --ed-b / --ed-rgb (une seule fois, ici).  Aucune logique : seulement l'apparence. */
-#root.edrp { --ed-a: #2b8cff; --ed-b: #1558b8; --ed-rgb: 43,140,255; --ed-gold: #f2b63c; --ed-row: rgba(255,255,255,.04); --ed-line: rgba(255,255,255,.07);
+#root.edrp { --ed-a: #c8a76a; --ed-b: #a88a4f; --ed-rgb: 200,167,106; --ed-gold: #f2b63c; --ed-row: rgba(255,255,255,.04); --ed-line: rgba(255,255,255,.07);
   --acc: var(--ed-a); --acc-rgb: var(--ed-rgb); --line: var(--ed-line); --good: #7be0a6; --muted: #7a8699;
   width: min(1500px, 97vw) !important; height: min(820px, 94vh) !important; grid-template-columns: 330px 1fr !important; grid-template-rows: 60px minmax(0, 1fr) !important;
   background: #09090b !important; border: 1px solid rgba(255,255,255,.08) !important; border-radius: 6px !important; box-shadow: 0 40px 120px rgba(0,0,0,.85) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; overflow: hidden; }
 #root.edrp::before, #root.edrp::after { display: none !important; }
 
 /* barre du haut */
-#root.edrp .tn { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; padding: 0 18px; background: #0b0c10; border-bottom: 1px solid var(--ed-line); position: relative; z-index: 2; }
+#root.edrp .tn { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; padding: 0 18px; background: #0d0d0d; border-bottom: 1px solid var(--ed-line); position: relative; z-index: 2; }
 #root.edrp .tn-logo { width: 38px; height: 38px; display: grid; place-items: center; flex: none; } #root.edrp .tn-logo img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 0 10px rgba(var(--ed-rgb), .5)); }
 #root.edrp .tn-logo .fb { font: 800 22px 'PJS', sans-serif; color: var(--ed-a); }
 #root.edrp .tn-tabs { display: flex; gap: 4px; padding: 4px; background: rgba(255,255,255,.04); border: 1px solid var(--ed-line); border-radius: 8px; margin: 0 auto; max-width: 100%; overflow-x: auto; scrollbar-width: none; } #root.edrp .tn-tabs::-webkit-scrollbar { display: none; }
@@ -26,7 +26,7 @@
 
 /* panneau de compte (biais rose) */
 #root.edrp .lp { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--ed-line); position: relative; overflow: hidden;
-  background: linear-gradient(180deg, rgba(43,140,255,.13) 0%, rgba(43,140,255,.04) 38%, transparent 70%), #0b0c10; }
+  background: linear-gradient(180deg, rgba(200,167,106,.13) 0%, rgba(200,167,106,.04) 38%, transparent 70%), #0d0d0d; }
 #root.edrp .lp::after { display: none; }
 #root.edrp .lp-hero { padding: 30px 26px 24px; position: relative; z-index: 1; }
 #root.edrp .lp-hero small { font-size: 10.5px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #6f7d91; }
@@ -45,7 +45,7 @@
 #root.edrp .lp-foot button:first-child { background: linear-gradient(180deg, var(--ed-a), var(--ed-b)); color: #fff; } #root.edrp .lp-foot button:hover { filter: brightness(1.15); }
 
 /* contenu */
-#root.edrp .main { background: #0c0d11 !important; padding: 0 !important; min-width: 0; }
+#root.edrp .main { background: #0e0e0e !important; padding: 0 !important; min-width: 0; }
 #root.edrp .hero { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 22px 26px 6px !important; }
 #root.edrp .hero .wm { display: none; }
 #root.edrp .hero h1, #root.edrp .main h1 { font: 800 26px 'PJS', sans-serif !important; letter-spacing: .02em; text-transform: uppercase; color: #fff !important; background: none !important; -webkit-text-fill-color: #fff; }
@@ -59,10 +59,10 @@
 #root.edrp .count { color: #6f7d91 !important; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
 #root.edrp .scroll { background: transparent !important; border: 0 !important; padding: 0 20px 20px 26px !important; }
 #root.edrp .grid { grid-template-columns: repeat(auto-fill, minmax(236px, 1fr)); gap: 12px; }
-#root.edrp .card { background: #111115 !important; border: 1px solid var(--ed-line) !important; border-radius: 5px !important; box-shadow: none !important; transform: none !important; transition: border-color .15s, background .15s; }
+#root.edrp .card { background: #121212 !important; border: 1px solid var(--ed-line) !important; border-radius: 5px !important; box-shadow: none !important; transform: none !important; transition: border-color .15s, background .15s; }
 #root.edrp .card::before { height: 2px !important; background: var(--ed-a) !important; width: 0 !important; left: 0 !important; transform: none !important; transition: width .25s; } #root.edrp .card:hover::before { width: 100% !important; }
-#root.edrp .card:hover { background: #15151a !important; border-color: rgba(var(--ed-rgb), .6) !important; }
-#root.edrp .pic { background: radial-gradient(ellipse at 50% 80%, rgba(var(--ed-rgb), .2), transparent 70%), #0d0d10 !important; border-radius: 4px 4px 0 0; }
+#root.edrp .card:hover { background: #171717 !important; border-color: rgba(var(--ed-rgb), .6) !important; }
+#root.edrp .pic { background: radial-gradient(ellipse at 50% 80%, rgba(var(--ed-rgb), .2), transparent 70%), #0e0e0e !important; border-radius: 4px 4px 0 0; }
 #root.edrp .pic svg { color: rgba(var(--ed-rgb), .5) !important; filter: none; }
 #root.edrp .info h3 { font-size: 14px; font-weight: 800; letter-spacing: .02em; color: #fff !important; text-transform: uppercase; }
 #root.edrp .info .meta { color: #6f7d91 !important; opacity: 1 !important; font-size: 11px; }
@@ -73,17 +73,17 @@
 #root.edrp .card .dtag, #root.edrp .dbadge { background: var(--ed-a) !important; color: #fff !important; border-radius: 3px !important; box-shadow: none !important; }
 #root.edrp .card .go { background: rgba(255,255,255,.07) !important; border: 0 !important; border-radius: 4px !important; color: #fff !important; } #root.edrp .card:hover .go { background: var(--ed-a) !important; }
 /* offres du jour, panneaux, fenêtres */
-#root.edrp .offers .of, #root.edrp .panel, #root.edrp .summary, #root.edrp .paybox, #root.edrp .cfbox, #root.edrp .wheel-page, #root.edrp .wr-card, #root.edrp .idcard { background: #111115 !important; border: 1px solid var(--ed-line) !important; border-radius: 5px !important; box-shadow: none !important; }
+#root.edrp .offers .of, #root.edrp .panel, #root.edrp .summary, #root.edrp .paybox, #root.edrp .cfbox, #root.edrp .wheel-page, #root.edrp .wr-card, #root.edrp .idcard { background: #121212 !important; border: 1px solid var(--ed-line) !important; border-radius: 5px !important; box-shadow: none !important; }
 #root.edrp .btn.pri, #root.edrp .go.pri, #root.edrp .wc.pri { background: linear-gradient(180deg, var(--ed-a), var(--ed-b)) !important; border: 0 !important; border-radius: 4px !important; box-shadow: none !important; color: #fff !important; }
 #root.edrp .btn:not(.pri) { background: var(--ed-row) !important; border: 1px solid var(--ed-line) !important; border-radius: 4px !important; color: #d6d2de !important; box-shadow: none !important; }
 #root.edrp .tbl th { color: #6f7d91 !important; letter-spacing: .12em; text-transform: uppercase; font-size: 10.5px; } #root.edrp .tbl tr { border-color: var(--ed-line) !important; }
-#modal .sheet { background: #0e0e12 !important; border: 1px solid var(--ed-line) !important; border-radius: 6px !important; box-shadow: 0 40px 100px rgba(0,0,0,.85) !important; }
+#modal .sheet { background: #0f0f0f !important; border: 1px solid var(--ed-line) !important; border-radius: 6px !important; box-shadow: 0 40px 100px rgba(0,0,0,.85) !important; }
 #modal .sheet .kind { color: var(--ed-a) !important; letter-spacing: .14em; text-transform: uppercase; }
 #modal .sheet h2 { text-transform: uppercase; letter-spacing: .02em; }
-#modal .sheet .btn.pri { background: linear-gradient(180deg, #2b8cff, #1558b8) !important; border: 0 !important; border-radius: 4px !important; box-shadow: none !important; color: #fff !important; }
+#modal .sheet .btn.pri { background: linear-gradient(180deg, #c8a76a, #a88a4f) !important; border: 0 !important; border-radius: 4px !important; box-shadow: none !important; color: #fff !important; }
 #modal .sheet .btn:not(.pri) { background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.07) !important; border-radius: 4px !important; box-shadow: none !important; color: #d6d2de !important; }
 #modal .sheet .pill { background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.07) !important; border-radius: 4px !important; color: #fff !important; }
-::-webkit-scrollbar-thumb { background: rgba(var(--ed-rgb, 43,140,255), .35) !important; }
+::-webkit-scrollbar-thumb { background: rgba(var(--ed-rgb, 200,167,106), .35) !important; }
 #root.edrp .lp-hero, #root.edrp .lp-hero * { text-align: left; }
 #root.edrp .scroll { box-shadow: none !important; outline: 0 !important; }
 #root.edrp .scroll > .grid { background: transparent !important; border: 0 !important; }

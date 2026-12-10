@@ -1,4 +1,4 @@
-:root{--a:#fdc27d;--a2:rgba(253,194,125,.16);--bg:#121214;--bg2:#1b1b1f;--line:rgba(255,255,255,.1);--mut:#9a9aa5;--ok:#7bd88f;--bad:#f28b82}
+:root{--a:#fdc27d;--a2:rgba(253,194,125,.16);--bg:#121214;--bg2:#1c1c1c;--line:rgba(255,255,255,.1);--mut:#9a9aa5;--ok:#7bd88f;--bad:#f28b82}
 *{box-sizing:border-box}html,body{margin:0;height:100%;background:transparent;color:#eee;font:14px/1.45 Inter,'Segoe UI',system-ui,sans-serif;overflow:hidden}.hidden{display:none!important}
 #mg{position:fixed;inset:0;background:rgba(5,5,7,.72);display:flex;align-items:center;justify-content:center}
 .box{width:min(700px,94vw);background:var(--bg);border:1px solid rgba(253,194,125,.45);border-radius:16px;padding:18px;box-shadow:0 30px 80px #000c}
@@ -20,7 +20,7 @@ canvas{display:block;margin:0 auto;border-radius:12px;border:1px solid var(--lin
 .kbox{width:min(520px,94vw);max-height:86vh;display:flex;flex-direction:column;background:var(--bg);border:1px solid rgba(253,194,125,.45);border-radius:16px;padding:16px;box-shadow:0 30px 80px #000c}
 .khead{margin-bottom:10px}.khead b{font-size:17px;color:var(--a);display:block}.khead small{color:var(--mut)}
 #kb{overflow:auto;min-height:0;padding-right:4px}
-.kopt{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:10px;background:var(--bg2);border:1px solid transparent;margin-bottom:7px;cursor:pointer}.kopt:hover{border-color:var(--a);background:#25252a}.kopt.off{opacity:.45;cursor:default;pointer-events:none}
+.kopt{display:flex;gap:12px;align-items:center;padding:11px 12px;border-radius:10px;background:var(--bg2);border:1px solid transparent;margin-bottom:7px;cursor:pointer}.kopt:hover{border-color:var(--a);background:#272727}.kopt.off{opacity:.45;cursor:default;pointer-events:none}
 .kic{width:32px;height:32px;border-radius:9px;background:var(--a2);color:var(--a);display:flex;align-items:center;justify-content:center;font-weight:800;flex:none}.kopt small{display:block;color:var(--mut);font-size:12px;margin-top:1px}.kmeta{margin-left:auto;text-align:right;font-size:11.5px;color:var(--mut)}
 .kfoot{display:flex;justify-content:flex-end;gap:10px;margin-top:12px}.kfield{margin-bottom:11px}.kfield label{display:block;color:var(--mut);font-size:12px;margin-bottom:4px}
 .kfield input,.kfield textarea,.kfield select{width:100%;background:#0c0c0e;border:1px solid var(--line);color:#fff;border-radius:9px;padding:9px 11px;font:inherit;outline:0}.kfield input:focus,.kfield textarea:focus,.kfield select:focus{border-color:var(--a)}.kfield textarea{min-height:84px;resize:vertical}

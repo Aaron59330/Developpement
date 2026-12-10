@@ -1,9 +1,9 @@
 /* ═════ Tablette de gang ═════ */
 #root.tb { align-items: center; justify-content: center; }
-.tb-device { position: relative; width: min(1180px, 94vw); height: min(690px, 90vh); background: #0c0d11; border-radius: 30px; padding: 12px; box-shadow: 0 0 0 2px #2a2c35, 0 30px 80px rgba(0, 0, 0, .65), inset 0 0 0 1px rgba(255, 255, 255, .05); animation: tbIn .28s cubic-bezier(.2, .9, .3, 1.1); }
+.tb-device { position: relative; width: min(1180px, 94vw); height: min(690px, 90vh); background: #0e0e0e; border-radius: 30px; padding: 12px; box-shadow: 0 0 0 2px #2e2e2e, 0 30px 80px rgba(0, 0, 0, .65), inset 0 0 0 1px rgba(255, 255, 255, .05); animation: tbIn .28s cubic-bezier(.2, .9, .3, 1.1); }
 @keyframes tbIn { from { opacity: 0; transform: translateY(18px) scale(.97); } to { opacity: 1; transform: none; } }
-.tb-cam { position: absolute; top: 5px; left: 50%; width: 6px; height: 6px; border-radius: 50%; background: #1b1d25; transform: translateX(-50%); }
-.tb-screen { position: relative; width: 100%; height: 100%; border-radius: 20px; overflow: hidden; background: radial-gradient(1200px 600px at 20% -10%, rgba(var(--g-rgb, 253, 194, 125), .16), transparent 60%), #16171c; display: grid; grid-template-columns: 78px 1fr; grid-template-rows: 54px 1fr; }
+.tb-cam { position: absolute; top: 5px; left: 50%; width: 6px; height: 6px; border-radius: 50%; background: #1f1f1f; transform: translateX(-50%); }
+.tb-screen { position: relative; width: 100%; height: 100%; border-radius: 20px; overflow: hidden; background: radial-gradient(1200px 600px at 20% -10%, rgba(var(--g-rgb, 253, 194, 125), .16), transparent 60%), #181818; display: grid; grid-template-columns: 78px 1fr; grid-template-rows: 54px 1fr; }
 
 /* barre du haut */
 .tb-top { grid-column: 1 / 3; display: flex; align-items: center; gap: 14px; padding: 0 18px 0 20px; border-bottom: 1px solid var(--line); background: rgba(0, 0, 0, .18); }
@@ -86,11 +86,11 @@
 
 /* carte des territoires */
 .tb-terr { display: grid; grid-template-columns: 1.15fr 1fr; gap: 14px; min-height: 0; }
-.tb-map { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(circle at 30% 20%, #1d2330, #12141a); min-height: 430px; }
+.tb-map { position: relative; border-radius: 16px; overflow: hidden; border: 1px solid var(--line); background: radial-gradient(circle at 30% 20%, #252525, #151515); min-height: 430px; }
 .tb-map svg { width: 100%; height: 100%; display: block; }
 .tb-map .grid { stroke: rgba(255, 255, 255, .05); stroke-width: 1; }
 .tb-map .zone { cursor: pointer; transition: opacity .15s; } .tb-map .zone:hover { opacity: .85; }
-.tb-map .lbl { fill: #e9eaee; font-size: 12px; font-weight: 600; pointer-events: none; paint-order: stroke; stroke: #0c0d11; stroke-width: 3px; }
+.tb-map .lbl { fill: #e9eaee; font-size: 12px; font-weight: 600; pointer-events: none; paint-order: stroke; stroke: #0e0e0e; stroke-width: 3px; }
 .tb-sel { border-color: rgba(var(--pk-accent-rgb,253,194,125),.55) !important; background: rgba(var(--pk-accent-rgb,253,194,125),.08) !important; }
 
 /* actualités */
@@ -106,8 +106,8 @@
 
 /* ═════ Refonte du design (tablette de gang) : couleur du gang partout, ambiance « réseau clandestin » ═════ */
 .tb-device { --pk-accent: var(--g); --pk-accent-rgb: var(--g-rgb); --pk-accent-light: var(--g); --pk-accent-dark: var(--g);
-  background: repeating-linear-gradient(45deg, #0b0c10 0 3px, #0e0f14 3px 6px); box-shadow: 0 0 0 2px #2a2c35,0 0 0 3px rgba(var(--g-rgb), .35),0 40px 100px rgba(0, 0, 0, .7),inset 0 0 0 1px rgba(255, 255, 255, .05); }
-.tb-screen { background: radial-gradient(900px 480px at 8% -8%, rgba(var(--g-rgb), .22), transparent 60%), radial-gradient(700px 400px at 100% 110%, rgba(var(--g-rgb), .1), transparent 60%), #14151a; }
+  background: repeating-linear-gradient(45deg, #0d0d0d 0 3px, #101010 3px 6px); box-shadow: 0 0 0 2px #2e2e2e,0 0 0 3px rgba(var(--g-rgb), .35),0 40px 100px rgba(0, 0, 0, .7),inset 0 0 0 1px rgba(255, 255, 255, .05); }
+.tb-screen { background: radial-gradient(900px 480px at 8% -8%, rgba(var(--g-rgb), .22), transparent 60%), radial-gradient(700px 400px at 100% 110%, rgba(var(--g-rgb), .1), transparent 60%), #161616; }
 .tb-screen::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: repeating-linear-gradient(0deg, rgba(255, 255, 255, .018) 0 1px, transparent 1px 3px); mix-blend-mode: overlay; }
 .tb-top { background: linear-gradient(90deg, rgba(var(--g-rgb), .14), rgba(0, 0, 0, .25) 55%); border-bottom: 1px solid rgba(var(--g-rgb), .28); }
 .tb-top .brand { font-size: 16px; letter-spacing: -.01em; }
@@ -142,7 +142,7 @@
 .tb-vs { padding: 8px 0; } .tb-vs .team .k { font-size: 60px; text-shadow: 0 0 30px rgba(var(--g-rgb), .5); } .tb-vs .mid { font-size: 15px; color: var(--g); }
 .tb-rank { padding: 13px 14px; border-radius: 14px; } .tb-rank:not(.head):not(.me) { border-bottom: 1px solid rgba(255, 255, 255, .04); border-radius: 0; }
 .tb-rank.me { background: linear-gradient(90deg, rgba(var(--g-rgb), .22), rgba(var(--g-rgb), .05)); box-shadow: none; }
-.tb-map { border-radius: 18px; border-color: rgba(var(--g-rgb), .3); background: radial-gradient(circle at 30% 20%, #1d2330, #0f1116); box-shadow: inset 0 0 60px rgba(0, 0, 0, .5); } .tb-map .grid { stroke: rgba(var(--g-rgb), .08); }
+.tb-map { border-radius: 18px; border-color: rgba(var(--g-rgb), .3); background: radial-gradient(circle at 30% 20%, #252525, #121212); box-shadow: inset 0 0 60px rgba(0, 0, 0, .5); } .tb-map .grid { stroke: rgba(var(--g-rgb), .08); }
 .tb-chip { border-radius: 8px; letter-spacing: .02em; }
 .tb-news .ic { border-radius: 12px; background: rgba(255, 255, 255, .07); }
 @media (max-width: 1000px) { .tb-quick { grid-template-columns: 1fr 1fr; } .tb-g4 { grid-template-columns: 1fr 1fr; } }

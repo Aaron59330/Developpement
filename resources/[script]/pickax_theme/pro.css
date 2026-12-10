@@ -2,7 +2,7 @@
    Pas encore branché. Pour l'essayer sur un écran : ajouter  <link rel="stylesheet" href="https://cfx-nui-pickax_theme/pro.css">
    APRÈS edrp-ui.css / edrp-builder.css dans son index.html (et 'pro.css' dans fxmanifest files). Couleur : --pro-accent. */
 html:root{--pro-accent:#c8a76a;--pro-bg:#131313;--pro-bg2:#0f0f0f;--pro-card:#181818;--pro-line:#262626;--pro-line2:#363636;--pro-t1:#f2f3f5;--pro-t2:#a0a6b2;--pro-t3:#6c7380;
- --pk-accent:#c8a76a!important;--pk-accent-rgb:200,167,106!important;--accent:#c8a76a!important;--accent-rgb:200,167,106!important;--acc:#c8a76a!important;--acc-rgb:200,167,106!important;--fx-a:#c8a76a;--fx-b:#c8a76a;--fx-rgb:200,167,106;--eb-a:#c8a76a;--eb-b:#c8a76a;--eb-rgb:200,167,106;--line:#23262d!important}
+ --pk-accent:#c8a76a!important;--pk-accent-rgb:200,167,106!important;--accent:#c8a76a!important;--accent-rgb:200,167,106!important;--acc:#c8a76a!important;--acc-rgb:200,167,106!important;--fx-a:#c8a76a;--fx-b:#c8a76a;--fx-rgb:200,167,106;--eb-a:#c8a76a;--eb-b:#c8a76a;--eb-rgb:200,167,106;--line:#272727!important}
 html,html body,html #root,html #root *,html #modal *,html #confirm *,html #wrap *,html #wrap{font-family:"Inter","SF Pro Text","Segoe UI",system-ui,-apple-system,sans-serif!important;text-transform:none!important;letter-spacing:0!important}
 /* fenêtres */
 html #root > :is(.shell,.win,.cn,.jm2,.panel,.gx,.cp-wrap,.app,.sheet,.wrap,.gb,.eb,.sb,.ib,.tun-view),html #root > div:only-child:not(.hidden),html .win,html #win,html #lab,html:root #root > .shell,#root.edrp{background:var(--pro-bg)!important;background-image:none!important;border:1px solid var(--pro-line)!important;border-radius:14px!important;box-shadow:0 30px 80px rgba(0,0,0,.55)!important;backdrop-filter:none!important}
@@ -48,7 +48,7 @@ html :is(input,select,textarea):focus{border-color:var(--pro-line2)!important;bo
 html :is(.bar > i,.progress > i,.prog > i,.fill,.meter > i,.pb > i,.bar i){background:var(--pro-accent)!important;box-shadow:none!important}
 html :is(.badge,.dtag),#root.edrp .card .dtag{background:var(--pro-accent)!important;color:#fff!important;border-radius:6px!important}
 html :is(#modal,.modal,.dialog,.sheet,#confirm > *,.confirm),html body #confirm .box,html body #modal .box,#modal .sheet{background:var(--pro-bg)!important;background-image:none!important;border:1px solid var(--pro-line2)!important;border-radius:14px!important;box-shadow:0 30px 80px rgba(0,0,0,.6)!important;backdrop-filter:none!important}
-html ::-webkit-scrollbar-thumb{background:#2c313a!important;border-radius:4px}
+html ::-webkit-scrollbar-thumb{background:#323232!important;border-radius:4px}
 html tr,html td,html th,html hr{border-color:var(--pro-line)!important}
 /* boutique : écrase les majuscules du style launcher */
 html #root.edrp :is(.lp-hero h2,.hero h1,.hero h1 *,.main h1,.main h1 *,.mini,.mini *,.lp-foot button,.lr,.tn-tabs button,.sort button,.count,.info h3,.hero p,.ht p,.lp-label,.lp-id,.lp-big small){text-transform:none!important;letter-spacing:0!important}
@@ -75,7 +75,7 @@ html #wrap[data-style] .pill{background:transparent!important;border:0!important
 html #wrap[data-style] .desc{background:var(--pro-card)!important;border:1px solid var(--pro-line)!important;border-radius:12px!important}
 html #wrap .desc::after{display:none}
 html #wrap[data-style] .box.on{background:#f2f3f5!important;border-color:#f2f3f5!important}
-html #wrap[data-style] .box.on::after{border-color:#0c0d10!important}
+html #wrap[data-style] .box.on::after{border-color:#0e0e0e!important}
 html #wrap,html #dlg,html #ch{--card-bg:var(--pro-bg)!important}
 html #wrap .card,html #dlg,html #ch{background:var(--pro-bg)!important;border:1px solid var(--pro-line)!important;border-radius:14px!important;box-shadow:0 30px 80px rgba(0,0,0,.55)!important}
 html #wrap[data-style] .it,html #wrap[data-style] .it.off{box-shadow:none!important;outline:0!important;border:0!important;background-image:none!important}
