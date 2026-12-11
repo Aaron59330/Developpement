@@ -444,6 +444,32 @@ window.addEventListener('message', (event) => {
     if (data.action === 'notify') {
         // On réapplique la config à chaque notif : aucun problème de cache/timing NUI.
         if (data.config) applyConfig(data.config);
+        pushHistory(data);
         createNotification(data);
     }
+
+    if (data.action === 'showHistory') showHistory(data.seconds || 8);
 });
+
+/* ===== Historique des notifications : les 30 dernières, affichées quelques secondes par /notifs ===== */
+const NOTIF_HISTORY = [];
+let historyTimer = null;
+
+function pushHistory(data) {
+    const text = String(data.message || '').replace(/~[a-zA-Z]~/g, '').replace(/<[^>]*>/g, '').trim();
+    if (!text) return;
+    const d = new Date();
+    NOTIF_HISTORY.unshift({ text, title: String(data.title || data.subject || '').replace(/~[a-zA-Z]~/g, ''), time: d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) });
+    if (NOTIF_HISTORY.length > 30) NOTIF_HISTORY.pop();
+}
+
+function showHistory(seconds) {
+    let box = document.getElementById('notifHistory');
+    if (!box) { box = document.createElement('section'); box.id = 'notifHistory'; document.body.appendChild(box); }
+    box.innerHTML = '<h2>Notifications récentes</h2>' + (NOTIF_HISTORY.length
+        ? NOTIF_HISTORY.map(n => '<div class="nh-row"><time>' + n.time + '</time><span>' + (n.title ? '<b>' + escapeHtml(n.title) + '</b> ' : '') + escapeHtml(n.text) + '</span></div>').join('')
+        : '<p>Aucune notification pour le moment.</p>');
+    box.classList.add('show');
+    clearTimeout(historyTimer);
+    historyTimer = setTimeout(() => box.classList.remove('show'), seconds * 1000);
+}

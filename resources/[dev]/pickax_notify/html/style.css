@@ -271,3 +271,11 @@ html, body, #notifications {
 /* Inventaire ouvert : tout est masqué */
 body.inv-hidden { opacity: 0; transition: opacity .08s linear; }
 body { transition: opacity .12s linear; }
+
+/* historique des notifications (/notifs) */
+#notifHistory { position: fixed; left: var(--notify-left, 1.35vw); bottom: 4vh; width: 360px; max-height: 60vh; overflow: hidden; padding: 12px 14px; border-radius: 10px; background: #131313; border: 1px solid #262626; box-shadow: 0 12px 36px rgba(0,0,0,.5); color: #f2f3f5; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s, transform .2s; }
+#notifHistory.show { opacity: 1; transform: none; }
+#notifHistory h2 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #a0a6b2; }
+#notifHistory .nh-row { display: flex; gap: 10px; padding: 6px 0; border-top: 1px solid #262626; font-size: 13px; line-height: 1.35; }
+#notifHistory .nh-row time { flex: none; color: #6c7380; font-variant-numeric: tabular-nums; }
+#notifHistory p { margin: 0; color: #6c7380; font-size: 13px; }

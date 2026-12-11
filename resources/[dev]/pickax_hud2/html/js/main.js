@@ -79,4 +79,43 @@ var NAMED_ICONS = {
                 break;
         }
     });
+
+    /* ===== Mode édition : le joueur déplace sa carte d'infos (position enregistrée sur son poste) ===== */
+    (function () {
+        var box = document.getElementById('infos');
+        var bar = null, editing = false, off = { x: 0, y: 0 };
+        function post(name, body) { try { fetch('https://' + GetParentResourceName() + '/' + name, { method: 'POST', body: JSON.stringify(body || {}) }); } catch (e) {} }
+        function apply(p) {
+            if (!p) { box.style.left = box.style.top = ''; box.style.right = ''; return; }
+            box.style.right = 'auto';
+            box.style.left = p.x + 'vw'; box.style.top = p.y + 'vh';
+        }
+        function curPos() {
+            var r = box.getBoundingClientRect();
+            return { x: Math.max(0, Math.min(90, +(r.left / window.innerWidth * 100).toFixed(2))), y: Math.max(0, Math.min(90, +(r.top / window.innerHeight * 100).toFixed(2))) };
+        }
+        function startEdit() {
+            editing = true; box.classList.add('editing');
+            bar = document.createElement('div'); bar.id = 'editBar';
+            bar.innerHTML = '<span>Glisse la carte où tu veux</span><button id="eSave">Enregistrer</button><button id="eReset">Réinitialiser</button><button id="eCancel">Annuler</button>';
+            document.body.appendChild(bar);
+            document.getElementById('eSave').onclick = function () { stopEdit(); post('hudEditDone', { pos: curPos() }); };
+            document.getElementById('eReset').onclick = function () { stopEdit(); apply(null); post('hudEditDone', { reset: true }); };
+            document.getElementById('eCancel').onclick = function () { stopEdit(); post('hudEditDone', { cancel: true }); };
+        }
+        function stopEdit() { editing = false; box.classList.remove('editing'); if (bar) { bar.remove(); bar = null; } }
+        box.addEventListener('mousedown', function (e) {
+            if (!editing) return;
+            var r = box.getBoundingClientRect(); off.x = e.clientX - r.left; off.y = e.clientY - r.top;
+            box.style.right = 'auto'; box.style.left = r.left + 'px'; box.style.top = r.top + 'px';
+            var move = function (ev) { box.style.left = (ev.clientX - off.x) + 'px'; box.style.top = (ev.clientY - off.y) + 'px'; };
+            var up = function () { document.removeEventListener('mousemove', move); document.removeEventListener('mouseup', up); var p = curPos(); apply(p); };
+            document.addEventListener('mousemove', move); document.addEventListener('mouseup', up);
+        });
+        window.addEventListener('message', function (e) {
+            var d = e.data || {};
+            if (d.action === 'hudEdit') { if (d.value) startEdit(); else stopEdit(); }
+            else if (d.action === 'hudPos') apply(d.pos);
+        });
+    })();
 })();

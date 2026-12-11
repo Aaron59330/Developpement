@@ -202,3 +202,27 @@ AddEventHandler('admin:bscripts:scaleform', function(title, msg)
     end
     SetScaleformMovieAsNoLongerNeeded(sf)
 end)
+
+-- ═══ Mode édition : /hudedit (ou touche à choisir dans Paramètres FiveM) permet de déplacer la carte d'infos ; la position est gardée sur le poste du joueur ═══
+local KVP = 'pickax_hud2_pos'
+local function sendPos()
+    local raw = GetResourceKvpString(KVP)
+    local ok, pos = pcall(json.decode, raw or 'null')
+    SendNUIMessage({ action = 'hudPos', pos = ok and type(pos) == 'table' and pos.x and pos.y and pos or nil })
+end
+CreateThread(function() Wait(1500) sendPos() end)
+
+RegisterCommand('hudedit', function()
+    SetNuiFocus(true, true)
+    SendNUIMessage({ action = 'hudEdit', value = true })
+end, false)
+RegisterKeyMapping('hudedit', 'Déplacer le HUD', 'keyboard', '')
+
+RegisterNUICallback('hudEditDone', function(data, cb)
+    SetNuiFocus(false, false)
+    if data.reset then DeleteResourceKvp(KVP)
+    elseif data.pos and tonumber(data.pos.x) and tonumber(data.pos.y) then
+        SetResourceKvp(KVP, json.encode({ x = tonumber(data.pos.x), y = tonumber(data.pos.y) }))
+    elseif data.cancel then sendPos() end
+    cb('ok')
+end)

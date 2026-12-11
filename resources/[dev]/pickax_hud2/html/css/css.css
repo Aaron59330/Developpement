@@ -36,3 +36,10 @@ html, body { background: transparent; overflow: hidden; }
 .row .lbl { font-size: 15px; color: var(--muted); letter-spacing: .4px; text-transform: uppercase; flex: 1; }
 .row .state { font-size: 24px; font-weight: 500; text-align: right; transition: color .4s ease; }
 .row .state.up { color: var(--ok); } .row .state.down { color: var(--bad); }
+
+/* mode édition : carte déplaçable */
+#infos.editing { outline: 2px dashed rgba(200,167,106,.9); outline-offset: 6px; cursor: move; pointer-events: auto; }
+#infos.editing * { pointer-events: none; }
+#editBar { position: fixed; left: 50%; bottom: 6vh; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 10px; background: #131313; border: 1px solid #262626; color: #f2f3f5; font-size: 14px; box-shadow: 0 12px 36px rgba(0,0,0,.5); pointer-events: auto; }
+#editBar button { height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #363636; background: transparent; color: #f2f3f5; font-size: 13px; font-weight: 600; cursor: pointer; }
+#editBar button#eSave { background: #c8a76a; border-color: #c8a76a; color: #17130a; }
