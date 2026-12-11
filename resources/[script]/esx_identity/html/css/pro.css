@@ -1,0 +1,8 @@
+/* Style « Pro » — création d'identité */
+.step,.side-title,.progress-label,label,.pb{text-transform:none!important;letter-spacing:0!important}
+.submit{text-transform:none!important;letter-spacing:0!important;font-size:14px!important;font-weight:600!important;border-radius:8px!important;background:var(--accent)!important;color:#141414!important}
+.submit:hover{background:var(--accent)!important;filter:brightness(1.08)}
+input[type=text],select,.radio-toolbar label,.step{border-radius:8px!important}
+.bar{height:4px!important;border-radius:4px!important}.bar i{border-radius:4px!important;transition:width .4s ease!important}
+.radio-toolbar input:checked + label{color:#141414!important}
+.server-logo{display:none!important}
