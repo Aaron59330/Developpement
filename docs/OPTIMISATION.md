@@ -32,7 +32,7 @@ Les fichiers de `pickax_optimize/migrations/` listés dans `Config.Migrations` s
 - Pour ajouter une migration : crée `migrations/003_mon_changement.sql` (une requête par `;` en fin de ligne), ajoute `'003_mon_changement'` à `Config.Migrations`, redémarre. En cas d'erreur, la migration s'arrête et n'est pas marquée comme faite : corrige puis redémarre.
 
 ### Journal d'audit des mouvements d'argent
-`exports.pickax_optimize:Audit(src, 'source', montant, 'compte', 'note')` écrit une ligne dans `pickax_audit` (licence, nom, source, montant, compte, note). `/audit [n]` (staff) affiche les dernières lignes. Déjà branché sur : enchères (mise), casino (achat et rachat de jetons). Purge automatique après 180 jours (`Config.Purge`).
+`exports.pickax_optimize:Audit(src, 'source', montant, 'compte', 'note')` écrit une ligne dans `pickax_audit` (licence, nom, source, montant, compte, note). `/audit [n]` (staff) affiche les dernières lignes. Déjà branché sur : enchères (mise), casino (achat et rachat de jetons), boutiques du Shop Builder (achats). Purge automatique après 180 jours (`Config.Purge`).
 
 ### Limiteur anti-abus
 `if not exports.pickax_optimize:RateLimit(src, 'ma_action', 1000) then return end` en tête d'un callback sensible. Les enchères et le casino ont déjà leur propre limiteur interne.

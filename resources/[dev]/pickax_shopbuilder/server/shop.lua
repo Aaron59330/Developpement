@@ -72,6 +72,7 @@ local function charge(xPlayer, method, amount)
     if balance(xPlayer, method) < amount then return false end
     local acc = Config.Payments[method].account
     if acc == 'money' then xPlayer.removeMoney(amount) else xPlayer.removeAccountMoney(acc, amount) end
+    if GetResourceState('pickax_optimize') == 'started' then exports.pickax_optimize:Audit(xPlayer.source, 'boutiques', -amount, acc, 'Achat en boutique') end
     return true
 end
 
