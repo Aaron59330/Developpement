@@ -26,3 +26,14 @@ ConfigCreationOutfits = {
         },
     },
 }
+
+
+-- ─────────────────────────────── Couleur de peau (menu de création) ───────────────────────────────
+-- Remplace la liste de numéros « Peau » par des teintes nommées. id = numéro de visage GTA (0-45) dont on reprend la peau ;
+-- la forme du visage reste réglée séparément (ligne « Visage »). Ajoute / retire / réordonne librement les teintes.
+ConfigSkinTones = {
+    { label = 'Très clair', id = 0 },  { label = 'Clair', id = 21 },   { label = 'Beige', id = 4 },
+    { label = 'Hâlé clair', id = 22 }, { label = 'Hâlé', id = 5 },     { label = 'Doré', id = 29 },
+    { label = 'Olive', id = 12 },      { label = 'Caramel', id = 26 }, { label = 'Brun', id = 10 },
+    { label = 'Brun foncé', id = 7 },  { label = 'Ébène', id = 23 },   { label = 'Noir profond', id = 24 },
+}

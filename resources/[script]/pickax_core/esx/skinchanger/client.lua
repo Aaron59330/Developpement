@@ -169,7 +169,26 @@ function SkinChanger()
             for k,v in pairs(comp) do
 				zoomOffset = comp[1].zoomOffset
 				camOffset = comp[1].camOffset
-                if v.table[1] ~= nil and not CreationClothes[v.name] and not (sexLocked and v.name == 'sex') then
+                if v.name == 'skin' and ConfigSkinTones and #ConfigSkinTones > 0 then
+					-- Couleur de peau : teintes nommées (ConfigSkinTones) au lieu d'une liste de numéros
+					if not v.toneLabels then
+						v.toneLabels = {}
+						for i, t in ipairs(ConfigSkinTones) do v.toneLabels[i] = t.label end
+					end
+					local ti = indexface2.skinTone
+					if not ti then
+						ti = 1
+						for i, t in ipairs(ConfigSkinTones) do if t.id == v.value then ti = i break end end
+					end
+					RageUI.List('Couleur de peau', v.toneLabels, ti, nil, {}, true, function(Hovered, Active, Selected, Index)
+						if Index ~= indexface2.skinTone then
+							indexface2.skinTone = Index
+							TriggerEvent('skinchanger:change', 'skin', ConfigSkinTones[Index].id)
+						end
+						if Active then zoomOffset = comp[k].zoomOffset camOffset = comp[k].camOffset end
+						if Selected and not skinFinished then openValidate() end
+					end)
+                elseif v.table[1] ~= nil and not CreationClothes[v.name] and not (sexLocked and v.name == 'sex') then
 					RageUI.List(v.label, v.table, indexface2[v.name], nil, {}, true, function(Hovered, Active, Selected, Index)
 						indexface2[v.name] = Index;
 						TriggerEvent("skinchanger:change", v.name, Index - 1)
