@@ -28,7 +28,7 @@ Console serveur ou staff en jeu. Contrôle : ressources démarrées, `mysql_conn
 ### Migrations SQL versionnées
 Les fichiers de `pickax_optimize/migrations/` listés dans `Config.Migrations` sont joués **une seule fois, dans l'ordre** au démarrage ; l'historique est dans la table `pickax_migrations`.
 - `001_audit` : crée la table `pickax_audit`.
-- `002_items` : ajoute à la table `items` les objets du serveur absents (ancien `sql_items.sql`). Ne s'exécute que si la table `items` existe (ligne `-- requires: items`), sans jamais modifier une ligne existante.
+- (La migration `002_items` a été retirée : elle écrivait dans `items` en même temps que `itemsync` de `pickax_core` et provoquait l'erreur « Record has changed since last read in table items ». `itemsync` suffit : il crée les objets manquants au démarrage.)
 - Pour ajouter une migration : crée `migrations/003_mon_changement.sql` (une requête par `;` en fin de ligne), ajoute `'003_mon_changement'` à `Config.Migrations`, redémarre. En cas d'erreur, la migration s'arrête et n'est pas marquée comme faite : corrige puis redémarre.
 
 ### Journal d'audit des mouvements d'argent
@@ -39,3 +39,12 @@ Les fichiers de `pickax_optimize/migrations/` listés dans `Config.Migrations` s
 
 ### Contrôles hors jeu
 `python3 tools/check.py` : syntaxe Lua (hors code tiers) et JavaScript, JSON, fichiers cités par les manifests, feuilles de style `pickax_theme` référencées par les pages, puis les tests de `tools/tests/`. À lancer avant chaque mise en ligne.
+
+### Objets en double dans la table `items`
+La table `items` de `database.sql` n'a pas de clé primaire sur `name`. Si un démarrage a été interrompu ou si deux scripts ont écrit en même temps, des lignes peuvent être en double. `/pickaxcheck` le signale. Pour nettoyer (garde une ligne par nom) :
+```sql
+CREATE TABLE items_clean AS SELECT `name`, MIN(`label`) AS `label`, MIN(`weight`) AS `weight`, MIN(`rare`) AS `rare`, MIN(`can_remove`) AS `can_remove` FROM items GROUP BY `name`;
+RENAME TABLE items TO items_old, items_clean TO items;
+ALTER TABLE items ADD PRIMARY KEY (name);
+-- vérifie que tout fonctionne, puis : DROP TABLE items_old;
+```

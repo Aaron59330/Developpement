@@ -11,7 +11,12 @@ CreateThread(function()
             local label = tostring(it.label or name):sub(1, 50)
             local kg = (tonumber(it.weight) or 0) / 1000
             if kg < 0 then kg = 0 end
-            local n = MySQL.update.await('INSERT INTO items (name, label, weight, rare, can_remove) SELECT ?, ?, ?, 0, 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM items WHERE name = ?)', { name, label, kg, name })
+            local n
+            for try = 1, 4 do   -- erreur 1020 « Record has changed » possible si un autre script écrit en même temps dans `items` : on réessaie
+                local okq, res = pcall(MySQL.update.await, 'INSERT INTO items (name, label, weight, rare, can_remove) SELECT ?, ?, ?, 0, 1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM items WHERE name = ?)', { name, label, kg, name })
+                if okq then n = res break end
+                Wait(250 * try)
+            end
             if n and n > 0 then added = added + 1 end
         end
     end

@@ -23,7 +23,10 @@ local function run()
         local miss = PkLib.missing(names, db)
         add(#miss == 0, #miss == 0 and 'objets ox_inventory présents dans la table items' or ('%d objet(s) absents de la table items (ex. %s) : relance le serveur, pickax_core les crée'):format(#miss, table.concat(miss, ', ', 1, math.min(#miss, 5))))
     end
-    local color = GetConvar('pickax_accent', '')
+    if MySQL.scalar.await('SELECT 1 FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = ? LIMIT 1', { 'items' }) then
+        local dup = MySQL.scalar.await('SELECT COUNT(*) FROM (SELECT `name` FROM `items` GROUP BY `name` HAVING COUNT(*) > 1) d') or 0
+        add(dup == 0, dup == 0 and 'aucun objet en double dans la table items' or ('%d objet(s) en double dans la table items : garde une seule ligne par nom (voir docs/OPTIMISATION.md)'):format(dup))
+    end
     add(true, 'migrations : ' .. (Config.MigrationsStatus or 'non exécutées'))
     add(bad == 0, bad == 0 and 'base prête' or (bad .. ' point(s) à corriger'))
     return table.concat(lines, '\n')

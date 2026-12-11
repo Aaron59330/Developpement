@@ -10,7 +10,7 @@ eq(s[1], 'CREATE TABLE a (\n  id INT\n)', 'requête multi-lignes sans point-virg
 local s2 = PkLib.splitSql('')
 eq(#s2, 0, 'sql vide')
 -- vrais fichiers de migration
-for _, name in ipairs({ '001_audit', '002_items' }) do
+for _, name in ipairs({ '001_audit' }) do
     local f = assert(io.open('resources/[script]/pickax_optimize/migrations/' .. name .. '.sql'))
     local st = PkLib.splitSql(f:read('a')) f:close()
     eq(#st > 0, true, name .. ' contient des requêtes')

@@ -39,7 +39,7 @@ Config.PurgeDateColumns = { 'created_at', 'created', 'date', 'time', 'ts', 't' }
 Config.Cache = { MaxEntries = 5000, DefaultTTL = 60 }      -- secondes
 
 -- ═══════════ Migrations SQL (migrations/*.sql, jouées une seule fois dans cet ordre) ═══════════
-Config.Migrations = { '001_audit', '002_items' }
+Config.Migrations = { '001_audit' }
 
 -- ═══════════ /pickaxcheck ═══════════
 Config.Check = {
