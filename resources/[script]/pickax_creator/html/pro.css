@@ -1,0 +1,17 @@
+/* Écrans de création : même style « Pro » que le reste (graphite uni, accent = couleur du serveur, sans logo) */
+:root{--pc-bg:#131313;--pc-bg2:#0f0f0f;--pc-card:#181818;--pc-line:#262626;--pc-line2:#363636;--pc-acc:var(--pk-accent,#c8a76a)}
+html *{font-family:"Inter","SF Pro Text","Segoe UI",system-ui,sans-serif}
+.cr-logo,.sp-logo,.wl img{display:none!important}
+.panel,#v-spawn .sp-side,.sp-card{background:var(--pc-bg)!important;background-image:none!important;border:1px solid var(--pc-line)!important;border-radius:10px!important;box-shadow:0 18px 50px rgba(0,0,0,.5)!important}
+.sel,.days button,.seg2 button,.pill.gold,.pill.dark,.field,.face-big .im,.hero i,.actions .no,.tabs button{background:var(--pc-card)!important;background-image:none!important;border:1px solid var(--pc-line)!important;border-radius:8px!important;box-shadow:none!important;color:#f2f3f5}
+.days button.on,.seg2 button.on,.face-big.on .im,.hero.on i,.tabs button.on{background:rgba(255,255,255,.08)!important;border-color:var(--pc-acc)!important;box-shadow:none!important;color:#fff}
+.pill.gold{color:var(--pc-acc)!important}
+input,select,textarea{background:var(--pc-bg2)!important;border:1px solid var(--pc-line)!important;border-radius:8px!important;box-shadow:none!important;color:#f2f3f5!important}
+input:focus{border-color:var(--pc-acc)!important;box-shadow:none!important}
+.actions .go,.finish,.go-here,.wl .ok{background:var(--pc-acc)!important;background-image:none!important;border:0!important;border-radius:8px!important;color:#17130a!important;font-weight:600!important;box-shadow:none!important}
+.actions .go svg,.finish svg{color:#17130a!important}
+.actions .no{color:#a0a6b2!important}
+.sep i,.dia{background:var(--pc-acc)!important}
+.ptitle,.sec-h,.sp-head h1{text-transform:none!important;letter-spacing:0!important}
+.hint,small{color:#6c7380!important}
+::-webkit-scrollbar-thumb{background:#333!important}
