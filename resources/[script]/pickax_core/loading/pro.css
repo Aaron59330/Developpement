@@ -1,0 +1,10 @@
+/* Style « Pro » — écran de chargement : coins unifiés, texte en minuscules, accent unique */
+.tab,.volume-control,.itab,.news-card,.panel{border-radius:10px!important}
+.tab{height:44px!important;padding:0 16px 0 8px!important;text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:600!important;background:rgba(24,24,24,.85)!important}
+.tab svg{border-radius:8px!important;background:rgba(var(--accent-rgb),.14)!important}
+.tab:hover svg{background:var(--accent)!important;stroke:#141414!important;transform:none!important}
+.tab:hover{transform:none!important;box-shadow:none!important}
+.loading-status{text-transform:none!important;letter-spacing:0!important;font-size:13px!important;font-weight:500!important}
+.progress-percent{text-shadow:none!important;font-weight:600!important}
+.itab{border-radius:8px!important;text-transform:none!important;letter-spacing:0!important}
+kbd{border-radius:6px!important}
