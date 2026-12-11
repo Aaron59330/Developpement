@@ -1212,7 +1212,7 @@ end)
 AddEventHandler('pickax_creator:closed', function(v) if v == 'emotes' then OpenMenu = false end end)
 
 function OpenEmoteMenu()
-    if GetResourceState('pickax_creator') == 'started' then
+    if GetResourceState('pickax_creator') == 'started' and exports['pickax_creator']:ScreenEnabled('Emotes') then
         if OpenMenu then OpenMenu = false exports['pickax_creator']:Close() return end
         OpenMenu = true
         loadEmoteFavs()

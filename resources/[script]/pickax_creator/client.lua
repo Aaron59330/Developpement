@@ -243,3 +243,5 @@ RegisterCommand('creatortest', function(_, args)
     elseif v == 'emotes' then TriggerEvent('pickax_creator:test:emotes')
     else closeView() stopScene() end
 end, false)
+
+exports('ScreenEnabled', function(name) local s = Config.Screens or {} return s[name] ~= false end)

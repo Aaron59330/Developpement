@@ -147,7 +147,7 @@ local sexLocked = false      -- vrai pendant la création : le sexe choisi sur l
 local skinFinished = false   -- vrai dès que le personnage est validé : tous les menus de création (imbriqués) se terminent d'un coup
 function SkinChanger()
     -- Nouvel écran « Apparence » (pickax_creator) : visage, yeux, traits, coiffure ; la tenue se choisit ensuite comme avant
-    if GetResourceState('pickax_creator') == 'started' and not Config.DisableCreatorUI then
+    if GetResourceState('pickax_creator') == 'started' and not Config.DisableCreatorUI and exports['pickax_creator']:ScreenEnabled('Skin') then
         InRegisterMenu = true
         skinFinished = false
         local done = false

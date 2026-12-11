@@ -1,5 +1,12 @@
 Config = {}
 
+-- ───────────── Quels écrans de pickax_creator sont utilisés ? ─────────────
+-- false = l'ancien système reste en place :
+--   Identity = false → formulaire « carte d'identité » d'esx_identity (carte + champs)
+--   Skin     = false → ancien menu simple style RageUI (liste de réglages, « Valider mon apparence », choix de tenue)
+-- Spawn / Welcome / Emotes = écrans de choix du point d'apparition, message de bienvenue et gestionnaire d'animations.
+Config.Screens = { Identity = false, Skin = false, Spawn = true, Welcome = true, Emotes = true }
+
 -- ───────────── Musique des écrans de création (identité, apparence) ─────────────
 -- Ajoute tes fichiers dans html/music/ (mp3, ogg) et déclare-les ici. Vide = le lecteur est masqué.
 -- cover (facultatif) : image dans html/ (ex. 'cover1.jpg') ou lien https.

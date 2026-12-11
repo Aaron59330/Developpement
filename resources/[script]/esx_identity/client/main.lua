@@ -103,7 +103,7 @@ end)
 
 function EnableGui(state)
 	-- Nouvel écran « Enregistrement du Personnage » (pickax_creator) si la ressource est démarrée ; sinon l'ancien formulaire
-	if GetResourceState('pickax_creator') == 'started' then
+	if GetResourceState('pickax_creator') == 'started' and exports['pickax_creator']:ScreenEnabled('Identity') then
 		guiEnabled = state
 		if state then exports['pickax_creator']:OpenIdentity() else exports['pickax_creator']:Close() end
 		return
@@ -385,7 +385,9 @@ AddEventHandler('CorePickax:Creator:finished', function()
 	Citizen.Wait(600)
 	local index = 1
 	local creator = GetResourceState('pickax_creator') == 'started'
-	if creator and #D.Spots > 1 then
+	local useSpawn = creator and exports['pickax_creator']:ScreenEnabled('Spawn')
+	local useWelcome = creator and exports['pickax_creator']:ScreenEnabled('Welcome')
+	if useSpawn and #D.Spots > 1 then
 		index = exports['pickax_creator']:ChooseSpawn(D.Spots) or 1
 	elseif GetResourceState('pickax_ui') == 'started' and #D.Spots > 1 then
 		local options = {}
@@ -398,5 +400,5 @@ AddEventHandler('CorePickax:Creator:finished', function()
 	local spot = D.Spots[index] or D.Spots[1]
 	teleportTo(spot)
 	ESX.ShowNotification(('Bienvenue ! Tu arrives à ~b~%s~s~.'):format(spot.label))
-	if creator then Citizen.Wait(600) exports['pickax_creator']:ShowWelcome() end
+	if useWelcome then Citizen.Wait(600) exports['pickax_creator']:ShowWelcome() end
 end)
