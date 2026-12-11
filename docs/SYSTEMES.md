@@ -121,4 +121,4 @@ Tablette de planification (cible, approche, équipement, équipe), préparatifs,
 - **Optimisation et base de données** : `docs/OPTIMISATION.md`, `/pickaxdoctor`.
 - **Audit** : `docs/AUDIT.md`.
 - **Systèmes illégaux en détail** : `docs/systemes-illegaux.md`.
-- **Base de données** : `database.sql` (installation propre), `sql_items.sql` (objets à ajouter à la table `items`).
+- **Base de données** : `database.sql` (installation propre), migration `002_items` de `pickax_optimize` (objets à ajouter à la table `items`).
