@@ -16,6 +16,13 @@ Chaque nouveau système est une ressource de `[dev]` qui **ne fait rien tant que
 - **Mode édition du HUD** (`pickax_hud2`) : `/hudedit` (touche attribuable « Déplacer le HUD ») : glisse la carte d'infos, puis Enregistrer / Réinitialiser / Annuler. La position est gardée sur le poste du joueur.
 - **Fiabilité** (`pickax_optimize`) : `/pickaxcheck`, migrations SQL, `/audit`, limiteur anti-abus (voir `OPTIMISATION.md`).
 
-## Pas encore fait
-- **Logements partagés** (intérieurs partagés, colocation) : demande de choisir comment gérer les clés et les accès par rapport aux propriétés de l'agence immobilière du Job Builder ; à faire avec toi.
-- Navigation manette sur tous les menus, fusion des feuilles de style, réglages d'affichage joueur (taille du texte).
+## Déjà en place (vérifié dans le code, rien à ajouter)
+- **Logements partagés** : le Job Builder (agence immobilière) gère déjà des propriétés louées ou vendues avec intérieurs séparés par propriété (une instance par logement), **doubles de clés** donnés par le propriétaire (`Config.Real.MaxKeys`, 4 par défaut) — c'est la colocation —, sonnette, coffre et garde-robe de logement, paiement du loyer. Les clés se donnent et se retirent dans le menu du logement.
+- **Dispatch police** : dans la tablette police du Job Builder.
+- **Menus à la manette** : les menus de `pickax_ui` sont pilotés par les contrôles natifs du jeu (RageUI), donc utilisables à la manette ; les écrans de gestion (builders, boutique…) sont faits pour la souris.
+
+## Feuille de style commune
+Toutes les interfaces chargent maintenant **un seul fichier** : `pickax_theme/pickax.css` (assemblage de `edrp-ui.css`, `edrp-builder.css` et `pro.css`). Les rendus sont identiques à avant (comparaison pixel par pixel). Après avoir modifié un des trois fichiers sources, lance `python3 tools/build_css.py`. La couleur de secours de `theme.js` est maintenant le sable (`#c8a76a`) au lieu de l'ancien bleu.
+
+## Pas fait
+- Réglage de la taille du texte par joueur sur tous les écrans (chaque écran est une page séparée : il faudrait un réglage commun transmis à toutes les pages).

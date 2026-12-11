@@ -1,0 +1,399 @@
+/* Feuille de style commune de toutes les interfaces : assemblage (dans cet ordre) de edrp-ui.css + edrp-builder.css + pro.css.
+   Modifie les fichiers sources puis relance :  python3 tools/build_css.py   (ou modifie directement ce fichier). */
+
+/* ═════ edrp-ui.css ═════ */
+/* ═════════════ Style « launcher » pour tous les gros écrans (noir profond, panneaux plats, accent bleu) ═════════════
+   Charge APRÈS le style de la page. N'agit que sur l'apparence : couleurs, bordures, ombres, arrondis. Aucune logique.
+   Pour changer la couleur de tous les écrans : modifie --fx-a / --fx-b / --fx-rgb ci-dessous (une seule fois).  */
+:root {
+  --fx-a: #c8a76a; --fx-b: #a88a4f; --fx-rgb: 200,167,106; --fx-bg: #09090b; --fx-glass: rgba(255,255,255,.035); --fx-line: rgba(255,255,255,.08);
+}
+/* accent : remplace la couleur d'accent de chaque page (les pages utilisent des noms de variable différents) */
+html:root {
+  --pk-accent: #c8a76a !important; --pk-accent-rgb: 200,167,106 !important; --pk-accent-light: #d6b87d !important; --pk-accent-dark: #a88a4f !important;
+  --acc: #c8a76a !important; --acc-rgb: 200,167,106 !important; --acc2: #a88a4f !important; --accent: #c8a76a !important; --accent-rgb: 200,167,106 !important;
+  --a: #c8a76a !important; --a2: rgba(200,167,106,.16) !important; --ar: 200,167,106 !important; --accl: #d6b87d !important; --accv: #a88a4f !important;
+  --line: rgba(255,255,255,.08) !important;
+}
+html, body { font-family: 'PJS', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; }
+
+/* fenêtre principale : cadre de tablette, verre noir, halos magenta */
+html #root > :is(.shell, .win, .cn, .jm2, .panel, .gx, .cp-wrap, .app, .sheet, .wrap, .gb, .eb, .sb, .ib, .tun-view),
+html #root > div:only-child:not(.hidden), html .win, html #win, html #lab {
+  background-image: none !important;
+  background-color: #09090b !important; border: 1px solid rgba(255,255,255,.08) !important; border-radius: 6px !important;
+  box-shadow: 0 40px 120px rgba(0,0,0,.85) !important; overflow: hidden;
+}
+html #root, html #dlg, html #mg { background-color: rgba(4,4,4,.55); }
+
+/* barres latérales / en-têtes / zones de contenu */
+html :is(.side, .sidebar, .nav, .rail, .menu, aside) { background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.008)) !important; border-color: var(--fx-line) !important; }
+html :is(.top, .head, .header, .hd, .tbar, .topbar, header, .titlebar) { border-color: var(--fx-line) !important; background: #0d0d0d !important; }
+html :is(h1, .title, .ttl) { letter-spacing: .04em; }
+
+/* cartes et panneaux en verre */
+html :is(.card, .panel, .box, .tile, .stat, .kpi, .item, .row.card, .block, .group, .sect, .section, .pane, .cell, .tbl, table) {
+  background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.016)) !important; border-color: var(--fx-line) !important; border-radius: 5px;
+}
+html :is(.card, .tile, .item):hover { border-color: rgba(var(--fx-rgb), .55) !important; box-shadow: none; }
+
+/* onglets / menus : pastilles, actif en dégradé magenta */
+html :is(.tab, .tabs > *, .nav button, .nav a, .menu button, .pill-nav > *, .seg > *, .chip, .tag, .sort button, .filter button) {
+  background: var(--fx-glass) !important; border: 1px solid var(--fx-line) !important; border-radius: 4px !important; color: #cdc8d8; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; font-weight: 700;
+}
+html :is(.tab.on, .tab.active, .tabs > .on, .tabs > .active, .nav button.on, .nav .on, .menu .on, .seg > .on, .chip.on, .sort button.on, .filter button.on, button.on, a.on) {
+  background: linear-gradient(90deg, rgba(var(--fx-rgb), .32), rgba(168,138,79,.2)) !important; border-color: rgba(var(--fx-rgb), .65) !important; color: #fff !important; box-shadow: 0 0 20px rgba(var(--fx-rgb), .2);
+}
+
+/* boutons : principal = dégradé magenta, secondaire = verre */
+html :is(.pri, .primary, .btn.pri, button.pri, .go, .cta, .ok, button.ok, .save, .buy, .validate, .btn-primary, .b-pri) {
+  background: linear-gradient(135deg, var(--fx-a), var(--fx-b)) !important; color: #fff !important; border: 0 !important; border-radius: 4px !important;
+  box-shadow: 0 0 0 0 transparent,0 8px 26px rgba(var(--fx-rgb), .38), inset 0 1px 0 rgba(255,255,255,.28) !important; text-shadow: 0 1px 8px rgba(0,0,0,.35);
+}
+html :is(.pri, .primary, .go, .cta, .buy, .save):hover { filter: brightness(1.12); }
+html :is(.btn, .sec, button.sec, .ghost, .gbtn, .b-sec):not(.pri):not(.primary):not(.on) { background: var(--fx-glass) !important; border: 1px solid var(--fx-line) !important; border-radius: 4px !important; color: #ddd8e6 !important; }
+html :is(.btn, .sec, .ghost, .gbtn):not(.pri):hover { background: rgba(255,255,255,.1) !important; }
+html :is(.xbtn, .close, .x, button.x, .sq) { background: var(--fx-glass) !important; border: 1px solid var(--fx-line) !important; border-radius: 10px !important; }
+html :is(.xbtn, .close, .x):hover { background: rgba(var(--fx-rgb), .25) !important; border-color: var(--fx-a) !important; }
+
+/* champs */
+html :is(input:not([type=range]):not([type=checkbox]):not([type=radio]), select, textarea) { background: rgba(0,0,0,.35) !important; border: 1px solid var(--fx-line) !important; border-radius: 10px !important; color: #fff !important; }
+html :is(input, select, textarea):focus { border-color: var(--fx-a) !important; box-shadow: 0 0 0 3px rgba(var(--fx-rgb), .18) !important; outline: 0; }
+html input[type=range] { accent-color: var(--fx-a); }
+html input[type=checkbox], html input[type=radio] { accent-color: var(--fx-a); }
+
+/* barres de progression / graphiques */
+html :is(.bar > i, .bar > span, .progress > i, .prog > i, .fill, .meter > i, .pb > i, .bar i) { background: linear-gradient(90deg, var(--fx-a), var(--fx-b)) !important; box-shadow: 0 0 14px rgba(var(--fx-rgb), .45); }
+
+/* pastilles de prix / solde / étiquettes d'accent */
+html :is(.pill, .badge, .coins, .price, .bal, .money) { border-color: rgba(var(--fx-rgb), .45); }
+html :is(.badge, .dtag, .count:not(.plain)) { background: linear-gradient(135deg, rgba(var(--fx-rgb), .3), rgba(168,138,79,.28)) !important; color: #fff !important; }
+
+/* fenêtres modales, toasts, tableaux */
+html :is(#modal, .modal, .dialog, .sheet, #confirm > *, .confirm) { background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02)), #0c0c0c !important; border: 1px solid var(--fx-line) !important; border-radius: 6px !important; box-shadow: 0 40px 100px rgba(0,0,0,.85) !important; }
+html :is(.toast, #toasts > *, #toast) { background: #0e0e0e !important; border: 1px solid rgba(var(--fx-rgb), .5) !important; border-radius: 5px !important; box-shadow: none !important; }
+html th { color: #8793a6 !important; letter-spacing: .12em; }
+html :is(tr, td, th, hr, .sep, .line) { border-color: var(--fx-line) !important; }
+html ::-webkit-scrollbar-thumb { background: rgba(var(--fx-rgb), .38) !important; border-radius: 4px; }
+html ::-webkit-scrollbar-track { background: rgba(255,255,255,.03) !important; }
+html #root button:not(.pri):not(.on):not(.go):not(.buy):not(.mini):not(.x):not(.xbtn):not(.close) { border-radius: 10px; }
+html #root :is(.side, .sidebar, aside) > button:last-child:not(.on), html #root .foot button:not(.primary):not(.pri):not(.go) { background: var(--fx-glass) !important; border: 1px solid var(--fx-line) !important; color: #ddd8e6 !important; }
+
+/* titres et fenêtres : même gabarit que les builders */
+html :is(.cn-head h1, .top h1, .head h1, .hd h1, .panel .head h2, .win .top h1) { text-transform: uppercase; letter-spacing: .02em; font-weight: 800; background: none !important; -webkit-text-fill-color: #fff; color: #fff !important; }
+html :is(.cn-head small, .top small, .head p) { color: #7a8699 !important; text-transform: uppercase; letter-spacing: .06em; font-size: 11px; }
+html #root > :is(.cn, .win, .panel, .shell) { width: min(1500px, 97vw); height: min(820px, 94vh); max-height: none; }
+html :is(.card, .panel, .box, .tile, .stat, .kpi) h2 { text-transform: uppercase; letter-spacing: .06em; font-size: 12px; font-weight: 800; }
+
+/* lignes et pastilles : plates comme dans les builders */
+html :is(.goal, .day, .rw, .bonus, .pl) { background: rgba(255,255,255,.035) !important; box-shadow: none !important; border-radius: 3px !important; }
+html :is(.goal.done, .day.done, .rw.got) { background: rgba(63,185,80,.08) !important; }
+html :is(.day.now, .rw.next) { background: rgba(var(--fx-rgb), .2) !important; }
+
+
+/* ═════ edrp-builder.css ═════ */
+/* ═════════════ Builders — style « launcher » : barre latérale bleu en biais, rangées plates, cartes sombres ═════════════
+   Commun à tous les builders (même gabarit .shell / .side / .main / .head / .body).  Couleur : --eb-a / --eb-b / --eb-rgb. */
+:root { --eb-a: #c8a76a; --eb-b: #a88a4f; --eb-rgb: 200,167,106; --eb-row: rgba(255,255,255,.04); --eb-line: rgba(255,255,255,.07); }
+html:root { --pk-accent: #c8a76a !important; --pk-accent-rgb: 200,167,106 !important; --accent: #c8a76a !important; --accent-rgb: 200,167,106 !important; --acc: #c8a76a !important; --acc-rgb: 200,167,106 !important; --line: rgba(255,255,255,.07) !important; }
+html:root #root > .shell { width: min(1500px, 97vw); height: min(820px, 94vh); background: #09090b !important; background-image: none !important; border: 1px solid rgba(255,255,255,.08) !important; border-radius: 6px !important; box-shadow: 0 40px 120px rgba(0,0,0,.85) !important; font-family: 'PJS', 'Plus Jakarta Sans', 'Segoe UI', sans-serif; }
+html:root #root > .shell { display: grid; grid-template-columns: 310px 1fr; grid-template-rows: auto minmax(0, 1fr); }
+/* barre latérale */
+html .shell .side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--eb-line) !important; position: relative; overflow: hidden;
+  background: linear-gradient(180deg, rgba(200,167,106,.13) 0%, rgba(200,167,106,.04) 38%, transparent 70%), #0d0d0d !important; }
+html .shell .side::after { display: none; }
+html .shell .profile { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; padding: 26px 24px 20px; background: transparent !important; border: 0 !important; }
+html .shell .plogo { width: 46px; height: 46px; object-fit: contain; filter: drop-shadow(0 4px 14px rgba(0,0,0,.4)); }
+html .shell .pname { font-size: 24px; font-weight: 800; letter-spacing: .01em; text-transform: uppercase; color: #fff; line-height: 1; text-shadow: 0 4px 20px rgba(0,0,0,.35); }
+html .shell .nav:not([data-a]) { position: relative; z-index: 1; flex: 1; min-height: 0; overflow-y: auto; padding: 4px 18px 10px; scrollbar-width: none; background: transparent !important; border: 0 !important; display: flex; flex-direction: column; gap: 4px; } html .shell .nav:not([data-a])::-webkit-scrollbar { display: none; }
+html .shell .nav-label { margin: 14px 4px 4px; font-size: 10px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: #6f7d91; }
+html .shell .nav-item { display: flex; align-items: center; gap: 12px; height: 40px; flex: none; padding: 0 14px; background: rgba(255,255,255,.035) !important; border: 0 !important; border-radius: 3px !important; color: #c9c6d3 !important; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; transition: .15s; box-shadow: none !important; }
+html .shell .nav-item svg { color: #6f7d91; } html .shell .nav-item:hover { background: rgba(255,255,255,.1) !important; color: #fff !important; }
+html .shell .nav-item.active { background: rgba(var(--eb-rgb), .26) !important; color: #fff !important; box-shadow: inset 3px 0 0 var(--eb-a) !important; } html .shell .nav-item.active svg { color: #fff; }
+html .shell .nav-item .count { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: rgba(var(--eb-rgb), .22); color: #cfe3ff !important; color: #e8e4ee; font-size: 10.5px; display: grid; place-items: center; letter-spacing: 0; }
+html .shell .side-foot { position: relative; z-index: 1; padding: 14px 20px 18px; color: rgba(255,255,255,.5); font-size: 10.5px; line-height: 1.45; background: transparent !important; border: 0 !important; }
+/* contenu */
+html .shell .main { background: #0d0d0d !important; min-width: 0; display: flex; flex-direction: column; }
+html .shell .head { display: flex; align-items: center; gap: 16px; padding: 0 26px; height: 74px; flex: none; background: #0c0c0c !important; border-bottom: 1px solid var(--eb-line) !important; }
+html .shell .head .tile { background: rgba(var(--eb-rgb), .16) !important; border: 1px solid rgba(var(--eb-rgb), .45) !important; color: var(--eb-a) !important; border-radius: 6px !important; box-shadow: none !important; }
+html .shell .ttl h1 { font-size: 22px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; color: #fff !important; background: none !important; -webkit-text-fill-color: #fff; line-height: 1.1; }
+html .shell .ttl p { color: #7d7a88 !important; font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; margin-top: 3px; }
+html .shell .acts { margin-left: auto; display: flex; align-items: center; gap: 8px; }
+html .shell .body { flex: 1; min-height: 0; overflow-y: auto; padding: 22px 26px 26px; }
+html .shell .body::-webkit-scrollbar { width: 5px; } html .shell .body::-webkit-scrollbar-thumb { background: rgba(var(--eb-rgb), .4); border-radius: 3px; }
+/* cartes */
+html .shell :is(.card, .panel, .stat, .item, .box) { background: #121212 !important; border: 1px solid var(--eb-line) !important; border-radius: 5px !important; box-shadow: none !important; }
+html .shell .stat { position: relative; overflow: hidden; } html .shell .stat::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--eb-a), var(--eb-b)); }
+html .shell .stat .eyebrow { font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: #7d7a88; }
+html .shell .stat .v { font-size: 34px; font-weight: 800; color: #fff; letter-spacing: -.01em; }
+html .shell .stat .s { color: #7d7a88; font-size: 11.5px; }
+html .shell .card-h { border-bottom: 1px solid var(--eb-line) !important; } html .shell .card-h .t { font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #fff; } html .shell .card-h .t svg { color: var(--eb-a); }
+html .shell .item { transition: border-color .15s, background .15s; } html .shell .item.click:hover { background: #171717 !important; border-color: rgba(var(--eb-rgb), .6) !important; }
+html .shell .item b { font-size: 13px; font-weight: 800; letter-spacing: .03em; text-transform: uppercase; color: #fff; } html .shell .item small { color: #7d7a88; }
+html .shell .item .tile, html .shell .empty .tile { background: rgba(var(--eb-rgb), .14) !important; border: 1px solid rgba(var(--eb-rgb), .35) !important; color: var(--eb-a) !important; border-radius: 5px !important; box-shadow: none !important; }
+/* boutons, champs */
+html .shell :is(button.primary, .btn.primary, .primary) { background: linear-gradient(180deg, var(--eb-a), var(--eb-b)) !important; border: 0 !important; border-radius: 4px !important; color: #fff !important; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; box-shadow: none !important; }
+html .shell :is(button.primary, .primary):hover { filter: brightness(1.15); }
+html .shell :is(button:not(.primary):not(.nav-item), .btn:not(.primary)) { border-radius: 4px; }
+html .shell :is(.seg > button, .seg button) { background: var(--eb-row) !important; border: 1px solid var(--eb-line) !important; border-radius: 4px !important; color: #a09cae !important; text-transform: uppercase; font-size: 11px; font-weight: 700; letter-spacing: .07em; }
+html .shell :is(.seg > button.active, .seg button.active) { background: rgba(var(--eb-rgb), .24) !important; border-color: var(--eb-a) !important; color: #fff !important; }
+html .shell :is(input:not([type=checkbox]):not([type=radio]):not([type=range]), select, textarea) { background: rgba(255,255,255,.04) !important; border: 1px solid var(--eb-line) !important; border-radius: 4px !important; color: #fff !important; }
+html .shell :is(input, select, textarea):focus { border-color: var(--eb-a) !important; box-shadow: 0 0 0 3px rgba(var(--eb-rgb), .18) !important; }
+html .shell .closeBtn, html .shell .xbtn, html .shell [data-a="close"] { border-radius: 6px; }
+html .shell .logline { color: #a09cae; border-color: var(--eb-line) !important; } html .shell .logline b { color: #fff; }
+html .shell .hint { color: #7d7a88; }
+html:root #root > .shell { gap: 0 !important; padding: 0 !important; grid-template-columns: 310px minmax(0, 1fr) !important; grid-template-rows: auto minmax(0, 1fr) !important; }
+html .shell .side { width: auto !important; max-width: none !important; }
+html .shell .profile.logo-only .pname, html .shell .profile .pname { display: block !important; }
+html .shell .profile .plogo[style*="hidden"] { display: none; }
+html .shell .nav-item .count:empty { display: none; }
+html .shell .main { margin: 0 !important; padding: 0 !important; width: auto !important; }
+/* variante de barre latérale à boutons (enchères, base…) */
+html .shell .nav > button { display: flex; align-items: center; justify-content: flex-start; gap: 12px; height: 40px; flex: none !important; padding: 0 14px; background: rgba(255,255,255,.035) !important; border: 0 !important; border-radius: 3px !important; color: #c9c6d3 !important; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; text-align: left; box-shadow: none !important; width: 100%; }
+html .shell .nav > button:hover { background: rgba(255,255,255,.1) !important; color: #fff !important; }
+html .shell .nav > button.on, html .shell .nav > button.active { background: rgba(var(--eb-rgb), .26) !important; color: #fff !important; box-shadow: inset 3px 0 0 var(--eb-a) !important; }
+html .shell .nav > button :is(.n, .badge, .count, .bd, em) { margin-left: auto; }
+html .shell .side > button:last-child, html .shell .side-foot button { background: rgba(0,0,0,.4) !important; border: 0 !important; border-radius: 3px !important; color: #d6d2de !important; text-transform: uppercase; letter-spacing: .1em; font-size: 11px; font-weight: 700; }
+
+/* entrées de menu écrites en <div class="nav" data-a> (enchères…) */
+html .shell .nav[data-a] { display: flex; align-items: center; gap: 12px; height: 40px; flex: none; padding: 0 14px !important; background: rgba(255,255,255,.035) !important; border: 0 !important; border-radius: 3px !important; color: #c9c6d3 !important; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; box-shadow: none !important; margin: 0 18px 4px; }
+html .shell .nav[data-a]:hover { background: rgba(255,255,255,.1) !important; color: #fff !important; }
+html .shell .nav[data-a].on { background: rgba(var(--eb-rgb), .26) !important; color: #fff !important; box-shadow: inset 3px 0 0 var(--eb-a) !important; }
+html .shell .nav[data-a] .n { margin-left: auto; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 10px; background: rgba(var(--eb-rgb), .22) !important; color: #fff !important; display: grid; place-items: center; font-size: 10.5px; letter-spacing: 0; }
+/* menu de gauche : recherche et groupes repliables (bb-nav.js) */
+html .shell .bbs { position: relative; z-index: 1; display: flex; align-items: center; margin: 0 18px 6px; height: 36px; background: rgba(255,255,255,.05); border: 1px solid var(--eb-line); border-radius: 3px; }
+html .shell .bbs input { flex: 1; min-width: 0; height: 36px; background: transparent !important; border: 0 !important; outline: 0; box-shadow: none !important; color: #fff !important; font-size: 12px; letter-spacing: .04em; padding: 0 12px !important; }
+html .shell .bbs input::placeholder { color: rgba(255,255,255,.45); text-transform: uppercase; letter-spacing: .1em; font-size: 10.5px; }
+html .shell .bbs button { width: 30px; height: 30px; margin-right: 3px; background: transparent !important; border: 0 !important; color: rgba(255,255,255,.6) !important; font-size: 18px; cursor: pointer; border-radius: 3px !important; }
+html .shell .bbs button:hover { background: rgba(255,255,255,.12) !important; color: #fff !important; }
+html .shell .bbg { display: flex; flex-direction: column; gap: 4px; }
+html .shell .bbg-h { display: flex; align-items: center; gap: 8px; cursor: pointer; margin: 12px 4px 4px; user-select: none; }
+html .shell .bbg-h:hover { color: #fff; }
+html .shell .bbg-c { display: inline-block; width: 10px; transition: transform .15s; font-size: 9px; }
+html .shell .bbg-t { flex: 1; }
+html .shell .bbg-n { min-width: 18px; height: 16px; padding: 0 5px; border-radius: 8px; background: rgba(255,255,255,.06); color: #8793a6; font-size: 9.5px; display: grid; place-items: center; letter-spacing: 0; }
+html .shell .bbg-b { display: flex; flex-direction: column; gap: 4px; }
+html .shell .bbg-col .bbg-b { display: none; }
+html .shell .bbg-col .bbg-c { transform: rotate(-90deg); }
+html .shell .nav-item { height: 36px; }
+html .shell .nav-item > span.grow, html .shell .nav-item .grow { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* variante avec barre du haut (.n-top) et rangée (.n-row) : builders récents */
+html .shell > .side, html .shell > .main { grid-row: 1 / -1; }
+html .shell > .n-top { grid-column: 1 / -1; grid-row: 1; display: flex; align-items: center; gap: 14px; height: 54px; padding: 0 20px; background: #0c0c0c !important; border-bottom: 1px solid var(--eb-line) !important; }
+html .shell > .n-row { grid-column: 1 / -1; grid-row: 2; display: grid !important; grid-template-columns: 310px minmax(0, 1fr); min-height: 0; min-width: 0; }
+html .shell .n-logo { color: var(--eb-a) !important; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 5px; background: rgba(var(--eb-rgb), .16); border: 1px solid rgba(var(--eb-rgb), .4); }
+html .shell .n-title b { font-size: 15px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #fff; } html .shell .n-title b span { color: var(--eb-a); }
+html .shell .n-title small { display: block; color: #7d7a88; font-size: 10.5px; letter-spacing: .1em; text-transform: uppercase; margin-top: 1px; }
+html .shell .n-sp { flex: 1; }
+html .shell .n-top .icon { width: 34px; height: 34px; border-radius: 6px; background: rgba(255,255,255,.07) !important; border: 1px solid var(--eb-line) !important; color: #d8d4e0 !important; display: grid; place-items: center; cursor: pointer; }
+html .shell .n-top .icon:hover { background: var(--eb-a) !important; border-color: var(--eb-a) !important; color: #fff !important; }
+html .shell .n-row .profile .pname { display: none !important; }
+html .shell .n-row .head .acts [data-a="close"] { display: none; }
+
+/* ═══ finitions communes ═══ */
+html .shell .side-foot { color: #6f7d91; }
+html .shell .side-foot .primary, html .shell .side-foot button { height: 38px; width: 100%; }
+html .shell .main { background: #0e0e0e !important; }
+html .shell .head { background: #0d0d0d !important; }
+html .shell :is(.tag, .pill, .chip) { border-radius: 3px !important; font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+html .shell :is(.tag.ok, .tag.good, .ok) { color: #6fe3a1; } html .shell :is(.tag.warn, .warn) { color: #f2b63c; } html .shell :is(.tag.bad, .bad, .danger) { color: #ff7b7b; }
+html .shell .hint, html .shell small { color: #7a8699; }
+html .shell label, html .shell .lbl, html .shell .fld > span, html .shell .eyebrow { color: #8793a6; letter-spacing: .08em; }
+html .shell details > summary { cursor: pointer; color: #8793a6; }
+html .shell :is(input[type=checkbox], input[type=radio]) { accent-color: var(--eb-a); }
+html .shell :is(.sw, .switch, .toggle) { border-radius: 10px !important; }
+html .shell :is(.sw.on, .switch.on, .toggle.on, .sw.active, .toggle.active) { background: var(--eb-a) !important; }
+html .shell table { border-collapse: collapse; } html .shell th { text-align: left; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #6f7d91 !important; font-weight: 700; padding: 10px 12px; border-bottom: 1px solid var(--eb-line); } html .shell td { padding: 11px 12px; border-bottom: 1px solid rgba(255,255,255,.04); }
+html .shell tr:hover td { background: rgba(255,255,255,.02); }
+html .shell .item.click:active { transform: scale(.998); }
+html #confirm .box, html .box { background: #101010 !important; border: 1px solid var(--eb-line) !important; border-radius: 6px !important; box-shadow: 0 40px 100px rgba(0,0,0,.85) !important; }
+html #confirm .box h2 { text-transform: uppercase; letter-spacing: .04em; font-size: 18px; }
+html .tpl { background: rgba(255,255,255,.035) !important; border: 1px solid var(--eb-line) !important; border-radius: 4px !important; box-shadow: none !important; } html .tpl:hover { border-color: rgba(var(--eb-rgb), .6) !important; } html .tpl.sel { background: rgba(var(--eb-rgb), .18) !important; border-color: var(--eb-a) !important; }
+html .toast, html #toasts > * { background: #101010 !important; border: 1px solid rgba(var(--eb-rgb), .5) !important; border-radius: 5px !important; }
+
+
+/* ═════ pro.css ═════ */
+/* ═══ STYLE « PRO » (test) — sobre, texte épuré : graphite uni, filets fins, phrases normales, un seul accent discret ═══
+   Pas encore branché. Pour l'essayer sur un écran : ajouter  <link rel="stylesheet" href="https://cfx-nui-pickax_theme/pro.css">
+   APRÈS edrp-ui.css / edrp-builder.css dans son index.html (et 'pro.css' dans fxmanifest files). Couleur : --pro-accent. */
+html:root{--pro-accent:#c8a76a;--pro-bg:#131313;--pro-bg2:#0f0f0f;--pro-card:#181818;--pro-line:#262626;--pro-line2:#363636;--pro-t1:#f2f3f5;--pro-t2:#a0a6b2;--pro-t3:#6c7380;
+ --pk-accent:#c8a76a!important;--pk-accent-rgb:200,167,106!important;--accent:#c8a76a!important;--accent-rgb:200,167,106!important;--acc:#c8a76a!important;--acc-rgb:200,167,106!important;--fx-a:#c8a76a;--fx-b:#c8a76a;--fx-rgb:200,167,106;--eb-a:#c8a76a;--eb-b:#c8a76a;--eb-rgb:200,167,106;--line:#272727!important}
+html,html body,html #root,html #root *,html #modal *,html #confirm *,html #wrap *,html #wrap{font-family:"Inter","SF Pro Text","Segoe UI",system-ui,-apple-system,sans-serif!important;text-transform:none!important;letter-spacing:0!important}
+/* fenêtres */
+html #root > :is(.shell,.win,.cn,.jm2,.panel,.gx,.cp-wrap,.app,.sheet,.wrap,.gb,.eb,.sb,.ib,.tun-view),html #root > div:only-child:not(.hidden),html .win,html #win,html #lab,html:root #root > .shell,#root.edrp{background:var(--pro-bg)!important;background-image:none!important;border:1px solid var(--pro-line)!important;border-radius:14px!important;box-shadow:0 30px 80px rgba(0,0,0,.55)!important;backdrop-filter:none!important}
+html #root,html #dlg,html #mg{background-color:rgba(0,0,0,.45)}
+/* barres latérales et en-têtes */
+html :is(.side,.sidebar,.rail,aside,.lp){background:var(--pro-bg2)!important;background-image:none!important;border-color:var(--pro-line)!important}
+html :is(.top,.head,.header,.hd,.tbar,.topbar,header,.titlebar,.tn,.n-top){background:transparent!important;border-color:var(--pro-line)!important}
+html .shell .head h1,html .shell .head h2,html :is(h1,.title,.ttl),#root.edrp .hero h1,#root.edrp .main h1,#modal .sheet h2,html .box h2{font-size:22px!important;font-weight:600!important;color:var(--pro-t1)!important;letter-spacing:-.01em!important}
+html .shell .head p,html .shell .head small,html .hero p,#root.edrp .hero p{font-size:14px!important;font-weight:400!important;color:var(--pro-t2)!important}
+/* petites étiquettes */
+html .shell .nav-label,html .shell .eyebrow,#root.edrp .lp-label,html th,html .ih{font-size:12px!important;font-weight:500!important;color:var(--pro-t3)!important}
+html .shell .nav-label::before,html .shell .eyebrow::before,html .shell .stat::before,#root.edrp .lp-label::before,html .box h2::after{display:none!important}
+/* navigation */
+html .shell .nav-item,html .shell .nav[data-a],#root.edrp .lr{height:38px!important;padding:0 12px!important;font-size:14px!important;font-weight:500!important;color:var(--pro-t2)!important;background:transparent!important;border:0!important;border-radius:9px!important;box-shadow:none!important}
+html .shell .nav-item:hover,#root.edrp .lr:hover{background:rgba(255,255,255,.04)!important;color:var(--pro-t1)!important}
+html .shell .nav-item.on,html .shell .nav-item.active,html .shell .nav[data-a].on,#root.edrp .lr.on{background:rgba(200,167,106,.16)!important;color:var(--pro-t1)!important;box-shadow:none!important}
+html .shell .nav-item.on::before,#root.edrp .lr.on::before{display:none!important}
+html .shell .nav-item svg,#root.edrp .lr .ico{color:var(--pro-t3)!important;stroke:currentColor}
+html .shell .nav-item.on svg,#root.edrp .lr.on .ico{color:var(--pro-t1)!important}
+html .shell .count,html .shell .nav-item .count,#root.edrp .lr .n{background:transparent!important;color:var(--pro-t3)!important;font-weight:500!important;font-size:12px!important;border:0!important}
+/* onglets */
+html :is(.tab,.tabs > *,.chip,.sort button,.filter button,.seg > *,#root.edrp .tn-tabs button){background:transparent!important;border:0!important;border-radius:8px!important;color:var(--pro-t2)!important;font-size:14px!important;font-weight:500!important;box-shadow:none!important}
+html :is(.tab.on,.tab.active,.tabs > .on,.chip.on,.sort button.on,.filter button.on,.seg > .on,#root.edrp .tn-tabs button.on){background:rgba(255,255,255,.08)!important;color:var(--pro-t1)!important;box-shadow:none!important}
+/* cartes */
+html :is(.card,.panel,.box,.tile,.stat,.kpi,.item,.block,.group,.sect,.section,.pane,.cell),html .shell .stat,html .shell .item,html .shell .card,#root.edrp .card,#root.edrp .hc{background:var(--pro-card)!important;background-image:none!important;border:1px solid var(--pro-line)!important;border-radius:12px!important;box-shadow:none!important}
+html :is(.card,.tile,.item):hover,html .shell .item:hover,#root.edrp .card:hover{background:var(--pro-card)!important;border-color:var(--pro-line2)!important;box-shadow:none!important}
+html .shell .stat{border-left:1px solid var(--pro-line)!important;border-image:none!important}
+html .shell .stat .v{font-size:30px!important;font-weight:600!important;letter-spacing:-.02em!important}
+html .shell .item b,#root.edrp .info h3{font-size:15px!important;font-weight:600!important;color:var(--pro-t1)!important}
+html .shell .item small,#root.edrp .info .meta,html small{font-size:13px!important;color:var(--pro-t3)!important}
+html .shell .item .tile,html .shell .tile,#root.edrp .pic{background:rgba(255,255,255,.04)!important;border:0!important;border-radius:10px!important;color:var(--pro-t2)!important}
+html .shell .item .tile svg{color:var(--pro-t2)!important;stroke:currentColor}
+#root.edrp .pic{background:radial-gradient(ellipse at 50% 80%,rgba(255,255,255,.06),transparent 70%)!important}
+/* boutons */
+html :is(.pri,.primary,.btn.pri,button.pri,.go,.cta,.ok,.save,.buy,.validate,.btn-primary,.b-pri),html .shell button.primary,html .box button.primary,html #modal button.primary,html .shell .side-foot button,#root.edrp .card .price .mini,#root.edrp .lp-foot button:first-child,#root.edrp .btn.pri,#modal .sheet .btn.pri{background:var(--pro-accent)!important;color:#fff!important;border:0!important;border-radius:10px!important;box-shadow:none!important;text-shadow:none!important;font-weight:600!important;font-size:14px!important}
+html :is(.pri,.primary,.go,.buy,.save):hover,#root.edrp .card .price .mini:hover{background:#d6b87d!important}
+html :is(.btn,.sec,button.sec,.ghost,.gbtn,.b-sec):not(.pri):not(.primary):not(.on),html .shell button:not(.primary):not(.pri):not(.nav-item):not(.close):not(.xbtn),html .box .row button:not(.primary),#root.edrp .lp-foot button:not(:first-child),#root.edrp .btn:not(.pri),#modal .sheet .btn:not(.pri){background:transparent!important;border:1px solid var(--pro-line2)!important;color:var(--pro-t1)!important;border-radius:10px!important;box-shadow:none!important;font-weight:500!important;font-size:14px!important}
+html :is(.xbtn,.close,.x,button.x){background:transparent!important;border:1px solid var(--pro-line)!important;border-radius:9px!important}
+/* champs */
+html :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea),#root.edrp .search{background:var(--pro-bg2)!important;border:1px solid var(--pro-line)!important;border-radius:10px!important;box-shadow:none!important;color:var(--pro-t1)!important;font-size:14px!important}
+html :is(input,select,textarea):focus{border-color:var(--pro-line2)!important;box-shadow:0 0 0 3px rgba(200,167,106,.25)!important}
+/* barres, badges, fenêtres */
+html :is(.bar > i,.progress > i,.prog > i,.fill,.meter > i,.pb > i,.bar i){background:var(--pro-accent)!important;box-shadow:none!important}
+html :is(.badge,.dtag),#root.edrp .card .dtag{background:var(--pro-accent)!important;color:#fff!important;border-radius:6px!important}
+html :is(#modal,.modal,.dialog,.sheet,#confirm > *,.confirm),html body #confirm .box,html body #modal .box,#modal .sheet{background:var(--pro-bg)!important;background-image:none!important;border:1px solid var(--pro-line2)!important;border-radius:14px!important;box-shadow:0 30px 80px rgba(0,0,0,.6)!important;backdrop-filter:none!important}
+html ::-webkit-scrollbar-thumb{background:#323232!important;border-radius:4px}
+html tr,html td,html th,html hr{border-color:var(--pro-line)!important}
+/* boutique : écrase les majuscules du style launcher */
+html #root.edrp :is(.lp-hero h2,.hero h1,.hero h1 *,.main h1,.main h1 *,.mini,.mini *,.lp-foot button,.lr,.tn-tabs button,.sort button,.count,.info h3,.hero p,.ht p,.lp-label,.lp-id,.lp-big small){text-transform:none!important;letter-spacing:0!important}
+html #root.edrp .lp-hero h2{font-size:22px!important;font-weight:600!important;margin:4px 0 10px!important}
+html #root.edrp .lp-hero small{font-size:13px!important;color:var(--pro-t3)!important;letter-spacing:0!important;text-transform:none!important}
+html #root.edrp .lp-big b{font-size:44px!important;font-weight:600!important}
+html #root.edrp .mini{font-size:14px!important;font-weight:600!important;color:#fff!important;background:var(--pro-accent)!important}
+html #root.edrp .mini svg{color:#fff!important;stroke:#fff!important}
+html #root.edrp .sort button.on,html #root.edrp .tn-tabs button.on{background:rgba(255,255,255,.08)!important;box-shadow:none!important;border:0!important}
+html #root.edrp .tn-tabs{background:transparent!important;border:0!important}
+html #root.edrp .bal .plus{background:var(--pro-accent)!important;color:#fff!important}
+html #root.edrp .lp-id{background:transparent!important;border:1px solid var(--pro-line)!important}
+html #root.edrp .pill{background:transparent!important;border:0!important}
+html #root.edrp .lp-foot button{background:var(--pro-accent)!important;color:#fff!important}
+/* menu personnel (pickax_ui) */
+html #wrap[data-style] .it{background:transparent!important;border:0!important;border-radius:9px!important;height:40px!important;font-size:14px!important;font-weight:500!important;color:var(--pro-t2)!important}
+html #wrap[data-style] .it.act{background:rgba(255,255,255,.08)!important;color:var(--pro-t1)!important;box-shadow:none!important}
+html #wrap[data-style] .it.act::before{display:none!important}
+html #wrap[data-style] .ttl h1{font-size:20px!important;font-weight:600!important;color:var(--pro-t1)!important}
+html #wrap[data-style] .ttl p,html #wrap[data-style] .sep{font-size:12px!important;font-weight:500!important;color:var(--pro-t3)!important}
+html #wrap[data-style] .sep{height:34px!important;padding:12px 12px 0!important}
+html #wrap[data-style] .sep::before,html #wrap[data-style] .sep::after{display:none!important}
+html #wrap[data-style] .pill{background:transparent!important;border:0!important;color:var(--pro-t3)!important}
+html #wrap[data-style] .desc{background:var(--pro-card)!important;border:1px solid var(--pro-line)!important;border-radius:12px!important}
+html #wrap .desc::after{display:none}
+html #wrap[data-style] .box.on{background:#f2f3f5!important;border-color:#f2f3f5!important}
+html #wrap[data-style] .box.on::after{border-color:#0e0e0e!important}
+html #wrap,html #dlg,html #ch{--card-bg:var(--pro-bg)!important}
+html #wrap .card,html #dlg,html #ch{background:var(--pro-bg)!important;border:1px solid var(--pro-line)!important;border-radius:14px!important;box-shadow:0 30px 80px rgba(0,0,0,.55)!important}
+html #wrap[data-style] .it,html #wrap[data-style] .it.off{box-shadow:none!important;outline:0!important;border:0!important;background-image:none!important}
+html #wrap[data-style] .it:not(.act){background:transparent!important}
+
+/* ═══ couleur principale : lignes actives, menu personnel + bannière ═══ */
+html #wrap[data-style] .it.act{background:rgba(200,167,106,.18)!important;color:#fff!important;box-shadow:inset 3px 0 0 var(--pro-accent)!important}
+html #wrap[data-style] .it.act .arr,html #wrap[data-style] .it.act svg{color:#fff!important}
+html #wrap[data-style] .box.on{background:var(--pro-accent)!important;border-color:var(--pro-accent)!important}
+html #wrap[data-style] .box.on::after{border-color:#fff!important}
+html #wrap[data-style] .it.act .lst i{color:#e0c690!important}
+html #wrap #banner{display:block!important;width:100%!important;margin:0 0 6px!important;aspect-ratio:4/1;object-fit:cover;border-radius:13px 13px 0 0;clip-path:none!important}
+html #wrap #menu{padding:0 8px 10px!important;overflow:hidden}
+html #wrap[data-style] .head{padding:8px 12px 8px!important}
+html #wrap .desc::after{display:block!important;background:var(--pro-accent)!important}
+html #wrap[data-style] .desc{border-left:3px solid var(--pro-accent)!important}
+html #wrap[data-style] .pill{color:var(--pro-t2)!important;border:1px solid var(--pro-line2)!important;border-radius:8px!important;padding:3px 9px!important}
+html #dlg::before{background:var(--pro-accent)!important;height:3px!important}
+html .dl-actions button.primary{background:var(--pro-accent)!important;color:#fff!important;border:0!important}
+html .dl-actions button.primary kbd{background:rgba(255,255,255,.22)!important;color:#fff!important}
+
+/* ═══ v2 : plus sobre, moins « généré » : gris neutre, accent sable discret, aucun dégradé ni halo, coins plus carrés ═══ */
+html #root > :is(.shell,.win,.cn,.jm2,.panel,.gx,.cp-wrap,.app,.sheet,.wrap,.gb,.eb,.sb,.ib,.tun-view),html:root #root > .shell,#root.edrp,html #wrap .card,html #dlg,html #ch{border-radius:10px!important;box-shadow:0 18px 50px rgba(0,0,0,.5)!important}
+html :is(.card,.panel,.box,.tile,.stat,.item),html .shell .stat,html .shell .item,#root.edrp .card{border-radius:8px!important}
+html .shell .nav-item,#root.edrp .lr,html #wrap[data-style] .it{border-radius:6px!important}
+html :is(.pri,.primary,.btn.pri,button.pri,.go,.cta,.ok,.save,.buy,.validate),html .shell button.primary,html .shell .side-foot button,#root.edrp .card .price .mini,#root.edrp .lp-foot button,#root.edrp .btn.pri,#modal .sheet .btn.pri,html #root.edrp .mini,html #root.edrp .bal .plus,html .dl-actions button.primary{background:var(--pro-accent)!important;color:#17130a!important;border-radius:6px!important;font-weight:600!important}
+html #root.edrp .mini svg{color:#17130a!important;stroke:#17130a!important}
+html .dl-actions button.primary kbd{background:rgba(0,0,0,.15)!important;color:#17130a!important}
+html .shell .nav-item.on,html .shell .nav-item.active,#root.edrp .lr.on{background:rgba(255,255,255,.06)!important;box-shadow:inset 2px 0 0 var(--pro-accent)!important}
+html .shell .nav-item.on::before,#root.edrp .lr.on::before{display:none!important}
+html #wrap[data-style] .it.act{background:rgba(255,255,255,.07)!important;box-shadow:inset 2px 0 0 var(--pro-accent)!important}
+html #wrap[data-style] .it.act .lst i{color:var(--pro-accent)!important}
+html #wrap[data-style] .box.on{background:var(--pro-accent)!important;border-color:var(--pro-accent)!important}
+html #wrap[data-style] .box.on::after{border-color:#17130a!important}
+html #wrap[data-style] .pill{border:0!important;background:transparent!important;color:var(--pro-t3)!important}
+html #wrap[data-style] .desc{border:1px solid var(--pro-line)!important;border-left:2px solid var(--pro-accent)!important;border-radius:8px!important}
+html #wrap .desc::after{display:none!important}
+html #wrap #banner{border-radius:8px 8px 0 0!important;margin:0 0 4px!important}
+html #wrap #menu{padding:0 8px 10px!important}
+html :is(.badge,.dtag),#root.edrp .card .dtag{background:var(--pro-accent)!important;color:#17130a!important;border-radius:4px!important}
+html :is(input,select,textarea):focus{box-shadow:none!important;border-color:var(--pro-accent)!important}
+html :is(.bar > i,.progress > i,.prog > i,.fill,.meter > i,.pb > i,.bar i){background:var(--pro-accent)!important}
+html ::-webkit-scrollbar-thumb{background:#333!important}
+html #wrap .sep *,html #wrap .ttl *{color:var(--pro-accent)!important}
+/* ═══ Builders : barre du haut et menu de gauche épurés ═══ */
+html .shell .n-top{height:54px!important;padding:0 20px!important;display:flex!important;align-items:center!important;gap:12px!important;background:var(--pro-bg2)!important;border-bottom:1px solid var(--pro-line)!important}
+html .shell .n-top .n-logo{display:none!important}
+html .shell .n-top .n-title{display:flex!important;align-items:baseline!important;gap:12px!important}
+html .shell .n-top .n-title b{font-size:15px!important;font-weight:600!important;color:var(--pro-t1)!important;letter-spacing:0!important}
+html .shell .n-top .n-title b span{color:inherit!important}
+html .shell .n-top .n-title small{font-size:13px!important;color:var(--pro-t3)!important;font-weight:400!important;padding-left:12px;border-left:1px solid var(--pro-line2);line-height:1}
+html .shell .n-top *{color:inherit}
+html .shell .n-top svg{stroke:var(--pro-t2)!important}
+html .shell .n-top button.icon{width:32px!important;height:32px!important;background:transparent!important;border:0!important;border-radius:6px!important;box-shadow:none!important;display:grid;place-items:center;padding:0!important;min-height:0!important}
+html .shell .n-top button.icon:hover{background:rgba(255,255,255,.07)!important}
+html .shell .side{background:var(--pro-bg2)!important;background-image:none!important;border-right:1px solid var(--pro-line)!important;padding:6px 0 0!important}
+html .shell .side .profile{padding:14px 20px 10px!important;margin:0!important;display:block!important;border:0!important;background:transparent!important}
+html .shell .side .plogo{height:30px!important;width:auto!important;max-width:130px;object-fit:contain;filter:none!important;opacity:.95}
+html .shell .side .pname{display:none!important}
+html .shell .nav{padding:6px 12px 8px!important}
+html .shell .nav-label.bbg-h{display:flex!important;align-items:center!important;gap:6px!important;padding:14px 8px 6px!important;font-size:12px!important;font-weight:500!important;color:var(--pro-t3)!important;cursor:pointer}
+html .shell .nav-label .bbg-c{font-size:9px!important;opacity:.7}
+html .shell .nav-label .bbg-t{flex:1}
+html .shell .nav-label .bbg-n{background:transparent!important;color:var(--pro-t3)!important;font-size:12px!important;padding:0!important}
+html .shell .nav-item{height:34px!important;gap:10px!important;padding:0 10px!important;font-size:13.5px!important;color:var(--pro-t2)!important;border-radius:6px!important}
+html .shell .nav-item svg{width:16px!important;height:16px!important}
+html .shell .nav-item .count{color:#6fcf97!important;font-size:12px!important;font-weight:500!important;background:transparent!important}
+html .shell .nav-item.active,html .shell .nav-item.on{background:rgba(255,255,255,.06)!important;color:var(--pro-t1)!important;box-shadow:inset 2px 0 0 var(--pro-accent)!important}
+html .shell .nav-item.active svg{stroke:var(--pro-accent)!important}
+html .shell .side-foot{padding:12px 16px 16px!important;border-top:1px solid var(--pro-line)!important;background:transparent!important}
+html .shell .side-foot button{height:38px!important;width:100%!important;font-size:14px!important}
+html .shell .side-foot small{display:block;margin-top:10px;font-size:12px!important;line-height:1.4;color:var(--pro-t3)!important}
+html .shell .head{padding:20px 28px 14px!important;border-bottom:0!important;background:transparent!important}
+html .shell .head .tile,html .shell .head [class*=icon],html .shell .head>div:first-child:not(:only-child) svg{display:none}
+html .shell .side-foot button,html .shell .side-foot button *{color:#17130a!important}
+html .shell .side-foot button svg{stroke:#17130a!important}
+/* variables d'accent des anciens styles (edrp-ui, boutique) : tout passe au sable */
+html:root{--a:#c8a76a!important;--a2:rgba(200,167,106,.16)!important;--ar:200,167,106!important;--accl:#d6b87d!important;--accv:#a88a4f!important;--acc2:#a88a4f!important;--pk-accent-light:#d6b87d!important;--pk-accent-dark:#a88a4f!important}
+html #root.edrp{--ed-a:#c8a76a;--ed-b:#a88a4f;--ed-rgb:200,167,106;--acc:#c8a76a;--acc-rgb:200,167,106}
+html h1,html h2,html h3,html h4{text-transform:none!important;letter-spacing:-.01em!important}
+/* ═══ COHÉRENCE : mêmes arrondis, mêmes images, mêmes tailles de texte partout ═══
+   fenêtres 12 · cartes 10 · boutons / champs / lignes / onglets 8 · pastilles 6 · images et icônes 8 */
+html:root{--pro-r-win:12px;--pro-r-card:10px;--pro-r-ctl:8px;--pro-r-chip:6px;--pro-r-img:8px}
+html #root > :is(.shell,.win,.cn,.jm2,.panel,.gx,.cp-wrap,.app,.sheet,.wrap,.gb,.eb,.sb,.ib,.tun-view),html #root > div:only-child:not(.hidden),html .win,html #win,html #lab,html:root #root > .shell,#root.edrp,html #wrap .card,html #dlg,html #ch,html :is(#modal,.modal,.dialog,.sheet,#confirm > *,.confirm),html body #confirm .box,html body #modal .box,#modal .sheet{border-radius:var(--pro-r-win)!important}
+html :is(.card,.panel,.box,.stat,.kpi,.item,.block,.group,.sect,.section,.pane,.cell,.hc),html .shell .stat,html .shell .item,html .shell .card,#root.edrp .card,html #wrap .desc{border-radius:var(--pro-r-card)!important}
+html :is(button,.btn,.pri,.primary,.sec,.ghost,.gbtn,.go,.buy,.save,.tab,.chip,.sort button,.filter button,.seg > *,input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea,.search,.nav-item,.lr,.it,.row,.xbtn,.close,.x,.bal,.pill),html .shell .nav-item,#root.edrp .lr,#root.edrp .mini,#root.edrp .search,#root.edrp .sort button,#root.edrp .tn-tabs button,#root.edrp .bal,html #wrap[data-style] .it,html .dl-actions button,html .shell button.icon{border-radius:var(--pro-r-ctl)!important}
+html :is(.badge,.dtag,.tag,.count,.kbd,kbd,.lp-id),html .shell .count,#root.edrp .lr .n,#root.edrp .card .dtag,html #wrap[data-style] .pill{border-radius:var(--pro-r-chip)!important}
+/* images, miniatures et pastilles d'icônes : même arrondi */
+html :is(img:not(.plogo):not([data-pk-logo]),.pic,.thumb,.img,.tile,.avatar,.ph,.ico,.jobicon,.ic,.hex),html .shell .tile,html .shell .item .tile,#root.edrp .pic,html .win img,html .shell img{border-radius:var(--pro-r-img)!important}
+html .pic img,html .thumb img,html .img img{border-radius:0!important}
+html input[type=checkbox],html .box.on,html #wrap .box{border-radius:5px!important}
+/* texte : mêmes échelles (titre 22, sous-titre 14, corps 14, détail 13, étiquette 12) */
+html :is(.head h1,.head h2,.ttl h1,.top h1){font-size:22px!important;font-weight:600!important}
+html :is(.head p,.ttl p,.top small,.ttl small){font-size:13px!important;font-weight:400!important;color:var(--pro-t3)!important}
+html svg.ico,html .tile svg,html .nav-item svg,html .lr svg{width:16px;height:16px}
+html .win img.logo,html .top img[data-pk-logo]{border-radius:0!important}
+/* navigation des écrans à « .nav » simple (enchères, outils de base…) */
+html .nav[data-a]:not(button):not(a){display:flex!important;align-items:center!important;gap:10px!important;height:38px!important;padding:0 12px!important;border:0!important;background:transparent!important;color:var(--pro-t2)!important;font-size:14px!important;font-weight:500!important}
+html .nav[data-a]:not(button):not(a).on{background:rgba(255,255,255,.06)!important;color:var(--pro-t1)!important;box-shadow:inset 2px 0 0 var(--pro-accent)!important}
+html .nav[data-a]:not(button):not(a) .n{margin-left:auto;background:transparent!important;color:var(--pro-t3)!important;font-size:12px!important;padding:0!important}
+html .nav[data-a]:not(button):not(a) span:first-child svg{width:16px;height:16px}
+/* logo BlueBay : retiré de toutes les interfaces (il reste sur le HUD et la bannière du menu personnel) */
+html img[data-pk-logo],html .plogo,html .tn-logo,html .cn-logo,html .shell .side .profile.logo-only,html .shell .side .profile:has(.plogo){display:none!important}
+html .shell .side{padding-top:10px!important}
+
