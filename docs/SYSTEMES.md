@@ -85,6 +85,7 @@ Autres systèmes liés :
 - **pickax_minigames** : crée des mini-jeux en jeu (basket, football, tennis, boxe, paintball, laser game, courses…) avec lobby, scores, récompenses, classements.
 - **pickax_skillgames** : bibliothèque de mini-jeux et interface commune (crochetage, piratage, RCR, suture, bandage, cuisson, pêche, faux papiers). `ui.lua` remplace les interfaces d'ox_lib.
 - **pickax_carplay** : autoradio de véhicule (YouTube, liens, radios, file d'attente, son synchronisé et spatialisé) ; demande l'objet CarPlay.
+- **pickax_radar** (nouveau, désactivé par défaut) : radars automatiques. Le serveur mesure la vitesse réelle du véhicule quand le joueur passe dans la zone d'un radar de `Config.Cameras`, applique un barème d'amende (`Config.Fines`, marge de tolérance) et ajoute une facture au compte de la police (`Config.Account`). Métiers d'urgence et véhicules d'urgence exemptés. Pour l'activer : ajoute tes radars puis `Config.Enabled = true`.
 - **pickax_driveby** : tir depuis un véhicule (armes, places, vitesse, types de véhicules) et buste par la fenêtre.
 - **pickax_weaponcarry** : armes portées visibles (dos, ceinture, poche) ou invisibles.
 - **pickax_dialog** : dialogue de PNJ (le PNJ se tourne, texte, Accepter / Refuser) avant d'ouvrir un service.
@@ -122,3 +123,11 @@ Tablette de planification (cible, approche, équipement, équipe), préparatifs,
 - **Audit** : `docs/AUDIT.md`.
 - **Systèmes illégaux en détail** : `docs/systemes-illegaux.md`.
 - **Base de données** : `database.sql` (installation propre), migration `002_items` de `pickax_optimize` (objets à ajouter à la table `items`).
+
+## 8. Systèmes qui se ressemblent mais ont chacun leur rôle
+
+| Fonction | Qui fait quoi |
+|---|---|
+| Casino | `pickax_worldbuilder` place la caisse, les machines et les tables et règle le prix des jetons ; `pickax_casino` contient les jeux (règles, gains). Les deux sont nécessaires ensemble, ce n'est pas un doublon. |
+| Véhicules à vendre | Boutique à coins (`pickax_boutique`) : achat premium avec des coins. Concessionnaire du Job Builder : un métier de joueurs qui vend avec l'argent du jeu. Point de vente « Occasion » du World Builder : annonces de véhicules entre joueurs. Trois usages différents. |
+| Dispatch police | Il existe déjà dans la tablette police du Job Builder (appels citoyens, panique, dispatch, carte en direct). |
