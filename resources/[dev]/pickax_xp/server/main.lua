@@ -89,6 +89,7 @@ local function addXP(src, action, o)
     local now = os.time()
     if (def.cooldown or 0) > 0 and d.last[action] and now - d.last[action] < def.cooldown then return 0 end
     local xp = amountFor(def, o)
+    if xp > 0 and GetResourceState('pickax_seasons') == 'started' then xp = math.floor(xp * (exports.pickax_seasons:Multiplier('xp') or 1)) end   -- bonus d'événement saisonnier
     if xp <= 0 then return 0 end
     if (def.dailyCap or 0) > 0 then
         local used = d.day[action] or 0
