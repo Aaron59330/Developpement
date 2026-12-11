@@ -77,6 +77,7 @@ AddEventHandler('playerDropped', function() busy[source] = nil Bj[source] = nil 
 
 local function walletRow(id) return MySQL.single.await('SELECT * FROM casino_wallets WHERE identifier = ?', { id }) or {} end
 
+local function audit(src, source, amount, account, note) if GetResourceState('pickax_optimize') == 'started' then exports.pickax_optimize:Audit(src, source, amount, account, note) end end
 ESX.RegisterServerCallback('pickax_casino:state', function(src, cb, eid, pi)
     local id, x = idOf(src)
     local sp = spot(src, eid, pi)
@@ -100,6 +101,7 @@ ESX.RegisterServerCallback('pickax_casino:buy', function(src, cb, eid, pi, chips
     local cost = math.ceil(chips * c.ChipBuyPrice)
     if x.getAccount(c.Currency).money < cost then busy[src] = nil return cb({ ok = false, msg = 'Fonds insuffisants' }) end
     x.removeAccountMoney(c.Currency, cost)
+    audit(src, 'casino', -cost, c.Currency, ('Achat de %d jetons'):format(chips))
     MySQL.query.await('INSERT INTO casino_wallets (identifier, chips, bought) VALUES (?,?,?) ON DUPLICATE KEY UPDATE chips = chips + VALUES(chips), bought = bought + VALUES(bought)', { id, chips, chips })
     busy[src] = nil
     if cost >= 100000 then hook(('💶 %s achète %d jetons (%d $).'):format(x.getName(), chips, cost)) end
@@ -118,6 +120,7 @@ ESX.RegisterServerCallback('pickax_casino:sell', function(src, cb, eid, pi, chip
     if not r or r == 0 then busy[src] = nil return cb({ ok = false, msg = 'Pas assez de jetons' }) end
     local pay = math.floor(chips * c.ChipSellPrice)
     x.addAccountMoney(c.Currency, pay)
+    audit(src, 'casino', pay, c.Currency, ('Rachat de %d jetons'):format(chips))
     busy[src] = nil
     cb({ ok = true, chips = chipsOf(id), cash = x.getAccount(c.Currency).money, msg = ('%d jetons rachetés : +%d $'):format(chips, pay) })
 end)

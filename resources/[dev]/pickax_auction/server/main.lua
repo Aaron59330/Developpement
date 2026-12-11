@@ -70,6 +70,7 @@ local function rowOut(r, me)
         bids = r.bidder ~= nil, status = r.status, final = r.final_price }
 end
 
+local function audit(src, source, amount, account, note) if GetResourceState('pickax_optimize') == 'started' then exports.pickax_optimize:Audit(src, source, amount, account, note) end end
 lib.callback.register('pickax_auction:list', function(src)
     local x = ESX.GetPlayerFromId(src)
     if not x then return fail('Joueur introuvable') end
@@ -252,6 +253,7 @@ lib.callback.register('pickax_auction:bid', function(src, id, amount, account, b
     if balance(x, account) < amount then return fail(account == 'money' and 'Pas assez de liquide' or 'Pas assez d\'argent en banque') end
     -- dépôt : l'argent est retiré tout de suite ; compare-and-swap sur l'enchère précédente pour éviter deux gagnants
     x.removeAccountMoney(account, amount, 'Enchère #' .. id)
+    audit(src, 'enchères', -amount, account, 'Enchère #' .. id)
     local ends = r.ends_at
     if ends - now() < Config.SnipeSeconds then ends = now() + Config.SnipeSeconds end
     local upd = MySQL.update.await("UPDATE pickax_auctions SET bid = ?, bidder = ?, bidder_name = ?, bid_account = ?, ends_at = ? WHERE id = ? AND status = 'active' AND bid = ?",

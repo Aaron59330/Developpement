@@ -1,3 +1,4 @@
+-- requires: items
 -- Items du serveur (ox_inventory/data/items.lua) à créer dans la table `items`. Sans risque : n'ajoute que les lignes absentes.
 INSERT INTO `items` (`name`,`label`,`weight`,`rare`,`can_remove`) SELECT 'portefeuille','Portefeuille',0.1,0,1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `items` WHERE `name`='portefeuille');
 INSERT INTO `items` (`name`,`label`,`weight`,`rare`,`can_remove`) SELECT 'sac_petit','Sacoche',0.3,0,1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `items` WHERE `name`='sac_petit');

@@ -17,3 +17,25 @@
 - Fichiers référencés par les `fxmanifest` : tous présents (seuls des motifs `*` sans correspondance, sans conséquence).
 - Exports `pickax_*` appelés : tous définis.
 - Tests automatiques : `for f in tools/tests/*_test.lua; do lua5.4 $f; done` (29 suites).
+
+---
+
+## Fiabilité : migrations, audit, limiteur, vérification (pickax_optimize 1.1)
+
+### Vérifier que la base est prête : `/pickaxcheck`
+Console serveur ou staff en jeu. Contrôle : ressources démarrées, `mysql_connection_string`, tables SQL attendues, objets d'`ox_inventory` présents dans la table `items`, état des migrations. La liste se règle dans `Config.Check` (`pickax_optimize/config.lua`).
+
+### Migrations SQL versionnées
+Les fichiers de `pickax_optimize/migrations/` listés dans `Config.Migrations` sont joués **une seule fois, dans l'ordre** au démarrage ; l'historique est dans la table `pickax_migrations`.
+- `001_audit` : crée la table `pickax_audit`.
+- `002_items` : ajoute à la table `items` les objets du serveur absents (ancien `sql_items.sql`). Ne s'exécute que si la table `items` existe (ligne `-- requires: items`), sans jamais modifier une ligne existante.
+- Pour ajouter une migration : crée `migrations/003_mon_changement.sql` (une requête par `;` en fin de ligne), ajoute `'003_mon_changement'` à `Config.Migrations`, redémarre. En cas d'erreur, la migration s'arrête et n'est pas marquée comme faite : corrige puis redémarre.
+
+### Journal d'audit des mouvements d'argent
+`exports.pickax_optimize:Audit(src, 'source', montant, 'compte', 'note')` écrit une ligne dans `pickax_audit` (licence, nom, source, montant, compte, note). `/audit [n]` (staff) affiche les dernières lignes. Déjà branché sur : enchères (mise), casino (achat et rachat de jetons). Purge automatique après 180 jours (`Config.Purge`).
+
+### Limiteur anti-abus
+`if not exports.pickax_optimize:RateLimit(src, 'ma_action', 1000) then return end` en tête d'un callback sensible. Les enchères et le casino ont déjà leur propre limiteur interne.
+
+### Contrôles hors jeu
+`python3 tools/check.py` : syntaxe Lua (hors code tiers) et JavaScript, JSON, fichiers cités par les manifests, feuilles de style `pickax_theme` référencées par les pages, puis les tests de `tools/tests/`. À lancer avant chaque mise en ligne.

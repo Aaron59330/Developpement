@@ -59,6 +59,16 @@ end
 local function run()
     created, purged, skipped = {}, {}, {}
     local t0 = os.clock()
+    local okM, applied, skippedM, failedM = pcall(PickaxRunMigrations)
+    if okM then
+        C.MigrationsStatus = failedM and ('ÉCHEC ' .. failedM) or ('%d appliquée(s), %d en attente'):format(#applied, #skippedM)
+        for _, n in ipairs(applied) do print('^2[pickax_optimize]^7 migration appliquée : ' .. n) end
+        for _, n in ipairs(skippedM) do print('^3[pickax_optimize]^7 migration en attente : ' .. n) end
+        if failedM then print('^1[pickax_optimize] migration en échec : ' .. failedM .. '^7') end
+    else
+        C.MigrationsStatus = 'ERREUR ' .. tostring(applied)
+        print('^1[pickax_optimize] migrations : ' .. tostring(applied) .. '^7')
+    end
     for _, e in ipairs(C.Indexes) do pcall(ensureIndex, e[1], e[2]) end
     for _, e in ipairs(C.Purge) do pcall(purge, e[1], e[2]) end
     local ms = math.floor((os.clock() - t0) * 1000)

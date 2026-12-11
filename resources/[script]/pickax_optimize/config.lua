@@ -37,3 +37,15 @@ Config.PurgeDateColumns = { 'created_at', 'created', 'date', 'time', 'ts', 't' }
 
 -- ═══════════ Cache mémoire ═══════════
 Config.Cache = { MaxEntries = 5000, DefaultTTL = 60 }      -- secondes
+
+-- ═══════════ Migrations SQL (migrations/*.sql, jouées une seule fois dans cet ordre) ═══════════
+Config.Migrations = { '001_audit', '002_items' }
+
+-- ═══════════ /pickaxcheck ═══════════
+Config.Check = {
+    Resources = { 'oxmysql', 'ox_lib', 'es_extended', 'ox_inventory', 'pickax_theme', 'pickax_ui', 'pickax_core' },
+    Tables = { 'users', 'jobs', 'job_grades', 'owned_vehicles', 'pickax_migrations', 'pickax_audit' },
+}
+
+-- Le journal d'audit est purgé comme les autres journaux
+Config.Purge[#Config.Purge + 1] = { 'pickax_audit', 180 }
