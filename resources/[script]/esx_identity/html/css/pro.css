@@ -6,3 +6,12 @@ input[type=text],select,.radio-toolbar label,.step{border-radius:8px!important}
 .bar{height:4px!important;border-radius:4px!important}.bar i{border-radius:4px!important;transition:width .4s ease!important}
 .radio-toolbar input:checked + label{color:#141414!important}
 .server-logo{display:none!important}
+
+/* Boutons / champs au style des menus : dégradé gris foncé → gris clair, petits points, trait de couleur si choisi */
+.radio-toolbar label{background:linear-gradient(90deg,#18181b 0%,#232328 55%,#323237 100%)!important;border:1px solid rgba(255,255,255,.07)!important;color:#c9c9ce!important;position:relative;isolation:isolate}
+.radio-toolbar input:checked + label{background:linear-gradient(var(--accent),var(--accent)) 0 50%/2px 18px no-repeat,radial-gradient(26px 20px at 0 50%,rgba(var(--accent-rgb),.38),transparent) 0 0/100% 100% no-repeat,linear-gradient(90deg,#212126 0%,#303036 55%,#44444b 100%)!important;border-color:rgba(var(--accent-rgb),.55)!important;color:#fff!important}
+.radio-toolbar label::before,.radio-toolbar label::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1}
+.radio-toolbar label::before{background-image:radial-gradient(rgba(255,255,255,.17) .35px,transparent .55px);background-size:3px 3px;-webkit-mask-image:linear-gradient(90deg,transparent 12%,#000 42%,#000 58%,transparent 88%);mask-image:linear-gradient(90deg,transparent 12%,#000 42%,#000 58%,transparent 88%)}
+.radio-toolbar label::after{background-image:radial-gradient(rgba(255,255,255,.15) .6px,transparent .85px);background-size:3.5px 3.5px;-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 40%,transparent 60%,#000 100%);mask-image:linear-gradient(90deg,#000 0%,transparent 40%,transparent 60%,#000 100%)}
+.submit{background:linear-gradient(90deg,#212126 0%,#303036 55%,#44444b 100%)!important;color:#fff!important;border:1px solid rgba(var(--accent-rgb),.55)!important}
+.submit:hover{filter:brightness(1.15)}
