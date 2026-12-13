@@ -49,3 +49,11 @@ Config.Check = {
 
 -- Le journal d'audit est purgé comme les autres journaux
 Config.Purge[#Config.Purge + 1] = { 'pickax_audit', 180 }
+
+-- ═══════════ Surveillance de la connexion ═══════════
+-- Si un joueur n'est toujours pas chargé après `After` ms (écran bloqué sur « Awaiting scripts »), la console serveur explique pourquoi.
+Config.JoinWatch = {
+    Enabled = true,
+    After = 60000,
+    Resources = { 'oxmysql', 'ox_lib', 'es_extended', 'ox_inventory', 'basicEvent', 'esx_identity', 'pickax_core', 'pickax_theme' },
+}
