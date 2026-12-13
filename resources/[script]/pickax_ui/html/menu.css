@@ -2,7 +2,7 @@
    boutons en dégradé gris → noir vers l'extérieur, touches de couleur du serveur (accent) */
 :root { --mn-r: 8px; --mn-hair: rgba(255,255,255,.07); --mn-hair-2: rgba(255,255,255,.14); }
 
-html #wrap[data-style] #menu.card, html #wrap[data-style] #desc.desc, html #wrap[data-style] #info.card { background: #0b0b0c !important;border: 1px solid var(--mn-hair) !important;border-radius: 10px !important;box-shadow: 0 18px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.035) !important; }
+html #wrap[data-style] #menu.card, html #wrap[data-style] #desc.desc, html #wrap[data-style] #info.card { background: #141416 !important;border: 1px solid var(--mn-hair) !important;border-radius: 10px !important;box-shadow: 0 18px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.035) !important; }
 html #wrap[data-style] #menu { padding: 0 10px 10px !important;position: relative !important; }
 html #wrap[data-style] #menu::before { content: '' !important;position: absolute !important;left: 14% !important;right: 14% !important;top: 0 !important;height: 1px !important;z-index: 2 !important;background: linear-gradient(90deg, transparent, var(--accent) 50%, transparent) !important;opacity: .9 !important; }
 html #wrap[data-style] #banner { margin: 0 -10px 6px !important;width: calc(100% + 20px) !important;border-radius: 10px 10px 0 0 !important; }
@@ -11,8 +11,8 @@ html #wrap[data-style] .ttl h1 { font-size: 17px !important;font-weight: 600 !im
 html #wrap[data-style] .ttl p { font-size: 11px !important;text-transform: none !important;letter-spacing: 0 !important;font-weight: 500 !important;color: #8b8b92 !important;margin-top: 2px !important; }
 html #wrap[data-style] .pill { background: transparent !important;border: 1px solid var(--mn-hair-2) !important;color: #9a9aa1 !important;border-radius: 6px !important;font-size: 11px !important;padding: 2px 8px !important;font-weight: 500 !important; }
 html #wrap[data-style] /* boutons : gris au centre, html #wrap[data-style] noir vers l'extérieur, html #wrap[data-style] contour 1 px */
-.it { height: 40px !important;margin-bottom: 3px !important;padding: 0 12px !important;border-radius: var(--mn-r) !important;border: 1px solid var(--mn-hair) !important;background: linear-gradient(90deg, #303035 0%, #18181b 55%, #050506 100%) !important;color: #c9c9ce !important;font-weight: 500 !important;transition: border-color .12s, background .12s, color .12s !important; }
-html #wrap[data-style] .it.act { background: linear-gradient(90deg, #44444b 0%, #202024 55%, #060607 100%) !important;border-color: rgba(var(--accent-rgb), .55) !important;color: #fff !important; }
+.it { height: 40px !important;margin-bottom: 3px !important;padding: 0 12px !important;border-radius: var(--mn-r) !important;border: 1px solid var(--mn-hair) !important;background: linear-gradient(90deg, #202024 0%, #33333a 55%, #4a4a52 100%) !important;color: #c9c9ce !important;font-weight: 500 !important;transition: border-color .12s, background .12s, color .12s !important; }
+html #wrap[data-style] .it.act { background: linear-gradient(90deg, #2c2c32 0%, #46464e 55%, #63636c 100%) !important;border-color: rgba(var(--accent-rgb), .55) !important;color: #fff !important; }
 html #wrap[data-style] /* pique de couleur : petite barre à gauche + lueur très discrète au bord */
 .it.act::before { left: -1px !important;top: 11px !important;bottom: 11px !important;width: 2px !important;border-radius: 2px !important;background: var(--accent) !important;box-shadow: 0 0 8px rgba(var(--accent-rgb), .55) !important; }
 html #wrap[data-style] .it .rt { color: #7b7b83 !important;font-size: 12px !important; }
@@ -41,7 +41,7 @@ html #wrap[data-style] /* panneau d'informations à droite */
 html #wrap[data-style] .info h2 { font-size: 14px !important;font-weight: 600 !important;border-bottom: 1px solid var(--mn-hair) !important; }
 html #wrap[data-style] .info h2::after { height: 1px !important;width: 40px !important; }
 html #wrap[data-style] .irow { border-top: 1px solid var(--mn-hair) !important; }
-html #wrap[data-style] .it:not(.act) { background: linear-gradient(90deg, #303035 0%, #18181b 55%, #050506 100%) !important; border: 1px solid var(--mn-hair) !important; }
-html #wrap[data-style] .it.off:not(.act) { background: linear-gradient(90deg, #1f1f23 0%, #101012 55%, #050506 100%) !important; }
+html #wrap[data-style] .it:not(.act) { background: linear-gradient(90deg, #202024 0%, #33333a 55%, #4a4a52 100%) !important; border: 1px solid var(--mn-hair) !important; }
+html #wrap[data-style] .it.off:not(.act) { background: linear-gradient(90deg, #19191c 0%, #232327 55%, #2e2e33 100%) !important; }
 html #wrap[data-style] .it.act { box-shadow: none !important; }
 html #wrap[data-style] .it.act::before { display: block !important; }
