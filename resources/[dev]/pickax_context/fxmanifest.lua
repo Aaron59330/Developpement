@@ -11,4 +11,4 @@ client_script 'client/main.lua'
 dependency 'pickax_core'
 
 ui_page 'html/index.html'
-files { 'html/index.html', 'html/fonts.css', 'html/style.css', 'html/script.js', 'html/fonts/*' }
+files { 'html/index.html', 'html/fonts.css', 'html/style.css', 'html/menu.css', 'html/script.js', 'html/fonts/*' }

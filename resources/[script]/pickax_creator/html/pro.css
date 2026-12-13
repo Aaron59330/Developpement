@@ -15,3 +15,12 @@ input:focus{border-color:var(--pc-acc)!important;box-shadow:none!important}
 .ptitle,.sec-h,.sp-head h1{text-transform:none!important;letter-spacing:0!important}
 .hint,small{color:#6c7380!important}
 ::-webkit-scrollbar-thumb{background:#333!important}
+
+/* ===== Carte de destination : lignes et bouton au style des menus ===== */
+.sp-row{position:relative!important;isolation:isolate;background:linear-gradient(90deg,#18181b 0%,#232328 55%,#323237 100%)!important;border:1px solid rgba(255,255,255,.07)!important;border-radius:8px!important;box-shadow:none!important;color:#c9c9ce!important}
+.sp-row:hover,.sp-row.on{background:linear-gradient(var(--pc-acc),var(--pc-acc)) 0 50%/2px 18px no-repeat,radial-gradient(26px 20px at 0 50%,rgba(var(--pk-accent-rgb,200,167,106),.38),transparent) 0 0/100% 100% no-repeat,linear-gradient(90deg,#212126 0%,#303036 55%,#44444b 100%)!important;border-color:rgba(var(--pk-accent-rgb,200,167,106),.55)!important;color:#fff!important}
+.sp-row::before,.sp-row::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1}
+.sp-row::before{background-image:radial-gradient(rgba(255,255,255,.17) .35px,transparent .55px);background-size:3px 3px;-webkit-mask-image:linear-gradient(90deg,transparent 12%,#000 42%,#000 58%,transparent 88%);mask-image:linear-gradient(90deg,transparent 12%,#000 42%,#000 58%,transparent 88%)}
+.sp-row::after{background-image:radial-gradient(rgba(255,255,255,.15) .6px,transparent .85px);background-size:3.5px 3.5px;-webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 40%,transparent 60%,#000 100%);mask-image:linear-gradient(90deg,#000 0%,transparent 40%,transparent 60%,#000 100%)}
+.sp-go{background:linear-gradient(90deg,#212126 0%,#303036 55%,#44444b 100%)!important;border:1px solid rgba(var(--pk-accent-rgb,200,167,106),.55)!important;border-radius:8px!important;color:#fff!important}
+.sp-go svg{color:var(--pc-acc)!important}
