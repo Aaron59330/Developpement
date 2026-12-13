@@ -11,8 +11,8 @@ html #wrap[data-style] .ttl h1 { font-size: 17px !important;font-weight: 600 !im
 html #wrap[data-style] .ttl p { font-size: 11px !important;text-transform: none !important;letter-spacing: 0 !important;font-weight: 500 !important;color: #8b8b92 !important;margin-top: 2px !important; }
 html #wrap[data-style] .pill { background: transparent !important;border: 1px solid var(--mn-hair-2) !important;color: #9a9aa1 !important;border-radius: 6px !important;font-size: 11px !important;padding: 2px 8px !important;font-weight: 500 !important; }
 html #wrap[data-style] /* boutons : gris au centre, html #wrap[data-style] noir vers l'extérieur, html #wrap[data-style] contour 1 px */
-.it { height: 40px !important;margin-bottom: 3px !important;padding: 0 12px !important;border-radius: var(--mn-r) !important;border: 1px solid var(--mn-hair) !important;background: linear-gradient(90deg, #050506 0%, #29292d 50%, #050506 100%) !important;color: #c9c9ce !important;font-weight: 500 !important;transition: border-color .12s, background .12s, color .12s !important; }
-html #wrap[data-style] .it.act { background: linear-gradient(90deg, #060607 0%, #3b3b41 50%, #060607 100%) !important;border-color: rgba(var(--accent-rgb), .55) !important;color: #fff !important; }
+.it { height: 40px !important;margin-bottom: 3px !important;padding: 0 12px !important;border-radius: var(--mn-r) !important;border: 1px solid var(--mn-hair) !important;background: linear-gradient(90deg, #303035 0%, #18181b 55%, #050506 100%) !important;color: #c9c9ce !important;font-weight: 500 !important;transition: border-color .12s, background .12s, color .12s !important; }
+html #wrap[data-style] .it.act { background: linear-gradient(90deg, #44444b 0%, #202024 55%, #060607 100%) !important;border-color: rgba(var(--accent-rgb), .55) !important;color: #fff !important; }
 html #wrap[data-style] /* pique de couleur : petite barre à gauche + lueur très discrète au bord */
 .it.act::before { left: -1px !important;top: 11px !important;bottom: 11px !important;width: 2px !important;border-radius: 2px !important;background: var(--accent) !important;box-shadow: 0 0 8px rgba(var(--accent-rgb), .55) !important; }
 html #wrap[data-style] .it .rt { color: #7b7b83 !important;font-size: 12px !important; }
@@ -41,7 +41,7 @@ html #wrap[data-style] /* panneau d'informations à droite */
 html #wrap[data-style] .info h2 { font-size: 14px !important;font-weight: 600 !important;border-bottom: 1px solid var(--mn-hair) !important; }
 html #wrap[data-style] .info h2::after { height: 1px !important;width: 40px !important; }
 html #wrap[data-style] .irow { border-top: 1px solid var(--mn-hair) !important; }
-html #wrap[data-style] .it:not(.act) { background: linear-gradient(90deg, #050506 0%, #29292d 50%, #050506 100%) !important; border: 1px solid var(--mn-hair) !important; }
-html #wrap[data-style] .it.off:not(.act) { background: linear-gradient(90deg, #050506 0%, #1a1a1d 50%, #050506 100%) !important; }
+html #wrap[data-style] .it:not(.act) { background: linear-gradient(90deg, #303035 0%, #18181b 55%, #050506 100%) !important; border: 1px solid var(--mn-hair) !important; }
+html #wrap[data-style] .it.off:not(.act) { background: linear-gradient(90deg, #1f1f23 0%, #101012 55%, #050506 100%) !important; }
 html #wrap[data-style] .it.act { box-shadow: none !important; }
 html #wrap[data-style] .it.act::before { display: block !important; }
