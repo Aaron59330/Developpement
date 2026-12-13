@@ -180,3 +180,8 @@ body.drag-outfit-off .panel.left .slot:not(.has), body.drag-outfit-off .panel.le
 #app .panel::before { border-radius: 12px !important; }
 #ctx .ctx-list, #tooltip { border-radius: 10px !important; }
 #ctx .ctx-item { border-radius: 6px !important; }
+
+/* Style commun des boutons (voir pickax_theme/menu-style.css) */
+#app .rail button, #app .rail .btn, #app #exit-btn, #app #snd-btn { background: linear-gradient(80deg, #2f2c26 0%, #3a362c 55%, #53493a 100%) !important; border: 1px solid rgba(255,255,255,.07) !important; box-shadow: none !important; border-radius: 8px !important; color: #d6d6db !important; }
+#app .rail button:hover, #app #exit-btn:hover, #app #snd-btn:hover { background: linear-gradient(80deg, #35312a 0%, #443e31 55%, #5c5240 100%) !important; color: #fff !important; }
+#app .rail button.active { background: linear-gradient(80deg, #3d382c 0%, #4a4333 55%, #6a5d43 100%) !important; border-color: rgba(var(--ar), .8) !important; color: #fff !important; }
