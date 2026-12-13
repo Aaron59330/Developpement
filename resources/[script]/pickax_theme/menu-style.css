@@ -1,0 +1,32 @@
+/* Style « menu » commun : boutons en dégradé gris foncé → gris clair, matière à petits points, contour fin ;
+   l'élément actif a un trait + une lueur de la couleur du serveur. Appliqué aux menus RageUI (voir pickax_ui/html/menu.css),
+   à la boutique et aux builders (listes de navigation, onglets, filtres). */
+:root { --mn-g1: #212126; --mn-g2: #303036; --mn-g3: #44444b; --mn-hair: rgba(255,255,255,.07); }
+
+html #root.edrp .lr, html #root.edrp .tn-tabs button, html #root.edrp .sort button, html .shell .nav-item {
+  position: relative !important; isolation: isolate; background: linear-gradient(90deg, #18181b 0%, #232328 55%, #323237 100%) !important;
+  border: 1px solid var(--mn-hair) !important; border-radius: 8px !important; color: #c9c9ce !important; box-shadow: none !important;
+}
+html #root.edrp .tn-tabs { background: transparent !important; border: 0 !important; gap: 6px !important; padding: 0 !important; }
+html #root.edrp .lr, html .shell .nav-item { margin-bottom: 3px !important; }
+html #root.edrp .lr:hover, html #root.edrp .tn-tabs button:hover, html #root.edrp .sort button:hover, html .shell .nav-item:hover {
+  background: linear-gradient(90deg, #1d1d21 0%, #2a2a30 55%, #3b3b42 100%) !important; color: #fff !important; }
+
+/* actif : contour fin de couleur, trait + lueur à gauche */
+html #root.edrp .lr.on, html #root.edrp .tn-tabs button.on, html #root.edrp .sort button.on, html .shell .nav-item.on, html .shell .nav-item.active {
+  background: linear-gradient(var(--pk-accent, #c8a76a), var(--pk-accent, #c8a76a)) 0 50%/2px 18px no-repeat,
+              radial-gradient(26px 20px at 0 50%, rgba(var(--pk-accent-rgb, 200,167,106), .38), transparent) 0 0/100% 100% no-repeat,
+              linear-gradient(90deg, #212126 0%, #303036 55%, #44444b 100%) !important;
+  border-color: rgba(var(--pk-accent-rgb, 200,167,106), .55) !important; color: #fff !important; box-shadow: none !important; }
+
+/* matière : petits points au milieu, un peu plus gros vers l'extérieur */
+html #root.edrp .lr::before, html #root.edrp .tn-tabs button::before, html #root.edrp .sort button::before, html .shell .nav-item::before,
+html #root.edrp .lr::after, html #root.edrp .tn-tabs button::after, html #root.edrp .sort button::after, html .shell .nav-item::after {
+  content: '' !important; position: absolute !important; inset: 0 !important; border-radius: inherit; pointer-events: none; z-index: -1; display: block !important;
+  width: auto !important; height: auto !important; left: 0 !important; right: 0 !important; top: 0 !important; bottom: 0 !important; background-color: transparent !important; box-shadow: none !important; transform: none !important; }
+html #root.edrp .lr::before, html #root.edrp .tn-tabs button::before, html #root.edrp .sort button::before, html .shell .nav-item::before {
+  background-image: radial-gradient(rgba(255,255,255,.17) .35px, transparent .55px) !important; background-size: 3px 3px !important;
+  -webkit-mask-image: linear-gradient(90deg, transparent 12%, #000 42%, #000 58%, transparent 88%); mask-image: linear-gradient(90deg, transparent 12%, #000 42%, #000 58%, transparent 88%); }
+html #root.edrp .lr::after, html #root.edrp .tn-tabs button::after, html #root.edrp .sort button::after, html .shell .nav-item::after {
+  background-image: radial-gradient(rgba(255,255,255,.15) .6px, transparent .85px) !important; background-size: 3.5px 3.5px !important;
+  -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 40%, transparent 60%, #000 100%); mask-image: linear-gradient(90deg, #000 0%, transparent 40%, transparent 60%, #000 100%); }
