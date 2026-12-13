@@ -1,0 +1,47 @@
+/* Menu RageUI (menu personnel et tous les menus du serveur) — sombre, contours très fins,
+   boutons en dégradé gris → noir vers l'extérieur, touches de couleur du serveur (accent) */
+:root { --mn-r: 8px; --mn-hair: rgba(255,255,255,.07); --mn-hair-2: rgba(255,255,255,.14); }
+
+html #wrap[data-style] #menu.card, html #wrap[data-style] #desc.desc, html #wrap[data-style] #info.card { background: #0b0b0c !important;border: 1px solid var(--mn-hair) !important;border-radius: 10px !important;box-shadow: 0 18px 50px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.035) !important; }
+html #wrap[data-style] #menu { padding: 0 10px 10px !important;position: relative !important; }
+html #wrap[data-style] #menu::before { content: '' !important;position: absolute !important;left: 14% !important;right: 14% !important;top: 0 !important;height: 1px !important;z-index: 2 !important;background: linear-gradient(90deg, transparent, var(--accent) 50%, transparent) !important;opacity: .9 !important; }
+html #wrap[data-style] #banner { margin: 0 -10px 6px !important;width: calc(100% + 20px) !important;border-radius: 10px 10px 0 0 !important; }
+html #wrap[data-style] .head { padding: 6px 8px 11px !important;border-bottom: 1px solid var(--mn-hair) !important;margin-bottom: 8px !important; }
+html #wrap[data-style] .ttl h1 { font-size: 17px !important;font-weight: 600 !important;letter-spacing: -.01em !important; }
+html #wrap[data-style] .ttl p { font-size: 11px !important;text-transform: none !important;letter-spacing: 0 !important;font-weight: 500 !important;color: #8b8b92 !important;margin-top: 2px !important; }
+html #wrap[data-style] .pill { background: transparent !important;border: 1px solid var(--mn-hair-2) !important;color: #9a9aa1 !important;border-radius: 6px !important;font-size: 11px !important;padding: 2px 8px !important;font-weight: 500 !important; }
+html #wrap[data-style] /* boutons : gris au centre, html #wrap[data-style] noir vers l'extérieur, html #wrap[data-style] contour 1 px */
+.it { height: 40px !important;margin-bottom: 3px !important;padding: 0 12px !important;border-radius: var(--mn-r) !important;border: 1px solid var(--mn-hair) !important;background: linear-gradient(90deg, #050506 0%, #29292d 50%, #050506 100%) !important;color: #c9c9ce !important;font-weight: 500 !important;transition: border-color .12s, background .12s, color .12s !important; }
+html #wrap[data-style] .it.act { background: linear-gradient(90deg, #060607 0%, #3b3b41 50%, #060607 100%) !important;border-color: rgba(var(--accent-rgb), .55) !important;color: #fff !important; }
+html #wrap[data-style] /* pique de couleur : petite barre à gauche + lueur très discrète au bord */
+.it.act::before { left: -1px !important;top: 11px !important;bottom: 11px !important;width: 2px !important;border-radius: 2px !important;background: var(--accent) !important;box-shadow: 0 0 8px rgba(var(--accent-rgb), .55) !important; }
+html #wrap[data-style] .it .rt { color: #7b7b83 !important;font-size: 12px !important; }
+html #wrap[data-style] .it.act .rt { color: #c4c4ca !important; }
+html #wrap[data-style] .it.off { opacity: .38 !important; }
+html #wrap[data-style] .chev { color: #5f5f66 !important; }
+html #wrap[data-style] .it.act .chev { color: var(--accent) !important; }
+html #wrap[data-style] .arr { background: transparent !important;border: 1px solid var(--mn-hair-2) !important;color: #7b7b83 !important;width: 20px !important;height: 20px !important; }
+html #wrap[data-style] .it.act .arr { background: rgba(var(--accent-rgb), .14) !important;border-color: rgba(var(--accent-rgb), .6) !important;color: var(--accent) !important;transform: translateX(2px) !important; }
+html #wrap[data-style] .lst i { color: #5f5f66 !important; }
+html #wrap[data-style] .it.act .lst i { color: var(--accent) !important; }
+html #wrap[data-style] .lst { color: #e6e6ea !important; }
+html #wrap[data-style] .box { border: 1px solid var(--mn-hair-2) !important;border-radius: 5px !important;background: rgba(0,0,0,.35) !important; }
+html #wrap[data-style] .box.on { background: var(--accent) !important;border-color: var(--accent) !important; }
+html #wrap[data-style] .box.on::after { border-color: #121212 !important; }
+html #wrap[data-style] .sep { height: 30px !important;padding: 8px 10px 0 !important;font-size: 10px !important;letter-spacing: .12em !important;color: #6c6c74 !important;font-weight: 600 !important; }
+html #wrap[data-style] .sep::before { width: 6px !important;height: 2px !important;background: var(--accent) !important; }
+html #wrap[data-style] .sep::after { background: linear-gradient(90deg, var(--mn-hair-2), transparent) !important; }
+html #wrap[data-style] .ln { border-bottom-color: var(--mn-hair) !important; }
+html #wrap[data-style] .desc { padding: 11px 14px 13px !important;font-size: 12.5px !important;color: #b3b3ba !important; }
+html #wrap[data-style] .desc::after { left: 14% !important;right: 14% !important;height: 1px !important;background: linear-gradient(90deg, transparent, var(--accent), transparent) !important; }
+html #wrap[data-style] .keys { border-top: 1px solid var(--mn-hair) !important;margin: 8px 2px 0 !important;padding-top: 9px !important;color: #6f6f77 !important; }
+html #wrap[data-style] .keys b { color: #aeaeb5 !important;font-weight: 600 !important; }
+html #wrap[data-style] /* panneau d'informations à droite */
+.info { padding: 14px 16px 10px !important; }
+html #wrap[data-style] .info h2 { font-size: 14px !important;font-weight: 600 !important;border-bottom: 1px solid var(--mn-hair) !important; }
+html #wrap[data-style] .info h2::after { height: 1px !important;width: 40px !important; }
+html #wrap[data-style] .irow { border-top: 1px solid var(--mn-hair) !important; }
+html #wrap[data-style] .it:not(.act) { background: linear-gradient(90deg, #050506 0%, #29292d 50%, #050506 100%) !important; border: 1px solid var(--mn-hair) !important; }
+html #wrap[data-style] .it.off:not(.act) { background: linear-gradient(90deg, #050506 0%, #1a1a1d 50%, #050506 100%) !important; }
+html #wrap[data-style] .it.act { box-shadow: none !important; }
+html #wrap[data-style] .it.act::before { display: block !important; }
