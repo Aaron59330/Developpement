@@ -51,8 +51,8 @@ html #wrap[data-style] .it.act::before{content:none!important;display:none!impor
 html #wrap[data-style] .it.act{box-shadow:inset 2px 0 0 var(--accent)!important}
 html #wrap[data-style] .it::before,html #wrap[data-style] .it::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;display:block!important;left:0!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;height:auto!important;background-color:transparent!important;box-shadow:none!important}
 /* matière : petits points au milieu, points un peu plus gros vers l'extérieur (très discret) */
-html #wrap[data-style] .it::before{background-image:radial-gradient(rgba(255,255,255,.17) .55px,transparent .8px)!important;background-size:4px 4px!important;
+html #wrap[data-style] .it::before{background-image:radial-gradient(rgba(255,255,255,.17) .35px,transparent .55px)!important;background-size:3px 3px!important;
  -webkit-mask-image:linear-gradient(90deg,transparent 12%,#000 42%,#000 58%,transparent 88%);mask-image:linear-gradient(90deg,transparent 12%,#000 42%,#000 58%,transparent 88%)}
 
-html #wrap[data-style] .it::after{background-image:radial-gradient(rgba(255,255,255,.15) 1.15px,transparent 1.45px)!important;background-size:5px 5px!important;
+html #wrap[data-style] .it::after{background-image:radial-gradient(rgba(255,255,255,.15) .6px,transparent .85px)!important;background-size:3.5px 3.5px!important;
  -webkit-mask-image:linear-gradient(90deg,#000 0%,transparent 40%,transparent 60%,#000 100%);mask-image:linear-gradient(90deg,#000 0%,transparent 40%,transparent 60%,#000 100%)}
