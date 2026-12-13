@@ -1,22 +1,22 @@
 /* Style « menu » commun : boutons en dégradé gris foncé → gris clair, matière à petits points, contour fin ;
    l'élément actif a un trait + une lueur de la couleur du serveur. Appliqué aux menus RageUI (voir pickax_ui/html/menu.css),
    à la boutique et aux builders (listes de navigation, onglets, filtres). */
-:root { --mn-g1: #3a4b66; --mn-g2: #424d60; --mn-g3: #585b63; --mn-hair: rgba(255,255,255,.07); }
+:root { --mn-g1: #5f4e28; --mn-g2: #775f33; --mn-g3: #a08848; --mn-hair: rgba(255,255,255,.07); }
 
 html #root.edrp .lr, html #root.edrp .tn-tabs button, html #root.edrp .sort button, html .shell .nav-item {
-  position: relative !important; isolation: isolate; background: linear-gradient(80deg, #2a3648 0%, #323b49 55%, #44474e 100%) !important;
+  position: relative !important; isolation: isolate; background: linear-gradient(80deg, #4a3d22 0%, #5e4f2d 55%, #7d6a3e 100%) !important;
   border: 1px solid var(--mn-hair) !important; border-radius: 8px !important; color: #c9c9ce !important; box-shadow: none !important;
 }
 html #root.edrp .tn-tabs { background: transparent !important; border: 0 !important; gap: 6px !important; padding: 0 !important; }
 html #root.edrp .lr, html .shell .nav-item { margin-bottom: 3px !important; }
 html #root.edrp .lr:hover, html #root.edrp .tn-tabs button:hover, html #root.edrp .sort button:hover, html .shell .nav-item:hover {
-  background: linear-gradient(80deg, #304058 0%, #3a475c 55%, #4d5159 100%) !important; color: #fff !important; }
+  background: linear-gradient(80deg, #54452a 0%, #6b5a35 55%, #8d7843 100%) !important; color: #fff !important; }
 
 /* actif : contour fin de couleur, trait + lueur à gauche */
 html #root.edrp .lr.on, html #root.edrp .tn-tabs button.on, html #root.edrp .sort button.on, html .shell .nav-item.on, html .shell .nav-item.active {
   background: linear-gradient(var(--pk-accent, #c8a76a), var(--pk-accent, #c8a76a)) 0 50%/2px 18px no-repeat,
               radial-gradient(26px 20px at 0 50%, rgba(var(--pk-accent-rgb, 200,167,106), .38), transparent) 0 0/100% 100% no-repeat,
-              linear-gradient(80deg, #3a4b66 0%, #424d60 55%, #585b63 100%) !important;
+              linear-gradient(80deg, #5f4e28 0%, #775f33 55%, #a08848 100%) !important;
   border-color: rgba(var(--pk-accent-rgb, 200,167,106), .55) !important; color: #fff !important; box-shadow: none !important; }
 
 /* matière : petits points au milieu, un peu plus gros vers l'extérieur */
