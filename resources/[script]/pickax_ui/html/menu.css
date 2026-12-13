@@ -48,7 +48,7 @@ html #wrap[data-style] .it.act::before { display: block !important; }
 
 html #wrap[data-style] .it{isolation:isolate!important}
 html #wrap[data-style] .it.act::before{content:none!important;display:none!important}
-html #wrap[data-style] .it.act{box-shadow:inset 2px 0 0 var(--accent)!important}
+html #wrap[data-style] .it.act{box-shadow:none!important;background:linear-gradient(var(--accent),var(--accent)) 4px 50%/2px 12px no-repeat,linear-gradient(90deg,#212126 0%,#303036 55%,#44444b 100%)!important}
 html #wrap[data-style] .it::before,html #wrap[data-style] .it::after{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:-1;display:block!important;left:0!important;right:0!important;top:0!important;bottom:0!important;width:auto!important;height:auto!important;background-color:transparent!important;box-shadow:none!important}
 /* matière : petits points au milieu, points un peu plus gros vers l'extérieur (très discret) */
 html #wrap[data-style] .it::before{background-image:radial-gradient(rgba(255,255,255,.17) .35px,transparent .55px)!important;background-size:3px 3px!important;
