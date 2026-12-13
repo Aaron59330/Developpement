@@ -62,7 +62,7 @@ input:focus { border-color: rgba(var(--accent-rgb), .6); }
 .shell::before, .panel::before, .gx::before { display: none; }
 .side { background: transparent; border-right: 1px solid #343436; } .main { background: transparent; } .head, .gx-top, .gx-bottom { background: transparent; border-color: #343436; }
 .nav-item, .pt, .tpl, .jobitem, .item, .card, .gx-card, .gx-tile, .paybtn, .jm-tile, button, .seg, .chip, .tile, .profile { background: linear-gradient(180deg, #3b3b3d 0%, #262628 55%, #1f1f21 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .13), inset 0 0 0 1px #414141, 0 2px 5px rgba(0, 0, 0, .4); border: 0; border-radius: 4px; color: #f2f2f3; }
-.card, .gx-card { background: linear-gradient(180deg, #313133 0%, #212123 60%, #19191b 100%); }
+.card, .gx-card { background: linear-gradient(180deg, #313133 0%, #222121 60%, #19191b 100%); }
 .nav-item:hover, .pt:hover, .tpl:hover, .jobitem:hover, .item.click:hover, .gx-tile:hover, button:hover, .jm-tile:hover { background: linear-gradient(180deg, #474747 0%, #2f2f2f 55%, #252527 100%); }
 .nav-item.active, .pt.active, .tpl.sel, .jobitem.active, .gx-tile.on, .paybtn.on, .item.vc.on { background: linear-gradient(180deg, #4a4a4d 0%, #323232 55%, #28282a 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .18),inset 0 0 0 1px var(--accent); }
 .seg { padding: 3px; } .seg button { box-shadow: none; background: transparent; } .seg button.active { background: linear-gradient(180deg, #4a4a4d, #323232); box-shadow: inset 0 0 0 1px var(--accent); }
