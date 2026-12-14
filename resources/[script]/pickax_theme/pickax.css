@@ -399,45 +399,54 @@ html .shell .side{padding-top:10px!important}
 
 
 /* ═════ menu-style.css ═════ */
-/* Style « menu » commun : boutons en dégradé gris foncé → gris clair, matière à petits points, contour fin ;
-   l'élément actif a un trait + une lueur de la couleur du serveur. Appliqué aux menus RageUI (voir pickax_ui/html/menu.css),
-   à la boutique et aux builders (listes de navigation, onglets, filtres). */
-:root { --mn-g1: #383530; --mn-g2: #45403a; --mn-g3: #675f4f; --mn-hair: rgba(255,255,255,.07); }
+/* Design « jeu » commun (inspiré de l'interface Rocket League UE6) pour la boutique, les builders et toutes les
+   interfaces qui chargent pickax.css : fenêtre sombre sans bordure, onglets en capsule, tuiles plates à contour fin,
+   élément choisi = contour de la couleur du serveur + barre blanche dessous, boutons principaux blancs. */
+@font-face { font-family: 'UE'; src: url('teko.woff'); font-display: swap; }
+:root { --ue-line: rgba(255,255,255,.2); --ue-tile: rgba(16,16,20,.78); --ue-tile-act: rgba(34,34,42,.92); --mn-hair: rgba(255,255,255,.1); }
 
-html #root.edrp .lr, html #root.edrp .tn-tabs button, html #root.edrp .sort button, html .shell .nav-item {
-  position: relative !important; isolation: isolate; background: linear-gradient(80deg, #2d2b28 0%, #383630 55%, #504a40 100%) !important;
-  border: 1px solid var(--mn-hair) !important; border-radius: 8px !important; color: #c9c9ce !important; box-shadow: none !important;
-}
-html #root.edrp .tn-tabs { background: transparent !important; border: 0 !important; gap: 6px !important; padding: 0 !important; }
-html #root.edrp .lr, html .shell .nav-item { margin-bottom: 3px !important; }
-html #root.edrp .lr:hover, html #root.edrp .tn-tabs button:hover, html #root.edrp .sort button:hover, html .shell .nav-item:hover {
-  background: linear-gradient(80deg, #33302c 0%, #403c35 55%, #595143 100%) !important; color: #fff !important; }
+/* fenêtre */
+html #root.edrp, html .shell { background: linear-gradient(180deg, rgba(4,4,7,.9), rgba(4,4,7,.82)) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+html #root.edrp .tn { background: transparent !important; border-bottom: 0 !important; }
+html #root.edrp .side, html .shell .side { background: rgba(0,0,0,.28) !important; border-right: 1px solid var(--ue-line) !important; }
 
-/* actif : contour fin de couleur, trait + lueur à gauche */
-html #root.edrp .lr.on, html .shell .nav-item.on, html .shell .nav-item.active {
-  background: linear-gradient(var(--pk-accent, #c8a76a), var(--pk-accent, #c8a76a)) 0 50%/2px 18px no-repeat,
-              radial-gradient(26px 20px at 0 50%, rgba(var(--pk-accent-rgb, 200,167,106), .38), transparent) 0 0/100% 100% no-repeat,
-              linear-gradient(80deg, #383530 0%, #45403a 55%, #675f4f 100%) !important;
-  border-color: rgba(var(--pk-accent-rgb, 200,167,106), .55) !important; color: #fff !important; box-shadow: none !important; }
+/* titres */
+html #root.edrp h1, html #root.edrp h2, html .shell h1, html .shell h2, html .side-title { font-family: 'UE', sans-serif !important; text-transform: uppercase !important; letter-spacing: 1px !important; font-weight: 600 !important; }
+html #root.edrp h1, html .shell h1 { font-size: 46px !important; line-height: 1 !important; }
+html #root.edrp h2, html .shell h2 { font-size: 30px !important; }
 
-/* matière : petits points au milieu, un peu plus gros vers l'extérieur */
-html #root.edrp .lr::before, html #root.edrp .tn-tabs button::before, html #root.edrp .sort button::before, html .shell .nav-item::before,
-html #root.edrp .lr::after, html #root.edrp .tn-tabs button::after, html #root.edrp .sort button::after, html .shell .nav-item::after {
-  content: '' !important; position: absolute !important; inset: 0 !important; border-radius: inherit; pointer-events: none; z-index: -1; display: block !important;
-  width: auto !important; height: auto !important; left: 0 !important; right: 0 !important; top: 0 !important; bottom: 0 !important; background-color: transparent !important; box-shadow: none !important; transform: none !important; }
-html #root.edrp .lr::before, html #root.edrp .tn-tabs button::before, html #root.edrp .sort button::before, html .shell .nav-item::before {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 -.18'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E") !important; background-size:90px 90px !important;
-  -webkit-mask-image: linear-gradient(90deg, transparent 12%, #000 42%, #000 58%, transparent 88%); mask-image: linear-gradient(90deg, transparent 12%, #000 42%, #000 58%, transparent 88%); }
-html #root.edrp .lr::after, html #root.edrp .tn-tabs button::after, html #root.edrp .sort button::after, html .shell .nav-item::after {
-  background-image: none !important; background-size:90px 90px !important;
-  -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 40%, transparent 60%, #000 100%); mask-image: linear-gradient(90deg, #000 0%, transparent 40%, transparent 60%, #000 100%); }
+/* tuiles de navigation, filtres, boutons secondaires */
+html #root.edrp .lr, html .shell .nav-item, html #root.edrp .sort button,
+html :is(.btn,.sec,button.sec,.ghost,.gbtn,.b-sec):not(.pri):not(.primary):not(.on),
+html .shell button:not(.primary):not(.pri):not(.nav-item):not(.close):not(.xbtn),
+html .box .row button:not(.primary), html #root.edrp .lp-foot button:not(:first-child), html #root.edrp .btn:not(.pri), html #modal .sheet .btn:not(.pri) {
+  background: var(--ue-tile) !important; border: 1px solid var(--ue-line) !important; border-radius: 2px !important; color: #e9e9ec !important; box-shadow: none !important;
+  font-family: 'UE', sans-serif !important; font-size: 20px !important; letter-spacing: .8px !important; text-transform: uppercase !important; font-weight: 500 !important; }
+html #root.edrp .lr::before, html #root.edrp .lr::after, html .shell .nav-item::before, html .shell .nav-item::after { content: none !important; display: none !important; }
+html #root.edrp .lr:hover, html .shell .nav-item:hover, html #root.edrp .sort button:hover { border-color: rgba(255,255,255,.5) !important; background: var(--ue-tile-act) !important; }
+html #root.edrp .lr.on, html .shell .nav-item.on, html .shell .nav-item.active, html #root.edrp .sort button.on {
+  background: var(--ue-tile-act) !important; border: 2px solid var(--pk-accent, #c8a76a) !important; box-shadow: inset 0 -4px 0 #fff !important; color: #fff !important; }
 
-/* boutons de toutes les interfaces : même matière que les menus */
-html :is(.btn,.sec,button.sec,.ghost,.gbtn,.b-sec):not(.pri):not(.primary):not(.on),html .shell button:not(.primary):not(.pri):not(.nav-item):not(.close):not(.xbtn),html .box .row button:not(.primary),#root.edrp .lp-foot button:not(:first-child),#root.edrp .btn:not(.pri),#modal .sheet .btn:not(.pri){background:linear-gradient(80deg,#2d2b28 0%,#383630 55%,#504a40 100%)!important;border:1px solid var(--mn-hair)!important;color:#d6d6db!important;border-radius:8px!important}
-html :is(.pri,.primary,.btn.pri,button.pri,.go,.cta,.ok,.save,.buy,.validate,.btn-primary,.b-pri),html .shell button.primary,html .box button.primary,html #modal button.primary,html .shell .side-foot button,#root.edrp .card .price .mini,#root.edrp .lp-foot button:first-child,#root.edrp .btn.pri,#modal .sheet .btn.pri{background:linear-gradient(80deg,#383530 0%,#45403a 55%,#675f4f 100%)!important;border:1px solid rgba(var(--pk-accent-rgb,200,167,106),.8)!important;color:#fff!important;border-radius:8px!important}
+/* onglets du haut : capsules, l'actif en blanc */
+html #root.edrp .tn-tabs { background: transparent !important; border: 0 !important; gap: 8px !important; padding: 0 !important; }
+html #root.edrp .tn-tabs button { background: transparent !important; border: 0 !important; border-radius: 20px !important; color: rgba(255,255,255,.7) !important; box-shadow: none !important; font-family: 'UE', sans-serif !important; font-size: 21px !important; letter-spacing: .8px !important; text-transform: uppercase !important; padding: 0 16px !important; height: 34px !important; }
+html #root.edrp .tn-tabs button:hover { background: rgba(255,255,255,.1) !important; color: #fff !important; }
+html #root.edrp .tn-tabs button.on { background: #fff !important; color: #111 !important; box-shadow: none !important; }
+html #root.edrp .tn-tabs button::before, html #root.edrp .tn-tabs button::after { content: none !important; display: none !important; }
 
-/* onglets et filtres actifs : pas de trait, un contour fin de couleur */
-html #root.edrp .tn-tabs button.on, html #root.edrp .sort button.on {
-  background: linear-gradient(80deg, #383530 0%, #45403a 55%, #675f4f 100%) !important;
-  border: 1px solid rgba(var(--pk-accent-rgb, 200,167,106), .8) !important; color: #fff !important; box-shadow: none !important; }
+/* cartes d'articles = tuiles */
+html #root.edrp .card, html .shell .item, html .shell .card { background: var(--ue-tile) !important; border: 1px solid var(--ue-line) !important; border-radius: 2px !important; box-shadow: none !important; }
+html #root.edrp .card:hover, html .shell .item:hover { border: 2px solid var(--pk-accent, #c8a76a) !important; box-shadow: inset 0 -4px 0 #fff !important; }
+
+/* boutons principaux : blancs, liseré de la couleur du serveur */
+html :is(.pri,.primary,.btn.pri,button.pri,.go,.cta,.ok,.save,.buy,.validate,.btn-primary,.b-pri),
+html .shell button.primary, html .box button.primary, html #modal button.primary, html .shell .side-foot button,
+html #root.edrp .card .price .mini, html #root.edrp .lp-foot button:first-child, html #root.edrp .btn.pri, html #modal .sheet .btn.pri {
+  background: #fff !important; color: #111 !important; border: 1px solid #fff !important; border-radius: 2px !important; box-shadow: 0 0 0 2px var(--pk-accent, #c8a76a) !important;
+  font-family: 'UE', sans-serif !important; font-size: 21px !important; letter-spacing: .8px !important; text-transform: uppercase !important; font-weight: 600 !important; }
+html :is(.pri,.primary,.buy,.save) *, html #root.edrp .card .price .mini * { color: #111 !important; }
+
+html #root.edrp .lr *, html .shell .nav-item *, html #root.edrp .sort button * { font-family: 'UE', sans-serif !important; font-size: 21px !important; letter-spacing: .8px !important; text-transform: uppercase !important; font-weight: 500 !important; }
+html #root.edrp .sort button { height: 34px !important; padding: 0 14px !important; line-height: 30px !important; }
+html #root.edrp .info h3, html #root.edrp .card b, html #root.edrp .main .ph-t, html #root.edrp .main h3 { font-family: 'UE', sans-serif !important; font-size: 23px !important; letter-spacing: .6px !important; text-transform: uppercase !important; font-weight: 500 !important; }
 

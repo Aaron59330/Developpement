@@ -15,3 +15,23 @@ input[type=text],select,.radio-toolbar label,.step{border-radius:8px!important}
 .radio-toolbar label::after{background-image:none;background-size:90px 90px;mask-image:linear-gradient(90deg,#000 0%,transparent 40%,transparent 60%,#000 100%)}
 .submit{background:linear-gradient(80deg,#383530 0%,#45403a 55%,#675f4f 100%)!important;color:#fff!important;border:1px solid rgba(var(--accent-rgb),.55)!important}
 .submit:hover{filter:brightness(1.15)}
+
+/* ===== Design « jeu » (inspiré Rocket League UE6) ===== */
+@font-face{font-family:'UE';src:url('../fonts/teko.woff');font-display:swap}
+.wrapper{background:rgba(4,4,7,.9)!important;border:0!important;border-radius:0!important;box-shadow:none!important}
+.side{background:rgba(0,0,0,.28)!important;border-right:1px solid rgba(255,255,255,.2)!important}
+.side-title,.progress-label,.form label,.field label,.fl{font-family:'UE',sans-serif!important;text-transform:uppercase!important;letter-spacing:1px!important;font-size:18px!important;color:rgba(255,255,255,.6)!important;font-weight:500!important}
+h1,h2,.hd h1,.head h1{font-family:'UE',sans-serif!important;text-transform:uppercase!important;font-size:46px!important;letter-spacing:1px!important;line-height:1!important;font-weight:600!important}
+input.text,input.name,.form input,.form select,select.text{background:rgba(255,255,255,.06)!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:2px!important}
+.form input:focus,.form select:focus{border-color:var(--accent)!important;box-shadow:none!important}
+.radio-toolbar label{background:rgba(16,16,20,.78)!important;border:1px solid rgba(255,255,255,.2)!important;border-radius:2px!important;color:#e9e9ec!important;font-family:'UE',sans-serif!important;font-size:22px!important;letter-spacing:.8px!important;text-transform:uppercase!important;box-shadow:none!important}
+.radio-toolbar label::before,.radio-toolbar label::after{display:none!important}
+.radio-toolbar input:checked + label{background:rgba(34,34,42,.92)!important;border:2px solid var(--accent)!important;box-shadow:inset 0 -4px 0 #fff!important;color:#fff!important}
+.submit{background:#fff!important;color:#111!important;border:1px solid #fff!important;border-radius:2px!important;box-shadow:0 0 0 2px var(--accent)!important;font-family:'UE',sans-serif!important;font-size:24px!important;letter-spacing:1px!important;text-transform:uppercase!important;font-weight:600!important}
+html body h2{font-size:20px!important;color:rgba(255,255,255,.55)!important;letter-spacing:1.2px!important}
+html body h1{font-size:40px!important}
+html body input.submit,html body .submit{background:#fff!important;color:#111!important;-webkit-text-fill-color:#111!important;opacity:1!important}
+.form label,.field label,.fl{font-size:16px!important;margin-bottom:2px!important}
+html body .form input,html body .form select{height:46px!important}
+html body .radio-toolbar label{height:46px!important;line-height:42px!important}
+html body .radio-toolbar label{font-size:23px!important}
