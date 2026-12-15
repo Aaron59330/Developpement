@@ -61,3 +61,10 @@ html #wrap[data-style] .keys, html #wrap[data-style] .keys * { font-family: 'UE'
 html #wrap[data-style] .keys { gap: 2px 16px !important; }
 html #wrap[data-style] #desc.desc { width: 430px !important; padding: 10px 16px !important; font-size: 14px !important; }
 html #wrap[data-style] #col { width: 430px !important; }
+
+/* ===== semi-transparent, sans grand fond ===== */
+:root { --ue-tile: rgba(18,18,24,.55); --ue-tile-act: rgba(40,40,50,.7); }
+html #wrap[data-style] #menu.card { background: transparent !important; backdrop-filter: none !important; padding: 10px 0 !important; }
+html #wrap[data-style] .it { backdrop-filter: blur(6px) !important; }
+html #wrap[data-style] .ttl h1, html #wrap[data-style] .ttl p, html #wrap[data-style] .keys { text-shadow: 0 2px 12px rgba(0,0,0,.7) !important; }
+html #wrap[data-style] #desc.desc, html #wrap[data-style] #info.card { background: rgba(10,10,14,.5) !important; backdrop-filter: blur(8px) !important; }

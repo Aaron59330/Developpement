@@ -450,3 +450,49 @@ html #root.edrp .lr *, html .shell .nav-item *, html #root.edrp .sort button * {
 html #root.edrp .sort button { height: 34px !important; padding: 0 14px !important; line-height: 30px !important; }
 html #root.edrp .info h3, html #root.edrp .card b, html #root.edrp .main .ph-t, html #root.edrp .main h3 { font-family: 'UE', sans-serif !important; font-size: 23px !important; letter-spacing: .6px !important; text-transform: uppercase !important; font-weight: 500 !important; }
 
+/* ===== Disposition « scène » : fond libre, catégories en pastilles rondes en haut, titre + tuiles en bas, panneau à droite ===== */
+html #root.edrp { background: linear-gradient(180deg, rgba(0,0,0,.35) 0%, rgba(0,0,0,0) 22%, rgba(0,0,0,0) 45%, rgba(0,0,0,.78) 100%) !important; display: grid !important;
+  grid-template-columns: 1fr 340px !important; grid-template-rows: auto 1fr !important; grid-template-areas: "tn tn" "main lp" !important; }
+html #root.edrp .tn { grid-area: tn !important; grid-column: auto !important; padding: 14px 22px !important; }
+html #root.edrp .tn-logo { display: none !important; }
+html #root.edrp .tn-tabs { background: rgba(0,0,0,.45) !important; border-radius: 30px !important; padding: 5px !important; }
+html #root.edrp .tn-tabs button { width: 40px !important; height: 40px !important; padding: 0 !important; border-radius: 50% !important; display: grid !important; place-items: center !important; }
+html #root.edrp .tn-tabs button span { display: none !important; }
+html #root.edrp .tn-tabs button svg { width: 20px !important; height: 20px !important; }
+html #root.edrp .tn-tabs button.on { background: #fff !important; color: #111 !important; box-shadow: 0 0 0 2px var(--pk-accent, #c8a76a) !important; }
+html #root.edrp .lp { grid-area: lp !important; align-self: end !important; margin: 0 22px 22px 0 !important; background: rgba(4,4,7,.86) !important; border: 0 !important; border-top: 3px solid var(--pk-accent, #c8a76a) !important; border-radius: 0 !important; height: auto !important; max-height: 60vh !important; }
+html #root.edrp .main { grid-area: main !important; align-self: end !important; background: transparent !important; padding: 0 22px 22px 34px !important; min-width: 0 !important; }
+html #root.edrp .hero { background: transparent !important; border: 0 !important; padding: 0 !important; min-height: 0 !important; height: auto !important; margin-bottom: 4px !important; }
+html #root.edrp .hero .wm { display: none !important; }
+html #root.edrp .hero h1, html #root.edrp .hero .ht * { font-family: 'UE', sans-serif !important; text-transform: uppercase !important; }
+html #root.edrp .hero h1 { font-size: 54px !important; }
+html #root.edrp .tools { margin: 6px 0 12px !important; }
+html #root.edrp .scroll { max-height: 38vh !important; overflow: auto !important; }
+html #root.edrp .grid { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)) !important; gap: 8px !important; }
+html #root.edrp .grid .card { min-height: 0 !important; }
+html #root.edrp .grid .card .pic { height: 78px !important; }
+html #root.edrp .grid .card .info > :not(h3):not(b):not(.price) { display: none !important; }
+html #root.edrp .grid .card .price { gap: 6px !important; }
+html #root.edrp .grid .card .price { flex-wrap: wrap !important; }
+html #root.edrp .grid .card .price .mini { width: 100% !important; height: 30px !important; font-size: 18px !important; }
+html #root.edrp .hero .ht small, html #root.edrp .hero p { font-size: 18px !important; color: rgba(255,255,255,.65) !important; letter-spacing: 1px !important; }
+
+/* ===== Tout semi-transparent, aucun grand fond autour : les éléments flottent sur la scène ===== */
+:root { --ue-tile: rgba(18,18,24,.55); --ue-tile-act: rgba(40,40,50,.7); }
+html #root.edrp, html .shell { background: transparent !important; backdrop-filter: none !important; }
+html #root.edrp .tn, html #root.edrp .main, html #root.edrp .hero, html #root.edrp .scroll { background: transparent !important; box-shadow: none !important; }
+html #root.edrp .tn-tabs { background: rgba(10,10,14,.5) !important; backdrop-filter: blur(6px) !important; }
+html #root.edrp .bal, html #root.edrp .xbtn, html #root.edrp .escl { background: rgba(10,10,14,.5) !important; backdrop-filter: blur(6px) !important; }
+html #root.edrp .lp { background: rgba(10,10,14,.5) !important; backdrop-filter: blur(8px) !important; }
+html #root.edrp .card, html #root.edrp .lr, html #root.edrp .sort button, html #root.edrp .search { backdrop-filter: blur(6px) !important; }
+html #root.edrp h1, html #root.edrp .hero * { text-shadow: 0 2px 12px rgba(0,0,0,.6) !important; }
+html #root.edrp .card .pic { background: rgba(255,255,255,.04) !important; }
+html #root.edrp .grid .card .pic { height: 96px !important; }
+html #root.edrp .scroll { max-height: 42vh !important; }
+html #root.edrp .search { background: rgba(10,10,14,.5) !important; border: 1px solid var(--ue-line) !important; border-radius: 2px !important; }
+html #root.edrp .search input { background: transparent !important; }
+html #root.edrp .grid .card .pic { width: 100% !important; margin: 0 !important; border-radius: 0 !important; }
+html #root.edrp .tn-tabs { margin-left: 0 !important; }
+html #root.edrp .tn { justify-content: flex-start !important; }
+html #root.edrp .tn-r { margin-left: auto !important; }
+
