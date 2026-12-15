@@ -109,3 +109,32 @@ html .shell .side-foot button, html #root.edrp .card .price .mini, html #root.ed
 html :is(.pri,.primary,.buy,.save) *, html #root.edrp .card .price .mini * { color: #fff !important; }
 html #root.edrp .lp { border-top: 0 !important; border-radius: var(--ue-r) !important; background: rgba(40,44,54,.55) !important; }
 html #root.edrp .card .pic { border-radius: 5px 5px 0 0 !important; }
+
+/* ===== lisibilité : libellés visibles, textes centrés, tout reste utilisable comme avant ===== */
+html #root.edrp .tn { justify-content: center !important; position: relative !important; }
+html #root.edrp .tn-r { position: absolute !important; right: 22px !important; top: 14px !important; margin: 0 !important; }
+html #root.edrp .tn-tabs { margin: 0 auto !important; flex-wrap: wrap !important; justify-content: center !important; border-radius: 26px !important; }
+html #root.edrp .tn-tabs button { width: auto !important; height: 38px !important; padding: 0 16px !important; border-radius: 20px !important; display: inline-flex !important; align-items: center !important; gap: 7px !important; }
+html #root.edrp .tn-tabs button span { display: inline !important; }
+html #root.edrp .tn-tabs button svg { width: 16px !important; height: 16px !important; }
+html #root.edrp .hero, html #root.edrp .hero * { text-align: center !important; }
+html #root.edrp .hero .ht { justify-content: center !important; width: 100% !important; }
+html #root.edrp .tools { justify-content: center !important; flex-wrap: wrap !important; gap: 8px !important; }
+html #root.edrp .tools .sp { display: none !important; }
+html #root.edrp .grid .card, html #root.edrp .grid .card * { text-align: center !important; }
+html #root.edrp .grid .card .price { justify-content: center !important; }
+html #root.edrp .grid .card .price .mini { width: 100% !important; justify-content: center !important; }
+html #root.edrp .lp, html #root.edrp .lp * { text-align: center !important; }
+html #root.edrp .lp .lr { justify-content: center !important; }
+html #root.edrp .lp-hero, html #root.edrp .lp-big { justify-content: center !important; align-items: center !important; }
+html #root.edrp .main { padding: 0 22px 22px 22px !important; }
+html #root.edrp .tn { grid-column: 1 / -1 !important; }
+html #root.edrp .hero, html #root.edrp .hero .ht { width: 100% !important; max-width: none !important; }
+html #root.edrp .hero .ht { display: flex !important; justify-content: center !important; }
+html #root.edrp .hero .ht > div:not(.hi) { text-align: center !important; }
+html #root.edrp .hero .hi { display: none !important; }
+html #root.edrp .grid .card .price { flex-direction: column !important; align-items: stretch !important; gap: 6px !important; }
+html #root.edrp .grid .card .price .pill, html #root.edrp .grid .card .addq, html #root.edrp .grid .card .addq .mini { width: 100% !important; justify-content: center !important; }
+html #root.edrp .grid .card .price .pill { display: flex !important; }
+html #root.edrp .hero .ht > div:not(.hi) { width: 100% !important; }
+html #root.edrp .hero h1, html #root.edrp .hero p { text-align: center !important; display: block !important; }
