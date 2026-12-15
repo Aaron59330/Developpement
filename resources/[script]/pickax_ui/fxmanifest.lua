@@ -14,6 +14,8 @@ files {
     'html/index.html',
     'html/style.css',
     'html/menu.css',
+    'html/menu-classique.css',
+    'html/teko.woff',
     'html/script.js',
     'html/snd.js',
     'html/banner.jpg',

@@ -25,6 +25,7 @@ local Action = {
 }
 
 local Prefs = {
+	Styles = { { id = 'dore', name = 'Doré' }, { id = 'classique', name = 'Classique' } },
 	Sizes = { { id = 'sm', name = 'Petit' }, { id = 'md', name = 'Moyen' }, { id = 'lg', name = 'Grand' } },
 	-- Couleurs : liste de préréglages + "Personnalisé" (Entrée = saisir un code #RRGGBB au clavier)
 	Colors = {
@@ -57,6 +58,8 @@ local function PrefsNames(list, nameIdx)
 	return t
 end
 
+local PrefsStyleNames = {}
+for i, v in ipairs(Prefs.Styles) do PrefsStyleNames[i] = v.name end
 local PrefsSizeNames = {}
 for i, v in ipairs(Prefs.Sizes) do PrefsSizeNames[i] = v.name end
 local PrefsVolumeNames = {}
@@ -337,6 +340,9 @@ local function OpenMenu()
 		end)
 		RageUI.IsVisible(PrefsMenu, true, true, true, function()
 			RageUI.Separator("Apparence")
+			RageUI.List("Style des menus", PrefsStyleNames, PrefsStyleIndex(Prefs.Styles, PrefsCfg.style), "Doré (par défaut) ou Classique (carte noire, grand titre, trait bleu). S'applique à tous les menus", {}, true, function() end, function(Index)
+				PrefsSet('style', Prefs.Styles[Index].id)
+			end)
 			RageUI.List("Taille des menus", PrefsSizeNames, PrefsStyleIndex(Prefs.Sizes, PrefsCfg.size), "Petit, moyen ou grand", {}, true, function() end, function(Index)
 				PrefsSet('size', Prefs.Sizes[Index].id)
 			end)

@@ -82,11 +82,11 @@ function applyCfg(c) {
 }
 
 // Un seul style de menus : « Doré » (bandeau, lignes sombres arrondies, ligne active à la couleur du serveur)
-function effStyle() { return 'dore'; }
+function effStyle(c) { return (c && c.style === 'classique') ? 'classique' : 'dore'; }
 
 function applyCfgTo(w, c) {
   var st = w.style;
-  var es = effStyle();
+  var es = effStyle(c);
   w.setAttribute('data-style', es);
   w.setAttribute('data-size', c.size || 'md');
   st.setProperty('--accent', c.accent || (window.PICKAX_ACCENT || '#fdc27d'));

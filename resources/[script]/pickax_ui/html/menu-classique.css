@@ -1,0 +1,52 @@
+/* Style « Classique » des menus : carte noire bleutée, grand titre centré, lignes plates grises, trait bleu à gauche de la ligne choisie,
+   description en bas avec un filet bleu. Choisi dans Menu personnel > Préférences > Style des menus. */
+@font-face { font-family: 'MC'; src: url('teko.woff'); font-display: swap; }
+html #wrap[data-style="classique"] { left: 1.6vw !important; top: 5vh !important; }
+html #wrap[data-style="classique"] #col { width: 440px !important; gap: 0 !important; }
+html #wrap[data-style="classique"] #menu.card { width: 440px !important; padding: 8px 15px 12px !important; background: rgba(8,12,16,.96) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+html #wrap[data-style="classique"] #menu::before { content: none !important; }
+html #wrap[data-style="classique"] #banner { display: none !important; }
+
+/* en-tête : titre centré, sous-titre à gauche, compteur à droite */
+html #wrap[data-style="classique"] .head { display: grid !important; grid-template-columns: 1fr auto !important; border: 0 !important; padding: 6px 0 8px !important; margin: 0 !important; gap: 0 !important; }
+html #wrap[data-style="classique"] .ttl { display: contents !important; }
+html #wrap[data-style="classique"] .ttl h1 { grid-column: 1 / -1 !important; text-align: center !important; font-family: 'MC', 'Teko', sans-serif !important; font-size: 64px !important; font-weight: 500 !important; line-height: 1.1 !important; letter-spacing: 0 !important; text-transform: none !important; color: #fff !important; padding: 6px 0 14px !important; }
+html #wrap[data-style="classique"] .ttl p { grid-column: 1 !important; font-size: 16px !important; font-weight: 400 !important; color: #fff !important; text-transform: none !important; letter-spacing: 0 !important; margin: 0 !important; }
+html #wrap[data-style="classique"] .pill { grid-column: 2 !important; background: transparent !important; border: 0 !important; color: #fff !important; font-size: 15px !important; font-weight: 400 !important; padding: 0 !important; border-radius: 0 !important; }
+
+/* lignes */
+html #wrap[data-style="classique"] .it, html #wrap[data-style="classique"] .it:not(.act), html #wrap[data-style="classique"] .it.off:not(.act) {
+  height: 36px !important; margin-bottom: 7px !important; padding: 0 16px !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; position: relative !important;
+  background: #11171d !important; color: #6e7782 !important; font-size: 15px !important; font-weight: 400 !important; letter-spacing: 0 !important; }
+html #wrap[data-style="classique"] .it::before, html #wrap[data-style="classique"] .it::after { content: none !important; display: none !important; }
+html #wrap[data-style="classique"] .it.act { background: #151b21 !important; color: #fff !important; }
+html #wrap[data-style="classique"] .it.act::before { content: '' !important; display: block !important; position: absolute !important; left: -8px !important; top: 0 !important; bottom: 0 !important; width: 4px !important; background: #1a7bff !important; border-radius: 0 !important; }
+html #wrap[data-style="classique"] .it.off { opacity: 1 !important; color: #4f5862 !important; }
+html #wrap[data-style="classique"] .it .rt, html #wrap[data-style="classique"] .it .lst { color: #8a939d !important; font-size: 15px !important; }
+html #wrap[data-style="classique"] .it.act .rt, html #wrap[data-style="classique"] .it.act .lst { color: #fff !important; }
+html #wrap[data-style="classique"] .chev, html #wrap[data-style="classique"] .lst i { color: #8a939d !important; }
+html #wrap[data-style="classique"] .it.act .chev, html #wrap[data-style="classique"] .it.act .lst i { color: #fff !important; }
+html #wrap[data-style="classique"] .arr { background: transparent !important; border: 0 !important; color: #fff !important; }
+html #wrap[data-style="classique"] .box { width: 16px !important; height: 16px !important; border: 2px solid #fff !important; border-radius: 0 !important; background: transparent !important; }
+html #wrap[data-style="classique"] .box.on { background: transparent !important; border-color: #fff !important; }
+html #wrap[data-style="classique"] .box.on::after { border-color: #fff !important; }
+html #wrap[data-style="classique"] .sep { height: 34px !important; padding: 0 !important; display: flex !important; align-items: center !important; justify-content: center !important; font-size: 15px !important; font-weight: 400 !important; color: #fff !important; text-transform: none !important; letter-spacing: 0 !important; }
+html #wrap[data-style="classique"] .sep::before, html #wrap[data-style="classique"] .sep::after { content: none !important; display: none !important; }
+html #wrap[data-style="classique"] .ln { border-bottom-color: #1b232b !important; }
+
+/* aide des touches et description */
+html #wrap[data-style="classique"] .keys { border: 0 !important; margin: 4px 0 0 !important; padding: 0 !important; font-size: 11px !important; color: #6e7782 !important; justify-content: center !important; }
+html #wrap[data-style="classique"] #desc.desc { width: 440px !important; background: rgba(8,12,16,.96) !important; border: 0 !important; border-top: 3px solid #1a7bff !important; border-radius: 0 !important; box-shadow: none !important; color: #fff !important; padding: 10px 14px !important; font-size: 15px !important; margin-top: 0 !important; }
+html #wrap[data-style="classique"] #desc.desc::after { content: none !important; }
+html #wrap[data-style="classique"] #info.card { background: rgba(8,12,16,.96) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+
+/* fenêtres de saisie et de choix */
+html #dlgwrap[data-style="classique"] #dlg, html #chwrap[data-style="classique"] #ch { background: rgba(8,12,16,.97) !important; border: 0 !important; border-top: 3px solid #1a7bff !important; border-radius: 0 !important; box-shadow: none !important; }
+html #dlgwrap[data-style="classique"] #dl-input { background: #11171d !important; border: 0 !important; border-bottom: 2px solid #1a7bff !important; border-radius: 0 !important; }
+html #dlgwrap[data-style="classique"] .dl-actions button { border-radius: 0 !important; background: #11171d !important; border: 0 !important; color: #fff !important; box-shadow: none !important; }
+html #dlgwrap[data-style="classique"] .dl-actions button.primary { background: #1a7bff !important; }
+html #chwrap[data-style="classique"] #ch .ch-item { background: #11171d !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; color: #8a939d !important; }
+html #chwrap[data-style="classique"] #ch .ch-item.act, html #chwrap[data-style="classique"] #ch .ch-item:hover { background: #151b21 !important; color: #fff !important; box-shadow: inset 4px 0 0 #1a7bff !important; }
+html #wrap[data-style="classique"] .it.act { box-shadow: none !important; border: 0 !important; }
+html #wrap[data-style="classique"] .it.act::before { left: 0 !important; }
+html #wrap[data-style="classique"] .pill, html #wrap[data-style="classique"] #count { box-shadow: none !important; outline: 0 !important; border: 0 !important; background: transparent !important; }

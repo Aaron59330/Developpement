@@ -7,7 +7,7 @@ local DEFAULTS = {
     uiBtn = -1, uiTab = -1, uiCard = -1, uiField = -1, uiFrame = -1, uiFill = 'def',   -- forme de TOUTES les interfaces (-1 = défaut du style)
     sound = true, volume = 60,
 }
-local STYLES = { dore = true }   -- un seul style de menus
+local STYLES = { dore = true, classique = true }   -- styles de menus (réglable dans Préférences)
 local SIZES = { sm = true, md = true, lg = true }
 local COLOR_KEYS = { accent = true, bg = true, text = true, selbg = true, selborder = true }
 local SHAPE_ROUND = { -1, 0, 6, 12, 18, 24, 999 }
@@ -53,13 +53,13 @@ end
 -- Les anciens choix mémorisés (style, fond, texte, bordure, formes, bannière) sont remis à zéro une seule fois.
 if GetResourceKvpString('pickax_ui:simple_prefs') ~= '1' then
     for _, k in ipairs({ 'bg', 'text', 'selborder' }) do settings[k] = '' end
-    settings.cardRadius, settings.banner, settings.style = DEFAULTS.cardRadius, true, 'dore'
+    settings.cardRadius, settings.banner = DEFAULTS.cardRadius, true
     for _, k in ipairs({ 'uiBtn', 'uiTab', 'uiCard', 'uiField', 'uiFrame' }) do settings[k] = -1 end
     settings.uiFill = 'def'
     SetResourceKvp('pickax_ui:simple_prefs', '1')
     SetResourceKvp(KVP, json.encode(settings))
 end
-settings.style = 'dore'
+if not STYLES[settings.style] then settings.style = 'dore' end
 
 local shown, last = false, nil
 
