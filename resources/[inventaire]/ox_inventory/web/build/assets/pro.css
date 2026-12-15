@@ -182,6 +182,6 @@ body.drag-outfit-off .panel.left .slot:not(.has), body.drag-outfit-off .panel.le
 #ctx .ctx-item { border-radius: 6px !important; }
 
 /* Style commun des boutons (voir pickax_theme/menu-style.css) */
-#app .rail button, #app .rail .btn, #app #exit-btn, #app #snd-btn { background: linear-gradient(80deg, #2d2b28 0%, #383630 55%, #504a40 100%) !important; border: 1px solid rgba(255,255,255,.07) !important; box-shadow: none !important; border-radius: 8px !important; color: #d6d6db !important; }
-#app .rail button:hover, #app #exit-btn:hover, #app #snd-btn:hover { background: linear-gradient(80deg, #33302c 0%, #403c35 55%, #595143 100%) !important; color: #fff !important; }
-#app .rail button.active { background: linear-gradient(80deg, #383530 0%, #45403a 55%, #675f4f 100%) !important; border-color: rgba(var(--ar), .8) !important; color: #fff !important; }
+#app .rail button, #app .rail .btn, #app #exit-btn, #app #snd-btn { background: linear-gradient(80deg, #2b2a2b 0%, #353434 55%, #4b4947 100%) !important; border: 1px solid rgba(255,255,255,.07) !important; box-shadow: none !important; border-radius: 8px !important; color: #d6d6db !important; }
+#app .rail button:hover, #app #exit-btn:hover, #app #snd-btn:hover { background: linear-gradient(80deg, #312f30 0%, #3c3b3a 55%, #54504e 100%) !important; color: #fff !important; }
+#app .rail button.active { background: linear-gradient(80deg, #343333 0%, #403e3e 55%, #5f5c59 100%) !important; border-color: rgba(var(--ar), .8) !important; color: #fff !important; }

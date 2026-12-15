@@ -431,7 +431,7 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 .tb-r .coins { height: 42px; padding: 0 14px; } .tb-r .xbtn { width: 42px; height: 42px; }
 .side .brand { display: none; } .side { padding-top: 18px; }
 .hero h1 span { display: none; } .hero h1 .hcode { display: none; } .hero { padding-top: 18px; } .hero h1 { font-size: 24px; }
-.offers { margin: 0 26px 12px 8px; padding: 12px 14px; border-radius: 4px; background: linear-gradient(180deg, #313133 0%, #222121 60%, #19191b 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1px #3e3e3e; }
+.offers { margin: 0 26px 12px 8px; padding: 12px 14px; border-radius: 4px; background: linear-gradient(180deg, #313133 0%, #212122 60%, #19191b 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1px #3e3e3e; }
 .ofh { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; font-size: 12px; font-weight: 800; letter-spacing: .08em; } .ofh span { display: inline-flex; align-items: center; gap: 8px; } .ofh svg { color: #ff9d1c; } .ofh b { background: var(--acc); color: #fff; padding: 1px 8px; border-radius: 3px; letter-spacing: 0; }
 .ofh button { font-size: 11.5px; font-weight: 700; color: #cfcfd4; padding: 5px 10px; border-radius: 3px; background: linear-gradient(180deg, #3b3b3d, #262628); box-shadow: inset 0 0 0 1px #414141; } .ofh button:hover { box-shadow: inset 0 0 0 1px var(--acc); color: #fff; }
 .ofl { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }

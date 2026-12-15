@@ -76,6 +76,6 @@ input.cut:focus{border-color:var(--ac)}
 .empty{color:var(--mu);font-size:14px;padding:14px 4px}
 
 /* Style commun des boutons */
-.btn{background:linear-gradient(80deg,#2d2b28 0%,#383630 55%,#504a40 100%);border:1px solid rgba(255,255,255,.07);border-radius:8px;color:#d6d6db}
-.btn:hover{background:linear-gradient(80deg,#33302c 0%,#403c35 55%,#595143 100%);color:#fff}
-.btn.pri{background:linear-gradient(80deg,#383530 0%,#45403a 55%,#675f4f 100%);border:1px solid var(--ac);color:#fff}
+.btn{background:linear-gradient(80deg,#2b2a2b 0%,#353434 55%,#4b4947 100%);border:1px solid rgba(255,255,255,.07);border-radius:8px;color:#d6d6db}
+.btn:hover{background:linear-gradient(80deg,#312f30 0%,#3c3b3a 55%,#54504e 100%);color:#fff}
+.btn.pri{background:linear-gradient(80deg,#343333 0%,#403e3e 55%,#5f5c59 100%);border:1px solid var(--ac);color:#fff}
