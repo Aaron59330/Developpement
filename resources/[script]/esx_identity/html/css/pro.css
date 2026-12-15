@@ -44,3 +44,6 @@ html body .form input:focus,html body .form select:focus{border-color:#3d8bff!im
 html body input.submit,html body .submit{background:#3d8bff!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:0!important;border-radius:7px!important;box-shadow:none!important}
 .wrapper{background:rgba(30,34,44,.55)!important;border-radius:12px!important}
 .side{background:transparent!important}
+html body .radio-toolbar input:checked + label{border:2px solid #fff!important;box-shadow:none!important}
+html body .form input:focus,html body .form select:focus{border-color:#fff!important}
+html body input.submit,html body .submit{background:#fff!important;color:#111!important;-webkit-text-fill-color:#111!important}

@@ -82,3 +82,10 @@ html .dl-actions button.primary kbd { color: #fff !important; background: rgba(2
 html #ch .ch-item.act, html #ch .ch-item:hover { border: 2px solid var(--ue-sel) !important; box-shadow: 0 0 14px rgba(61,139,255,.45) !important; }
 html #wrap[data-style] .it.act { border: 2px solid #f6c93c !important; box-shadow: inset 0 -4px 0 var(--ue-sel) !important; }
 html #ch .ch-item.act, html #ch .ch-item:hover { border: 2px solid #f6c93c !important; box-shadow: inset 0 -4px 0 var(--ue-sel) !important; }
+
+/* palette réduite : gris translucide + blanc */
+html #wrap[data-style] .it.act { border: 2px solid #fff !important; box-shadow: none !important; background: var(--ue-tile-act) !important; }
+html #wrap[data-style] .it.act .chev, html #wrap[data-style] .it.act .lst i { color: #fff !important; }
+html #ch .ch-item.act, html #ch .ch-item:hover { border: 2px solid #fff !important; box-shadow: none !important; }
+html .dl-actions button.primary { background: #fff !important; color: #111 !important; }
+html .dl-actions button.primary kbd { color: #333 !important; background: rgba(0,0,0,.08) !important; }

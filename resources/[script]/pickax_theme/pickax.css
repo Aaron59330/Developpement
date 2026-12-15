@@ -551,3 +551,13 @@ html #root.edrp .hero { text-align: left !important; }
 html #root.edrp .hero h1, html #root.edrp .hero p { text-align: left !important; }
 html #root.edrp .tn-tabs { background: rgba(10,10,14,.35) !important; }
 
+/* ===== palette réduite : gris translucide + blanc, une seule couleur (aucun bleu ni jaune) ===== */
+html #root.edrp .card:hover, html #root.edrp .lr.on, html .shell .nav-item.on, html .shell .nav-item.active, html #root.edrp .sort button.on, html .shell .item:hover {
+  border: 2px solid #fff !important; box-shadow: none !important; background: var(--ue-tile-act) !important; }
+html #root.edrp .tn-tabs button.on { background: #fff !important; color: #111 !important; box-shadow: none !important; }
+html :is(.pri,.primary,.btn.pri,button.pri,.go,.cta,.ok,.save,.buy,.validate,.btn-primary,.b-pri), html .shell button.primary, html .box button.primary, html #modal button.primary,
+html .shell .side-foot button, html #root.edrp .card .price .mini, html #root.edrp .lp-foot button:first-child, html #root.edrp .btn.pri, html #modal .sheet .btn.pri {
+  background: #fff !important; color: #111 !important; border: 0 !important; box-shadow: none !important; }
+html :is(.pri,.primary,.buy,.save) *, html #root.edrp .card .price .mini * { color: #111 !important; }
+html #root.edrp .card .pic svg { color: rgba(255,255,255,.35) !important; stroke: rgba(255,255,255,.35) !important; }
+
