@@ -443,79 +443,46 @@ html #root.edrp .tn-tabs button.on, html #root.edrp .sort button.on {
 
 
 /* ═════ rivals.css ═════ */
-/* ═════ Style « lobby » commun à toutes les interfaces : noir + rouge, titres italiques condensés en capitales, angles vifs,
-   grand cadre arrondi avec lueur rouge. Chargé en dernier (assemblé dans pickax.css, ou lié directement par les interfaces hors thème). ═════ */
-@font-face { font-family: 'RV'; src: url('https://cfx-nui-pickax_theme/teko.woff') format('woff'); font-weight: 300 700; }
+/* ═════ Style « verre » commun à toutes les interfaces : fond de jeu flouté et assombri, panneaux translucides à bords fins et arrondis,
+   onglets actifs en pilule blanche, boutons principaux à la couleur du serveur, rappel des touches en bas. Chargé en dernier. ═════ */
 html:root { --pk-accent: #00a4ff !important; --pk-accent-rgb: 0,164,255 !important; --pro-accent: #00a4ff !important; --accent: #00a4ff !important; --accent-rgb: 0,164,255 !important; --acc: #00a4ff !important; --acc-rgb: 0,164,255 !important; --eb-a: #00a4ff !important; --eb-b: #00a4ff !important; --eb-rgb: 0,164,255 !important; --ed-a: #00a4ff; --ed-rgb: 0,164,255; --rv: #00a4ff; --rv-rgb: 0,164,255; }
+html:root { --g-bg: rgba(255,255,255,.045); --g-bg2: rgba(255,255,255,.07); --g-line: rgba(255,255,255,.1); --g-r: 18px; --g-text: #f4f4f6; --g-mute: #a3a3ad; }
 
-/* cadre principal des builders / interfaces : grand panneau arrondi, lueur rouge en bas à gauche */
-html:root body #root > .shell { border: 0 !important; border-radius: 30px !important; overflow: hidden !important;
-  background: radial-gradient(ellipse 55% 70% at 0% 100%, rgba(0,164,255,.7) 0%, transparent 72%), radial-gradient(ellipse 120% 100% at 80% 20%, #1d1e22 0%, #0b0b0e 72%) !important;
-  box-shadow: 0 30px 100px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.05) !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .side, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .main, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .head, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .body { background: transparent !important; border-color: transparent !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .head { border-bottom: 0 !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .pname, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .ttl h1, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell h1 { font: italic 700 36px/1 'RV', sans-serif !important; letter-spacing: .02em !important; text-transform: uppercase !important; color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: none !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .head .tile { background: var(--rv) !important; border: 0 !important; border-radius: 0 !important; color: #0b0b0d !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-label { font-family: inherit !important; font-style: normal !important; font-weight: 700 !important; font-size: 11px !important; letter-spacing: .18em !important; text-transform: uppercase !important; color: #c9c9d0 !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item { height: 38px !important; border: 0 !important; border-radius: 0 !important; background: rgba(0,0,0,.45) !important; background-image: none !important; box-shadow: none !important; font-family: inherit !important; font-style: normal !important; font-weight: 600 !important; font-size: 13.5px !important; letter-spacing: .01em !important; text-transform: none !important; color: #e8e8ec !important; }
+/* cadre principal des builders : panneau de verre */
+html:root body #root > .shell { border: 1px solid var(--g-line) !important; border-radius: 22px !important; overflow: hidden !important; background: rgba(14,15,19,.72) !important; -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); box-shadow: 0 30px 90px rgba(0,0,0,.6) !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell :is(.side, .main, .head, .foot) { background: transparent !important; border-color: var(--g-line) !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .side { border-right: 1px solid var(--g-line) !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .head { border-bottom: 0 !important; padding: 26px 30px 6px !important; min-height: 0 !important; height: auto !important; margin: 0 !important; box-shadow: none !important; align-items: center !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .head::after { display: none !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .head .tile { background: var(--g-bg2) !important; border: 1px solid var(--g-line) !important; border-radius: 14px !important; color: #fff !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell :is(.pname, .ttl h1, h1) { font-family: inherit !important; font-style: normal !important; font-weight: 700 !important; font-size: 34px !important; line-height: 1.05 !important; letter-spacing: -.025em !important; text-transform: none !important; color: #fff !important; text-shadow: none !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell :is(.head p, .ttl p, .sub, small) { color: var(--g-mute) !important; font-size: 13px !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell :is(h2, h3, h4, .h, .card-title) { font-family: inherit !important; font-style: normal !important; font-weight: 700 !important; letter-spacing: -.015em !important; text-transform: none !important; color: #fff !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-label { font-family: inherit !important; font-style: normal !important; font-weight: 600 !important; font-size: 11px !important; letter-spacing: .08em !important; text-transform: uppercase !important; color: var(--g-mute) !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item { height: 40px !important; border: 0 !important; border-radius: 11px !important; background: transparent !important; box-shadow: none !important; font-family: inherit !important; font-style: normal !important; font-weight: 600 !important; font-size: 14px !important; letter-spacing: 0 !important; text-transform: none !important; color: #d9d9df !important; margin-bottom: 2px !important; }
 html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item::before, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item::after { display: none !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item:hover { background: rgba(255,255,255,.14) !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.on, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.active { background: #fff !important; background-image: none !important; color: #000 !important; box-shadow: inset 4px 0 0 var(--rv) !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.on svg, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.active svg { color: #000 !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item .count { border-radius: 0 !important; background: var(--rv) !important; color: #04121c !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item:hover { background: var(--g-bg2) !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell :is(.nav-item.on, .nav-item.active) { background: #fff !important; color: #0b0b0d !important; box-shadow: none !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell :is(.nav-item.on, .nav-item.active) :is(*, svg) { color: #0b0b0d !important; stroke: #0b0b0d !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item .count { border-radius: 7px !important; background: rgba(255,255,255,.12) !important; color: #fff !important; font-size: 11px !important; font-weight: 700 !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell :is(.nav-item.on, .nav-item.active) .count { background: rgba(0,0,0,.12) !important; color: #0b0b0d !important; }
+
+/* cartes, panneaux, statistiques */
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell :is(.card, .panel, .kpi, .stat, .box2, .tile:not(.head .tile)) { background: var(--g-bg) !important; border: 1px solid var(--g-line) !important; border-radius: var(--g-r) !important; box-shadow: none !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .card-h { padding: 4px 0 14px !important; margin-bottom: 14px !important; min-height: 52px !important; align-items: center !important; gap: 12px !important; border-bottom: 1px solid var(--g-line) !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .card { padding: 18px 20px !important; }
 
 /* boutons */
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(button, .btn, .sec, .ghost, .gbtn, .b-sec, .pri, .primary, .go, .cta, .ok, .save, .buy, .validate):not(.nav-item):not(.xbtn):not(.close):not(.lr):not(.mini):not(.tn-tabs button):not(.sort button) { border-radius: 0 !important; background-image: none !important; box-shadow: none !important; font-family: inherit !important; font-style: normal !important; font-weight: 600 !important; font-size: 13px !important; letter-spacing: .02em !important; text-transform: none !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(.btn, .sec, .ghost, .gbtn, .b-sec):not(.pri):not(.primary) { background-color: rgba(0,0,0,.55) !important; border: 0 !important; color: #fff !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(.pri, .primary, .btn.pri, button.primary, .go, .cta, .ok, .save, .buy, .validate) { background-color: var(--rv) !important; color: #0b0b0d !important; border: 0 !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(.pri, .primary, .go, .cta, .ok, .save, .buy, .validate):hover { background-color: #fff !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .xbtn, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .close { border-radius: 0 !important; }
-
-/* champs, cartes, fenêtres */
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(input, select, textarea):not([type=checkbox]):not([type=radio]):not([type=range]) { background: rgba(0,0,0,.55) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; color: #fff !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(input, select, textarea):focus { box-shadow: inset 0 0 0 2px var(--rv) !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell :is(.card, .panel, .tile, .tbl, .box2, .kpi) { background: rgba(0,0,0,.5) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .card:hover { box-shadow: inset 0 0 2px 2px var(--rv) !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .box, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .sheet, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .modal > div { background: #0d0d10 !important; border: 0 !important; border-radius: 0 !important; box-shadow: 0 30px 100px rgba(0,0,0,.8), inset 0 3px 0 var(--rv) !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .box h2, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .box h3, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .sheet h2 { font-family: inherit !important; font-style: normal !important; font-weight: 700 !important; font-size: 20px !important; text-transform: none !important; letter-spacing: 0 !important; }
-html:root body ::-webkit-scrollbar-thumb { background: rgba(0,164,255,.55) !important; border-radius: 0 !important; }
-
-/* builders : texte courant lisible et homogène (Teko seulement pour le grand titre) */
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item { text-align: left !important; justify-content: flex-start !important; gap: 10px !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item svg { width: 16px !important; height: 16px !important; flex: none !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item .count { font-size: 11px !important; font-weight: 700 !important; font-style: normal !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .main :is(h2,h3,h4,.h,.card-title,.ct,.ttl2) { font-family: inherit !important; font-style: normal !important; text-transform: none !important; letter-spacing: 0 !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell :is(.pri, .primary, .btn.pri, .btn, button) { text-transform: none !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .head { padding-top: 22px !important; padding-bottom: 8px !important; min-height: 92px !important; height: auto !important; align-items: flex-start !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .side-foot, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .side-foot * { color: #8d8d96 !important; }
-html:root body #root > .shell { background: radial-gradient(ellipse 50% 55% at 0% 100%, rgba(0,164,255,.38) 0%, transparent 70%), radial-gradient(ellipse 120% 100% at 80% 20%, #1d1e22 0%, #0b0b0e 72%) !important; }
-
-/* ═════ Builders : look « Administration » (panneau arrondi, bandeau de couleur, lignes arrondies teintées) ═════ */
-html:root body #root > .shell { border-radius: 20px !important; background: #121316 !important; box-shadow: 0 30px 90px rgba(0,0,0,.65), inset 0 0 0 1px rgba(255,255,255,.06) !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .side { background: #0e0f11 !important; border-right: 1px solid rgba(255,255,255,.06) !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .main { background: #121316 !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .head { background: linear-gradient(100deg, #00a4ff 0%, #0077c2 100%) !important; margin: 16px 20px 6px !important; border-radius: 14px !important; padding: 0 24px !important; min-height: 84px !important; height: 84px !important; align-items: center !important; box-shadow: 0 8px 22px rgba(0,0,0,.35) !important; position: relative; overflow: hidden; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .head::after { content: ''; position: absolute; right: -30px; top: -50px; width: 190px; height: 190px; border-radius: 50%; background: rgba(255,255,255,.1); pointer-events: none; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .head .tile { background: rgba(255,255,255,.22) !important; border-radius: 12px !important; color: #fff !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .head h1, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .head .ttl h1 { font-family: inherit !important; font-style: normal !important; text-transform: none !important; letter-spacing: 0 !important; text-shadow: 0 2px 8px rgba(0,0,0,.3) !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .head p, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .head .ttl p, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .head small { color: rgba(255,255,255,.88) !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .head :is(.btn, button) { border-radius: 10px !important; background: rgba(255,255,255,.2) !important; color: #fff !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item { border-radius: 10px !important; background: transparent !important; color: #e4e4e8 !important; height: 40px !important; margin: 0 0 2px !important; box-shadow: none !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item:hover { background: rgba(255,255,255,.07) !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.on, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.active { background: linear-gradient(90deg, rgba(0,164,255,.55), rgba(0,164,255,.2)) !important; color: #fff !important; box-shadow: inset 3px 0 0 #fff !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.on *, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.active *, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.on svg, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.active svg { color: #fff !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item .count { border-radius: 8px !important; background: rgba(255,255,255,.14) !important; color: #fff !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell :is(.card, .panel, .tile:not(.head .tile), .kpi, .box2) { background: #191a1e !important; border: 1px solid rgba(255,255,255,.06) !important; border-radius: 14px !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .card:hover { box-shadow: inset 0 0 0 1px #00a4ff !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell :is(.btn, button):not(.nav-item):not(.xbtn):not(.close) { border-radius: 10px !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .btn:not(.pri):not(.primary) { background: rgba(255,255,255,.07) !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell :is(input, select, textarea):not([type=checkbox]):not([type=radio]):not([type=range]) { border-radius: 10px !important; background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.08) !important; }
-html:root body .box, html:root body .sheet { border-radius: 16px !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.on svg, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.on svg *, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.active svg, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.active svg * { stroke: #fff !important; color: #fff !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell :is(.btn, button, .pri, .primary):not(.nav-item):not(.xbtn):not(.close):not(.lr) { border-radius: 10px !important; }
-html:root body #root > .shell { overflow: hidden !important; }
-/* en-têtes de cartes : le bouton ne colle plus au trait ni au bord */
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .card-h { padding: 4px 0 14px !important; margin-bottom: 14px !important; min-height: 52px !important; align-items: center !important; gap: 12px !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .card-h :is(.btn, button) { height: 34px !important; padding: 0 16px !important; margin: 0 2px 0 0 !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .card { padding: 18px 20px !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(button, .btn):not(.nav-item):not(.xbtn):not(.close):not(.swatch-pick) { border-radius: 11px !important; font-family: inherit !important; font-style: normal !important; font-weight: 600 !important; font-size: 13px !important; letter-spacing: 0 !important; text-transform: none !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(.btn:not(.pri):not(.primary), button:not(.pri):not(.primary):not(.btn):not(.nav-item)) { background: var(--g-bg2) !important; border: 1px solid var(--g-line) !important; color: #fff !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(.pri, .primary, .btn.pri, button.primary) { background: #00a4ff !important; border: 0 !important; color: #04121c !important; box-shadow: none !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(.pri, .primary) :is(*, svg) { color: #04121c !important; stroke: #04121c !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .card-h :is(.btn, button) { height: 34px !important; padding: 0 16px !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(input, select, textarea):not([type=checkbox]):not([type=radio]):not([type=range]) { border-radius: 11px !important; background: var(--g-bg) !important; border: 1px solid var(--g-line) !important; color: #fff !important; font-size: 13px !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(input, select, textarea):focus { border-color: rgba(255,255,255,.35) !important; outline: 0 !important; }
+html:root body :is(.box, .sheet) { border-radius: 20px !important; background: rgba(18,19,23,.88) !important; border: 1px solid var(--g-line) !important; -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
+html:root body :is(.box, .sheet) :is(h2, h3) { font-family: inherit !important; font-style: normal !important; font-weight: 700 !important; font-size: 20px !important; text-transform: none !important; letter-spacing: -.015em !important; }
+html:root body :is(.shell, .box, .sheet) :is(.tabs, .seg) { background: var(--g-bg) !important; border: 1px solid var(--g-line) !important; border-radius: 13px !important; padding: 4px !important; }
+html:root body :is(.shell, .box, .sheet) :is(.tabs, .seg) :is(button, .tab):is(.on, .active) { background: #fff !important; color: #0b0b0d !important; border-radius: 9px !important; }
+html:root body .shell :is(.empty, .empty *) { color: var(--g-mute) !important; }
 
