@@ -1,6 +1,8 @@
 -- Rendu NUI des menus RageUI : la logique (touches, pagination, callbacks, sous-menus) reste celle de RageUI,
 -- seul l'affichage est envoyé à la ressource pickax_ui. Charger après tous les fichiers RageUI.
 
+if Config and Config.MenusNatifs then return end   -- menus RageUI natifs : on garde l'affichage d'origine
+
 local UI = 'pickax_ui'
 local frame = nil
 local lastJson = nil

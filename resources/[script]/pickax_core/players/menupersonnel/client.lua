@@ -339,6 +339,7 @@ local function OpenMenu()
 			end)
 		end)
 		RageUI.IsVisible(PrefsMenu, true, true, true, function()
+			if not (Config and Config.MenusNatifs) then
 			RageUI.Separator("Apparence")
 			RageUI.List("Style des menus", PrefsStyleNames, PrefsStyleIndex(Prefs.Styles, PrefsCfg.style), "Doré (par défaut) ou Classique (carte noire, grand titre, trait bleu). S'applique à tous les menus", {}, true, function() end, function(Index)
 				PrefsSet('style', Prefs.Styles[Index].id)
@@ -346,6 +347,7 @@ local function OpenMenu()
 			RageUI.List("Taille des menus", PrefsSizeNames, PrefsStyleIndex(Prefs.Sizes, PrefsCfg.size), "Petit, moyen ou grand", {}, true, function() end, function(Index)
 				PrefsSet('size', Prefs.Sizes[Index].id)
 			end)
+			end
 			RageUI.Separator("Sons")
 			RageUI.Checkbox("Sons des menus", "Active ou désactive les sons de TOUTES les interfaces (menus, boutique, builders, dialogues PNJ, pause…)", PrefsCfg.sound, { Style = RageUI.CheckboxStyle.Tick }, function() end, function()
 				PrefsSet('sound', true)
@@ -356,6 +358,7 @@ local function OpenMenu()
 				PrefsSet('volume', Index * 10)
 				PrefsCall('Sound', 'click')
 			end)
+			if not (Config and Config.MenusNatifs) then
 			RageUI.Separator("Couleurs")
 			for i, def in ipairs(Prefs.Colors) do
 				local items = PrefsColorLists[i]
@@ -376,6 +379,8 @@ local function OpenMenu()
 			RageUI.List("Bords des boutons", PrefsBtnNames, PrefsRadiusIndex(Prefs.BtnRadius, PrefsCfg.btnRadius), "Carré, arrondi ou rond", {}, true, function() end, function(Index)
 				PrefsSet('btnRadius', Prefs.BtnRadius[Index][1])
 			end)
+			end
+			if not (Config and Config.MenusNatifs) then
 			RageUI.Line()
 			RageUI.ButtonWithStyle("Réinitialiser l'apparence", "Revient au style par défaut", {}, true, function(_, _, s)
 				if s then
@@ -384,6 +389,7 @@ local function OpenMenu()
 					PrefsSyncSel()
 				end
 			end)
+			end
 		end)
 		RageUI.IsVisible(Informations, true, true, true, function()
 			RageUI.ButtonWithStyle("Mes factures", nil, {RightLabel = "→→→"}, true, function(_, _, s)
