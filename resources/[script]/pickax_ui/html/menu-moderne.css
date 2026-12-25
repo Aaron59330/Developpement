@@ -88,3 +88,17 @@ html #dlgwrap[data-style="moderne"] #dlg *, html #chwrap[data-style="moderne"] #
 html #dlgwrap[data-style="moderne"] .dl-actions button, html #dlgwrap[data-style="moderne"] #dl-input, html #chwrap[data-style="moderne"] #ch .ch-item { border-radius: 0 !important; }
 html #dlgwrap[data-style="moderne"] .dl-actions button.primary { background: #00a4ff !important; }
 html #chwrap[data-style="moderne"] #ch .ch-item.act, html #chwrap[data-style="moderne"] #ch .ch-item:hover { background: #fff !important; color: #000 !important; }
+
+/* contraste : ligne active blanche = tout en noir ; icônes lisibles ; désactivé lisible */
+html #wrap[data-style="moderne"] .it.act, html #wrap[data-style="moderne"] .it.act *, html #wrap[data-style="moderne"] .it.act .rt, html #wrap[data-style="moderne"] .it.act .lst, html #wrap[data-style="moderne"] .it.act .chev, html #wrap[data-style="moderne"] .it.act .arr, html #wrap[data-style="moderne"] .it.act i { color: #000 !important; }
+html #wrap[data-style="moderne"] .it.act .badge, html #wrap[data-style="moderne"] .it.act .ico0 { background-color: #00a4ff !important; color: #fff !important; }
+html #wrap[data-style="moderne"] .it.act .badge, html #wrap[data-style="moderne"] .it.act .badge * { color: #04121c !important; stroke: #04121c !important; }
+html #wrap[data-style="moderne"] .it.act .ico0 { background-image: radial-gradient(circle, #04121c 0 2.5px, transparent 3px) !important; }
+html #wrap[data-style="moderne"] .it.off:not(.act), html #wrap[data-style="moderne"] .it.off:not(.act) * { opacity: 1 !important; color: #8d8d96 !important; }
+html #wrap[data-style="moderne"] .it:not(.act), html #wrap[data-style="moderne"] .it:not(.act) .rt, html #wrap[data-style="moderne"] .it:not(.act) .lst { color: #f1f1f4 !important; }
+html #wrap[data-style="moderne"] .it:not(.act) .badge, html #wrap[data-style="moderne"] .it:not(.act) .ico0 { color: #e8e8ec !important; background-color: rgba(255,255,255,.1) !important; }
+html #wrap[data-style="moderne"] .ttl h1 { text-shadow: 0 2px 8px rgba(0,0,0,.45) !important; color: #fff !important; }
+html #wrap[data-style="moderne"] .ttl p, html #wrap[data-style="moderne"] .pill { color: #fff !important; }
+html #wrap[data-style="moderne"] .sep { color: #a9a9b3 !important; }
+html #wrap[data-style="moderne"] .it.act .box.on { background: #00a4ff !important; } html #wrap[data-style="moderne"] .it.act .box:not(.on) { background: rgba(0,0,0,.25) !important; }
+html #wrap[data-style="moderne"] #desc.desc, html #wrap[data-style="moderne"] #desc.desc * { color: #ececf0 !important; }

@@ -84,7 +84,7 @@ html body #root.edrp.edrp .pill { height: 36px !important; }
 html body #root.edrp.edrp .addq button.mini { border: 0 !important; background-image: none !important; outline: 0 !important; }
 html body #root.edrp.edrp .tn-tabs button.on, html body #root.edrp.edrp .lr.on { background-image: none !important; }
 html body #root.edrp.edrp .pill i { background: #fff !important; }
-html body #root.edrp.edrp .bal .c { background: var(--rv) !important; color: #fff !important; }
+html body #root.edrp.edrp .bal .c { background: var(--rv) !important; color: #04121c !important; }
 
 /* détails */
 html body #root.edrp.edrp .hints { position: absolute; right: 26px; bottom: 18px; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: rgba(0,0,0,.82); pointer-events: none; font: italic 700 14px/1 'RV', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #fff; }
@@ -116,3 +116,13 @@ html body #modal .sheet .btn.pri { background: var(--rv) !important; color: #0b0
 html body #modal .sheet .btn:not(.pri) { background: rgba(255,255,255,.08) !important; color: #fff !important; }
 html body #modal .sheet .total small { font: italic 600 15px 'RV' !important; letter-spacing: .1em; color: #c9c9d0 !important; }
 html body #modal .sheet .pic { background: radial-gradient(ellipse at 50% 100%, rgba(0,164,255,.4), transparent 70%), #0e0e11 !important; }
+/* contraste : texte sombre sur tout fond bleu, texte clair sur fond sombre */
+html body #root.edrp.edrp .sort button.on, html body #root.edrp.edrp .sort button.on * { color: #04121c !important; }
+html body #root.edrp.edrp .tn-tabs button.on, html body #root.edrp.edrp .tn-tabs button.on *, html body #root.edrp.edrp .lr.on, html body #root.edrp.edrp .lr.on *, html body #root.edrp.edrp .lr.on .ico { color: #000 !important; }
+html body #root.edrp.edrp .lr.on .n { background: var(--rv) !important; color: #04121c !important; }
+html body #root.edrp.edrp .lr:not(.on), html body #root.edrp.edrp .lr:not(.on) * { color: #e8e8ec !important; }
+html body #root.edrp.edrp .info .meta { color: #b9b9c0 !important; }
+html body #root.edrp.edrp .pill i { background: var(--rv) !important; }
+html body #root.edrp.edrp .btn:not(.pri), html body #root.edrp.edrp .btn:not(.pri) * { color: #fff !important; }
+html body #root.edrp.edrp .btn.pri, html body #root.edrp.edrp .btn.pri *, html body #root.edrp.edrp .addq button.mini, html body #root.edrp.edrp .addq button.mini * { color: #04121c !important; }
+html body #root.edrp.edrp .hero p, html body #root.edrp.edrp .ht p, html body #root.edrp.edrp .sub { color: #c9c9d0 !important; }

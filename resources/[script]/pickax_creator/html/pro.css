@@ -32,7 +32,7 @@ html body #root .ptitle { font: italic 700 32px/1 'RV', sans-serif !important; t
 html body #root .sec-h, html body #root .sec-h * { font-family: 'RV', sans-serif !important; font-style: italic !important; font-weight: 700 !important; font-size: 21px !important; text-transform: uppercase !important; letter-spacing: .06em !important; }
 html body #root .sec-h .pill, html body #root .sec-h .pill * { font-size: 15px !important; }
 html body #root .pill, html body #root .field, html body #root .sel, html body #root .sel button, html body #root .days button, html body #root .face-big, html body #root .face-big .im, html body #root .swatches *, html body #root [class*=face] { border-radius: 0 !important; }
-html body #root .pill.gold { background: #00a4ff !important; color: #fff !important; border: 0 !important; }
+html body #root .pill.gold { background: #00a4ff !important; color: #04121c !important; border: 0 !important; }
 html body #root .pill.dark { background: rgba(255,255,255,.1) !important; border: 0 !important; }
 html body #root .hint { font-size: 14px !important; color: #c9c9d0 !important; }
 html body #root .sep i { background: #00a4ff !important; }

@@ -67,7 +67,7 @@ html body .card::after { display: none !important; }
 html body .server, html body .jobname { font-size: 22px !important; font-weight: 700 !important; letter-spacing: .04em !important; color: #fff !important; }
 html body .discord, html body .jobgrade, html body .row .lbl { font-size: 14px !important; letter-spacing: .14em !important; color: #c9c9d0 !important; }
 html body .row .state, html body .money .row b { font-size: 22px !important; font-weight: 700 !important; color: #fff !important; }
-html body .tag { background: #00a4ff !important; color: #fff !important; font-size: 14px !important; padding: 2px 8px !important; }
+html body .tag { background: #00a4ff !important; color: #04121c !important; font-size: 14px !important; padding: 2px 8px !important; }
 html body .tag:not(.on) { background: rgba(255,255,255,.12) !important; }
 html body .jobicon { background: #00a4ff !important; border: 0 !important; } html body .jobicon svg { color: #fff !important; stroke: #fff !important; }
 html body .notification { background: rgba(8,8,10,.92) !important; border: 0 !important; box-shadow: inset 5px 0 0 #00a4ff, 0 10px 30px rgba(0,0,0,.5) !important; }
