@@ -828,6 +828,10 @@ end
 --Register
 RegisterKeyMapping(ConfigMenuF5.Commande.CommandeName, ConfigMenuF5.Commande.DescCommande, 'keyboard', ConfigMenuF5.Commande.Bind)
 
+-- Menu regroupé (pickax_hub) : s'il est démarré, F5 ouvre le hub ; l'ancien menu RageUI reste accessible depuis le hub (Réglages avancés)
+exports('OpenClassicMenu', function() OpenMenu() end)
+exports('HubKeys', function() return MenuKeys() end)
+exports('HubCommands', function() return MenuCommands() end)
 RegisterCommand(ConfigMenuF5.Commande.CommandeName, function()
-	OpenMenu()
+	if GetResourceState('pickax_hub') == 'started' then exports['pickax_hub']:Toggle() else OpenMenu() end
 end)
