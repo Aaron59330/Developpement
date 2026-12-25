@@ -35,6 +35,7 @@ local Prefs = {
 	BtnRadius = { { 0, 'Carré' }, { 6, 'Léger' }, { 12, 'Arrondi' }, { 18, 'Très arrondi' }, { 24, 'Fort arrondi' }, { 999, 'Rond (pilule)' } },
 }
 
+local PrefsRenderNames = { 'Lobby', 'RageUI' }
 local PrefsCfg = { sound = true, volume = 60, banner = true, style = 'moderne', size = 'md', accent = (PickaxTheme and PickaxTheme.hex) or '#e31e3a', bg = '', text = '', selbg = '', selborder = '', btnRadius = 12, cardRadius = 18 }
 
 local function PrefsCall(name, ...)
@@ -337,6 +338,9 @@ local function OpenMenu()
 		end)
 		RageUI.IsVisible(PrefsMenu, true, true, true, function()
 			RageUI.Separator("Apparence")
+			RageUI.List("Style des menus", PrefsRenderNames, RageUI.IsNativeMode() and 2 or 1, "Lobby : menus noir et rouge. RageUI : menus GTA d'origine. S'applique à tous les menus", {}, true, function() end, function(Index)
+				RageUI.SetNativeMode(Index == 2, true)
+			end)
 			RageUI.List("Taille des menus", PrefsSizeNames, PrefsStyleIndex(Prefs.Sizes, PrefsCfg.size), "Petit, moyen ou grand", {}, true, function() end, function(Index)
 				PrefsSet('size', Prefs.Sizes[Index].id)
 			end)

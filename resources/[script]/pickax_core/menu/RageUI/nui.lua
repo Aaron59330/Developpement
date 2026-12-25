@@ -1,7 +1,10 @@
 -- Rendu NUI des menus RageUI : la logique (touches, pagination, callbacks, sous-menus) reste celle de RageUI,
 -- seul l'affichage est envoyé à la ressource pickax_ui. Charger après tous les fichiers RageUI.
 
-if Config and Config.MenusNatifs then return end   -- menus RageUI natifs : on garde l'affichage d'origine
+-- Deux rendus au choix (Préférences du menu personnel) : RageUI natif (GTA) ou NUI (style rouge). On mémorise les fonctions
+-- d'origine ici, puis celles du rendu NUI en bas de fichier ; RageUI.SetNativeMode permute entre les deux à chaud.
+local NativeFns = {}
+for k, v in pairs(RageUI) do if type(v) == 'function' then NativeFns[k] = v end end
 
 local UI = 'pickax_ui'
 local frame = nil
@@ -388,4 +391,25 @@ function RageUI.Info(Title, RightText, LeftText)
         rows[i] = { RightText[i] or '', LeftText[i] or '' }
     end
     frame.inf = { t = Title, r = rows }
+end
+
+-- ============ Choix du rendu ============
+local NuiFns = {}
+for k, v in pairs(RageUI) do if type(v) == 'function' and NativeFns[k] ~= v then NuiFns[k] = v end end
+
+local KVP = 'pickax_core:menu_native'
+local native = nil
+function RageUI.SetNativeMode(on, save)
+    on = on and true or false
+    if native == on then return end
+    native = on
+    if on then hide() end
+    for k, f in pairs(NuiFns) do RageUI[k] = on and NativeFns[k] or f end
+    if save then SetResourceKvp(KVP, on and '1' or '0') end
+end
+function RageUI.IsNativeMode() return native == true end
+
+do
+    local v = GetResourceKvpString(KVP)
+    if v == nil then RageUI.SetNativeMode(Config and Config.MenusNatifs, false) else RageUI.SetNativeMode(v == '1', false) end
 end

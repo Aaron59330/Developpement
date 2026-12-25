@@ -1,5 +1,5 @@
 Config = {
-	MenusNatifs = false,--true = vrais menus RageUI natifs (affichage GTA d'origine) ; false = menus affichés par pickax_ui (styles Moderne / Doré / Classique, au choix dans Préférences). Après modification : restart pickax_core
+	MenusNatifs = false,--Rendu par défaut des menus : false = Lobby (noir et rouge, pickax_ui) ; true = RageUI natif GTA. Chaque joueur peut changer dans Menu personnel > Préférences > Style des menus
 	-- ══════════ IDENTITÉ DU SERVEUR (appliquée à toutes les interfaces) ══════════
 	-- Après modification : restart pickax_theme puis relance des ressources (ou reconnexion).
 	AccentColor = '#e31e3a',--COULEUR PRINCIPALE de toutes les interfaces (format #RRGGBB)
