@@ -25,7 +25,6 @@ local Action = {
 }
 
 local Prefs = {
-	Styles = { { id = 'moderne', name = 'Moderne' }, { id = 'dore', name = 'Doré' }, { id = 'classique', name = 'Classique' } },
 	Sizes = { { id = 'sm', name = 'Petit' }, { id = 'md', name = 'Moyen' }, { id = 'lg', name = 'Grand' } },
 	-- Couleurs : liste de préréglages + "Personnalisé" (Entrée = saisir un code #RRGGBB au clavier)
 	Colors = {
@@ -58,8 +57,6 @@ local function PrefsNames(list, nameIdx)
 	return t
 end
 
-local PrefsStyleNames = {}
-for i, v in ipairs(Prefs.Styles) do PrefsStyleNames[i] = v.name end
 local PrefsSizeNames = {}
 for i, v in ipairs(Prefs.Sizes) do PrefsSizeNames[i] = v.name end
 local PrefsVolumeNames = {}
@@ -339,15 +336,10 @@ local function OpenMenu()
 			end)
 		end)
 		RageUI.IsVisible(PrefsMenu, true, true, true, function()
-			if not (Config and Config.MenusNatifs) then
 			RageUI.Separator("Apparence")
-			RageUI.List("Style des menus", PrefsStyleNames, PrefsStyleIndex(Prefs.Styles, PrefsCfg.style), "Moderne (par défaut), Doré ou Classique. S'applique à tous les menus", {}, true, function() end, function(Index)
-				PrefsSet('style', Prefs.Styles[Index].id)
-			end)
 			RageUI.List("Taille des menus", PrefsSizeNames, PrefsStyleIndex(Prefs.Sizes, PrefsCfg.size), "Petit, moyen ou grand", {}, true, function() end, function(Index)
 				PrefsSet('size', Prefs.Sizes[Index].id)
 			end)
-			end
 			RageUI.Separator("Sons")
 			RageUI.Checkbox("Sons des menus", "Active ou désactive les sons de TOUTES les interfaces (menus, boutique, builders, dialogues PNJ, pause…)", PrefsCfg.sound, { Style = RageUI.CheckboxStyle.Tick }, function() end, function()
 				PrefsSet('sound', true)
@@ -358,38 +350,6 @@ local function OpenMenu()
 				PrefsSet('volume', Index * 10)
 				PrefsCall('Sound', 'click')
 			end)
-			if not (Config and Config.MenusNatifs) then
-			RageUI.Separator("Couleurs")
-			for i, def in ipairs(Prefs.Colors) do
-				local items = PrefsColorLists[i]
-				local off = def.noDefault and 0 or 1
-				RageUI.List(def.label, items, PrefsColorSel[i], def.desc .. " - Entrée sur « Personnalisé » pour saisir un code #RRGGBB", {}, true, function(Hovered, Active, Selected, Index)
-					PrefsColorSel[i] = Index
-					if Selected and Index == #items then PrefsAskHex(def.key) end
-				end, function(Index)
-					if Index == #items then return end
-					if not def.noDefault and Index == 1 then
-						PrefsSet(def.key, '')
-					else
-						PrefsSet(def.key, def.presets[Index - off][1])
-					end
-				end)
-			end
-			RageUI.Separator("Boutons")
-			RageUI.List("Bords des boutons", PrefsBtnNames, PrefsRadiusIndex(Prefs.BtnRadius, PrefsCfg.btnRadius), "Carré, arrondi ou rond", {}, true, function() end, function(Index)
-				PrefsSet('btnRadius', Prefs.BtnRadius[Index][1])
-			end)
-			end
-			if not (Config and Config.MenusNatifs) then
-			RageUI.Line()
-			RageUI.ButtonWithStyle("Réinitialiser l'apparence", "Revient au style par défaut", {}, true, function(_, _, s)
-				if s then
-					PrefsCall('ResetSettings')
-					PrefsRefresh()
-					PrefsSyncSel()
-				end
-			end)
-			end
 		end)
 		RageUI.IsVisible(Informations, true, true, true, function()
 			RageUI.ButtonWithStyle("Mes factures", nil, {RightLabel = "→→→"}, true, function(_, _, s)

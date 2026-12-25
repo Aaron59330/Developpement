@@ -72,7 +72,7 @@ function hexRgb(h) {
   return m ? parseInt(m[1], 16) + ',' + parseInt(m[2], 16) + ',' + parseInt(m[3], 16) : (window.PICKAX_ACCENT_RGB || '253,194,125');
 }
 
-var STYLE_ALPHA = { dore: .86 };
+var STYLE_ALPHA = {};
 var OVERRIDES = ['--card-bg', '--text', '--text-2', '--muted', '--act-bg', '--act-border', '--act-text', '--r-btn', '--r-card'];
 
 function applyCfg(c) {
@@ -82,7 +82,7 @@ function applyCfg(c) {
 }
 
 // Un seul style de menus : « Doré » (bandeau, lignes sombres arrondies, ligne active à la couleur du serveur)
-function effStyle(c) { return (c && (c.style === 'classique' || c.style === 'moderne')) ? c.style : 'dore'; }
+function effStyle() { return 'moderne'; }
 
 function applyCfgTo(w, c) {
   var st = w.style;
