@@ -205,7 +205,7 @@ function render() {
   else if (S.view === 'admin' && S.data.staff) main = viewAdmin();
   else main = S.cat === 'daily' ? viewDaily() : viewShop();
   $root.classList.add('edrp');
-  $root.innerHTML = topnav(cats) + leftPanel() + `<section class="main">${main}</section>` + (S.paying ? payOverlay() : '') + gestionBtn();
+  $root.innerHTML = topnav(cats) + leftPanel() + `<section class="main">${main}</section>` + (S.paying ? payOverlay() : '') + gestionBtn() + '<div class="hints"><span>Sélectionner</span><i>Clic</i><b>/</b><i>ESC</i><span>Retour</span></div>';
 }
 
 function viewShop() {
