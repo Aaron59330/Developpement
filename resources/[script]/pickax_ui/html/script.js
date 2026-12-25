@@ -56,7 +56,7 @@ function item(it) {
   var col = it.act ? it.hl : it.bg;
   if (col) style = ' style="background:rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',.28);border-color:rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',.7)"';
   var h = '<div class="' + cls + '"' + style + '>';
-  h += badge(it.lb);
+  h += it.lb ? badge(it.lb) : '<i class="ico0"></i>';
   h += '<span class="lb">' + gta(it.l) + '</span>';
   if (it.k === 'l') h += '<span class="lst"><i>‹</i>' + gta(it.v) + '<i>›</i></span>';
   if (it.r) h += rightLabel(it.r);
@@ -82,7 +82,7 @@ function applyCfg(c) {
 }
 
 // Un seul style de menus : « Doré » (bandeau, lignes sombres arrondies, ligne active à la couleur du serveur)
-function effStyle(c) { return (c && c.style === 'classique') ? 'classique' : 'dore'; }
+function effStyle(c) { return (c && (c.style === 'classique' || c.style === 'moderne')) ? c.style : 'dore'; }
 
 function applyCfgTo(w, c) {
   var st = w.style;

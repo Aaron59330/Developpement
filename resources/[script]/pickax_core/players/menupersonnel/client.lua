@@ -25,7 +25,7 @@ local Action = {
 }
 
 local Prefs = {
-	Styles = { { id = 'dore', name = 'Doré' }, { id = 'classique', name = 'Classique' } },
+	Styles = { { id = 'moderne', name = 'Moderne' }, { id = 'dore', name = 'Doré' }, { id = 'classique', name = 'Classique' } },
 	Sizes = { { id = 'sm', name = 'Petit' }, { id = 'md', name = 'Moyen' }, { id = 'lg', name = 'Grand' } },
 	-- Couleurs : liste de préréglages + "Personnalisé" (Entrée = saisir un code #RRGGBB au clavier)
 	Colors = {
@@ -36,7 +36,7 @@ local Prefs = {
 	BtnRadius = { { 0, 'Carré' }, { 6, 'Léger' }, { 12, 'Arrondi' }, { 18, 'Très arrondi' }, { 24, 'Fort arrondi' }, { 999, 'Rond (pilule)' } },
 }
 
-local PrefsCfg = { sound = true, volume = 60, banner = true, style = 'dore', size = 'md', accent = (PickaxTheme and PickaxTheme.hex) or '#fdc27d', bg = '', text = '', selbg = '', selborder = '', btnRadius = 12, cardRadius = 18 }
+local PrefsCfg = { sound = true, volume = 60, banner = true, style = 'moderne', size = 'md', accent = (PickaxTheme and PickaxTheme.hex) or '#fdc27d', bg = '', text = '', selbg = '', selborder = '', btnRadius = 12, cardRadius = 18 }
 
 local function PrefsCall(name, ...)
 	if GetResourceState('pickax_ui') ~= 'started' then return nil end
@@ -341,7 +341,7 @@ local function OpenMenu()
 		RageUI.IsVisible(PrefsMenu, true, true, true, function()
 			if not (Config and Config.MenusNatifs) then
 			RageUI.Separator("Apparence")
-			RageUI.List("Style des menus", PrefsStyleNames, PrefsStyleIndex(Prefs.Styles, PrefsCfg.style), "Doré (par défaut) ou Classique (carte noire, grand titre, trait bleu). S'applique à tous les menus", {}, true, function() end, function(Index)
+			RageUI.List("Style des menus", PrefsStyleNames, PrefsStyleIndex(Prefs.Styles, PrefsCfg.style), "Moderne (par défaut), Doré ou Classique. S'applique à tous les menus", {}, true, function() end, function(Index)
 				PrefsSet('style', Prefs.Styles[Index].id)
 			end)
 			RageUI.List("Taille des menus", PrefsSizeNames, PrefsStyleIndex(Prefs.Sizes, PrefsCfg.size), "Petit, moyen ou grand", {}, true, function() end, function(Index)

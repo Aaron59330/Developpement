@@ -15,6 +15,7 @@ files {
     'html/style.css',
     'html/menu.css',
     'html/menu-classique.css',
+    'html/menu-moderne.css',
     'html/teko.woff',
     'html/script.js',
     'html/snd.js',

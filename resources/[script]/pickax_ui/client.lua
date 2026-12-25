@@ -1,13 +1,13 @@
 -- Affichage des menus (aucune prise de focus NUI) + fenêtre de saisie exports.pickax_ui:Input (seul moment où le focus est pris).
 local KVP = 'pickax_ui:settings2'
 local DEFAULTS = {
-    banner = true, style = 'dore', size = 'md',
+    banner = true, style = 'moderne', size = 'md',
     accent = (PickaxTheme and PickaxTheme.hex) or '#fdc27d', bg = '', text = '', selbg = '', selborder = '',
     btnRadius = 12, cardRadius = 18,
     uiBtn = -1, uiTab = -1, uiCard = -1, uiField = -1, uiFrame = -1, uiFill = 'def',   -- forme de TOUTES les interfaces (-1 = défaut du style)
     sound = true, volume = 60,
 }
-local STYLES = { dore = true, classique = true }   -- styles de menus (réglable dans Préférences)
+local STYLES = { moderne = true, dore = true, classique = true }   -- styles de menus (réglable dans Préférences)
 local SIZES = { sm = true, md = true, lg = true }
 local COLOR_KEYS = { accent = true, bg = true, text = true, selbg = true, selborder = true }
 local SHAPE_ROUND = { -1, 0, 6, 12, 18, 24, 999 }
@@ -59,7 +59,12 @@ if GetResourceKvpString('pickax_ui:simple_prefs') ~= '1' then
     SetResourceKvp('pickax_ui:simple_prefs', '1')
     SetResourceKvp(KVP, json.encode(settings))
 end
-if not STYLES[settings.style] then settings.style = 'dore' end
+if GetResourceKvpString('pickax_ui:style_moderne') ~= '1' then   -- une seule fois : le nouveau style Moderne devient le style par défaut
+    settings.style = 'moderne'
+    SetResourceKvp('pickax_ui:style_moderne', '1')
+    SetResourceKvp(KVP, json.encode(settings))
+end
+if not STYLES[settings.style] then settings.style = 'moderne' end
 
 local shown, last = false, nil
 
