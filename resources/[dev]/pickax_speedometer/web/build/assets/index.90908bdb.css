@@ -45,7 +45,7 @@ pre {
 :root {
     --black: rgba(0, 0, 0, 1);
     --red: #C33131;
-    --blue: var(--pk-accent,#fdc27d);
+    --blue: var(--pk-accent,#e31e3a);
     --white: rgba(255, 255, 255, 1);
     --white-70: rgba(255, 255, 255, .7);
     --white-50: rgba(255, 255, 255, .5);

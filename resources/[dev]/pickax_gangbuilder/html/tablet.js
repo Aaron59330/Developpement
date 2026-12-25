@@ -21,12 +21,12 @@ const TI = {
   gps: '<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>',
 };
 const ti = (n, s) => `<svg class="ic" viewBox="0 0 24 24" ${s ? `style="width:${s}px;height:${s}px"` : ''}>${TI[n] || TI.home}</svg>`;
-const hexToRgbStr = h => { h = String(h || (window.PICKAX_ACCENT || '#fdc27d')); if (!/^#[0-9a-f]{6}$/i.test(h)) h = (window.PICKAX_ACCENT || '#fdc27d'); return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(', '); };
+const hexToRgbStr = h => { h = String(h || (window.PICKAX_ACCENT || '#e31e3a')); if (!/^#[0-9a-f]{6}$/i.test(h)) h = (window.PICKAX_ACCENT || '#e31e3a'); return [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)).join(', '); };
 const tbInit = n => String(n || '?').split(/\s+/).map(w => w[0]).join('').slice(0, 2).toUpperCase();
 const tbTime = t => new Date(t * 1000).toLocaleString('fr-FR', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' });
 const METRIC_ICON = { harvested: 'box', processed: 'bolt', sold: 'coins', laundered: 'coins', capture: 'flag', conflict_win: 'skull', objective: 'box', war_win: 'war' };
 const NEWS_ICON = { season: 'trophy', tribute: 'coins', territory: 'flag', war: 'war', quest: 'quest', conflict: 'skull', objective: 'box', info: 'news' };
-const NEWS_COLOR = { season: '#fbbf24', tribute: '#fdc27d', war: '#f87171', territory: (window.PICKAX_ACCENT || '#fdc27d'), quest: '#4ade80', conflict: '#fbbf24', objective: '#a78bfa' };
+const NEWS_COLOR = { season: '#fbbf24', tribute: '#e31e3a', war: '#f87171', territory: (window.PICKAX_ACCENT || '#e31e3a'), quest: '#4ade80', conflict: '#fbbf24', objective: '#a78bfa' };
 const TB_LOG = {
   territory_captured: 'Territoire capturé', territory_income: 'Revenu de territoire', conflict_win: 'Affrontement gagné', objective_delivered: 'Colis livré',
   quest_done: 'Quête terminée', war_propose: 'Défi lancé', war_win: 'Guerre gagnée', war_loss: 'Guerre perdue', treasury_deposit: 'Dépôt', treasury_withdraw: 'Retrait',
@@ -80,7 +80,7 @@ const Tablet = {
 
   render(scroll) {
     const d = this.d, me = d.me;
-    const g = me.color || (window.PICKAX_ACCENT || '#fdc27d');
+    const g = me.color || (window.PICKAX_ACCENT || '#e31e3a');
     const nav = [['home', 'home', 'Accueil'], ['terr', 'flag', 'Zones'], ['quest', 'quest', 'Quêtes'], ['war', 'war', 'Guerres'], ['trib', 'coins', 'Tributs'], ['rank', 'trophy', 'Classement'], ['news', 'news', 'Actus'], ['log', 'log', 'Journal']];
     const badge = { quest: this.claimable(), war: d.wars.incoming ? 1 : 0 };
     const inner = `
@@ -191,7 +191,7 @@ const Tablet = {
     let cur = '<div class="tb-card"><h3>' + ti('coins', 15) + ' Événement en cours</h3><div class="tb-empty">Aucune zone de tribut pour le moment. Un événement se lance régulièrement : sois prêt.</div></div>';
     if (c) {
       const fight = c.phase === 'fight', mine = c.winner === d.me.name;
-      cur = `<div class="tb-card" style="border-color:rgba(253,194,125,.45)"><h3>${ti('coins', 15)} ${fight ? 'Zone disputée' : 'Tribut à collecter'} · ${esc(c.label)}</h3>
+      cur = `<div class="tb-card" style="border-color:rgba(227,30,58,.45)"><h3>${ti('coins', 15)} ${fight ? 'Zone disputée' : 'Tribut à collecter'} · ${esc(c.label)}</h3>
         <div class="tb-row"><span class="tb-chip ${fight ? 'warn' : mine ? 'ok' : 'inf'}">${fight ? 'Dispute' : mine ? 'Victoire' : 'Collecte'}</span><div class="g"><b>${fight ? 'Le gang avec le plus de survivants dans la zone gagne' : `${esc(c.winnerLabel)} remporte la zone${mine ? ' : allez collecter le tribut au commerce' : ''}`}</b><small>${fight ? 'Temps restant' : 'Temps pour collecter'} : ${this.cd(c.left)}</small></div><button class="tb-btn" data-a="gps" data-x="${(c.collect && !fight ? c.collect : c.coords).x}" data-y="${(c.collect && !fight ? c.collect : c.coords).y}">${ti('gps', 14)} GPS</button></div>
         ${fight ? (c.counts || []).map(g => `<div class="tb-row"><div class="g"><b>${esc(g.label)}</b></div><span class="tb-chip">${g.count} vivant(s)</span></div>`).join('') || '<div class="tb-empty">Personne dans la zone.</div>' : ''}</div>`;
     }

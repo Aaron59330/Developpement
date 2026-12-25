@@ -1,8 +1,8 @@
 /* ═══ STYLE « PRO » (test) — sobre, texte épuré : graphite uni, filets fins, phrases normales, un seul accent discret ═══
    Pas encore branché. Pour l'essayer sur un écran : ajouter  <link rel="stylesheet" href="https://cfx-nui-pickax_theme/pro.css">
    APRÈS edrp-ui.css / edrp-builder.css dans son index.html (et 'pro.css' dans fxmanifest files). Couleur : --pro-accent. */
-html:root{--pro-accent:#c8a76a;--pro-bg:#131313;--pro-bg2:#0f0f0f;--pro-card:#181818;--pro-line:#262626;--pro-line2:#363636;--pro-t1:#f2f3f5;--pro-t2:#a0a6b2;--pro-t3:#6c7380;
- --pk-accent:#c8a76a!important;--pk-accent-rgb:200,167,106!important;--accent:#c8a76a!important;--accent-rgb:200,167,106!important;--acc:#c8a76a!important;--acc-rgb:200,167,106!important;--fx-a:#c8a76a;--fx-b:#c8a76a;--fx-rgb:200,167,106;--eb-a:#c8a76a;--eb-b:#c8a76a;--eb-rgb:200,167,106;--line:#272727!important}
+html:root{--pro-accent:#e31e3a;--pro-bg:#131313;--pro-bg2:#0f0f0f;--pro-card:#181818;--pro-line:#262626;--pro-line2:#363636;--pro-t1:#f2f3f5;--pro-t2:#a0a6b2;--pro-t3:#6c7380;
+ --pk-accent:#e31e3a!important;--pk-accent-rgb:227,30,58!important;--accent:#e31e3a!important;--accent-rgb:227,30,58!important;--acc:#e31e3a!important;--acc-rgb:227,30,58!important;--fx-a:#e31e3a;--fx-b:#e31e3a;--fx-rgb:227,30,58;--eb-a:#e31e3a;--eb-b:#e31e3a;--eb-rgb:227,30,58;--line:#272727!important}
 html,html body,html #root,html #root *,html #modal *,html #confirm *,html #wrap *,html #wrap{font-family:"Inter","SF Pro Text","Segoe UI",system-ui,-apple-system,sans-serif!important;text-transform:none!important;letter-spacing:0!important}
 /* fenêtres */
 html #root > :is(.shell,.win,.cn,.jm2,.panel,.gx,.cp-wrap,.app,.sheet,.wrap,.gb,.eb,.sb,.ib,.tun-view),html #root > div:only-child:not(.hidden),html .win,html #win,html #lab,html:root #root > .shell,#root.edrp{background:var(--pro-bg)!important;background-image:none!important;border:1px solid var(--pro-line)!important;border-radius:14px!important;box-shadow:0 30px 80px rgba(0,0,0,.55)!important;backdrop-filter:none!important}
@@ -18,7 +18,7 @@ html .shell .nav-label::before,html .shell .eyebrow::before,html .shell .stat::b
 /* navigation */
 html .shell .nav-item,html .shell .nav[data-a],#root.edrp .lr{height:38px!important;padding:0 12px!important;font-size:14px!important;font-weight:500!important;color:var(--pro-t2)!important;background:transparent!important;border:0!important;border-radius:9px!important;box-shadow:none!important}
 html .shell .nav-item:hover,#root.edrp .lr:hover{background:rgba(255,255,255,.04)!important;color:var(--pro-t1)!important}
-html .shell .nav-item.on,html .shell .nav-item.active,html .shell .nav[data-a].on,#root.edrp .lr.on{background:rgba(200,167,106,.16)!important;color:var(--pro-t1)!important;box-shadow:none!important}
+html .shell .nav-item.on,html .shell .nav-item.active,html .shell .nav[data-a].on,#root.edrp .lr.on{background:rgba(227,30,58,.16)!important;color:var(--pro-t1)!important;box-shadow:none!important}
 html .shell .nav-item.on::before,#root.edrp .lr.on::before{display:none!important}
 html .shell .nav-item svg,#root.edrp .lr .ico{color:var(--pro-t3)!important;stroke:currentColor}
 html .shell .nav-item.on svg,#root.edrp .lr.on .ico{color:var(--pro-t1)!important}
@@ -43,7 +43,7 @@ html :is(.btn,.sec,button.sec,.ghost,.gbtn,.b-sec):not(.pri):not(.primary):not(.
 html :is(.xbtn,.close,.x,button.x){background:transparent!important;border:1px solid var(--pro-line)!important;border-radius:9px!important}
 /* champs */
 html :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea),#root.edrp .search{background:var(--pro-bg2)!important;border:1px solid var(--pro-line)!important;border-radius:10px!important;box-shadow:none!important;color:var(--pro-t1)!important;font-size:14px!important}
-html :is(input,select,textarea):focus{border-color:var(--pro-line2)!important;box-shadow:0 0 0 3px rgba(200,167,106,.25)!important}
+html :is(input,select,textarea):focus{border-color:var(--pro-line2)!important;box-shadow:0 0 0 3px rgba(227,30,58,.25)!important}
 /* barres, badges, fenêtres */
 html :is(.bar > i,.progress > i,.prog > i,.fill,.meter > i,.pb > i,.bar i){background:var(--pro-accent)!important;box-shadow:none!important}
 html :is(.badge,.dtag),#root.edrp .card .dtag{background:var(--pro-accent)!important;color:#fff!important;border-radius:6px!important}
@@ -82,7 +82,7 @@ html #wrap[data-style] .it,html #wrap[data-style] .it.off{box-shadow:none!import
 html #wrap[data-style] .it:not(.act){background:transparent!important}
 
 /* ═══ couleur principale : lignes actives, menu personnel + bannière ═══ */
-html #wrap[data-style] .it.act{background:rgba(200,167,106,.18)!important;color:#fff!important;box-shadow:inset 3px 0 0 var(--pro-accent)!important}
+html #wrap[data-style] .it.act{background:rgba(227,30,58,.18)!important;color:#fff!important;box-shadow:inset 3px 0 0 var(--pro-accent)!important}
 html #wrap[data-style] .it.act .arr,html #wrap[data-style] .it.act svg{color:#fff!important}
 html #wrap[data-style] .box.on{background:var(--pro-accent)!important;border-color:var(--pro-accent)!important}
 html #wrap[data-style] .box.on::after{border-color:#fff!important}
@@ -153,8 +153,8 @@ html .shell .head .tile,html .shell .head [class*=icon],html .shell .head>div:fi
 html .shell .side-foot button,html .shell .side-foot button *{color:#17130a!important}
 html .shell .side-foot button svg{stroke:#17130a!important}
 /* variables d'accent des anciens styles (edrp-ui, boutique) : tout passe au sable */
-html:root{--a:#c8a76a!important;--a2:rgba(200,167,106,.16)!important;--ar:200,167,106!important;--accl:#d6b87d!important;--accv:#a88a4f!important;--acc2:#a88a4f!important;--pk-accent-light:#d6b87d!important;--pk-accent-dark:#a88a4f!important}
-html #root.edrp{--ed-a:#c8a76a;--ed-b:#a88a4f;--ed-rgb:200,167,106;--acc:#c8a76a;--acc-rgb:200,167,106}
+html:root{--a:#e31e3a!important;--a2:rgba(227,30,58,.16)!important;--ar:227,30,58!important;--accl:#d6b87d!important;--accv:#a8132b!important;--acc2:#a8132b!important;--pk-accent-light:#d6b87d!important;--pk-accent-dark:#a8132b!important}
+html #root.edrp{--ed-a:#e31e3a;--ed-b:#a8132b;--ed-rgb:227,30,58;--acc:#e31e3a;--acc-rgb:227,30,58}
 html h1,html h2,html h3,html h4{text-transform:none!important;letter-spacing:-.01em!important}
 /* ═══ COHÉRENCE : mêmes arrondis, mêmes images, mêmes tailles de texte partout ═══
    fenêtres 12 · cartes 10 · boutons / champs / lignes / onglets 8 · pastilles 6 · images et icônes 8 */

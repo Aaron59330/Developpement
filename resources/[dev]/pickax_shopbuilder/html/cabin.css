@@ -1,6 +1,6 @@
 /* Cabine d'essayage — rail d'icônes à gauche, grille de vignettes, barre d'achat en bas. Sobre, sombre, aux couleurs du serveur (--pk-accent).
    Chaque pièce affiche son image (html/clothes/<m|f>/<pièce>/<numéro>.webp) ou, à défaut, une silhouette. */
-.panel.corner.cabin.cb { width: 500px; max-height: 96vh; --cba: var(--pk-accent, #fdc27d); --cba-rgb: var(--pk-accent-rgb, 253, 194, 125); --cbi: #15110a; }
+.panel.corner.cabin.cb { width: 500px; max-height: 96vh; --cba: var(--pk-accent, #e31e3a); --cba-rgb: var(--pk-accent-rgb, 227,30,58); --cbi: #15110a; }
 .cb .cb2 { display: flex; gap: 12px; align-items: stretch; max-height: calc(96vh - 330px); min-height: 300px; }
 .cb .cb2-rail { display: flex; flex-direction: column; gap: 8px; flex: none; width: 50px; }
 .cb .cb2-ico { width: 50px; height: 50px; padding: 0; border-radius: 14px; border: 1px solid var(--line, rgba(255, 255, 255, .1)); background: rgba(255, 255, 255, .03); color: var(--text-2, #c9c9d0); cursor: pointer; display: grid; place-items: center; transform: none; clip-path: none; box-shadow: none; }

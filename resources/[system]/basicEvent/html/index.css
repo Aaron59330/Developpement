@@ -13,7 +13,7 @@
 }
 
 .color-3 {
-	color: #fdc27d;
+	color: #e31e3a;
 }
 
 .color-4 {
@@ -126,7 +126,7 @@ input:focus {
 .twitter {
 	height: 10%;
 	width: 90%;
-	background: #fdc27d;
+	background: #e31e3a;
 	border-radius: 5px;
 	color: #0000;
 }

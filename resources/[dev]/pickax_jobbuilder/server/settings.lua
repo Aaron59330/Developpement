@@ -301,7 +301,7 @@ S.announce = function(v)
         local id = str(t.id, 20):lower():gsub('[^%w_]', '')
         if id ~= '' and not used[id] and #out.Types < 20 then
             used[id] = true
-            out.Types[#out.Types + 1] = { id = id, label = str(t.label, 30) ~= '' and str(t.label, 30) or id, color = color(t.color, { 253, 194, 125 }) }
+            out.Types[#out.Types + 1] = { id = id, label = str(t.label, 30) ~= '' and str(t.label, 30) or id, color = color(t.color, { 227,30,58 }) }
         end
     end
     if #out.Types == 0 then out.Types = (function() local c = {} for i, t in ipairs(A.Types) do c[i] = t end return c end)() end

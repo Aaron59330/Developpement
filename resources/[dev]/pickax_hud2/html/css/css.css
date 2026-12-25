@@ -1,5 +1,5 @@
 @font-face { font-family: Teko; src: url(./fonts/Teko-54d71c9d.woff); }
-:root { --main: var(--pk-accent,#fdc27d); --bg: linear-gradient(180deg, #363638 0%, #222224 60%, #1a1a1c 100%); --text: #f7f7fb; --muted: #b7b6c1; --ok: #5be39a; --bad: #ff7373; }
+:root { --main: var(--pk-accent,#e31e3a); --bg: linear-gradient(180deg, #363638 0%, #222224 60%, #1a1a1c 100%); --text: #f7f7fb; --muted: #b7b6c1; --ok: #5be39a; --bad: #ff7373; }
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: Teko, sans-serif; }
 html, body { background: transparent; overflow: hidden; }
 
@@ -19,7 +19,7 @@ html, body { background: transparent; overflow: hidden; }
 .chip svg { width: 15px; height: 15px; fill: none; stroke: var(--main); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 
 /* Métier */
-.jobicon { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: calc(var(--r, 6px) * .8); background: rgba(var(--pk-accent-rgb,253,194,125),.14); border: 1px solid rgba(var(--pk-accent-rgb,253,194,125),.45); }
+.jobicon { width: 38px; height: 38px; flex: none; display: grid; place-items: center; border-radius: calc(var(--r, 6px) * .8); background: rgba(var(--pk-accent-rgb,227,30,58),.14); border: 1px solid rgba(var(--pk-accent-rgb,227,30,58),.45); }
 .jobicon svg { width: 22px; height: 22px; fill: none; stroke: var(--main); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .jobtxt { display: flex; flex-direction: column; line-height: 1; min-width: 0; flex: 1; }
 .jobname { font-size: 24px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -38,8 +38,8 @@ html, body { background: transparent; overflow: hidden; }
 .row .state.up { color: var(--ok); } .row .state.down { color: var(--bad); }
 
 /* mode édition : carte déplaçable */
-#infos.editing { outline: 2px dashed rgba(200,167,106,.9); outline-offset: 6px; cursor: move; pointer-events: auto; }
+#infos.editing { outline: 2px dashed rgba(227,30,58,.9); outline-offset: 6px; cursor: move; pointer-events: auto; }
 #infos.editing * { pointer-events: none; }
 #editBar { position: fixed; left: 50%; bottom: 6vh; transform: translateX(-50%); display: flex; gap: 10px; align-items: center; padding: 10px 14px; border-radius: 10px; background: #131313; border: 1px solid #262626; color: #f2f3f5; font-size: 14px; box-shadow: 0 12px 36px rgba(0,0,0,.5); pointer-events: auto; }
 #editBar button { height: 34px; padding: 0 14px; border-radius: 8px; border: 1px solid #363636; background: transparent; color: #f2f3f5; font-size: 13px; font-weight: 600; cursor: pointer; }
-#editBar button#eSave { background: #c8a76a; border-color: #c8a76a; color: #17130a; }
+#editBar button#eSave { background: #e31e3a; border-color: #e31e3a; color: #17130a; }

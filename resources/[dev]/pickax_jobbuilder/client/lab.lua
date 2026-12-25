@@ -144,7 +144,7 @@ local function progress(label, seconds, scenario)
         for _, k in ipairs({ 24, 25, 140, 141, 142 }) do DisableControlAction(0, k, true) end
         local f = (GetGameTimer() - start) / total
         DrawRect(0.5, 0.88, 0.2, 0.026, 0, 0, 0, 170)
-        DrawRect(0.5 - 0.1 * (1 - f), 0.88, 0.2 * f, 0.02, 253, 194, 125, 230)
+        DrawRect(0.5 - 0.1 * (1 - f), 0.88, 0.2 * f, 0.02, 227,30,58, 230)
         SetTextScale(0.0, 0.34) SetTextFont(4) SetTextCentre(true) SetTextOutline()
         BeginTextCommandDisplayText('STRING') AddTextComponentSubstringPlayerName(label .. '  ·  X pour annuler') EndTextCommandDisplayText(0.5, 0.845)
         if IsControlJustPressed(0, 73) or IsEntityDead(ped) or IsPedRagdoll(ped) or #(GetEntityCoords(ped) - origin) > 3.5 then ok = false break end

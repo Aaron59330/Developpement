@@ -262,11 +262,11 @@ function tabPoints(d, T) {
 function tabMap(d) {
   const mk = d.marker || {}, ui = d.uiColor;
   const hexOf = c => '#' + c.map(n => Math.max(0, Math.min(255, n | 0)).toString(16).padStart(2, '0')).join('');
-  const col = Array.isArray(mk.color) ? hexOf(mk.color) : '#fdc27d';
+  const col = Array.isArray(mk.color) ? hexOf(mk.color) : '#e31e3a';
   return BBMap.customizeTab({ noun: 'de ce mini-jeu',
     blip: BBMap.blipCard({ base: 'blip', b: d.blip || {}, hint: 'Blip placé à l\'entrée du lobby. Champs vides = style commun du serveur.' }),
     marker: BBMap.markerCard({ base: 'marker', m: d.marker || {}, typeKey: 'type', colorHtml: fld('Couleur du marker', `<div class="row"><input type="color" data-path="__color" value="${col}" style="width:60px"><span class="muted sm-t">${mk.color ? 'personnalisée' : 'couleur du serveur'}</span>${mk.color ? '<button class="sm" data-a="colorReset">Réinitialiser</button>' : ''}</div>`) }),
-    menu: `<div class="row"><input type="color" data-path="__ui" value="${ui ? hexOf(ui) : '#fdc27d'}" style="width:60px"><span class="muted sm-t">${ui ? 'personnalisée' : 'couleur du serveur'}</span></div>`,
+    menu: `<div class="row"><input type="color" data-path="__ui" value="${ui ? hexOf(ui) : '#e31e3a'}" style="width:60px"><span class="muted sm-t">${ui ? 'personnalisée' : 'couleur du serveur'}</span></div>`,
     menuSet: !!ui, menuReset: 'uiReset', menuHint: "Couleur de l'interface en partie (compte à rebours, score, résultats). Par défaut : la couleur du serveur." });
 }
 
