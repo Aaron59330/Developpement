@@ -119,3 +119,6 @@ var NAMED_ICONS = {
         });
     })();
 })();
+
+/* date et heure (ligne du haut, comme sur les captures) */
+(function(){ function pad(n){ return (n<10?'0':'')+n; } function tick(){ var d=new Date(), a=document.getElementById('dateTxt'), b=document.getElementById('timeTxt'); if(a) a.textContent=pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear(); if(b) b.textContent=pad(d.getHours())+':'+pad(d.getMinutes())+':'+pad(d.getSeconds()); } tick(); setInterval(tick,1000); })();
