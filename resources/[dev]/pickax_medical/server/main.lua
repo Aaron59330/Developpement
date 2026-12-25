@@ -71,7 +71,16 @@ local function publish(src)
     Player(src).state:set('med', { zones = z, blood = math.floor(s.blood) }, true)
 end
 exports('ClearInjuries', function(src) S[tonumber(src)] = nil Tags[tonumber(src)] = nil publish(tonumber(src)) end)
-RegisterNetEvent('jobbuilder:server:revived', function() local s = source if S[s] then S[s].blood = math.max(S[s].blood, 45) publish(s) end end)
+RegisterNetEvent('jobbuilder:server:revived', function()   -- réanimé : le saignement est stoppé (sinon le sang retombe à 0 et il perd connaissance en boucle)
+    local s = source
+    if S[s] then
+        S[s].blood = math.max(S[s].blood, 45)
+        for _, z in pairs(S[s].zones) do z.bleed = false if z.kind == 'hémorragie interne' then z.lvl = math.min(z.lvl, 2) end end
+        publish(s)
+    end
+end)
+-- soin complet (commande heal, /revive admin, nourriture…) : toutes les blessures disparaissent
+RegisterNetEvent('pickax_medical:healed', function() local s = source S[s] = nil Tags[s] = nil publish(s) end)
 AddEventHandler('playerDropped', function() local s = source S[s], Pending[s], Tags[s] = nil, nil, nil end)
 
 -- ═══════════════ Un coup reçu ═══════════════

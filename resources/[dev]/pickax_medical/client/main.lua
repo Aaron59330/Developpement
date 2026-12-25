@@ -241,3 +241,11 @@ CreateThread(function() Wait(2500) registerContext() end)
 AddEventHandler('onResourceStart', function(r) if r == 'pickax_core' then SetTimeout(2500, registerContext) end end)
 
 AddEventHandler('onResourceStop', function(res) if res == GetCurrentResourceName() then if nuiOpen then SetNuiFocus(false, false) end SetPedMoveRateOverride(PlayerPedId(), 1.0) ClearTimecycleModifier() end end)
+
+
+-- Un soin complet (heal / revive admin) efface les blessures : sinon le saignement continue et il retombe inconscient à l'infini
+local function healed() TriggerServerEvent('pickax_medical:healed') end
+AddEventHandler('jobbuilder:client:heal', healed)
+AddEventHandler('esx_status:healPlayer', healed)
+AddEventHandler('esx_ambulancejob:revive', healed)
+AddEventHandler('esx:onPlayerSpawn', healed)
