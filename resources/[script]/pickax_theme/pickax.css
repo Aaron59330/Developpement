@@ -1,4 +1,4 @@
-/* Feuille de style commune de toutes les interfaces : assemblage (dans cet ordre) de edrp-ui.css + edrp-builder.css + pro.css + menu-style.css.
+/* Feuille de style commune de toutes les interfaces : assemblage (dans cet ordre) de edrp-ui.css + edrp-builder.css + pro.css + menu-style.css + rivals.css.
    Modifie les fichiers sources puis relance :  python3 tools/build_css.py   (ou modifie directement ce fichier). */
 
 /* ═════ edrp-ui.css ═════ */
@@ -440,4 +440,44 @@ html :is(.pri,.primary,.btn.pri,button.pri,.go,.cta,.ok,.save,.buy,.validate,.bt
 html #root.edrp .tn-tabs button.on, html #root.edrp .sort button.on {
   background: linear-gradient(80deg, #343333 0%, #403e3e 55%, #5f5c59 100%) !important;
   border: 1px solid rgba(var(--pk-accent-rgb, 200,167,106), .8) !important; color: #fff !important; box-shadow: none !important; }
+
+
+/* ═════ rivals.css ═════ */
+/* ═════ Style « lobby » commun à toutes les interfaces : noir + rouge, titres italiques condensés en capitales, angles vifs,
+   grand cadre arrondi avec lueur rouge. Chargé en dernier (assemblé dans pickax.css, ou lié directement par les interfaces hors thème). ═════ */
+@font-face { font-family: 'RV'; src: url('https://cfx-nui-pickax_theme/teko.woff') format('woff'); font-weight: 300 700; }
+html:root { --pk-accent: #e31e3a !important; --pk-accent-rgb: 227,30,58 !important; --pro-accent: #e31e3a !important; --accent: #e31e3a !important; --accent-rgb: 227,30,58 !important; --acc: #e31e3a !important; --acc-rgb: 227,30,58 !important; --eb-a: #e31e3a !important; --eb-b: #e31e3a !important; --eb-rgb: 227,30,58 !important; --ed-a: #e31e3a; --ed-rgb: 227,30,58; --rv: #e31e3a; --rv-rgb: 227,30,58; }
+
+/* cadre principal des builders / interfaces : grand panneau arrondi, lueur rouge en bas à gauche */
+html:root body #root > .shell { border: 0 !important; border-radius: 30px !important; overflow: hidden !important;
+  background: radial-gradient(ellipse 55% 70% at 0% 100%, rgba(227,30,58,.7) 0%, transparent 72%), radial-gradient(ellipse 120% 100% at 80% 20%, #1d1e22 0%, #0b0b0e 72%) !important;
+  box-shadow: 0 30px 100px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.05) !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .side, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .main, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .head, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .body { background: transparent !important; border-color: transparent !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .head { border-bottom: 0 !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .pname, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .ttl h1, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell h1 { font: italic 700 40px/1 'RV', sans-serif !important; letter-spacing: .01em !important; text-transform: uppercase !important; color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: none !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell h2, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .h { font-family: 'RV', sans-serif !important; font-style: italic !important; text-transform: uppercase !important; letter-spacing: .02em !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .head .tile { background: var(--rv) !important; border: 0 !important; border-radius: 0 !important; color: #0b0b0d !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-label { font: italic 600 14px 'RV', sans-serif !important; letter-spacing: .2em !important; color: #c9c9d0 !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item { height: 38px !important; border: 0 !important; border-radius: 0 !important; background: rgba(0,0,0,.45) !important; background-image: none !important; box-shadow: none !important; font: italic 600 18px 'RV', sans-serif !important; letter-spacing: .1em !important; text-transform: uppercase !important; color: #e8e8ec !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item::before, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item::after { display: none !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item:hover { background: rgba(255,255,255,.14) !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.on, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.active { background: #fff !important; background-image: none !important; color: #000 !important; box-shadow: inset 4px 0 0 var(--rv) !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.on svg, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.active svg { color: #000 !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item .count { border-radius: 0 !important; background: var(--rv) !important; color: #fff !important; }
+
+/* boutons */
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(button, .btn, .sec, .ghost, .gbtn, .b-sec, .pri, .primary, .go, .cta, .ok, .save, .buy, .validate):not(.nav-item):not(.xbtn):not(.close):not(.lr):not(.mini):not(.tn-tabs button):not(.sort button) { border-radius: 0 !important; background-image: none !important; box-shadow: none !important; font-family: 'RV', sans-serif !important; font-style: italic !important; font-weight: 700 !important; font-size: 19px !important; letter-spacing: .1em !important; text-transform: uppercase !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(.btn, .sec, .ghost, .gbtn, .b-sec):not(.pri):not(.primary) { background-color: rgba(0,0,0,.55) !important; border: 0 !important; color: #fff !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(.pri, .primary, .btn.pri, button.primary, .go, .cta, .ok, .save, .buy, .validate) { background-color: var(--rv) !important; color: #0b0b0d !important; border: 0 !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(.pri, .primary, .go, .cta, .ok, .save, .buy, .validate):hover { background-color: #fff !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .xbtn, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .close { border-radius: 0 !important; }
+
+/* champs, cartes, fenêtres */
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(input, select, textarea):not([type=checkbox]):not([type=radio]):not([type=range]) { background: rgba(0,0,0,.55) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; color: #fff !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(input, select, textarea):focus { box-shadow: inset 0 0 0 2px var(--rv) !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell :is(.card, .panel, .tile, .tbl, .box2, .kpi) { background: rgba(0,0,0,.5) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .card:hover { box-shadow: inset 0 0 2px 2px var(--rv) !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .box, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .sheet, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .modal > div { background: #0d0d10 !important; border: 0 !important; border-radius: 0 !important; box-shadow: 0 30px 100px rgba(0,0,0,.8), inset 0 3px 0 var(--rv) !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .box h2, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .box h3, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .sheet h2 { font: italic 700 32px/1 'RV', sans-serif !important; text-transform: uppercase !important; }
+html:root body ::-webkit-scrollbar-thumb { background: rgba(227,30,58,.55) !important; border-radius: 0 !important; }
 
