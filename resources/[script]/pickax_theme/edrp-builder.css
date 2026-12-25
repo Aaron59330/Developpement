@@ -1,12 +1,12 @@
 /* ═════════════ Builders — style « launcher » : barre latérale bleu en biais, rangées plates, cartes sombres ═════════════
    Commun à tous les builders (même gabarit .shell / .side / .main / .head / .body).  Couleur : --eb-a / --eb-b / --eb-rgb. */
-:root { --eb-a: #e31e3a; --eb-b: #a8132b; --eb-rgb: 227,30,58; --eb-row: rgba(255,255,255,.04); --eb-line: rgba(255,255,255,.07); }
-html:root { --pk-accent: #e31e3a !important; --pk-accent-rgb: 227,30,58 !important; --accent: #e31e3a !important; --accent-rgb: 227,30,58 !important; --acc: #e31e3a !important; --acc-rgb: 227,30,58 !important; --line: rgba(255,255,255,.07) !important; }
+:root { --eb-a: #00a4ff; --eb-b: #0077c2; --eb-rgb: 0,164,255; --eb-row: rgba(255,255,255,.04); --eb-line: rgba(255,255,255,.07); }
+html:root { --pk-accent: #00a4ff !important; --pk-accent-rgb: 0,164,255 !important; --accent: #00a4ff !important; --accent-rgb: 0,164,255 !important; --acc: #00a4ff !important; --acc-rgb: 0,164,255 !important; --line: rgba(255,255,255,.07) !important; }
 html:root #root > .shell { width: min(1500px, 97vw); height: min(820px, 94vh); background: #09090b !important; background-image: none !important; border: 1px solid rgba(255,255,255,.08) !important; border-radius: 6px !important; box-shadow: 0 40px 120px rgba(0,0,0,.85) !important; font-family: 'PJS', 'Plus Jakarta Sans', 'Segoe UI', sans-serif; }
 html:root #root > .shell { display: grid; grid-template-columns: 310px 1fr; grid-template-rows: auto minmax(0, 1fr); }
 /* barre latérale */
 html .shell .side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--eb-line) !important; position: relative; overflow: hidden;
-  background: linear-gradient(180deg, rgba(227,30,58,.13) 0%, rgba(227,30,58,.04) 38%, transparent 70%), #0d0d0d !important; }
+  background: linear-gradient(180deg, rgba(0,164,255,.13) 0%, rgba(0,164,255,.04) 38%, transparent 70%), #0d0d0d !important; }
 html .shell .side::after { display: none; }
 html .shell .profile { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; padding: 26px 24px 20px; background: transparent !important; border: 0 !important; }
 html .shell .plogo { width: 46px; height: 46px; object-fit: contain; filter: drop-shadow(0 4px 14px rgba(0,0,0,.4)); }

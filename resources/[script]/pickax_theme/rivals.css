@@ -1,11 +1,11 @@
 /* ═════ Style « lobby » commun à toutes les interfaces : noir + rouge, titres italiques condensés en capitales, angles vifs,
    grand cadre arrondi avec lueur rouge. Chargé en dernier (assemblé dans pickax.css, ou lié directement par les interfaces hors thème). ═════ */
 @font-face { font-family: 'RV'; src: url('https://cfx-nui-pickax_theme/teko.woff') format('woff'); font-weight: 300 700; }
-html:root { --pk-accent: #e31e3a !important; --pk-accent-rgb: 227,30,58 !important; --pro-accent: #e31e3a !important; --accent: #e31e3a !important; --accent-rgb: 227,30,58 !important; --acc: #e31e3a !important; --acc-rgb: 227,30,58 !important; --eb-a: #e31e3a !important; --eb-b: #e31e3a !important; --eb-rgb: 227,30,58 !important; --ed-a: #e31e3a; --ed-rgb: 227,30,58; --rv: #e31e3a; --rv-rgb: 227,30,58; }
+html:root { --pk-accent: #00a4ff !important; --pk-accent-rgb: 0,164,255 !important; --pro-accent: #00a4ff !important; --accent: #00a4ff !important; --accent-rgb: 0,164,255 !important; --acc: #00a4ff !important; --acc-rgb: 0,164,255 !important; --eb-a: #00a4ff !important; --eb-b: #00a4ff !important; --eb-rgb: 0,164,255 !important; --ed-a: #00a4ff; --ed-rgb: 0,164,255; --rv: #00a4ff; --rv-rgb: 0,164,255; }
 
 /* cadre principal des builders / interfaces : grand panneau arrondi, lueur rouge en bas à gauche */
 html:root body #root > .shell { border: 0 !important; border-radius: 30px !important; overflow: hidden !important;
-  background: radial-gradient(ellipse 55% 70% at 0% 100%, rgba(227,30,58,.7) 0%, transparent 72%), radial-gradient(ellipse 120% 100% at 80% 20%, #1d1e22 0%, #0b0b0e 72%) !important;
+  background: radial-gradient(ellipse 55% 70% at 0% 100%, rgba(0,164,255,.7) 0%, transparent 72%), radial-gradient(ellipse 120% 100% at 80% 20%, #1d1e22 0%, #0b0b0e 72%) !important;
   box-shadow: 0 30px 100px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.05) !important; }
 html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .side, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .main, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .head, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .body { background: transparent !important; border-color: transparent !important; }
 html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .head { border-bottom: 0 !important; }
@@ -34,4 +34,4 @@ html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell :is(.card, .pane
 html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .card:hover { box-shadow: inset 0 0 2px 2px var(--rv) !important; }
 html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .box, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .sheet, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .modal > div { background: #0d0d10 !important; border: 0 !important; border-radius: 0 !important; box-shadow: 0 30px 100px rgba(0,0,0,.8), inset 0 3px 0 var(--rv) !important; }
 html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .box h2, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .box h3, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .sheet h2 { font: italic 700 32px/1 'RV', sans-serif !important; text-transform: uppercase !important; }
-html:root body ::-webkit-scrollbar-thumb { background: rgba(227,30,58,.55) !important; border-radius: 0 !important; }
+html:root body ::-webkit-scrollbar-thumb { background: rgba(0,164,255,.55) !important; border-radius: 0 !important; }

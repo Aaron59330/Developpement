@@ -5,7 +5,7 @@ local function PK_BSF(default) return (PickaxTheme and PickaxTheme.blipScale) or
 -- Marker de base : celui de tout le serveur (pickax_core/config.lua → Config.GlobalMarker : forme + couleur)
 local PK_MK = PickaxTheme and PickaxTheme.marker
 local PK_MKT = PK_MK and PK_MK.type or 23
-local function PK_MKC() return PK_MK and { PK_MK.color[1], PK_MK.color[2], PK_MK.color[3] } or { 227,30,58 } end
+local function PK_MKC() return PK_MK and { PK_MK.color[1], PK_MK.color[2], PK_MK.color[3] } or { 0,164,255 } end
 
 -- ═══════════════════════════════════════════════════════════════════════════════════════════════
 --  GANG BUILDER — config.lua
@@ -434,7 +434,7 @@ Config.ActionRules = {
 }
 
 -- ─────────────────────────────── Apparence des menus ───────────────────────────────
-Config.UI = { Accent = (PickaxTheme and PickaxTheme.rgb) or { 227,30,58 } }   -- couleur d'accentuation de toute l'interface (modifiable en jeu)
+Config.UI = { Accent = (PickaxTheme and PickaxTheme.rgb) or { 0,164,255 } }   -- couleur d'accentuation de toute l'interface (modifiable en jeu)
 
 -- ─────────────────────────────── Modèles de gangs ───────────────────────────────
 -- Chaque modèle pré-remplit le builder (grades, blip, actions, points suggérés). Tout reste modifiable dans l'UI et ici.

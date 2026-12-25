@@ -11,7 +11,7 @@ end)
 local function rgb(t)
     local r, gg, b = tostring(t.color or ''):match('^#(%x%x)(%x%x)(%x%x)$')
     if r then return tonumber(r, 16), tonumber(gg, 16), tonumber(b, 16) end
-    return 227,30,58
+    return 0,164,255
 end
 
 CreateThread(function()

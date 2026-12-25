@@ -23,7 +23,7 @@ Changelog = {
     } },
     { version = '1.2', date = '2026-08', title = 'Builders unifiés', items = {
         'Onglet « Personnaliser » identique partout : blip, marker, couleur du menu',
-        'Couleur et marker de base pris dans pickax_core (#e31e3a)',
+        'Couleur et marker de base pris dans pickax_core (#00a4ff)',
         'Les 7 jobs actifs (poubelles, dépannage, lavage, routier, fermier, pompier, train) dans le Job Builder',
         'Gang Builder : rangement intégré au garage, points inutiles retirés',
     } },

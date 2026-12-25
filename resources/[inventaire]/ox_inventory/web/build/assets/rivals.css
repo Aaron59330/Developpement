@@ -1,7 +1,7 @@
 /* Inventaire — style « lobby » : noir + rouge, titres italiques condensés en capitales, angles vifs. Retire le <link> de rivals.css pour revenir au rendu précédent. */
 @font-face { font-family: 'RV'; src: url('https://cfx-nui-pickax_theme/teko.woff') format('woff'); font-weight: 300 700; }
-html:root { --pk-accent: #e31e3a !important; --pk-accent-rgb: 227,30,58 !important; --pk-accent-light: #ff4d66 !important; --pk-accent-dark: #a8132b !important; }
-html body #app { --a: #e31e3a; --ar: 227,30,58; --al: #ff4d66; --ad: #a8132b; font-family: 'Inter', sans-serif; }
+html:root { --pk-accent: #00a4ff !important; --pk-accent-rgb: 0,164,255 !important; --pk-accent-light: #4cc2ff !important; --pk-accent-dark: #0077c2 !important; }
+html body #app { --a: #00a4ff; --ar: 0,164,255; --al: #4cc2ff; --ad: #0077c2; font-family: 'Inter', sans-serif; }
 html body #app #backdrop { background: rgba(0,0,0,.55) !important; backdrop-filter: none !important; }
 html body #app .panel-title h2 { font: italic 700 26px/1 'RV', sans-serif !important; letter-spacing: .04em !important; text-transform: uppercase !important; }
 html body #app .hex { border-radius: 0 !important; background: var(--a) !important; border: 0 !important; }
@@ -17,9 +17,9 @@ html body #app .slot .count { background: var(--a) !important; border: 0 !import
 html body #app .search input { background: rgba(0,0,0,.55) !important; border: 0 !important; font: italic 600 15px 'RV', sans-serif !important; letter-spacing: .06em !important; }
 html body #app .search input:focus { box-shadow: inset 0 0 0 2px var(--a) !important; }
 html body #app button { border-radius: 0 !important; font-family: 'RV', sans-serif !important; font-style: italic !important; font-weight: 700 !important; letter-spacing: .08em !important; text-transform: uppercase !important; }
-html body #app ::-webkit-scrollbar-thumb { background: rgba(227,30,58,.55) !important; border-radius: 0 !important; }
+html body #app ::-webkit-scrollbar-thumb { background: rgba(0,164,255,.55) !important; border-radius: 0 !important; }
 html body #app .rail button, html body #app .exit, html body #app [class*=exit], html body #app .qty, html body #app .qty * { border-radius: 0 !important; }
 html body #app .rail button { background: rgba(0,0,0,.55) !important; border: 0 !important; box-shadow: none !important; }
 html body #app .rail button.active { background: var(--a) !important; color: #fff !important; box-shadow: none !important; }
 html body #app label, html body #app .qty label { font: italic 600 16px 'RV', sans-serif !important; letter-spacing: .12em !important; text-transform: uppercase !important; }
-html body #app .slot { background-image: linear-gradient(135deg, transparent 0 85%, rgba(227,30,58,.25) 85%) !important; }
+html body #app .slot { background-image: linear-gradient(135deg, transparent 0 85%, rgba(0,164,255,.25) 85%) !important; }

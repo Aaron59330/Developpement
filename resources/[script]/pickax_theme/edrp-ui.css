@@ -2,13 +2,13 @@
    Charge APRÈS le style de la page. N'agit que sur l'apparence : couleurs, bordures, ombres, arrondis. Aucune logique.
    Pour changer la couleur de tous les écrans : modifie --fx-a / --fx-b / --fx-rgb ci-dessous (une seule fois).  */
 :root {
-  --fx-a: #e31e3a; --fx-b: #a8132b; --fx-rgb: 227,30,58; --fx-bg: #09090b; --fx-glass: rgba(255,255,255,.035); --fx-line: rgba(255,255,255,.08);
+  --fx-a: #00a4ff; --fx-b: #0077c2; --fx-rgb: 0,164,255; --fx-bg: #09090b; --fx-glass: rgba(255,255,255,.035); --fx-line: rgba(255,255,255,.08);
 }
 /* accent : remplace la couleur d'accent de chaque page (les pages utilisent des noms de variable différents) */
 html:root {
-  --pk-accent: #e31e3a !important; --pk-accent-rgb: 227,30,58 !important; --pk-accent-light: #d6b87d !important; --pk-accent-dark: #a8132b !important;
-  --acc: #e31e3a !important; --acc-rgb: 227,30,58 !important; --acc2: #a8132b !important; --accent: #e31e3a !important; --accent-rgb: 227,30,58 !important;
-  --a: #e31e3a !important; --a2: rgba(227,30,58,.16) !important; --ar: 227,30,58 !important; --accl: #d6b87d !important; --accv: #a8132b !important;
+  --pk-accent: #00a4ff !important; --pk-accent-rgb: 0,164,255 !important; --pk-accent-light: #d6b87d !important; --pk-accent-dark: #0077c2 !important;
+  --acc: #00a4ff !important; --acc-rgb: 0,164,255 !important; --acc2: #0077c2 !important; --accent: #00a4ff !important; --accent-rgb: 0,164,255 !important;
+  --a: #00a4ff !important; --a2: rgba(0,164,255,.16) !important; --ar: 0,164,255 !important; --accl: #d6b87d !important; --accv: #0077c2 !important;
   --line: rgba(255,255,255,.08) !important;
 }
 html, body { font-family: 'PJS', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; }

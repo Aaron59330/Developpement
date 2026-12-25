@@ -2,7 +2,7 @@
 local function themeHex()
     local ok, st = pcall(function() return exports['pickax_core']:GetGlobalStyle() end)
     if ok and type(st) == 'table' and type(st.hex) == 'string' and st.hex:match('^#%x%x%x%x%x%x$') then return st.hex end
-    return '#e31e3a'
+    return '#00a4ff'
 end
 
 -- ─────────────────────────────── Logs Discord par élément ───────────────────────────────

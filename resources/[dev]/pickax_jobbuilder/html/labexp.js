@@ -14,7 +14,7 @@
   var clamp = function (x, a, b) { return Math.min(b, Math.max(a, x == null ? a : x)); };
   var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
 
-  var ACC = '#e31e3a', ACCRGB = '227,30,58';
+  var ACC = '#00a4ff', ACCRGB = '0,164,255';
   var S = null;            // session en cours
   var cv, g, W = 0, H = 0, DPR = 1;
   var ptr = { x: 0, y: 0, down: false, inside: false, vx: 0, vy: 0, t: 0 };
@@ -287,9 +287,9 @@
   }
 
   function buildHud() {
-    var colA = getComputedStyle(document.documentElement).getPropertyValue('--pk-accent') || '#e31e3a';
-    var rgb = getComputedStyle(document.documentElement).getPropertyValue('--pk-accent-rgb') || '227,30,58';
-    ACC = (colA.trim() || '#e31e3a'); ACCRGB = (rgb.trim() || '227,30,58');
+    var colA = getComputedStyle(document.documentElement).getPropertyValue('--pk-accent') || '#00a4ff';
+    var rgb = getComputedStyle(document.documentElement).getPropertyValue('--pk-accent-rgb') || '0,164,255';
+    ACC = (colA.trim() || '#00a4ff'); ACCRGB = (rgb.trim() || '0,164,255');
     root.style.setProperty('--lx-acc', ACC); root.style.setProperty('--lx-acc-rgb', ACCRGB);
     var inv = (S.inventory || []).map(function (i, k) {
       var img = i.icon ? '<img src="https://cfx-nui-ox_inventory/web/images/' + esc(i.icon) + '.png" onerror="this.remove()">' : '';

@@ -29,14 +29,14 @@ local Prefs = {
 	-- Couleurs : liste de préréglages + "Personnalisé" (Entrée = saisir un code #RRGGBB au clavier)
 	Colors = {
 		{ key = 'accent', label = 'Couleur principale', desc = 'Barre, détails et accents des menus', noDefault = true, presets = {
-			{ (PickaxTheme and PickaxTheme.hex) or '#e31e3a', 'Couleur du serveur' }, { '#ef4444', 'Rouge' }, { '#22c55e', 'Vert' }, { '#a855f7', 'Violet' },
+			{ (PickaxTheme and PickaxTheme.hex) or '#00a4ff', 'Couleur du serveur' }, { '#ef4444', 'Rouge' }, { '#22c55e', 'Vert' }, { '#a855f7', 'Violet' },
 			{ '#f97316', 'Orange' }, { '#ec4899', 'Rose' }, { '#eab308', 'Jaune' }, { '#f4f4f5', 'Blanc' } } },
 	},
 	BtnRadius = { { 0, 'Carré' }, { 6, 'Léger' }, { 12, 'Arrondi' }, { 18, 'Très arrondi' }, { 24, 'Fort arrondi' }, { 999, 'Rond (pilule)' } },
 }
 
 local PrefsRenderNames = { 'Lobby', 'RageUI' }
-local PrefsCfg = { sound = true, volume = 60, banner = true, style = 'moderne', size = 'md', accent = (PickaxTheme and PickaxTheme.hex) or '#e31e3a', bg = '', text = '', selbg = '', selborder = '', btnRadius = 12, cardRadius = 18 }
+local PrefsCfg = { sound = true, volume = 60, banner = true, style = 'moderne', size = 'md', accent = (PickaxTheme and PickaxTheme.hex) or '#00a4ff', bg = '', text = '', selbg = '', selborder = '', btnRadius = 12, cardRadius = 18 }
 
 local function PrefsCall(name, ...)
 	if GetResourceState('pickax_ui') ~= 'started' then return nil end
@@ -129,9 +129,9 @@ local function PrefsAskHex(key)
 		local cur = PrefsCfg[key] or ''
 		local typed
 		if GetResourceState('pickax_ui') == 'started' then
-			typed = exports['pickax_ui']:Input({ title = 'Couleur personnalisée', hint = 'Format #RRGGBB', placeholder = '#e31e3a', default = cur ~= '' and cur or '#', max = 7 })
+			typed = exports['pickax_ui']:Input({ title = 'Couleur personnalisée', hint = 'Format #RRGGBB', placeholder = '#00a4ff', default = cur ~= '' and cur or '#', max = 7 })
 		else
-			AddTextEntry('PICKAX_HEX', 'Couleur au format #RRGGBB (ex : #e31e3a)')
+			AddTextEntry('PICKAX_HEX', 'Couleur au format #RRGGBB (ex : #00a4ff)')
 			DisplayOnscreenKeyboard(1, 'PICKAX_HEX', '', cur ~= '' and cur or '#', '', '', '', 7)
 			while UpdateOnscreenKeyboard() == 0 do
 				DisableAllControlActions(0)

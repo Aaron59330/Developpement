@@ -1,9 +1,9 @@
-html { --rv-rgb: 227,30,58; }
+html { --rv-rgb: 0,164,255; }
 /* Boutique — style « lobby » : grand cadre arrondi sur fond lumineux à la couleur du serveur, titres italiques condensés,
    cartes à angles vifs avec contour de sélection, étiquettes en capitales, rappel des touches en bas à droite.
    Couleurs du modèle : noir + rouge (--rv). Retire la ligne <link> de rivals.css dans index.html pour revenir au style précédent. */
 @font-face { font-family: 'RV'; src: url('https://cfx-nui-pickax_theme/teko.woff') format('woff'); font-weight: 300 700; }
-html body #root.edrp.edrp { --rv: #e31e3a; --ed-rgb: 227,30,58; --acc-rgb: 227,30,58; --ed-a: var(--rv); --ed-b: var(--rv); --acc: var(--rv); --pk-accent: #e31e3a;
+html body #root.edrp.edrp { --rv: #00a4ff; --ed-rgb: 0,164,255; --acc-rgb: 0,164,255; --ed-a: var(--rv); --ed-b: var(--rv); --acc: var(--rv); --pk-accent: #00a4ff;
   width: min(1400px, 96vw) !important; height: min(790px, 92vh) !important; grid-template-columns: 300px 1fr !important; grid-template-rows: 58px minmax(0, 1fr) !important;
   border-radius: 30px !important; border: 0 !important; overflow: hidden !important;
   background: radial-gradient(ellipse 55% 70% at 0% 100%, rgba(var(--ed-rgb), .75) 0%, transparent 72%), radial-gradient(ellipse 120% 100% at 80% 20%, #1d1e22 0%, #0b0b0e 72%) !important;
@@ -96,7 +96,7 @@ html body #root.edrp.edrp .pic { position: relative; }
 html body #root.edrp.edrp .pic::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(transparent, rgba(0,0,0,.75)); pointer-events: none; }
 html body #root.edrp.edrp .pic::before { content: ''; position: absolute; left: 0; top: 0; width: 0; height: 0; border-top: 26px solid var(--rv); border-right: 26px solid transparent; z-index: 2; }
 html body #root.edrp.edrp .card { position: relative; }
-html body #root.edrp.edrp .info { background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.8)); border-top: 2px solid rgba(227,30,58,.0); }
+html body #root.edrp.edrp .info { background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.8)); border-top: 2px solid rgba(0,164,255,.0); }
 html body #root.edrp.edrp .card:hover .info { border-top-color: var(--rv); }
 html body #root.edrp.edrp .card:hover { transform: translateY(-3px) !important; }
 html body #root.edrp.edrp .tn::after { content: ''; position: absolute; left: 28px; right: 28px; bottom: 0; height: 1px; background: linear-gradient(90deg, var(--rv), rgba(255,255,255,.08) 30%, transparent); }
@@ -115,4 +115,4 @@ html body #modal .sheet .btn { height: 46px !important; }
 html body #modal .sheet .btn.pri { background: var(--rv) !important; color: #0b0b0d !important; }
 html body #modal .sheet .btn:not(.pri) { background: rgba(255,255,255,.08) !important; color: #fff !important; }
 html body #modal .sheet .total small { font: italic 600 15px 'RV' !important; letter-spacing: .1em; color: #c9c9d0 !important; }
-html body #modal .sheet .pic { background: radial-gradient(ellipse at 50% 100%, rgba(227,30,58,.4), transparent 70%), #0e0e11 !important; }
+html body #modal .sheet .pic { background: radial-gradient(ellipse at 50% 100%, rgba(0,164,255,.4), transparent 70%), #0e0e11 !important; }
