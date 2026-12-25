@@ -514,4 +514,8 @@ html:root body .box, html:root body .sheet { border-radius: 16px !important; }
 html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.on svg, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.on svg *, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.active svg, html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .nav-item.active svg * { stroke: #fff !important; color: #fff !important; }
 html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell :is(.btn, button, .pri, .primary):not(.nav-item):not(.xbtn):not(.close):not(.lr) { border-radius: 10px !important; }
 html:root body #root > .shell { overflow: hidden !important; }
+/* en-têtes de cartes : le bouton ne colle plus au trait ni au bord */
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .card-h { padding: 4px 0 14px !important; margin-bottom: 14px !important; min-height: 52px !important; align-items: center !important; gap: 12px !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .card-h :is(.btn, button) { height: 34px !important; padding: 0 16px !important; margin: 0 2px 0 0 !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .card { padding: 18px 20px !important; }
 
