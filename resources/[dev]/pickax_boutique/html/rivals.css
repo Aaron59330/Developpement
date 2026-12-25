@@ -1,9 +1,8 @@
+html { --rv-rgb: 227,30,58; }
 /* Boutique — style « lobby » : grand cadre arrondi sur fond lumineux à la couleur du serveur, titres italiques condensés,
    cartes à angles vifs avec contour de sélection, étiquettes en capitales, rappel des touches en bas à droite.
    Couleurs du modèle : noir + rouge (--rv). Retire la ligne <link> de rivals.css dans index.html pour revenir au style précédent. */
 @font-face { font-family: 'RV'; src: url('https://cfx-nui-pickax_theme/teko.woff') format('woff'); font-weight: 300 700; }
-html { --rv-rgb: 227,30,58; }
-html body { background: radial-gradient(ellipse 70% 60% at 8% 100%, rgba(var(--rv-rgb), .6), transparent 70%), radial-gradient(ellipse 60% 50% at 100% 0%, rgba(var(--rv-rgb), .4), transparent 70%), rgba(0,0,0,.72) !important; }
 html body #root.edrp.edrp { --rv: #e31e3a; --ed-rgb: 227,30,58; --acc-rgb: 227,30,58; --ed-a: var(--rv); --ed-b: var(--rv); --acc: var(--rv); --pk-accent: #e31e3a;
   width: min(1400px, 96vw) !important; height: min(790px, 92vh) !important; grid-template-columns: 300px 1fr !important; grid-template-rows: 58px minmax(0, 1fr) !important;
   border-radius: 30px !important; border: 0 !important; overflow: hidden !important;
@@ -106,7 +105,7 @@ html body #root.edrp.edrp { width: min(1560px, 96vw) !important; height: min(900
 html body #root.edrp.edrp .hero h1, html body #root.edrp.edrp .main h1 { display: block !important; }
 html body #root.edrp.edrp .hints, html body #root.edrp.edrp .hints * { font-family: 'RV', sans-serif !important; font-style: italic !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: .12em !important; font-size: 15px !important; }
 html body #root.edrp.edrp .pic::before { display: block !important; content: '' !important; position: absolute !important; z-index: 3 !important; }
-html body #modal { background: radial-gradient(ellipse 60% 60% at 0% 100%, rgba(227,30,58,.45), transparent 70%), rgba(0,0,0,.72) !important; backdrop-filter: blur(3px) !important; }
+html body #modal:not(.hidden) { background: rgba(0,0,0,.55) !important; backdrop-filter: none !important; }
 html body #modal .sheet { width: min(980px, 92vw) !important; border-radius: 0 !important; overflow: hidden; }
 html body #modal#modal .sheet div.buy { background: transparent !important; box-shadow: none !important; background-color: transparent !important; color: #fff !important; border: 0 !important; padding: 14px 0 0 !important; text-transform: none !important; font-size: 14px !important; }
 html body #modal .sheet .kind, html body #modal .sheet .kind * { font: italic 600 15px 'RV', sans-serif !important; letter-spacing: .22em !important; text-transform: uppercase !important; color: var(--rv) !important; }

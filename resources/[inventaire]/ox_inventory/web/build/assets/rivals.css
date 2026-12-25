@@ -2,7 +2,7 @@
 @font-face { font-family: 'RV'; src: url('https://cfx-nui-pickax_theme/teko.woff') format('woff'); font-weight: 300 700; }
 html:root { --pk-accent: #e31e3a !important; --pk-accent-rgb: 227,30,58 !important; --pk-accent-light: #ff4d66 !important; --pk-accent-dark: #a8132b !important; }
 html body #app { --a: #e31e3a; --ar: 227,30,58; --al: #ff4d66; --ad: #a8132b; font-family: 'Inter', sans-serif; }
-html body #app #backdrop { background: radial-gradient(ellipse 55% 60% at 0% 100%, rgba(227,30,58,.5), transparent 72%), radial-gradient(ellipse 60% 50% at 100% 0%, rgba(227,30,58,.25), transparent 70%), rgba(5,5,7,.9) !important; }
+html body #app #backdrop { background: rgba(0,0,0,.55) !important; backdrop-filter: none !important; }
 html body #app .panel-title h2 { font: italic 700 26px/1 'RV', sans-serif !important; letter-spacing: .04em !important; text-transform: uppercase !important; }
 html body #app .hex { border-radius: 0 !important; background: var(--a) !important; border: 0 !important; }
 html body #app .hex svg { stroke: #0b0b0d !important; }
