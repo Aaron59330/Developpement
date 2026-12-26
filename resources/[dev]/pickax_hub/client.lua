@@ -38,6 +38,8 @@ local function Collect()
         data.vehicles[#data.vehicles + 1] = { plate = v.plate, label = label, fuel = v.fuel, engine = v.engine, stored = v.stored }
     end
     data.state = call('pickax_hub:state') or {}
+    local okS, cfg = pcall(function() return exports['pickax_core']:HubSettings() end)
+    data.cfg = okS and cfg or {}
     local okK, k = pcall(function() return exports['pickax_core']:HubKeys() end)
     local okC, c = pcall(function() return exports['pickax_core']:HubCommands() end)
     if okK and type(k) == 'table' then for _, x in ipairs(k) do data.keys[#data.keys + 1] = { x[1], tostring(x[2]) } end end
@@ -172,3 +174,16 @@ RegisterNUICallback('petSummon', function(d, cb)
     ESX.ShowNotification('Compagnon appelé.')
 end)
 AddEventHandler('onResourceStop', function(r) if r == GetCurrentResourceName() then Dismiss() end end)
+
+-- Réglages du jeu (reliés aux fonctions de pickax_core)
+RegisterNUICallback('cfgSet', function(d, cb)
+    pcall(function() exports['pickax_core']:HubSet(d.id, d.val) end)
+    local ok, list = pcall(function() return exports['pickax_core']:HubSettings() end)
+    cb(ok and list or {})
+end)
+RegisterNUICallback('vipChest', function(_, cb)
+    cb(1)
+    ESX.TriggerServerCallback('CorePickax:Vip:chest', function(ok, id)
+        if ok then Close() Wait(150) exports.ox_inventory:openInventory('stash', id) else ESX.ShowNotification(id or '') end
+    end)
+end)

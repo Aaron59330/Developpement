@@ -99,3 +99,5 @@ body[data-mode="orga"] .rail { display: none; }
 .qgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
 .pet .pv{min-width:120px;font-size:12px;color:var(--mute)}
 .adopt{display:flex;gap:10px;margin-top:18px}.adopt select,.adopt input{height:42px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;font:inherit;font-size:14px}.adopt input{flex:1}.adopt option{background:#16161a}
+.sw{width:38px;height:22px;border-radius:99px;background:rgba(255,255,255,.18);position:relative;flex:none}.sw:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.15s}.sw.on{background:var(--acc)}.sw.on:after{left:19px;background:#0b0b0d}
+.srow.dis{opacity:.45}.srow .m{color:var(--mute);font-size:13px;font-weight:600}

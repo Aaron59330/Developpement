@@ -44,7 +44,7 @@ const bar = p => `<div class="pbar"><i style="width:${p}%"></i></div>`;
 
 const SETTINGS = {
   general: [
-    { sec: 'Jeu' },
+    { sec: 'Compte' },
     { id: 'docs', l: 'Documents officiels', d: 'Carte d\'identité, permis de conduire et permis de port d\'armes. « Montrer » les présente à la personne la plus proche.', acts: [['Carte — regarder', 'doc', { mode: 'look', kind: '' }], ['Carte — montrer', 'doc', { mode: 'show', kind: '' }], ['Permis — regarder', 'doc', { mode: 'look', kind: 'driver' }], ['Permis — montrer', 'doc', { mode: 'show', kind: 'driver' }], ['Armes — regarder', 'doc', { mode: 'look', kind: 'weapon' }], ['Armes — montrer', 'doc', { mode: 'show', kind: 'weapon' }]] },
     { id: 'vip', l: 'Espace VIP', d: 'Avantages de votre statut et récompense quotidienne.', vip: true },
     { id: 'ent', l: 'Statut des entreprises', d: 'En ligne = au moins un employé en service.', ent: true },
@@ -54,20 +54,30 @@ const SETTINGS = {
     { id: 'tuto', l: 'Revoir le tutoriel', d: 'Relance le tutoriel d\'arrivée.', acts: [['Lancer', 'run', { cmd: 'tutoriel' }]] },
     { id: 'discord', l: 'Serveur Discord', d: 'Copie le lien d\'invitation du serveur.', acts: [['Copier le lien', 'discord', {}]] },
   ],
-  affichage: [
-    { sec: 'Interface' },
-    { id: 'prefs', l: 'Préférences d\'affichage', d: 'Taille et sons des menus, affichage du HUD, performances (FPS). Ouvre le menu de préférences.', acts: [['Ouvrir les préférences', 'classic', {}]] },
-  ],
-  son: [
-    { sec: 'Ambiance' },
-    { id: 'son', l: 'Volumes et sons', d: 'Les réglages de son se trouvent dans les préférences.', acts: [['Ouvrir les préférences', 'classic', {}]] },
-  ],
+  affichage: [],
+  son: [],
 };
 
+function settingsFor(tab, d) {
+  const out = [], base = SETTINGS[tab] || [], dyn = ((d.cfg || []).filter(x => x.tab === tab));
+  let cs = ''; base.forEach(x => { if (x.sec) cs = x.sec; else x.grp = cs; out.push(x); });
+  let g = null;
+  dyn.forEach(x => { if (x.grp !== g) { g = x.grp; out.push({ sec: g }); } out.push(Object.assign({ dyn: true, d: x.d }, x)); });
+  return out;
+}
 function detail(it, d) {
+  if (!it) return '';
+  if (it.dyn) {
+    let ctl = '';
+    if (it.off) ctl = '<p class="mut">Indisponible pour le moment.</p>';
+    else if (it.type === 'toggle') ctl = `<div class="acts"><button class="btn ${it.v ? 'a' : 'w'}" data-cfg="${it.id}|${it.v ? 0 : 1}|t">${it.v ? 'Activé — désactiver' : 'Désactivé — activer'}</button></div>`;
+    else if (it.type === 'choice') ctl = `<div class="acts">${it.o.map(o => `<button class="btn ${it.act ? 'w' : (o.v === it.v ? 'a' : 'w')}" data-cfg="${it.id}|${o.v}|c">${esc(o.l)}</button>`).join('')}</div>`;
+    else ctl = `<div class="acts"><button class="btn a" data-cfg="${it.id}|1|b">${esc(it.b || 'Lancer')}</button></div>`;
+    return `<small class="mut">Réglages · ${esc(it.grp || '')}</small><h3>${esc(it.l)}</h3><p class="dsc">${esc(it.d || '')}</p>${ctl}<div class="foot">${svg('user')}Réglage de votre personnage</div>`;
+  }
   let body = '';
   if (it.acts) body = `<div class="acts">${it.acts.map((a, i) => `<button class="btn " data-act="${i}">${a[0]}</button>`).join('')}</div>`;
-  if (it.vip) { const v = d.vip; if (!v) body = '<p class="mut">L\'espace VIP n\'est pas disponible.</p>'; else { const c = v.current || v.tier || {}; body = `<div class="rows"><div class="row">${esc(c.label || c.name || 'Statut')}</div>${v.canClaim !== undefined ? `<div class="row">Récompense quotidienne<span class="m">${v.canClaim ? 'Disponible' : 'Déjà récupérée'}</span>${v.canClaim ? '<button class="btn a" data-vip="1">Récupérer</button>' : ''}</div>` : ''}${c.salaryMult ? `<div class="row">Salaire<span class="v">x${esc(c.salaryMult)}</span></div>` : ''}${c.maxWeight ? `<div class="row">Poids d\'inventaire<span class="v">${esc(c.maxWeight)} kg</span></div>` : ''}</div>`; } }
+  if (it.vip) { const v = d.vip; if (!v) body = '<p class="mut">L\'espace VIP n\'est pas disponible.</p>'; else { const c = v.current || v.tier || {}; body = `<div class="rows"><div class="row">${esc(c.label || c.name || 'Statut')}</div>${v.canClaim !== undefined ? `<div class="row">Récompense quotidienne<span class="m">${v.canClaim ? 'Disponible' : 'Déjà récupérée'}</span>${v.canClaim ? '<button class="btn a" data-vip="1">Récupérer</button>' : ''}</div>` : ''}${c.salaryMult ? `<div class="row">Salaire<span class="v">x${esc(c.salaryMult)}</span></div>` : ''}${v.chest !== false ? '<div class="row">Coffre VIP<button class="btn a" data-vipchest="1">Ouvrir</button></div>' : ''}${c.maxWeight ? `<div class="row">Poids d\'inventaire<span class="v">${esc(c.maxWeight)} kg</span></div>` : ''}</div>`; } }
   if (it.ent) body = `<div class="rows">${(d.status || []).map(j => `<div class="row"><span class="dot ${j.online ? '' : 'off'}"></span>${esc(j.label)}<span class="m">${j.online ? esc(j.count) + ' en service' : 'Hors service'}</span></div>`).join('') || '<p class="mut">Aucune entreprise.</p>'}</div>`;
   if (it.keys) body = `<div class="rows">${(d.keys || []).map(x => `<div class="row">${esc(x[0])}<span class="m"><span class="kbd">${esc(String(x[1]).toUpperCase())}</span></span></div>`).join('') || '<p class="mut">Aucune touche.</p>'}</div>`;
   if (it.cmds) body = `<div class="rows">${(d.cmds || []).map(x => `<div class="row click" data-run="${esc(x[0])}">${esc(x[1])}<span class="m"><span class="kbd">/${esc(x[0])}</span></span></div>`).join('') || '<p class="mut">Aucune commande.</p>'}</div>`;
@@ -131,9 +141,10 @@ const PAGES = {
     return head('paw', 'Animaux', 'Vos compagnons, leurs besoins et leurs soins', [['Compagnons', pets.length + ' / ' + slots]]) + `<div class="card c12"><h2><span class="tile">${svg('paw')}</span><span>Compagnons<small class="hsub">${pets.length} / ${slots} emplacements · un seul compagnon peut vous accompagner à la fois</small></span></h2><div class="rows">${pets.map(pet).join('')}${Array(Math.max(0, slots - pets.length)).fill(free).join('')}</div>${pets.length < slots ? adopt : ''}</div>`;
   },
   reglages(d) {
-    const list = SETTINGS[S.sub], items = list.filter(x => !x.sec); S.sel = Math.min(S.sel, items.length - 1);
-    let sec = '', n = -1;
-    const rows = list.map(x => { if (x.sec) { sec = x.sec; return `<small class="sec">${x.sec}</small>`; } n++; x.grp = sec; return `<div class="srow ${n === S.sel ? 'on' : ''}" data-sel="${n}">${esc(x.l)}<span class="chev">›</span></div>`; }).join('');
+    const list = settingsFor(S.sub, d), items = list.filter(x => !x.sec); S.sel = Math.max(0, Math.min(S.sel, items.length - 1));
+    let n = -1;
+    const w = it => it.type === 'toggle' ? `<span class="sw ${it.v ? 'on' : ''}"></span>` : it.type === 'choice' ? `<span class="m">${esc((it.o.find(o => o.v === it.v) || {}).l || '')}</span>` : '<span class="chev">›</span>';
+    const rows = list.map(x => { if (x.sec) return `<small class="sec">${x.sec}</small>`; n++; return `<div class="srow ${n === S.sel ? 'on' : ''} ${x.off ? 'dis' : ''}" data-sel="${n}">${esc(x.l)}${x.dyn ? w(x) : '<span class="chev">›</span>'}</div>`; }).join('');
     const subs = [['general', 'Général'], ['affichage', 'Affichage'], ['son', 'Son']];
     return `<div class="head2"><h1>Réglages</h1><p>Vos réglages, rangés par thème</p></div><div class="subtabs">${subs.map(s => `<button data-sub="${s[0]}" class="${S.sub === s[0] ? 'on' : ''}">${s[1]}</button>`).join('')}</div>
       <div class="split"><div class="card list">${rows}</div><div class="card detail">${detail(items[S.sel], d)}</div></div>`;
@@ -172,7 +183,7 @@ function go(t) { if (S.tabs.includes(t)) { S.tab = t; render(); $('#page').scrol
 function setMode(m) { S.mode = m; S.tab = MODES[m].tabs[0]; render(); }
 
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-tab],[data-go],[data-pay],[data-doc],[data-vip],[data-run],[data-r],[data-vf],[data-sub],[data-sel],[data-act],[data-claim],[data-qf],[data-gps],[data-prop],[data-pet],#btnShop'); if (!t) return;
+  const t = e.target.closest('[data-tab],[data-go],[data-pay],[data-doc],[data-vip],[data-run],[data-r],[data-vf],[data-sub],[data-sel],[data-act],[data-cfg],[data-vipchest],[data-claim],[data-qf],[data-gps],[data-prop],[data-pet],#btnShop'); if (!t) return;
   if (t.dataset.tab) go(t.dataset.tab);
   else if (t.dataset.go) go(t.dataset.go);
   else if (t.id === 'btnShop') { if (S.mode === 'settings') post('gta'); else post('boutique'); }
@@ -180,6 +191,8 @@ document.addEventListener('click', async e => {
   else if (t.dataset.r === 'shop') post('boutique');
   else if (t.dataset.r === 'settings') setMode('settings');
   else if (t.dataset.r === 'close') post('close');
+  else if (t.dataset.cfg) { const g = t.dataset.cfg.split('|'); const val = g[2] === 't' ? g[1] === '1' : (g[2] === 'b' ? true : +g[1]); S.data.cfg = (await post('cfgSet', { id: g[0], val })) || S.data.cfg; render(); }
+  else if (t.dataset.vipchest) post('vipChest');
   else if (t.dataset.claim) { S.data = (await post('claim', { id: t.dataset.claim })) || S.data; render(); }
   else if (t.dataset.qf) { S.qf = t.dataset.qf; render(); }
   else if (t.dataset.gps) { const g = t.dataset.gps.split(','); post('gps', { x: g[0], y: g[1] }); }
