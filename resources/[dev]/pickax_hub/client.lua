@@ -37,6 +37,7 @@ local function Collect()
         if label == 'NULL' then label = 'Véhicule' end
         data.vehicles[#data.vehicles + 1] = { plate = v.plate, label = label, fuel = v.fuel, engine = v.engine, stored = v.stored }
     end
+    data.state = call('pickax_hub:state') or {}
     local okK, k = pcall(function() return exports['pickax_core']:HubKeys() end)
     local okC, c = pcall(function() return exports['pickax_core']:HubCommands() end)
     if okK and type(k) == 'table' then for _, x in ipairs(k) do data.keys[#data.keys + 1] = { x[1], tostring(x[2]) } end end
@@ -112,3 +113,60 @@ RegisterCommand('hubmenu', function() if open then Close() else Open('main') end
 RegisterKeyMapping('hubmenu', 'Menu principal', 'keyboard', 'F5')
 RegisterCommand('hubentreprise', function() if open then Close() else Open('orga') end end, false)
 RegisterKeyMapping('hubentreprise', 'Entreprise / organisation / groupe', 'keyboard', 'F6')
+
+-- ───────────── Quêtes / propriétés / animaux ─────────────
+RegisterNUICallback('claim', function(d, cb) call('pickax_hub:claim', d.id) cb(Collect()) end)
+RegisterNUICallback('gps', function(d, cb)
+    cb(1)
+    local x, y = tonumber(d.x), tonumber(d.y)
+    if x and y then SetNewWaypoint(x + 0.0, y + 0.0) ESX.ShowNotification('Repère GPS placé sur votre carte.') end
+end)
+RegisterNUICallback('propBuy', function(d, cb)
+    local p = promise.new()
+    ESX.TriggerServerCallback('pickax_hub:propBuy', function(ok, msg) p:resolve({ ok, msg }) end, d.id, d.mode)
+    local r = Citizen.Await(p)
+    ESX.ShowNotification(r[2] or '')
+    cb(Collect())
+end)
+RegisterNUICallback('petAdopt', function(d, cb)
+    local p = promise.new()
+    ESX.TriggerServerCallback('pickax_hub:petAdopt', function(ok, msg) p:resolve({ ok, msg }) end, d.kind, d.name)
+    local r = Citizen.Await(p)
+    ESX.ShowNotification(r[2] or '')
+    cb(Collect())
+end)
+RegisterNUICallback('petCare', function(d, cb)
+    local p = promise.new()
+    ESX.TriggerServerCallback('pickax_hub:petCare', function(ok, msg) p:resolve({ ok, msg }) end, d.id, d.what)
+    local r = Citizen.Await(p)
+    ESX.ShowNotification(r[2] or '')
+    cb(Collect())
+end)
+
+local petPed, petId
+local function Dismiss() if petPed and DoesEntityExist(petPed) then DeleteEntity(petPed) end petPed, petId = nil, nil end
+RegisterNUICallback('petSummon', function(d, cb)
+    cb(1)
+    local same = petId == d.id
+    Dismiss()
+    if same then ESX.ShowNotification('Compagnon rappelé.') return end
+    local model = joaat(d.model or 'a_c_rottweiler')
+    RequestModel(model) local t = 0 while not HasModelLoaded(model) and t < 100 do Wait(50) t = t + 1 end
+    local me = PlayerPedId()
+    local c = GetOffsetFromEntityInWorldCoords(me, 1.0, 1.5, 0.0)
+    petPed = CreatePed(28, model, c.x, c.y, c.z, GetEntityHeading(me), true, true)
+    petId = d.id
+    SetPedAsGroupMember(petPed, GetPedGroupIndex(me))
+    SetBlockingOfNonTemporaryEvents(petPed, true)
+    SetEntityInvincible(petPed, true)
+    CreateThread(function()
+        while petPed and DoesEntityExist(petPed) do
+            Wait(2000)
+            local pc, mc = GetEntityCoords(petPed), GetEntityCoords(PlayerPedId())
+            if #(pc - mc) > 60.0 then SetEntityCoords(petPed, mc.x + 1.0, mc.y, mc.z) end
+            TaskFollowToOffsetOfEntity(petPed, PlayerPedId(), 1.0, -1.0, 0.0, 2.0, -1, 2.0, true)
+        end
+    end)
+    ESX.ShowNotification('Compagnon appelé.')
+end)
+AddEventHandler('onResourceStop', function(r) if r == GetCurrentResourceName() then Dismiss() end end)

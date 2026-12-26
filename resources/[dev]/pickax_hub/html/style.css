@@ -92,3 +92,10 @@ main::-webkit-scrollbar { width: 6px; } main::-webkit-scrollbar-thumb { backgrou
 .rows.scroll { max-height: 380px; overflow: auto; }
 body[data-mode="orga"] .rail { display: none; }
 .vh .tag{align-self:flex-start;margin:8px 0 0}
+.c6{grid-column:span 6}
+.quest{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid var(--line)}
+.quest>div{flex:1;display:flex;flex-direction:column;gap:3px}.quest b{font-size:15px}
+.qb{display:flex;align-items:center;gap:12px;margin-top:8px}.qb .pbar{flex:1;margin:0}.qb em{font-style:normal;font-weight:700;font-size:13px}
+.qgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.pet .pv{min-width:120px;font-size:12px;color:var(--mute)}
+.adopt{display:flex;gap:10px;margin-top:18px}.adopt select,.adopt input{height:42px;padding:0 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--line);color:#fff;font:inherit;font-size:14px}.adopt input{flex:1}.adopt option{background:#16161a}

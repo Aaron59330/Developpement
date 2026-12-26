@@ -85,12 +85,22 @@ const PAGES = {
       ${card('file', 'Factures', bills.length ? bills.length + ' à régler' : 'Aucune facture à régler', bills.length ? `<div class="big">${fmt(owe)} $</div><div style="margin-top:14px"><button class="btn w" data-go="factures">Voir les factures</button></div>` : empty('Aucune facture à régler', 'Les factures des entreprises et de l\'État arriveront ici.'), 'c4')}
     </div>`;
   },
-  quetes() { return head('medal', 'Quêtes', 'Journalières, permanentes et défis groupés', [['À réclamer', 0], ['Journalières', '0 / 0'], ['Permanentes', '0 / 0']]) + `<div class="grid">${card('medal', 'Prêtes à réclamer', 'Rien à réclamer pour le moment', empty('Rien à réclamer', 'Terminez une quête pour réclamer sa récompense ici.', 'medal'), 'c4')}${card('medal', 'Quêtes', 'Journalières · Permanentes · Défis groupés', empty('Aucune quête disponible', 'Les quêtes apparaîtront ici dès qu\'elles seront activées.', 'medal'), 'c8')}</div>`; },
+  quetes(d) {
+    const st = d.state || {}, all = st.quests || [], f = S.qf || 'daily', list = all.filter(q => q.kind === f);
+    const ready = all.filter(q => q.progress >= q.count && !q.claimed), dn = k => all.filter(q => q.kind === k && q.claimed || (q.kind === k && q.progress >= q.count)).length, tt = k => all.filter(q => q.kind === k).length;
+    const row = q => `<div class="quest"><div><b>${esc(q.label)}</b><span class="mut">${esc(q.desc)}</span><div class="qb">${bar(pct(q.progress, q.count))}<em>${q.progress} / ${q.count}</em><span class="mut">${fmt(q.money)} $</span></div></div>${q.claimed ? '<span class="tag">Réclamée</span>' : q.progress >= q.count ? `<button class="btn a" data-claim="${q.id}">Réclamer</button>` : ''}</div>`;
+    const tab = (id, l) => `<button data-qf="${id}" class="${f === id ? 'on' : ''}">${l}<i>${tt(id)}</i></button>`;
+    return head('medal', 'Quêtes', 'Journalières et permanentes', [['À réclamer', ready.length], ['Journalières', dn('daily') + ' / ' + tt('daily')], ['Permanentes', dn('perm') + ' / ' + tt('perm')]]) + `<div class="grid">
+      ${card('medal', 'Prêtes à réclamer', ready.length ? ready.length + ' récompense(s)' : 'Rien à réclamer pour le moment', ready.length ? `<div class="rows">${ready.map(q => `<div class="row">${esc(q.label)}<span class="m">${fmt(q.money)} $</span><button class="btn a" data-claim="${q.id}">Réclamer</button></div>`).join('')}</div>` : empty('Rien à réclamer', 'Terminez une quête pour réclamer sa récompense ici.', 'medal'), 'c4')}
+      <div class="card c8"><h2><span class="seg">${tab('daily', 'Journalières')}${tab('perm', 'Permanentes')}</span></h2><div class="qgrid">${list.map(row).join('') || empty('Aucune quête', '', 'medal')}</div></div></div>`;
+  },
   interim(d) {
-    const x = d.xp; if (!x) return head('wrench', 'Métiers d\'intérim', 'Votre progression') + card('wrench', 'Progression', '', empty('Indisponible', 'Le système de niveaux n\'est pas démarré.', 'wrench'), 'c12');
-    return head('wrench', 'Progression', 'Votre niveau et ce qui rapporte de l\'XP', [['Niveau', x.level], ['XP', fmt(x.xp)], ['Niveau max', x.max]]) + `<div class="grid">
-      ${card('medal', 'Niveau ' + x.level, x.nextXp ? `${fmt(x.xp)} / ${fmt(x.nextXp)} XP` : 'Niveau maximum', `<div class="big">${Math.round(pct(x.xp - x.floor, (x.nextXp || x.xp + 1) - x.floor))} %</div>${bar(pct(x.xp - x.floor, (x.nextXp || x.xp + 1) - x.floor))}<p class="mut" style="margin-top:10px">${x.nextXp ? 'Encore ' + fmt(x.nextXp - x.xp) + ' XP pour passer au niveau ' + (x.level + 1) + '.' : ''}</p>`, 'c4')}
-      ${card('wrench', 'Ce qui rapporte de l\'XP', '', `<div class="rows two">${(x.actions || []).map(a => `<div class="row">${esc(a.label)}<span class="m">${esc(a.txt)}</span></div>`).join('')}</div>`, 'c8')}</div>`;
+    const x = d.xp, st = d.state || {}, b = st.board || [];
+    if (!x) return head('wrench', 'Métiers d\'intérim', 'Votre progression') + card('wrench', 'Progression', '', empty('Indisponible', 'Le système de niveaux n\'est pas démarré.', 'wrench'), 'c12');
+    const p = pct(x.xp - x.floor, (x.nextXp || x.xp + 1) - x.floor);
+    return head('wrench', 'Progression', 'Votre niveau, vos gains d\'XP et le classement', [['Niveau', x.level], ['XP', fmt(x.xp)], ['Rang', st.rank ? '#' + st.rank : '—']]) + `<div class="grid">
+      <div class="card c4"><h2><span class="tile">${svg('medal')}</span><span>Niveau ${x.level}<small class="hsub">${x.nextXp ? fmt(x.xp) + ' / ' + fmt(x.nextXp) + ' XP' : 'Niveau maximum'}</small></span></h2><div class="big">${Math.round(p)} %</div>${bar(p)}<p class="mut" style="margin:10px 0 18px">${x.nextXp ? 'Encore ' + fmt(x.nextXp - x.xp) + ' XP pour le niveau ' + (x.level + 1) + '.' : ''}</p><h2 style="margin-top:6px"><span>Ce qui rapporte de l'XP</span></h2><div class="rows">${(x.actions || []).slice(0, 7).map(a => `<div class="row">${esc(a.label)}<span class="m">${esc(a.txt)}</span></div>`).join('')}</div></div>
+      <div class="card c8"><h2><span class="tile">${svg('medal')}</span><span>Classement<small class="hsub">Les joueurs les plus expérimentés</small></span></h2><div class="rows">${b.map(r => `<div class="row"><b style="width:26px">${r.rank}</b>${esc(r.name)}<span class="m">${fmt(r.xp)} XP</span></div>`).join('') || '<p class="mut">Aucun joueur classé.</p>'}</div></div></div>`;
   },
   factures(d) {
     const b = d.bills || [], tot = b.reduce((a, x) => a + (Number(x.amount) || 0), 0);
@@ -105,8 +115,21 @@ const PAGES = {
       `<div class="card c12"><h2><span class="tile">${svg('car')}</span><span>Garage<small class="hsub">${all.length} véhicule(s)</small></span><span class="seg">${f('all', 'Tous', all.length)}${f('out', 'Sortis', all.filter(v => !v.stored).length)}${f('in', 'Au garage', all.filter(v => v.stored).length)}</span></h2>` +
       (list.length ? `<div class="vgrid">${list.map(v => `<div class="vcard"><div class="vimg">${svg('car')}</div><b>${esc(v.label)}</b><span class="mut">${esc(v.plate)} · ${v.stored ? 'Au garage' : 'Sorti'}</span></div>`).join('')}</div>` : empty('Aucun véhicule', 'Vos véhicules apparaîtront ici.', 'car')) + '</div>';
   },
-  proprietes() { return head('build', 'Propriétés', 'Vos biens et leur position sur la carte', [['Biens', 0], ['En location', 0], ['Achetés', 0]]) + `<div class="card c12">${empty('Vous ne possédez aucun bien', 'Vos logements, achetés ou loués, apparaîtront ici avec leur position.', 'build')}</div>`; },
-  animaux() { return head('paw', 'Animaux', 'Vos compagnons, leurs besoins et leurs soins', [['Compagnons', '0 / 5']]) + `<div class="card c12"><h2><span class="tile">${svg('paw')}</span><span>Compagnons<small class="hsub">0 / 5 emplacements · un seul compagnon peut vous accompagner à la fois</small></span></h2><div class="rows">${[1, 2, 3, 4, 5].map(() => '<div class="row slot-free">+ <b>Emplacement libre</b><span class="mut">Adoption à l\'animalerie de Sandy Shores</span></div>').join('')}</div></div>`; },
+  proprietes(d) {
+    const st = d.state || {}, all = st.props || [], mine = all.filter(p => p.mode), free = all.filter(p => !p.mode && !p.taken);
+    const own = p => `<div class="row"><span style="display:flex;flex-direction:column;gap:2px">${esc(p.label)}<small class="mut">${esc(p.zone)} · ${p.mode === 'buy' ? 'Acheté' : 'En location'}</small></span><span class="m"></span><button class="btn w" data-gps="${p.x},${p.y}">Localiser</button></div>`;
+    const sale = p => `<div class="row"><span style="display:flex;flex-direction:column;gap:2px">${esc(p.label)}<small class="mut">${esc(p.zone)} · ${fmt(p.price)} $ ou ${fmt(p.rent)} $ / semaine</small></span><span class="m"></span><button class="btn w" data-prop="${p.id}|rent">Louer</button><button class="btn a" data-prop="${p.id}|buy">Acheter</button></div>`;
+    return head('build', 'Propriétés', 'Vos biens et leur position sur la carte', [['Biens', mine.length], ['En location', mine.filter(p => p.mode === 'rent').length], ['Achetés', mine.filter(p => p.mode === 'buy').length]]) + `<div class="grid">
+      ${card('build', 'Mes biens', mine.length + ' bien(s)', mine.length ? `<div class="rows">${mine.map(own).join('')}</div>` : empty('Vous ne possédez aucun bien', 'Vos logements, achetés ou loués, apparaîtront ici avec leur position.', 'build'), 'c6')}
+      ${card('build', 'Disponibles', 'Payés depuis votre compte en banque', free.length ? `<div class="rows">${free.map(sale).join('')}</div>` : empty('Aucun bien disponible', '', 'build'), 'c6')}</div>`;
+  },
+  animaux(d) {
+    const st = d.state || {}, pets = st.pets || [], slots = st.petSlots || 5, kinds = st.petKinds || [];
+    const pet = p => `<div class="row pet"><span style="display:flex;flex-direction:column;gap:5px;min-width:200px"><b>${esc(p.name)}</b><small class="mut">${esc(p.label)}</small></span><span class="pv">Faim ${p.hunger} %${bar(p.hunger)}</span><span class="pv">Santé ${p.health} %${bar(p.health)}</span><span class="m"></span><button class="btn w" data-pet="feed|${p.id}">Nourrir (${st.feed} $)</button><button class="btn w" data-pet="heal|${p.id}">Soigner (${st.heal} $)</button><button class="btn a" data-pet="call|${p.id}|${p.model}">Appeler / rappeler</button></div>`;
+    const free = '<div class="row slot-free">+ <b>Emplacement libre</b><span class="mut">Adoptez un compagnon ci-dessous</span></div>';
+    const adopt = `<div class="adopt"><select id="petKind">${kinds.map(k => `<option value="${k.id}">${esc(k.label)} — ${fmt(k.price)} $</option>`).join('')}</select><input id="petName" maxlength="20" placeholder="Nom de l'animal"><button class="btn a" data-pet="adopt">Adopter</button><button class="btn w" data-gps="${(st.shop || {}).x},${(st.shop || {}).y}">Localiser l'animalerie</button></div>`;
+    return head('paw', 'Animaux', 'Vos compagnons, leurs besoins et leurs soins', [['Compagnons', pets.length + ' / ' + slots]]) + `<div class="card c12"><h2><span class="tile">${svg('paw')}</span><span>Compagnons<small class="hsub">${pets.length} / ${slots} emplacements · un seul compagnon peut vous accompagner à la fois</small></span></h2><div class="rows">${pets.map(pet).join('')}${Array(Math.max(0, slots - pets.length)).fill(free).join('')}</div>${pets.length < slots ? adopt : ''}</div>`;
+  },
   reglages(d) {
     const list = SETTINGS[S.sub], items = list.filter(x => !x.sec); S.sel = Math.min(S.sel, items.length - 1);
     let sec = '', n = -1;
@@ -149,7 +172,7 @@ function go(t) { if (S.tabs.includes(t)) { S.tab = t; render(); $('#page').scrol
 function setMode(m) { S.mode = m; S.tab = MODES[m].tabs[0]; render(); }
 
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-tab],[data-go],[data-pay],[data-doc],[data-vip],[data-run],[data-r],[data-vf],[data-sub],[data-sel],[data-act],#btnShop'); if (!t) return;
+  const t = e.target.closest('[data-tab],[data-go],[data-pay],[data-doc],[data-vip],[data-run],[data-r],[data-vf],[data-sub],[data-sel],[data-act],[data-claim],[data-qf],[data-gps],[data-prop],[data-pet],#btnShop'); if (!t) return;
   if (t.dataset.tab) go(t.dataset.tab);
   else if (t.dataset.go) go(t.dataset.go);
   else if (t.id === 'btnShop') { if (S.mode === 'settings') post('gta'); else post('boutique'); }
@@ -157,6 +180,17 @@ document.addEventListener('click', async e => {
   else if (t.dataset.r === 'shop') post('boutique');
   else if (t.dataset.r === 'settings') setMode('settings');
   else if (t.dataset.r === 'close') post('close');
+  else if (t.dataset.claim) { S.data = (await post('claim', { id: t.dataset.claim })) || S.data; render(); }
+  else if (t.dataset.qf) { S.qf = t.dataset.qf; render(); }
+  else if (t.dataset.gps) { const g = t.dataset.gps.split(','); post('gps', { x: g[0], y: g[1] }); }
+  else if (t.dataset.prop) { const g = t.dataset.prop.split('|'); S.data = (await post('propBuy', { id: g[0], mode: g[1] })) || S.data; render(); }
+  else if (t.dataset.pet) {
+    const g = t.dataset.pet.split('|');
+    if (g[0] === 'adopt') S.data = (await post('petAdopt', { kind: $('#petKind').value, name: $('#petName').value })) || S.data;
+    else if (g[0] === 'call') post('petSummon', { id: +g[1], model: g[2] });
+    else S.data = (await post('petCare', { id: +g[1], what: g[0] })) || S.data;
+    render();
+  }
   else if (t.dataset.vf) { S.vf = t.dataset.vf; render(); }
   else if (t.dataset.sub) { S.sub = t.dataset.sub; S.sel = 0; render(); }
   else if (t.dataset.sel) { S.sel = +t.dataset.sel; render(); }
