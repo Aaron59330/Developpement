@@ -159,3 +159,10 @@ html body #wrap.sx .head { align-items: center !important; } html body #wrap.sx 
 html body #wrap.sx #desc { border-radius: 0 !important; border: 0 !important; border-top: 1px solid #1c1c1c !important; box-shadow: none !important; background: #0a0a0a !important; }
 html body #wrap.sx .desc, html body #wrap.sx #desc.desc { border-radius: 0 !important; border: 0 !important; border-top: 1px solid #1c1c1c !important; background: #0a0a0a !important; box-shadow: none !important; }
 html body #wrap.sx .desc::before, html body #wrap.sx .desc::after { display: none !important; }
+html body #wrap.sx #items .it { height: 34px !important; margin: 2px 0 !important; padding: 0 12px 0 16px !important; }
+html body #wrap.sx .sep { padding: 12px 0 4px 3px !important; line-height: 22px !important; }
+html body #wrap.sx .it .lb { font-size: 15px !important; }
+html body #wrap.sx #items .it { display: flex !important; align-items: center !important; position: relative !important; background: #121212 !important; }
+html body #wrap.sx #items .it.act { background: #1d1d1d !important; }
+html body #wrap.sx #items .it.act::before { content: '' !important; display: block !important; position: absolute !important; left: 0 !important; top: 0 !important; bottom: 0 !important; width: 3px !important; background: #fff !important; }
+html body #wrap.sx #items .it svg { position: static !important; }

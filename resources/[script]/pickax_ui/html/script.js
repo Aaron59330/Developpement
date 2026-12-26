@@ -79,8 +79,8 @@ function applyCfg(c) {
   if (!c) return;
   [$('wrap'), $('dlgwrap'), $('chwrap')].forEach(function (w) { applyCfgTo(w, c); });
   $('banner').classList.toggle('hidden', c.banner === false);
-  $('wrap').classList.toggle('sx', c.look === 'sx');
-  var bn = $('banner'), want = c.look === 'sx' ? 'https://cfx-nui-pickax_theme/logo/logo.png' : (bn.getAttribute('data-orig') || bn.getAttribute('src'));
+  $('wrap').classList.toggle('sx', true);
+  var bn = $('banner'), want = true ? 'https://cfx-nui-pickax_theme/logo/logo.png' : (bn.getAttribute('data-orig') || bn.getAttribute('src'));
   if (!bn.getAttribute('data-orig')) bn.setAttribute('data-orig', bn.getAttribute('src'));
   if (bn.getAttribute('src') !== want) bn.setAttribute('src', want);
 }
