@@ -520,8 +520,8 @@ const Builder = {
       blip: BBMap.blipCard({ base: 'gang.blip', b, title: 'Blip du gang sur la carte (QG)', labelHint: 'Par défaut : nom du gang', hint: status, defSprite: 310,
         extra: `<p class="hint mt">La couleur du blip est aussi celle de la zone sur la carte quand le gang détient un territoire.</p><div class="mt">${coordField('gang.blip.coords', b.coords, { tp: true })}</div>` }),
       marker: BBMap.markerCard({ base: 'gang.settings.marker', m: s.marker || {}, typeKey: 'marker', withEnabled: false, inherit: { marker: cm.type ?? 23, alpha: cm.alpha ?? 150, scale: cm.scale || { x: 1, y: 1, z: 0.5 }, offset: -0.95 },
-        title: 'Markers des points de ce gang', colorHtml: fld('Couleur du marker', `<div class="row"><input type="color" data-path="gang.settings.marker.color" data-t="c" value="${hexOf((s.marker && s.marker.color) || cm.color || [217,196,140])}" style="width:60px"><span class="muted sm-t">${s.marker && s.marker.color ? 'personnalisée' : 'couleur du serveur'}</span>${s.marker && s.marker.color ? '<button class="sm" data-a="gangMkReset">Réinitialiser</button>' : ''}</div>`) }),
-      menu: `<div class="row"><input type="color" data-path="gang.settings.ui_accent" data-t="c" value="${hexOf(acc || (this.catalog.accent || [217,196,140]))}" style="width:60px"><span class="muted sm-t">${acc ? 'personnalisée' : 'couleur du serveur'}</span></div>`,
+        title: 'Markers des points de ce gang', colorHtml: fld('Couleur du marker', `<div class="row"><input type="color" data-path="gang.settings.marker.color" data-t="c" value="${hexOf((s.marker && s.marker.color) || cm.color || [0,164,255])}" style="width:60px"><span class="muted sm-t">${s.marker && s.marker.color ? 'personnalisée' : 'couleur du serveur'}</span>${s.marker && s.marker.color ? '<button class="sm" data-a="gangMkReset">Réinitialiser</button>' : ''}</div>`) }),
+      menu: `<div class="row"><input type="color" data-path="gang.settings.ui_accent" data-t="c" value="${hexOf(acc || (this.catalog.accent || [0,164,255]))}" style="width:60px"><span class="muted sm-t">${acc ? 'personnalisée' : 'couleur du serveur'}</span></div>`,
       menuSet: !!acc, menuReset: 'gangUiReset', menuHint: "Couleur des menus du gang (F7, trésorerie, tablette…) vue par ses membres. Par défaut : la couleur du serveur. Chaque point peut aussi avoir son propre marker (onglet Points)." });
   },
 
@@ -800,7 +800,7 @@ const MARKER_TYPES = [[0, 'Cône inversé'], [1, 'Cylindre'], [2, 'Chevron épai
   [20, 'Chevron ×1'], [21, 'Chevron ×2'], [22, 'Chevron ×3'], [23, 'Cercle épais'], [24, 'Icône replay'], [25, 'Cercle fin'], [26, 'Cercle fin + flèche'], [27, 'Cercle + flèches'], [28, 'Sphère'],
   [29, 'Symbole dollar'], [30, 'Barres horizontales'], [31, 'Tête de loup'], [32, 'Point d\'interrogation'], [33, 'Symbole avion'], [34, 'Symbole hélico'], [35, 'Symbole bateau'], [36, 'Symbole voiture'],
   [37, 'Symbole moto'], [38, 'Symbole vélo'], [39, 'Symbole camion'], [40, 'Symbole parachute'], [41, 'Lame de scie']];
-const ACCENT_PRESETS = [['Rouge', [239, 68, 68]], ['Orange', [249, 115, 22]], ['Jaune', [250, 204, 21]], ['Vert', [34, 197, 94]], ['Turquoise', [217,196,140]], ['Bleu', [59, 130, 246]], ['Violet', [168, 85, 247]], ['Rose', [236, 72, 153]], ['Blanc', [244, 244, 245]]];
+const ACCENT_PRESETS = [['Rouge', [239, 68, 68]], ['Orange', [249, 115, 22]], ['Jaune', [250, 204, 21]], ['Vert', [34, 197, 94]], ['Turquoise', [0,164,255]], ['Bleu', [59, 130, 246]], ['Violet', [168, 85, 247]], ['Rose', [236, 72, 153]], ['Blanc', [244, 244, 245]]];
 
 Object.assign(Builder, {
   async openSettings() {
@@ -874,7 +874,7 @@ Object.assign(Builder, {
     if (!d) return `<div class="card"><div class="card-h"><div class="t">${ic('target', 16)} Marker de ce point</div>${chip('Marker du serveur', 'mute')}</div>
       <p class="hint" style="margin-bottom:12px">Ce point utilise le marker de base du serveur (forme, couleur, taille de pickax_core). Personnalise-le pour ce point uniquement.</p>
       <button class="sm" data-a="styleOn" data-v="${path}">${ic('edit', 14)} Personnaliser ce point</button></div>`;
-    const core = { marker: (this.catalog.coreMarker || {}).type ?? 23, color: (this.catalog.coreMarker || {}).color || [217,196,140], alpha: (this.catalog.coreMarker || {}).alpha ?? 150, scale: (this.catalog.coreMarker || {}).scale || { x: 1, y: 1, z: 0.5 }, offset: -0.95 };
+    const core = { marker: (this.catalog.coreMarker || {}).type ?? 23, color: (this.catalog.coreMarker || {}).color || [0,164,255], alpha: (this.catalog.coreMarker || {}).alpha ?? 150, scale: (this.catalog.coreMarker || {}).scale || { x: 1, y: 1, z: 0.5 }, offset: -0.95 };
     return this.markerEditor(path, Object.assign({}, core, d, { scale: Object.assign({}, core.scale, d.scale || {}) }), 'Marker de ce point', false).replace('<button class="sm" data-a="preview"', `<button class="sm danger" data-a="styleOff" data-v="${path}" style="margin-right:8px">Revenir au marker du serveur</button><button class="sm" data-a="preview"`);
   },
 

@@ -771,7 +771,7 @@ const Builder = {
         <div class="grid2 mt-s">${fld('Fonctionnement', this.sel('settings.mode', [['items', 'Catalogue de produits'], ['clothing', 'Cabine d\'essayage (vêtements / coiffeur)']], s.mode || 'items', { r: true }))}${fld('Message affiché aux clients (optionnel)', this.inp('settings.note', s.note, { extra: 'maxlength="200"', ph: 'Ex : Ouvert à tous, sans permis requis' }))}</div>
         <div class="mt">${this.chk('enabled', 'Boutique active (visible et utilisable par les joueurs)', c.enabled, true)}</div>
         ${c.enabled && noLoc ? `<div class="hint mt-s">Active mais sans emplacement : personne ne peut l'ouvrir.</div>` : ''}</div>
-      <div class="card" style="border-color:rgba(var(--pk-accent-rgb,217,196,140),.35)"><div class="card-h"><div class="t">${ic('lock', 17)} Repères de gestion</div>${chip('Invisible aux joueurs', 'info nodot')}</div>
+      <div class="card" style="border-color:rgba(var(--pk-accent-rgb,0,164,255),.35)"><div class="card-h"><div class="t">${ic('lock', 17)} Repères de gestion</div>${chip('Invisible aux joueurs', 'info nodot')}</div>
         <div class="grid2">${fld('Nom interne / repère', this.inp('settings.tag', s.tag, { ph: 'Ex : Centre-ville, Sandy Shores…', extra: 'maxlength="40"' }))}${fld('Note privée', this.inp('settings.memo', s.memo, { ph: 'Ex : celle près du commissariat', extra: 'maxlength="500"' }))}</div>
         <div class="hint mt-s">Sert à reconnaître tes boutiques quand plusieurs ont le même nom : affiché dans la liste de gestion, jamais côté joueurs.</div></div>
       <div class="card"><div class="card-h"><div class="t">${ic('user', 17)} Vendeur (PNJ)</div>${this.chk('settings.ped.enabled', 'Afficher un vendeur', p.enabled, true)}</div>
@@ -794,7 +794,7 @@ const Builder = {
   /* Onglet : Personnaliser (commun à tous les builders) : blip · marker · couleur des menus */
   tab_custom() {
     const s = this.cur.settings, b = s.blip || {}, hexOf = c => '#' + c.map(n => Math.round(n).toString(16).padStart(2, '0')).join('');
-    const mkHex = hexOf(s.color || this.cat.accent || [217,196,140]), uiHex = hexOf(s.uiColor || this.cat.accent || [217,196,140]);
+    const mkHex = hexOf(s.color || this.cat.accent || [0,164,255]), uiHex = hexOf(s.uiColor || this.cat.accent || [0,164,255]);
     return BBMap.customizeTab({ noun: 'de cette boutique',
       blip: BBMap.blipCard({ base: 'settings.blip', b, labelHint: 'Par défaut : nom de la boutique', hint: 'Le blip est affiché à chaque emplacement de la boutique.', defSprite: 52 }),
       marker: BBMap.markerCard({ base: 'settings.marker', m: s.marker || {}, typeKey: 'type', colorHtml: fld('Couleur du marker', `<div class="row"><input type="color" data-path="__shopcolor" value="${mkHex}" style="width:60px"><span class="muted sm-t">${s.color ? 'personnalisée' : 'couleur du serveur'}</span>${s.color ? '<button class="sm" data-a="shopColorReset">Réinitialiser</button>' : ''}</div>`) }),

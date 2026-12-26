@@ -1,89 +1,128 @@
-html { --rv-rgb: 217,196,140; }
-/* Boutique — style « verre » : fond de jeu flouté et assombri, panneaux translucides arrondis, onglets blancs, rappel des touches en bas. */
-html body #root.edrp.edrp { --rv: #d9c48c; --ed-rgb: 217,196,140; --acc-rgb: 217,196,140; --ed-a: var(--rv); --ed-b: var(--rv); --acc: var(--rv); --pk-accent: #d9c48c;
-  width: min(1440px, 94vw) !important; height: min(900px, 94vh) !important; grid-template-columns: 290px 1fr !important; grid-template-rows: 64px minmax(0, 1fr) !important; gap: 0 18px !important;
-  border: 0 !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; overflow: visible !important; }
-html:has(#root:not(.hidden)) body::before { content: ''; position: fixed; inset: 0; z-index: -1; background: rgba(6,7,10,.58); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
-html body #root.edrp.edrp::after { content: none !important; display: none !important; }
-html body #root.edrp.edrp *:not(#a):not(#b):not(svg):not(svg *) { font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important; font-style: normal !important; text-transform: none !important; letter-spacing: 0 !important; }
+html { --rv-rgb: 0,164,255; }
+/* Boutique — style « lobby » : grand cadre arrondi sur fond lumineux à la couleur du serveur, titres italiques condensés,
+   cartes à angles vifs avec contour de sélection, étiquettes en capitales, rappel des touches en bas à droite.
+   Couleurs du modèle : noir + rouge (--rv). Retire la ligne <link> de rivals.css dans index.html pour revenir au style précédent. */
+@font-face { font-family: 'RV'; src: url('https://cfx-nui-pickax_theme/teko.woff') format('woff'); font-weight: 300 700; }
+html body #root.edrp.edrp { --rv: #00a4ff; --ed-rgb: 0,164,255; --acc-rgb: 0,164,255; --ed-a: var(--rv); --ed-b: var(--rv); --acc: var(--rv); --pk-accent: #00a4ff;
+  width: min(1400px, 96vw) !important; height: min(790px, 92vh) !important; grid-template-columns: 300px 1fr !important; grid-template-rows: 58px minmax(0, 1fr) !important;
+  border-radius: 30px !important; border: 0 !important; overflow: hidden !important;
+  background: radial-gradient(ellipse 55% 70% at 0% 100%, rgba(var(--ed-rgb), .75) 0%, transparent 72%), radial-gradient(ellipse 120% 100% at 80% 20%, #1d1e22 0%, #0b0b0e 72%) !important;
+  box-shadow: 0 30px 100px rgba(0,0,0,.7), inset 0 0 0 1px rgba(255,255,255,.05) !important; }
+html body #root.edrp.edrp::after { content: none !important; display: none !important; position: absolute !important; right: 26px; bottom: 18px; z-index: 5; padding: 9px 14px; background: rgba(0,0,0,.78);
+  font: italic 600 13px/1 'RV', sans-serif; letter-spacing: .12em; color: #fff; pointer-events: none; }
 
-/* barre du haut : pastille centrale d'onglets, solde et fermeture à droite */
-html body #root.edrp.edrp .tn { grid-column: 1 / -1 !important; background: transparent !important; border: 0 !important; padding: 0 !important; }
-html body #root.edrp.edrp .tn::before, html body #root.edrp.edrp .tn::after { display: none !important; }
-html body #root.edrp.edrp .tn-tabs { background: rgba(255,255,255,.06) !important; border: 1px solid rgba(255,255,255,.12) !important; border-radius: 16px !important; padding: 5px !important; gap: 4px !important; }
-html body #root.edrp.edrp .tn-tabs button { height: 36px !important; padding: 0 16px !important; border-radius: 11px !important; background: transparent !important; box-shadow: none !important; color: #d9d9df !important; font-size: 14px !important; font-weight: 600 !important; border: 0 !important; }
-html body #root.edrp.edrp .tn-tabs button:hover { background: rgba(255,255,255,.08) !important; color: #fff !important; }
-html body #root.edrp.edrp .tn-tabs button.on { background: #fff !important; color: #0b0b0d !important; }
-html body #root.edrp.edrp .tn-tabs button.on :is(*, svg) { color: #0b0b0d !important; stroke: #0b0b0d !important; }
-html body #root.edrp.edrp .bal { background: rgba(255,255,255,.06) !important; border: 1px solid rgba(255,255,255,.12) !important; border-radius: 12px !important; height: 38px !important; }
-html body #root.edrp.edrp .bal b { font-size: 15px !important; font-weight: 700 !important; }
-html body #root.edrp.edrp .bal .c { background: #d9c48c !important; color: #04121c !important; }
-html body #root.edrp.edrp :is(.bal .plus, .tn .xbtn) { border-radius: 12px !important; background: #d9c48c !important; border: 0 !important; color: #04121c !important; height: 38px !important; }
-html body #root.edrp.edrp .escl { background: rgba(255,255,255,.1) !important; color: #fff !important; border-radius: 8px !important; }
+/* barre du haut */
+html body #root.edrp.edrp .tn { background: transparent !important; border: 0 !important; padding: 0 28px !important; }
+html body #root.edrp.edrp .tn-tabs { background: transparent !important; border: 0 !important; gap: 6px !important; padding: 0 !important; }
+html body #root.edrp.edrp .tn-tabs button { height: 28px !important; padding: 0 14px !important; border-radius: 0 !important; background: transparent !important; box-shadow: none !important; color: #b9b9c0 !important; font: italic 600 15px 'RV', sans-serif !important; letter-spacing: .1em !important; }
+html body #root.edrp.edrp .tn-tabs button:hover { color: #fff !important; background: rgba(255,255,255,.08) !important; }
+html body #root.edrp.edrp .tn-tabs button.on { background: #fff !important; color: #000 !important; box-shadow: none !important; }
+html body #root.edrp.edrp .bal { background: rgba(0,0,0,.55) !important; border: 0 !important; border-radius: 0 !important; height: 30px !important; }
+html body #root.edrp.edrp .bal b { font: italic 700 18px 'RV', sans-serif !important; letter-spacing: .04em !important; }
+html body #root.edrp.edrp .bal .plus, html body #root.edrp.edrp .tn .xbtn, html body #root.edrp.edrp .escl { border-radius: 0 !important; background: var(--rv) !important; border: 0 !important; color: #0b0b0d !important; box-shadow: none !important; }
+html body #root.edrp.edrp .escl { background: #fff !important; font: italic 700 12px 'RV' !important; }
 
-/* panneau gauche : carte de verre */
-html body #root.edrp.edrp :is(.lp, .side) { background: rgba(255,255,255,.045) !important; border: 1px solid rgba(255,255,255,.1) !important; border-radius: 20px !important; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); margin: 0 0 18px !important; }
-html body #root.edrp.edrp .lp-hero { padding: 22px 22px 14px !important; }
-html body #root.edrp.edrp .lp-hero small { font-size: 12px !important; color: #a3a3ad !important; }
-html body #root.edrp.edrp .lp-hero h2 { font-size: 28px !important; font-weight: 700 !important; line-height: 1.05 !important; letter-spacing: -.025em !important; margin: 4px 0 14px !important; }
-html body #root.edrp.edrp .lp-big b { font-size: 38px !important; font-weight: 700 !important; }
-html body #root.edrp.edrp .lp-big small { font-size: 12px !important; color: #a3a3ad !important; }
-html body #root.edrp.edrp .lp-id { border-radius: 12px !important; background: rgba(255,255,255,.06) !important; }
-html body #root.edrp.edrp .lr { height: 42px !important; border-radius: 12px !important; background: transparent !important; color: #e4e4e8 !important; font-size: 14px !important; font-weight: 600 !important; margin: 0 10px 3px !important; box-shadow: none !important; border: 0 !important; }
-html body #root.edrp.edrp .lr:hover { background: rgba(255,255,255,.08) !important; }
-html body #root.edrp.edrp .lr.on { background: #fff !important; color: #0b0b0d !important; box-shadow: none !important; }
-html body #root.edrp.edrp .lr.on :is(*, svg, .ico) { color: #0b0b0d !important; stroke: #0b0b0d !important; }
-html body #root.edrp.edrp .lr .n { border-radius: 7px !important; background: rgba(255,255,255,.14) !important; color: #fff !important; }
-html body #root.edrp.edrp .lr.on .n { background: rgba(0,0,0,.12) !important; color: #0b0b0d !important; }
-html body #root.edrp.edrp .lp-foot button { border-radius: 12px !important; height: 40px !important; font-size: 13px !important; font-weight: 600 !important; background: rgba(255,255,255,.07) !important; border: 1px solid rgba(255,255,255,.1) !important; color: #fff !important; }
-html body #root.edrp.edrp .lp-foot button:first-child { background: #d9c48c !important; border: 0 !important; color: #04121c !important; }
+/* panneau gauche */
+html body #root.edrp.edrp .lp { background: transparent !important; border: 0 !important; }
+html body #root.edrp.edrp .lp-hero { padding: 22px 30px 14px !important; }
+html body #root.edrp.edrp .lp-hero small { font: italic 600 14px 'RV', sans-serif !important; letter-spacing: .2em !important; color: #c9c9d0 !important; }
+html body #root.edrp.edrp .lp-hero h2 { font: italic 700 54px/.95 'RV', sans-serif !important; text-transform: uppercase; letter-spacing: .01em !important; margin: 4px 0 12px !important; }
+html body #root.edrp.edrp .lp-big b { font: italic 700 70px/1 'RV', sans-serif !important; } html body #root.edrp.edrp .lp-big small { font: italic 600 14px 'RV' !important; letter-spacing: .14em !important; text-transform: uppercase; color: #c9c9d0 !important; }
+html body #root.edrp.edrp .lp-id { border-radius: 0 !important; background: rgba(0,0,0,.5) !important; }
+html body #root.edrp.edrp .lr { height: 38px !important; border-radius: 0 !important; background: rgba(0,0,0,.45) !important; box-shadow: none !important; font: italic 600 16px 'RV', sans-serif !important; letter-spacing: .1em !important; color: #e8e8ec !important; }
+html body #root.edrp.edrp .lr:hover { background: rgba(255,255,255,.14) !important; }
+html body #root.edrp.edrp .lr.on { background: #fff !important; color: #000 !important; box-shadow: inset 4px 0 0 var(--rv) !important; } html body #root.edrp.edrp .lr.on .ico { color: #000 !important; }
+html body #root.edrp.edrp .lr .n { border-radius: 0 !important; background: var(--rv) !important; color: #0b0b0d !important; }
+html body #root.edrp.edrp .lp-foot button { border-radius: 0 !important; height: 34px !important; font: italic 600 15px 'RV', sans-serif !important; letter-spacing: .1em !important; background: rgba(0,0,0,.5) !important; border: 0 !important; box-shadow: none !important; color: #fff !important; }
+html body #root.edrp.edrp .lp-foot button:first-child { background: var(--rv) !important; color: #0b0b0d !important; }
 
-/* contenu : grande carte de verre */
-html body #root.edrp.edrp .main { background: transparent !important; padding: 0 0 18px !important; }
-html body #root.edrp.edrp .main::before { display: none !important; }
-html body #root.edrp.edrp .hero { background: transparent !important; box-shadow: none !important; border: 0 !important; padding: 4px 4px 14px !important; margin: 0 !important; display: flex !important; align-items: center !important; min-height: 0 !important; }
-html body #root.edrp.edrp .hero::after, html body #root.edrp.edrp .hero .wm { display: none !important; }
-html body #root.edrp.edrp .hero .hi { display: grid !important; width: 56px !important; height: 56px !important; border-radius: 16px !important; background: rgba(255,255,255,.07) !important; border: 1px solid rgba(255,255,255,.12) !important; color: #fff !important; margin-right: 16px !important; }
-html body #root.edrp.edrp :is(.hero h1, .main h1) { font-size: 40px !important; font-weight: 700 !important; line-height: 1.05 !important; letter-spacing: -.03em !important; color: #fff !important; -webkit-text-fill-color: #fff !important; text-shadow: none !important; margin: 0 !important; }
-html body #root.edrp.edrp :is(.hero h1, .main h1)::before, html body #root.edrp.edrp :is(.hero h1, .main h1)::after { display: none !important; content: none !important; }
-html body #root.edrp.edrp :is(.hero p, .ht p, .main .sub) { color: #a3a3ad !important; font-size: 14px !important; margin: 3px 0 0 !important; }
-html body #root.edrp.edrp :is(.sort button, .tools button, .chip, .fb button) { border-radius: 11px !important; font-size: 13px !important; font-weight: 600 !important; background: rgba(255,255,255,.07) !important; border: 1px solid rgba(255,255,255,.1) !important; color: #e4e4e8 !important; height: 38px !important; }
-html body #root.edrp.edrp .sort button.on { background: #fff !important; color: #0b0b0d !important; border-color: #fff !important; }
-html body #root.edrp.edrp :is(.search, input) { border-radius: 12px !important; background: rgba(255,255,255,.06) !important; border: 1px solid rgba(255,255,255,.1) !important; font-size: 14px !important; color: #fff !important; }
+/* contenu */
+html body #root.edrp.edrp .main { background: transparent !important; }
+html body #root.edrp.edrp .hero h1, html body #root.edrp.edrp .main h1 { font: italic 700 44px/1 'RV', sans-serif !important; letter-spacing: .01em !important; text-transform: uppercase; }
+html body #root.edrp.edrp .hero .hi { display: none !important; }
+html body #root.edrp.edrp .hero p, html body #root.edrp.edrp .main .sub, html body #root.edrp.edrp .ht p { color: #c9c9d0 !important; font-size: 13px !important; }
+html body #root.edrp.edrp .search, html body #root.edrp.edrp .sort button { background: rgba(0,0,0,.55) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; height: 36px !important; }
+html body #root.edrp.edrp .sort { background: transparent !important; border: 0 !important; gap: 6px; }
+html body #root.edrp.edrp .sort button { font: italic 600 15px 'RV', sans-serif !important; letter-spacing: .1em !important; color: #e8e8ec !important; padding: 0 16px !important; }
+html body #root.edrp.edrp .sort button.on { background: var(--rv) !important; color: #0b0b0d !important; }
+html body #root.edrp.edrp .count { font: italic 600 14px 'RV' !important; letter-spacing: .14em !important; }
+html body #root.edrp.edrp .scroll { padding: 4px 26px 64px 26px !important; }
+html body #root.edrp.edrp .grid { gap: 14px !important; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important; }
+html body #root.edrp.edrp .card { background: rgba(0,0,0,.5) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; transition: box-shadow .12s; }
+html body #root.edrp.edrp .card::before { display: none !important; }
+html body #root.edrp.edrp .card:hover { background: rgba(0,0,0,.62) !important; box-shadow: inset 0 0 0 2px var(--rv) !important; }
+html body #root.edrp.edrp .pic { border-radius: 0 !important; background: radial-gradient(ellipse at 50% 100%, rgba(var(--ed-rgb), .35), transparent 70%), #101013 !important; }
+html body #root.edrp.edrp .info { text-align: center; padding: 12px 14px 14px !important; }
+html body #root.edrp.edrp .info h3 { font: italic 700 26px/1 'RV', sans-serif !important; letter-spacing: .02em !important; text-align: center; }
+html body #root.edrp.edrp .info .meta { font-size: 11.5px !important; color: #b9b9c0 !important; text-align: center; }
+html body #root.edrp.edrp .price { justify-content: center !important; gap: 8px !important; }
+html body #root.edrp.edrp .pill, html body #root.edrp.edrp .price .pill { background: rgba(255,255,255,.1) !important; border: 0 !important; border-radius: 0 !important; font: italic 700 18px 'RV', sans-serif !important; }
+html body #root.edrp.edrp .mini, html body #root.edrp.edrp .card .mini, html body #root.edrp.edrp .price .mini { background: var(--rv) !important; color: #0b0b0d !important; border-radius: 0 !important; }
+html body #root.edrp.edrp .card .dtag, html body #root.edrp.edrp .dbadge { left: 10px !important; right: auto !important; top: 10px !important; border-radius: 0 !important; background: var(--rv) !important; color: #0b0b0d !important; font: italic 700 13px 'RV' !important; letter-spacing: .1em; padding: 3px 9px !important; }
+html body #root.edrp.edrp .card .go { border-radius: 0 !important; }
+html body #root.edrp.edrp .offers .of, html body #root.edrp.edrp .panel, html body #root.edrp.edrp .summary, html body #root.edrp.edrp .paybox, html body #root.edrp.edrp .cfbox, html body #root.edrp.edrp .wheel-page, html body #root.edrp.edrp .wr-card, html body #root.edrp.edrp .idcard { background: rgba(0,0,0,.5) !important; border: 0 !important; border-radius: 0 !important; }
+html body #root.edrp.edrp .btn { border-radius: 0 !important; background: rgba(0,0,0,.55) !important; border: 0 !important; box-shadow: none !important; font: italic 700 17px 'RV', sans-serif !important; letter-spacing: .1em !important; text-transform: uppercase; color: #fff !important; }
+html body #root.edrp.edrp .btn.pri { background: var(--rv) !important; color: #0b0b0d !important; }
+html body #modal .sheet { border-radius: 0 !important; background: #0d0d10 !important; border: 0 !important; box-shadow: 0 30px 100px rgba(0,0,0,.8), inset 0 3px 0 var(--rv) !important; }
+html body #modal .sheet h2 { font: italic 700 38px/1 'RV', sans-serif !important; }
+html body #modal .sheet .btn { border-radius: 0 !important; font: italic 700 17px 'RV', sans-serif !important; letter-spacing: .1em !important; }
+html body #modal .sheet .btn.pri { background: var(--rv) !important; color: #0b0b0d !important; }
+html body #root.edrp.edrp h1, html body #root.edrp.edrp .hero h1 em { font: italic 700 44px/1 'RV', sans-serif !important; text-transform: uppercase !important; letter-spacing: .01em !important; }
+html body #root.edrp.edrp .info h3, html body #root.edrp.edrp .lr, html body #root.edrp.edrp .lp-hero h2 { text-transform: uppercase !important; }
+html body #root.edrp.edrp .card .go, html body #root.edrp.edrp .price button:not(.mini), html body #root.edrp.edrp .card button:not(.mini) { background: var(--rv) !important; color: #0b0b0d !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; font: italic 700 17px 'RV', sans-serif !important; letter-spacing: .1em !important; }
+html body #root.edrp.edrp .card button svg { color: #0b0b0d !important; }
+html body #root.edrp.edrp .search input { font: italic 600 15px 'RV', sans-serif !important; letter-spacing: .06em !important; }
+html body #root.edrp.edrp .count { background: transparent !important; box-shadow: none !important; }
+html body #root.edrp.edrp .lr .lb, html body #root.edrp.edrp .lr span, html body #root.edrp.edrp .tn-tabs button span { font: italic 600 16px 'RV', sans-serif !important; letter-spacing: .1em !important; text-transform: uppercase !important; }
+html body #root.edrp.edrp .tn-tabs button { text-transform: uppercase !important; }
+html body #root.edrp.edrp .card .btn, html body #root.edrp.edrp .card .btn.pri, html body #root.edrp.edrp .price .btn { background: var(--rv) !important; color: #0b0b0d !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; font: italic 700 17px 'RV', sans-serif !important; letter-spacing: .1em !important; height: 36px !important; }
+html body #root.edrp.edrp .card .btn svg { color: #0b0b0d !important; }
+html body #root.edrp.edrp .addq button.mini { background: var(--rv) !important; color: #0b0b0d !important; border-radius: 0 !important; box-shadow: none !important; filter: none !important; transform: none !important; font: italic 700 17px 'RV', sans-serif !important; letter-spacing: .1em !important; width: 112px !important; height: 36px !important; }
+html body #root.edrp.edrp .addq button.mini svg { color: #0b0b0d !important; }
+html body #root.edrp.edrp .addq button.mini:hover { background: #fff !important; }
+html body #root.edrp.edrp .pill { height: 36px !important; }
+html body #root.edrp.edrp .addq button.mini { border: 0 !important; background-image: none !important; outline: 0 !important; }
+html body #root.edrp.edrp .tn-tabs button.on, html body #root.edrp.edrp .lr.on { background-image: none !important; }
+html body #root.edrp.edrp .pill i { background: #fff !important; }
+html body #root.edrp.edrp .bal .c { background: var(--rv) !important; color: #04121c !important; }
 
-/* cartes articles */
-html body #root.edrp.edrp .card { border-radius: 18px !important; background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.1) !important; overflow: hidden !important; box-shadow: none !important; clip-path: none !important; transform: none !important; }
-html body #root.edrp.edrp .card::before, html body #root.edrp.edrp .card::after { display: none !important; content: none !important; }
-html body #root.edrp.edrp .card:hover { border-color: rgba(255,255,255,.4) !important; background: rgba(255,255,255,.08) !important; }
-html body #root.edrp.edrp .card :is(.info, .meta) { background: transparent !important; }
-html body #root.edrp.edrp .card :is(h3, h4, .name) { font-size: 15px !important; font-weight: 700 !important; letter-spacing: -.01em !important; color: #fff !important; }
-html body #root.edrp.edrp .price { border-radius: 11px !important; background: rgba(255,255,255,.07) !important; font-size: 14px !important; font-weight: 700 !important; }
-html body #root.edrp.edrp :is(.btn, button.pri, .pri, .addq button) { border-radius: 11px !important; font-size: 13px !important; font-weight: 700 !important; }
-html body #root.edrp.edrp :is(.btn.pri, button.pri, .pri, .addq button) { background: #d9c48c !important; color: #04121c !important; border: 0 !important; }
-html body #root.edrp.edrp :is(.btn.pri, .pri, .addq button) :is(*, svg) { color: #04121c !important; stroke: #04121c !important; }
-html body #root.edrp.edrp .panel { border-radius: 18px !important; background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.1) !important; }
-html body #root.edrp.edrp :is(.pill, .tag) { border-radius: 8px !important; }
-
-/* fenêtres (fiche article, confirmations) */
-html body #modal#modal:not(.hidden) { background: rgba(0,0,0,.5) !important; backdrop-filter: none !important; }
-html body #modal#modal .sheet, html body #confirm#confirm .box { border-radius: 22px !important; background: rgba(20,21,26,.9) !important; border: 1px solid rgba(255,255,255,.12) !important; -webkit-backdrop-filter: blur(24px); backdrop-filter: blur(24px); }
-
-/* rappel des touches : pastille de verre centrée en bas */
-html body .hints { position: fixed !important; left: 50% !important; bottom: 22px !important; transform: translateX(-50%) !important; display: flex !important; align-items: center !important; gap: 16px !important; padding: 9px 18px !important; background: rgba(255,255,255,.07) !important; border: 1px solid rgba(255,255,255,.12) !important; border-radius: 14px !important; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); font-size: 13px !important; font-weight: 500 !important; color: #e4e4e8 !important; z-index: 5; }
-html body .hints :is(b, kbd, .k) { background: rgba(255,255,255,.14) !important; border: 1px solid rgba(255,255,255,.18) !important; color: #fff !important; border-radius: 6px !important; padding: 2px 7px !important; font-size: 11px !important; font-weight: 700 !important; }
-
-/* corrections de priorité */
-html body #root.edrp.edrp .tn .tn-tabs button.on, html body #root.edrp.edrp .tn .tn-tabs button.on span { background: #fff !important; color: #0b0b0d !important; }
-html body #root.edrp.edrp .tn .tn-tabs button.on span { background: transparent !important; }
-html body #root.edrp.edrp .card .price .pill { background: rgba(255,255,255,.07) !important; border: 1px solid rgba(255,255,255,.1) !important; border-radius: 11px !important; }
-html body #root.edrp.edrp .card .price .pill i { background: #d9c48c !important; }
-html body #root.edrp.edrp .card .price :is(.buy, button) { background: #d9c48c !important; color: #04121c !important; border: 0 !important; border-radius: 11px !important; font-weight: 700 !important; height: 36px !important; }
-html body #root.edrp.edrp .card .price :is(.buy, button) :is(*, svg) { color: #04121c !important; stroke: #04121c !important; }
-html body #root.edrp.edrp .card .addq button.mini { background: rgba(255,255,255,.1) !important; color: #fff !important; border: 1px solid rgba(255,255,255,.14) !important; }
-html body #root.edrp.edrp .main .count { background: transparent !important; color: #a3a3ad !important; font-size: 13px !important; padding: 0 !important; }
-html body #root.edrp.edrp :is(.sort, .tools) .count { background: transparent !important; color: #a3a3ad !important; }
-html body .hints i { font-style: normal !important; background: rgba(255,255,255,.14) !important; border: 1px solid rgba(255,255,255,.18) !important; color: #fff !important; border-radius: 6px !important; padding: 2px 8px !important; font-size: 11px !important; font-weight: 700 !important; }
-html body .hints b { display: none !important; }
-html body #root.edrp.edrp .card :is(.buy, .buy *, button.buy) { background-color: #d9c48c !important; color: #04121c !important; border: 0 !important; }
-html body #root.edrp.edrp .card .buy * { background: transparent !important; stroke: #04121c !important; }
-html body #root.edrp.edrp .card .buy { border-radius: 11px !important; font-weight: 700 !important; }
+/* détails */
+html body #root.edrp.edrp .hints { position: absolute; right: 26px; bottom: 18px; z-index: 5; display: flex; align-items: center; gap: 8px; padding: 8px 12px; background: rgba(0,0,0,.82); pointer-events: none; font: italic 700 14px/1 'RV', sans-serif; letter-spacing: .12em; text-transform: uppercase; color: #fff; }
+html body #root.edrp.edrp .hints i { font-style: italic; background: #fff; color: #000; padding: 3px 6px; font-size: 12px; } html body #root.edrp.edrp .hints b { color: #777; font-weight: 400; }
+html body #root.edrp.edrp .main { background-image: linear-gradient(115deg, transparent 0 38%, rgba(255,255,255,.022) 38% 62%, transparent 62%), linear-gradient(65deg, transparent 0 55%, rgba(255,255,255,.018) 55% 80%, transparent 80%), linear-gradient(160deg, transparent 0 20%, rgba(0,0,0,.25) 20% 48%, transparent 48%) !important; }
+html body #root.edrp.edrp .hero h1::before, html body #root.edrp.edrp .main h1::before { content: 'BOUTIQUE OFFICIELLE'; display: block; font: italic 600 15px/1 'RV', sans-serif; letter-spacing: .22em; color: #c9c9d0; margin-bottom: 4px; }
+html body #root.edrp.edrp .hero h1::after, html body #root.edrp.edrp .main h1::after { content: ''; display: block; width: 46px; height: 3px; background: var(--rv); margin-top: 8px; }
+html body #root.edrp.edrp .pic { position: relative; }
+html body #root.edrp.edrp .pic::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 40%; background: linear-gradient(transparent, rgba(0,0,0,.75)); pointer-events: none; }
+html body #root.edrp.edrp .pic::before { content: ''; position: absolute; left: 0; top: 0; width: 0; height: 0; border-top: 26px solid var(--rv); border-right: 26px solid transparent; z-index: 2; }
+html body #root.edrp.edrp .card { position: relative; }
+html body #root.edrp.edrp .info { background: linear-gradient(180deg, rgba(0,0,0,.35), rgba(0,0,0,.8)); border-top: 2px solid rgba(0,164,255,.0); }
+html body #root.edrp.edrp .card:hover .info { border-top-color: var(--rv); }
+html body #root.edrp.edrp .card:hover { transform: translateY(-3px) !important; }
+html body #root.edrp.edrp .tn::after { content: ''; position: absolute; left: 28px; right: 28px; bottom: 0; height: 1px; background: linear-gradient(90deg, var(--rv), rgba(255,255,255,.08) 30%, transparent); }
+html body #root.edrp.edrp .lp::after { content: ''; position: absolute; right: 0; top: 70px; bottom: 90px; width: 1px; background: linear-gradient(transparent, rgba(255,255,255,.12), transparent); display: block !important; }
+html body #root.edrp.edrp { width: min(1560px, 96vw) !important; height: min(900px, 92vh) !important; }
+html body #root.edrp.edrp .hero h1, html body #root.edrp.edrp .main h1 { display: block !important; }
+html body #root.edrp.edrp .hints, html body #root.edrp.edrp .hints * { font-family: 'RV', sans-serif !important; font-style: italic !important; font-weight: 700 !important; text-transform: uppercase !important; letter-spacing: .12em !important; font-size: 15px !important; }
+html body #root.edrp.edrp .pic::before { display: block !important; content: '' !important; position: absolute !important; z-index: 3 !important; }
+html body #modal:not(.hidden) { background: rgba(0,0,0,.55) !important; backdrop-filter: none !important; }
+html body #modal .sheet { width: min(980px, 92vw) !important; border-radius: 0 !important; overflow: hidden; }
+html body #modal#modal .sheet div.buy { background: transparent !important; box-shadow: none !important; background-color: transparent !important; color: #fff !important; border: 0 !important; padding: 14px 0 0 !important; text-transform: none !important; font-size: 14px !important; }
+html body #modal .sheet .kind, html body #modal .sheet .kind * { font: italic 600 15px 'RV', sans-serif !important; letter-spacing: .22em !important; text-transform: uppercase !important; color: var(--rv) !important; }
+html body #modal .sheet h2 { font-size: 46px !important; font-family: 'RV', sans-serif !important; font-style: italic !important; text-transform: uppercase !important; }
+html body #modal .sheet .pill { font: italic 700 24px 'RV', sans-serif !important; background: rgba(255,255,255,.08) !important; height: 44px !important; }
+html body #modal .sheet .btn { height: 46px !important; }
+html body #modal .sheet .btn.pri { background: var(--rv) !important; color: #0b0b0d !important; }
+html body #modal .sheet .btn:not(.pri) { background: rgba(255,255,255,.08) !important; color: #fff !important; }
+html body #modal .sheet .total small { font: italic 600 15px 'RV' !important; letter-spacing: .1em; color: #c9c9d0 !important; }
+html body #modal .sheet .pic { background: radial-gradient(ellipse at 50% 100%, rgba(0,164,255,.4), transparent 70%), #0e0e11 !important; }
+/* contraste : texte sombre sur tout fond bleu, texte clair sur fond sombre */
+html body #root.edrp.edrp .sort button.on, html body #root.edrp.edrp .sort button.on * { color: #04121c !important; }
+html body #root.edrp.edrp .tn-tabs button.on, html body #root.edrp.edrp .tn-tabs button.on *, html body #root.edrp.edrp .lr.on, html body #root.edrp.edrp .lr.on *, html body #root.edrp.edrp .lr.on .ico { color: #000 !important; }
+html body #root.edrp.edrp .lr.on .n { background: var(--rv) !important; color: #04121c !important; }
+html body #root.edrp.edrp .lr:not(.on), html body #root.edrp.edrp .lr:not(.on) * { color: #e8e8ec !important; }
+html body #root.edrp.edrp .info .meta { color: #b9b9c0 !important; }
+html body #root.edrp.edrp .pill i { background: var(--rv) !important; }
+html body #root.edrp.edrp .btn:not(.pri), html body #root.edrp.edrp .btn:not(.pri) * { color: #fff !important; }
+html body #root.edrp.edrp .btn.pri, html body #root.edrp.edrp .btn.pri *, html body #root.edrp.edrp .addq button.mini, html body #root.edrp.edrp .addq button.mini * { color: #04121c !important; }
+html body #root.edrp.edrp .hero p, html body #root.edrp.edrp .ht p, html body #root.edrp.edrp .sub { color: #c9c9d0 !important; }

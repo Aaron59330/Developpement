@@ -1,7 +1,7 @@
-:root{--a:#d9c48c;--a2:rgba(217,196,140,.16);--bg:#121214;--bg2:#1c1c1c;--line:rgba(255,255,255,.09);--mut:#9a9aa5;--ok:#7bd88f;--bad:#f28b82;--warn:#f1c40f}
-*{box-sizing:border-box}html,body{margin:0;height:100%;background:transparent;color:#eee;font:14px/1.45 'Plus Jakarta Sans','Segoe UI',system-ui,sans-serif;overflow:hidden}.hidden{display:none!important}
-.win{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1040px,95vw);height:min(680px,93vh);background:var(--bg);border:1px solid rgba(217,196,140,.4);border-radius:16px;box-shadow:0 30px 80px #000a;display:flex;flex-direction:column;overflow:hidden;position:fixed}
-header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(217,196,140,.1),transparent);gap:14px}
+:root{--a:#00a4ff;--a2:rgba(0,164,255,.16);--bg:#121214;--bg2:#1c1c1c;--line:rgba(255,255,255,.09);--mut:#9a9aa5;--ok:#7bd88f;--bad:#f28b82;--warn:#f1c40f}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:transparent;color:#eee;font:14px/1.45 Inter,'Segoe UI',system-ui,sans-serif;overflow:hidden}.hidden{display:none!important}
+.win{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1040px,95vw);height:min(680px,93vh);background:var(--bg);border:1px solid rgba(0,164,255,.4);border-radius:16px;box-shadow:0 30px 80px #000a;display:flex;flex-direction:column;overflow:hidden;position:fixed}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,rgba(0,164,255,.1),transparent);gap:14px}
 .ttl{display:flex;gap:12px;align-items:center}.logo{width:38px;height:38px;border-radius:10px;background:rgba(235,64,52,.18);border:1px solid rgba(235,64,52,.5);color:#ee6a6a;display:flex;align-items:center;justify-content:center;font-size:20px}.ttl b{font-size:16px}.ttl small{display:block;color:var(--mut);font-size:12px}
 .tabs{display:flex;gap:6px;margin-left:auto}.tab{background:none;border:0;color:var(--mut);padding:8px 14px;border-radius:9px;cursor:pointer;font:inherit}.tab.on{color:var(--a);background:var(--a2)}
 .x{background:none;border:1px solid var(--line);color:#ccc;width:34px;height:34px;border-radius:9px;cursor:pointer}
@@ -21,7 +21,7 @@ h4{margin:14px 0 8px;font-size:13px;letter-spacing:.05em;text-transform:uppercas
 .bar{height:8px;background:#fff1;border-radius:5px;overflow:hidden;margin-top:5px}.bar i{display:block;height:100%}
 
 /* ═══ Style charbon ═══ */
-:root{--a:var(--pk-accent,#d9c48c) !important;--a2:rgba(var(--pk-accent-rgb,217,196,140),.16) !important;--bg:#1c1c1e !important;--bg2:#262628 !important}
+:root{--a:var(--pk-accent,#00a4ff) !important;--a2:rgba(var(--pk-accent-rgb,0,164,255),.16) !important;--bg:#1c1c1e !important;--bg2:#262628 !important}
 .win{background:radial-gradient(ellipse 100% 60% at 50% 12%,#2d2d2f 0%,#1e1e20 62%,#151516 100%) !important;border:1px solid #3b3b3d !important;border-radius:6px !important;box-shadow:inset 0 0 70px rgba(0,0,0,.5),0 18px 50px rgba(0,0,0,.6) !important}
 header{background:transparent !important;border-bottom:1px solid #343436 !important}
 .logo{background:linear-gradient(180deg,#3b3b3d,#232325) !important;border:0 !important;box-shadow:inset 0 0 0 1px #414141 !important;border-radius:4px !important}

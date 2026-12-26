@@ -1,6 +1,6 @@
-:root { --a: var(--pk-accent, #d9c48c); --ar: var(--pk-accent-rgb, 217, 196, 140); }
+:root { --a: var(--pk-accent, #00a4ff); --ar: var(--pk-accent-rgb, 0, 164, 255); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html, body { height: 100%; background: transparent; color: #f2f2f3; font: 600 13px/1.4 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; overflow: hidden; user-select: none; }
+html, body { height: 100%; background: transparent; color: #f2f2f3; font: 600 13px/1.4 Inter, 'Segoe UI', system-ui, sans-serif; overflow: hidden; user-select: none; }
 .hidden { display: none !important; }
 #root { position: fixed; inset: 0; display: grid; place-items: center; }
 .win { width: min(1040px, 96vw); max-height: 92vh; display: flex; flex-direction: column; background: radial-gradient(ellipse 100% 60% at 50% 10%, #2d2d2f 0%, #1e1e20 62%, #151516 100%); border: 1px solid #3b3b3d; border-radius: 6px; box-shadow: inset 0 0 70px rgba(0, 0, 0, .5), 0 18px 50px rgba(0, 0, 0, .6); animation: in .18s ease-out; overflow: hidden; }

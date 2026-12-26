@@ -63,8 +63,8 @@ function gameCpr(c) {
   const cv = $('cv'), ctx = cv.getContext('2d');
   const draw = now => { ctx.clearRect(0, 0, 560, 260); const k = (now - t0) / iv; const ph = k - Math.floor(k); const idx = Math.floor(k);
     ctx.fillStyle = '#e5453b'; const s = 1 + (ph < .15 ? (.15 - ph) * 1.5 : 0); ctx.save(); ctx.translate(280, 120); ctx.scale(s, s); ctx.beginPath(); ctx.moveTo(0, 30); ctx.bezierCurveTo(-60, -10, -30, -60, 0, -22); ctx.bezierCurveTo(30, -60, 60, -10, 0, 30); ctx.fill(); ctx.restore();
-    if (k >= 0) { const rr = 28 + (1 - ph) * 80; ctx.strokeStyle = 'rgba(217,196,140,.85)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(280, 120, rr, 0, 7); ctx.stroke(); }
-    ctx.fillStyle = '#9a9aa5'; ctx.font = '13px "Plus Jakarta Sans"'; ctx.textAlign = 'center'; ctx.fillText(`${Math.min(beats, Math.max(0, idx + 1))} / ${beats}`, 280, 235);
+    if (k >= 0) { const rr = 28 + (1 - ph) * 80; ctx.strokeStyle = 'rgba(0,164,255,.85)'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(280, 120, rr, 0, 7); ctx.stroke(); }
+    ctx.fillStyle = '#9a9aa5'; ctx.font = '13px Inter'; ctx.textAlign = 'center'; ctx.fillText(`${Math.min(beats, Math.max(0, idx + 1))} / ${beats}`, 280, 235);
     if (idx >= beats + 1) return G.fin(G.score());
     raf = requestAnimationFrame(draw); };
   const press = () => { const now = performance.now(), k = (now - t0) / iv; if (k < -.3) return; const near = Math.abs(k - Math.round(k)) * iv; const b = Math.round(k); if (b < 1 || b > beats || marks[b]) return; marks[b] = true; tries++; if (near < 140) { hit++; $('h').textContent = hit; } };
@@ -82,7 +82,7 @@ function gameSuture(c) {
   const cv = $('cv'), ctx = cv.getContext('2d'); let sum = 0;
   G.score = () => { const done = pts.filter(x => x.hit != null).length; return Math.max(0, Math.round(sum / n)); };
   const draw = () => { ctx.fillStyle = '#d9a089'; ctx.fillRect(0, 0, W, H); ctx.strokeStyle = '#7a1f1f'; ctx.lineWidth = 12; ctx.lineCap = 'round'; ctx.beginPath(); pts.forEach((q, i) => { if (!i) ctx.moveTo(q.x, q.y); else ctx.lineTo(q.x, q.y); }); ctx.stroke(); ctx.strokeStyle = '#4a0d0d'; ctx.lineWidth = 6; ctx.stroke();
-    pts.forEach((q, i) => { if (q.hit) { ctx.strokeStyle = '#1b1b1f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(q.hit.x - 9, q.hit.y - 14); ctx.lineTo(q.hit.x + 9, q.hit.y + 14); ctx.moveTo(q.hit.x + 9, q.hit.y - 14); ctx.lineTo(q.hit.x - 9, q.hit.y + 14); ctx.stroke(); } else if (i === cur) { ctx.strokeStyle = '#d9c48c'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(q.x, q.y, 13, 0, 7); ctx.stroke(); ctx.fillStyle = '#d9c48c'; ctx.beginPath(); ctx.arc(q.x, q.y, 3, 0, 7); ctx.fill(); } }); };
+    pts.forEach((q, i) => { if (q.hit) { ctx.strokeStyle = '#1b1b1f'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(q.hit.x - 9, q.hit.y - 14); ctx.lineTo(q.hit.x + 9, q.hit.y + 14); ctx.moveTo(q.hit.x + 9, q.hit.y - 14); ctx.lineTo(q.hit.x - 9, q.hit.y + 14); ctx.stroke(); } else if (i === cur) { ctx.strokeStyle = '#00a4ff'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(q.x, q.y, 13, 0, 7); ctx.stroke(); ctx.fillStyle = '#00a4ff'; ctx.beginPath(); ctx.arc(q.x, q.y, 3, 0, 7); ctx.fill(); } }); };
   cv.onclick = e => { const b = cv.getBoundingClientRect(), mx = (e.clientX - b.left) * W / b.width, my = (e.clientY - b.top) * H / b.height, q = pts[cur]; if (!q) return; const d = Math.hypot(mx - q.x, my - q.y); q.hit = { x: mx, y: my }; sum += clamp(100 - d * 3.2, 0, 100); cur++; $('q').textContent = Math.round(sum / cur) + ' %'; draw(); if (cur >= n) setTimeout(() => G && G.fin(G.score()), 350); };
   draw(); return p;
 }
@@ -93,7 +93,7 @@ function gameWrap(c) {
   const p = open(c.title || 'Bandage', 'Enroule la bande', c.seconds || 25, `<canvas id="cv" width="${W}" height="${H}"></canvas><p class="hint">Maintiens le clic et tourne autour du bras, régulièrement (ni trop vite, ni trop lent). Tours : <b id="tn">0</b> / ${turns}</p>`);
   const cv = $('cv'), ctx = cv.getContext('2d'); const cx = W / 2, cy = H / 2; let t = performance.now();
   G.score = () => Math.round(clamp(acc / (turns * 2 * Math.PI), 0, 1) * 70 + (samples ? speedOk / samples : 0) * 30);
-  const draw = () => { ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#d9a089'; ctx.fillRect(cx - 70, 0, 140, H); const prog = clamp(acc / (turns * 2 * Math.PI), 0, 1); ctx.fillStyle = '#f2f2f2'; for (let i = 0; i < Math.floor(prog * 14); i++) { ctx.save(); ctx.translate(cx, 25 + i * 18); ctx.transform(1, .25, 0, 1, 0, 0); ctx.fillRect(-70, -7, 140, 14); ctx.restore(); } ctx.strokeStyle = 'rgba(217,196,140,.35)'; ctx.setLineDash([6, 8]); ctx.beginPath(); ctx.arc(cx, cy, 110, 0, 7); ctx.stroke(); ctx.setLineDash([]); };
+  const draw = () => { ctx.clearRect(0, 0, W, H); ctx.fillStyle = '#d9a089'; ctx.fillRect(cx - 70, 0, 140, H); const prog = clamp(acc / (turns * 2 * Math.PI), 0, 1); ctx.fillStyle = '#f2f2f2'; for (let i = 0; i < Math.floor(prog * 14); i++) { ctx.save(); ctx.translate(cx, 25 + i * 18); ctx.transform(1, .25, 0, 1, 0, 0); ctx.fillRect(-70, -7, 140, 14); ctx.restore(); } ctx.strokeStyle = 'rgba(0,164,255,.35)'; ctx.setLineDash([6, 8]); ctx.beginPath(); ctx.arc(cx, cy, 110, 0, 7); ctx.stroke(); ctx.setLineDash([]); };
   cv.onmousedown = () => { down = true; last = null; }; window.onmouseup = () => { down = false; };
   cv.onmousemove = e => { if (!down) return; const b = cv.getBoundingClientRect(), mx = (e.clientX - b.left) * W / b.width - cx, my = (e.clientY - b.top) * H / b.height - cy; const a = Math.atan2(my, mx), now = performance.now(); if (last != null) { let d = a - last.a; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; if (d > 0) { acc += d; const v = d / ((now - last.t) / 1000); samples++; if (v > 1.2 && v < 6) speedOk++; $('tn').textContent = Math.min(turns, Math.floor(acc / (2 * Math.PI))); draw(); if (acc >= turns * 2 * Math.PI) setTimeout(() => G && G.fin(G.score()), 250); } } last = { a, t: now }; };
   G.cleanup = () => { window.onmouseup = null; }; draw(); return p;
@@ -119,7 +119,7 @@ function gameHold(c) {
   const cv = $('cv'), ctx = cv.getContext('2d');
   const loop = t => { const dt = Math.min(.05, (t - last) / 1000); last = t; tv += (r() - .5) * 2.4 * spd * dt; tv = clamp(tv, -.5, .5) * .99; tgt = clamp(tgt + tv * dt * 1.6, size / 2, 1 - size / 2); bar = clamp(bar + (holding ? 1 : -.9) * dt * .9, 0, 1);
     const inside = Math.abs(bar - tgt) < size / 2; prog = clamp(prog + (inside ? .16 : -.07) * dt, 0, 1); $('pg').style.width = prog * 100 + '%';
-    ctx.clearRect(0, 0, 120, 300); ctx.fillStyle = '#17171a'; ctx.fillRect(30, 0, 60, 300); ctx.fillStyle = 'rgba(123,216,143,.4)'; ctx.fillRect(30, (1 - tgt - size / 2) * 300, 60, size * 300); ctx.fillStyle = '#d9c48c'; ctx.fillRect(22, (1 - bar) * 300 - 4, 76, 8);
+    ctx.clearRect(0, 0, 120, 300); ctx.fillStyle = '#17171a'; ctx.fillRect(30, 0, 60, 300); ctx.fillStyle = 'rgba(123,216,143,.4)'; ctx.fillRect(30, (1 - tgt - size / 2) * 300, 60, size * 300); ctx.fillStyle = '#00a4ff'; ctx.fillRect(22, (1 - bar) * 300 - 4, 76, 8);
     if (prog >= 1) return G.fin(100); raf = requestAnimationFrame(loop); };
   cv.onmousedown = () => { holding = true; }; window.onmouseup = () => { holding = false; }; const key = e => { if (e.code === 'Space') holding = e.type === 'keydown'; }; document.addEventListener('keydown', key); document.addEventListener('keyup', key);
   G.cleanup = () => { cancelAnimationFrame(raf); window.onmouseup = null; document.removeEventListener('keydown', key); document.removeEventListener('keyup', key); };

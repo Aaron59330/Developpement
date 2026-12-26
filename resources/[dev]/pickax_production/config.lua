@@ -3,7 +3,7 @@ Config = {}
 Config.Enabled = false
 Config.LinkEconomy = true         -- enregistre la production / consommation dans pickax_economy (les prix suivent l'offre et la demande)
 Config.MaxBatch = 10              -- nombre maximum de lots lancés d'un coup
-Config.MarkerColor = { 217,196,140, 140 }
+Config.MarkerColor = { 0,164,255, 140 }
 
 -- Usines : coords = emplacement, jobs = métiers autorisés (nil = tout le monde), recipes = recettes.
 -- Une recette consomme `inputs`, produit `outputs` au bout de `seconds` secondes (par lot). Tous les objets doivent exister dans ox_inventory.

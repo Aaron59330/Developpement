@@ -48,22 +48,22 @@ CreateThread(function()
             local left = math.max(0, (state.left or 0) - math.floor((GetGameTimer() - (state_at or GetGameTimer())) / 1000))
             local mm, ss = math.floor(left / 60), left % 60
             if state.phase == 'fight' then
-                text(0.5, 0.045, 0.45, ('TRIBUT · %s'):format(state.label or ''), 217,196,140)
+                text(0.5, 0.045, 0.45, ('TRIBUT · %s'):format(state.label or ''), 0,164,255)
                 text(0.5, 0.075, 0.38, ('Temps restant %d:%02d — le plus de survivants dans la zone gagne'):format(mm, ss))
                 for i, g in ipairs(state.counts or {}) do
                     if i <= 4 then text(0.5, 0.098 + (i - 1) * 0.024, 0.34, ('%s : %d'):format(g.label, g.count), 220, 220, 225) end
                 end
                 local c = state.coords
-                DrawMarker(1, c.x + 0.0, c.y + 0.0, c.z - 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, (state.radius or 50.0) * 2.0, (state.radius or 50.0) * 2.0, 6.0, 217,196,140, 35, false, false, 2, false, nil, nil, false)
+                DrawMarker(1, c.x + 0.0, c.y + 0.0, c.z - 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, (state.radius or 50.0) * 2.0, (state.radius or 50.0) * 2.0, 6.0, 0,164,255, 35, false, false, 2, false, nil, nil, false)
             elseif state.phase == 'collect' then
                 local c = state.collect or state.coords
                 local ped = PlayerPedId()
                 local p = GetEntityCoords(ped)
                 local d = #(p - vector3(c.x + 0.0, c.y + 0.0, c.z + 0.0))
-                text(0.5, 0.045, 0.42, ('TRIBUT · %s remporte %s'):format(state.winnerLabel or '?', state.label or ''), 217,196,140)
+                text(0.5, 0.045, 0.42, ('TRIBUT · %s remporte %s'):format(state.winnerLabel or '?', state.label or ''), 0,164,255)
                 text(0.5, 0.074, 0.36, ('À collecter : %d:%02d'):format(mm, ss))
                 if d < 25.0 then
-                    DrawMarker(1, c.x + 0.0, c.y + 0.0, c.z - 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.2, 1.2, 0.8, 217,196,140, 140, false, false, 2, false, nil, nil, false)
+                    DrawMarker(1, c.x + 0.0, c.y + 0.0, c.z - 1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.2, 1.2, 0.8, 0,164,255, 140, false, false, 2, false, nil, nil, false)
                     if d < 3.0 then
                         if GetResourceState('pickax_notify') == 'started' then exports['pickax_notify']:ShowHelpNotification('~INPUT_CONTEXT~ Collecter le tribut') else BeginTextCommandDisplayHelp('STRING'); AddTextComponentSubstringPlayerName('~INPUT_CONTEXT~ Collecter le tribut'); EndTextCommandDisplayHelp(0, false, false, -1) end
                         if IsControlJustPressed(0, 38) and GetGameTimer() - lastCollect > 1500 then

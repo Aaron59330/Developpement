@@ -46,7 +46,7 @@ BB.Alias = { driving = 'school', carlot = 'dealer', general = 'shop', custom = '
 -- Défaut = marker de tout le serveur (pickax_core/config.lua → Config.GlobalMarker, lu via PickaxTheme) ; sinon valeurs ci-dessous.
 -- Ce que l'admin règle EN JEU dans un builder (module / point) reste prioritaire : voir BB.Style.
 local GM = PickaxTheme and PickaxTheme.marker
-BB.Marker = { marker = GM and GM.type or 23, color = GM and { GM.color[1], GM.color[2], GM.color[3] } or { 217,196,140 }, alpha = GM and GM.alpha or 150,
+BB.Marker = { marker = GM and GM.type or 23, color = GM and { GM.color[1], GM.color[2], GM.color[3] } or { 0,164,255 }, alpha = GM and GM.alpha or 150,
     scale = GM and { x = GM.scale.x, y = GM.scale.y, z = GM.scale.z } or { x = 1.0, y = 1.0, z = 0.5 }, offset = -0.95, bob = false, rotate = false, help = true }
 
 local function cleanColor(c)

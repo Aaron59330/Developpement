@@ -1,4 +1,4 @@
-:root { --a: var(--pk-accent, #d9c48c); --ar: var(--pk-accent-rgb, 217,196,140); --bg: #181818; --panel: #202020; --line: rgba(255, 255, 255, .09); --mut: #8c93a3; --ok: #4ade80; --ink: #15110a; }
+:root { --a: var(--pk-accent, #00a4ff); --ar: var(--pk-accent-rgb, 0,164,255); --bg: #181818; --panel: #202020; --line: rgba(255, 255, 255, .09); --mut: #8c93a3; --ok: #4ade80; --ink: #15110a; }
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; background: transparent; color: #eef0f4; font: 14px/1.45 'Segoe UI', system-ui, sans-serif; overflow: hidden; user-select: none; }
 .hidden { display: none !important; }
@@ -33,7 +33,7 @@ html, body { height: 100%; background: transparent; color: #eef0f4; font: 14px/1
 .goal .t { flex: 1; font-weight: 600; }
 .chip { font-size: 11px; font-weight: 700; padding: 2px 10px; border: 1px solid; border-radius: 999px; }
 .chip.t1 { color: #4ade80; border-color: rgba(74, 222, 128, .5); }
-.chip.t2 { color: var(--pk-accent, #d9c48c); border-color: rgba(var(--pk-accent-rgb, 217,196,140), .5); }
+.chip.t2 { color: var(--pk-accent, #00a4ff); border-color: rgba(var(--pk-accent-rgb, 0,164,255), .5); }
 .chip.t3 { color: #f87171; border-color: rgba(248, 113, 113, .5); }
 .rw { color: var(--ok); font-weight: 700; white-space: nowrap; }
 .bar { border-radius: 99px; height: 7px; background: rgba(255, 255, 255, .08); margin: 9px 0 4px; overflow: hidden; }

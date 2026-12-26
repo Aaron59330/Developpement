@@ -1,6 +1,6 @@
 /* Design « Verre » de l'inventaire : cases en verre sombre, poids en haut à gauche, nom en bas, survol doré, barre de poids en segments.
    Chargé après arcade.css (prioritaire). Retirer le <link> de glass.css dans index.html pour revenir à l'ancien rendu. Toutes les fonctions de l'inventaire sont inchangées. */
-:root { --r-slot: 9px; --gold: var(--pk-accent,#d9c48c); --gold-rgb: var(--pk-accent-rgb, 217,196,140); }
+:root { --r-slot: 9px; --gold: var(--pk-accent,#00a4ff); --gold-rgb: var(--pk-accent-rgb, 0,164,255); }
 
 /* panneaux : plus de cadre, seulement un léger voile de verre */
 .panel::before { display: none; }   /* plus de grand cadre arrondi autour des panneaux */
@@ -40,7 +40,7 @@
 #drag-ghost { border-radius: var(--r-slot); }
 
 /* barre de défilement dorée */
-.grid::-webkit-scrollbar { width: 3px; } .grid::-webkit-scrollbar-thumb { background: linear-gradient(var(--pk-accent-light, #e8d9ab), var(--gold)); box-shadow: none; border-radius: 3px; }
+.grid::-webkit-scrollbar { width: 3px; } .grid::-webkit-scrollbar-thumb { background: linear-gradient(var(--pk-accent-light, #4cc2ff), var(--gold)); box-shadow: none; border-radius: 3px; }
 
 /* filtres, quantité, boutons, infobulle, menu contextuel */
 .rail button { clip-path: none; border-radius: 10px; background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .08); }
@@ -125,7 +125,7 @@
 .hotrow .slot .num { right: 8px; top: 6px; font-size: 10px; }
 /* panneau de droite : ligne dorée à gauche et sous la grille, recherche en bas à droite */
 .panel.right .weight-text { text-align: right; } .panel.right .head-right { display: contents; }
-.panel.right .grid-wrap::before { content: ''; position: absolute; left: -10px; top: 0; bottom: 0; width: 2px; background: linear-gradient(var(--pk-accent-light, #e8d9ab), var(--pk-accent-dark, #b9a46c)); }
+.panel.right .grid-wrap::before { content: ''; position: absolute; left: -10px; top: 0; bottom: 0; width: 2px; background: linear-gradient(var(--pk-accent-light, #4cc2ff), var(--pk-accent-dark, #0077c2)); }
 .panel.right .grid-wrap::after { left: 0; right: 0; bottom: -7px; height: 2px; }
 .panel.right .search { display: block; position: absolute; right: 0; top: 523px; grid-column: auto; grid-row: auto; }
 /* colonne centrale : 8 emplacements de chaque côté, 63 px */
@@ -157,8 +157,8 @@
 #outfit-drop { position: absolute; left: 80px; right: 80px; top: 0; bottom: 20px; border-radius: 10px; border: 1px dashed transparent; display: grid; place-items: end center; padding-bottom: 14px; transition: background .12s, border-color .12s; }
 #outfit-drop span { font-size: 11px; font-weight: 600; letter-spacing: .06em; color: transparent; text-transform: uppercase; }
 body.drag-outfit #outfit-drop { border-color: rgba(var(--gold-rgb), .55); background: rgba(var(--gold-rgb), .05); }
-body.drag-outfit #outfit-drop span { color: var(--pk-accent-light, #e8d9ab); }
-#outfit-drop.over { background: rgba(var(--gold-rgb), .16) !important; border-color: var(--pk-accent-light, #e8d9ab) !important; box-shadow: none; }
+body.drag-outfit #outfit-drop span { color: var(--pk-accent-light, #4cc2ff); }
+#outfit-drop.over { background: rgba(var(--gold-rgb), .16) !important; border-color: var(--pk-accent-light, #4cc2ff) !important; box-shadow: none; }
 
 /* netteté : échelle par zoom (et non par transformation, qui floute le texte dans le jeu) */
 #stage { left: var(--sx, 0px); top: var(--sy, 0px); transform: none; zoom: var(--scale); }

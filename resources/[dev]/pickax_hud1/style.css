@@ -55,7 +55,7 @@ body {
     bottom: 0.55vh;
     width: 24.8vh;
     --hh-h: 13px;
-    --hh-color: var(--pk-accent, #d9c48c);       /* couleur du serveur (pickax_core/config.lua → AccentColor) */
+    --hh-color: var(--pk-accent, #00a4ff);       /* couleur du serveur (pickax_core/config.lua → AccentColor) */
 }
 .health-hud.off { display: none; }
 .hh-bar {
@@ -116,7 +116,7 @@ body {
 /* armure : fine ligne bleue en haut de la barre */
 .hh-armor { position: absolute; left: 0; right: 0; top: 0; height: 3px; display: none; background: rgba(255, 255, 255, 0.15); }
 .hh-armor.on { display: block; }
-.hh-armor-fill { height: 100%; width: 100%; background: var(--pk-accent,#d9c48c); box-shadow: none; transition: width 0.25s ease; }
+.hh-armor-fill { height: 100%; width: 100%; background: var(--pk-accent,#00a4ff); box-shadow: none; transition: width 0.25s ease; }
 
 /* ===== Bandeau HUD staff (haut centre) ===== */
 .staff-bar {
@@ -132,7 +132,7 @@ body {
     background: linear-gradient(180deg, #363638 0%, #222224 60%, #1a1a1c 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1px #414141, 0 3px 8px rgba(0, 0, 0, .45);
     overflow: hidden;
     white-space: nowrap;
-    font-family: 'Segoe UI', 'Plus Jakarta Sans', Arial, sans-serif;
+    font-family: 'Segoe UI', 'Inter', Arial, sans-serif;
     font-size: 15.5px;
     color: #9da3b0;
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
@@ -143,9 +143,9 @@ body {
     position: absolute;
     left: 0; right: 0; top: 0;
     height: 2px;
-    background: var(--pk-accent,#d9c48c);
+    background: var(--pk-accent,#00a4ff);
 }
-.staff-bar .sb-tag { color: var(--pk-accent,#d9c48c); font-weight: 700; font-size: 13.5px; letter-spacing: 0.03em; }
+.staff-bar .sb-tag { color: var(--pk-accent,#00a4ff); font-weight: 700; font-size: 13.5px; letter-spacing: 0.03em; }
 .staff-bar b { color: #fff; font-weight: 700; font-size: 16.5px; margin-right: 5px; }
 .staff-bar .sb-sep { width: 1px; height: 18px; margin: 0 17px; background: rgba(255, 255, 255, 0.2); }
 .staff-bar .sb-flag { font-weight: 600; }
@@ -167,7 +167,7 @@ body {
     background: linear-gradient(180deg, #363638 0%, #222224 60%, #1a1a1c 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12), inset 0 0 0 1px #414141, 0 3px 8px rgba(0, 0, 0, .45);
     border: 1px solid rgba(34, 197, 94, 0.35);
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), 0 0 22px rgba(34, 197, 94, 0.12);
-    font-family: 'Segoe UI', 'Plus Jakarta Sans', Arial, sans-serif;
+    font-family: 'Segoe UI', 'Inter', Arial, sans-serif;
     white-space: nowrap;
     transition: opacity 0.3s ease, transform 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1), top 0.2s ease;
 }

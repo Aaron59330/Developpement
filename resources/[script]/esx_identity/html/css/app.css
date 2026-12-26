@@ -2,7 +2,7 @@
 
 html, body {
 	width: 100%; height: 100%; overflow: hidden;
-	font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+	font-family: 'Inter', 'Segoe UI', sans-serif;
 	color: #fff;
 }
 
@@ -101,7 +101,7 @@ body {
 
 input[type="text"], select {
 	width: 100%; height: 54px; padding: 0 16px;
-	font: 500 15px 'Plus Jakarta Sans', sans-serif; color: #fff;
+	font: 500 15px 'Inter', sans-serif; color: #fff;
 	background: rgba(255,255,255,.04);
 	border: 1px solid rgba(255,255,255,.09); border-radius: 10px;
 	outline: none; transition: border-color .2s, background .2s, box-shadow .2s;
@@ -135,7 +135,7 @@ input[type="text"]:focus, select:focus {
 /* Bouton */
 .submit {
 	margin-top: auto; width: 100%; height: 58px;
-	font: 700 13px 'Plus Jakarta Sans', sans-serif; letter-spacing: .06em; text-transform: uppercase;
+	font: 700 13px 'Inter', sans-serif; letter-spacing: .06em; text-transform: uppercase;
 	color: #181818; background: #fff; border: none; border-radius: 12px;
 	cursor: pointer; transition: transform .15s, box-shadow .2s, background .2s;
 }
@@ -207,8 +207,8 @@ select option { background: #151516; color: #fff; }
 @keyframes stamp { 0% { transform: scale(1); } 40% { transform: scale(.94); } 100% { transform: scale(1); } }
 .side-title { margin-bottom: 14px; }
 
-/* ===== Accent bleu var(--pk-accent,#d9c48c) (détails) ===== */
-:root { --accent: var(--pk-accent,#d9c48c); --accent-rgb: var(--pk-accent-rgb,217,196,140); }
+/* ===== Accent bleu var(--pk-accent,#00a4ff) (détails) ===== */
+:root { --accent: var(--pk-accent,#00a4ff); --accent-rgb: var(--pk-accent-rgb,0,164,255); }
 .head-icon svg { fill: var(--accent); }
 .head-icon { border-color: rgba(var(--accent-rgb),.35); }
 input[type="text"]:focus, select:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb),.15); }

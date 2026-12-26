@@ -1,6 +1,6 @@
-:root { --accent-rgb: var(--pk-accent-rgb, 217,196,140); --line: rgba(255, 255, 255, .09); --muted: #8b90a0; --ok: #34d399; --warn: #fbbf24; --err: #f87171; }
+:root { --accent-rgb: var(--pk-accent-rgb, 0,164,255); --line: rgba(255, 255, 255, .09); --muted: #8b90a0; --ok: #34d399; --warn: #fbbf24; --err: #f87171; }
 * { box-sizing: border-box; }
-html, body { margin: 0; height: 100%; background: transparent; font-family: 'Plus Jakarta Sans', 'Segoe UI', Arial, sans-serif; color: #fff; font-size: 14px; overflow: hidden; }
+html, body { margin: 0; height: 100%; background: transparent; font-family: Inter, 'Segoe UI', Arial, sans-serif; color: #fff; font-size: 14px; overflow: hidden; }
 .hidden { display: none !important; }
 #root { position: fixed; inset: 0; display: grid; place-items: center; }
 .shell { display: flex; width: min(1260px, 97vw); height: min(780px, 93vh); background: radial-gradient(900px 380px at 0 0, rgba(var(--accent-rgb), .1), transparent 70%), rgba(24, 24, 24, .97); border: 1px solid rgba(var(--accent-rgb), .26); border-radius: 20px; overflow: hidden; box-shadow: 0 40px 120px rgba(0, 0, 0, .7); }
