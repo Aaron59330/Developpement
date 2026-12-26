@@ -63,7 +63,7 @@ local function drawTestHud(label, left, total)
     local W, H, cx, cy = 0.17, 0.105, 0.895, 0.865
     local x0, y0 = cx - W / 2, cy - H / 2
     local f = math.max(0.0, math.min(1.0, left / math.max(1, total)))
-    local ar, ag, ab = 217,196,140
+    local ar, ag, ab = 253, 194, 125
     DrawRect(cx, cy, W, H, 14, 16, 22, 215)
     DrawRect(cx, y0 + 0.002, W, 0.004, ar, ag, ab, 255)
     hudText('ESSAI ROUTIER', x0 + 0.008, y0 + 0.010, 0.30, ar, ag, ab, 255)

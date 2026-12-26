@@ -32,7 +32,7 @@ window.INVENTORY_THEME = {
 
   // Logo affiché en haut au milieu : remplace web/build/assets/logo.png
   // par ton image (PNG transparent), ou mets logo: false pour le masquer.
-  logo: false,
+  logo: 'assets/logo.png',
 
   // Bloc "Tenue" en bas au milieu (boutons + case).
   // Image de la case : ex. image: 'assets/tenue.png' (vide = silhouette).

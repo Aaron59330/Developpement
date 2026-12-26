@@ -5,8 +5,8 @@
     --notify-min-height: 65px;
     --notify-gap: 8px;
 
-    --accent: var(--pk-accent,#d9c48c);
-    --accent-rgb: var(--pk-accent-rgb,217,196,140);
+    --accent: var(--pk-accent,#fdc27d);
+    --accent-rgb: var(--pk-accent-rgb,253,194,125);
     --panel-rgb: 22, 23, 28;
     --panel-alpha: .82;
     --text: #f7f7fb;
@@ -14,7 +14,7 @@
     --success: #5be39a;
     --error: #ff7373;
     --warning: #ffd86a;
-    --blue-text: var(--pk-accent,#d9c48c);
+    --blue-text: var(--pk-accent,#fdc27d);
 
     --radius: 0px;
     --side-line-width: 4px;

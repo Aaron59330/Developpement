@@ -29,13 +29,13 @@ local Prefs = {
 	-- Couleurs : liste de préréglages + "Personnalisé" (Entrée = saisir un code #RRGGBB au clavier)
 	Colors = {
 		{ key = 'accent', label = 'Couleur principale', desc = 'Barre, détails et accents des menus', noDefault = true, presets = {
-			{ (PickaxTheme and PickaxTheme.hex) or '#d9c48c', 'Couleur du serveur' }, { '#ef4444', 'Rouge' }, { '#22c55e', 'Vert' }, { '#a855f7', 'Violet' },
+			{ (PickaxTheme and PickaxTheme.hex) or '#fdc27d', 'Couleur du serveur' }, { '#ef4444', 'Rouge' }, { '#22c55e', 'Vert' }, { '#a855f7', 'Violet' },
 			{ '#f97316', 'Orange' }, { '#ec4899', 'Rose' }, { '#eab308', 'Jaune' }, { '#f4f4f5', 'Blanc' } } },
 	},
 	BtnRadius = { { 0, 'Carré' }, { 6, 'Léger' }, { 12, 'Arrondi' }, { 18, 'Très arrondi' }, { 24, 'Fort arrondi' }, { 999, 'Rond (pilule)' } },
 }
 
-local PrefsCfg = { sound = true, volume = 60, banner = true, style = 'dore', size = 'md', accent = (PickaxTheme and PickaxTheme.hex) or '#d9c48c', bg = '', text = '', selbg = '', selborder = '', btnRadius = 12, cardRadius = 18 }
+local PrefsCfg = { sound = true, volume = 60, banner = true, style = 'dore', size = 'md', accent = (PickaxTheme and PickaxTheme.hex) or '#fdc27d', bg = '', text = '', selbg = '', selborder = '', btnRadius = 12, cardRadius = 18 }
 
 local function PrefsCall(name, ...)
 	if GetResourceState('pickax_ui') ~= 'started' then return nil end
@@ -128,9 +128,9 @@ local function PrefsAskHex(key)
 		local cur = PrefsCfg[key] or ''
 		local typed
 		if GetResourceState('pickax_ui') == 'started' and not (ConfigContextList and ConfigContextList.NativeKeyboard ~= false) then
-			typed = exports['pickax_ui']:Input({ title = 'Couleur personnalisée', hint = 'Format #RRGGBB', placeholder = '#d9c48c', default = cur ~= '' and cur or '#', max = 7 })
+			typed = exports['pickax_ui']:Input({ title = 'Couleur personnalisée', hint = 'Format #RRGGBB', placeholder = '#fdc27d', default = cur ~= '' and cur or '#', max = 7 })
 		else
-			AddTextEntry('PICKAX_HEX', 'Couleur au format #RRGGBB (ex : #d9c48c)')
+			AddTextEntry('PICKAX_HEX', 'Couleur au format #RRGGBB (ex : #fdc27d)')
 			DisplayOnscreenKeyboard(1, 'PICKAX_HEX', '', cur ~= '' and cur or '#', '', '', '', 7)
 			while UpdateOnscreenKeyboard() == 0 do
 				DisableAllControlActions(0)
@@ -849,120 +849,9 @@ local function OpenMenu()
 	end
 end
 
---Register (F5 est géré par pickax_hub ; sans hub on garde l'ancienne touche)
-CreateThread(function() Wait(3000) if GetResourceState('pickax_hub') ~= 'started' then RegisterKeyMapping(ConfigMenuF5.Commande.CommandeName, ConfigMenuF5.Commande.DescCommande, 'keyboard', ConfigMenuF5.Commande.Bind) end end)
+--Register
+RegisterKeyMapping(ConfigMenuF5.Commande.CommandeName, ConfigMenuF5.Commande.DescCommande, 'keyboard', ConfigMenuF5.Commande.Bind)
 
--- L'ancienne commande F5 ne fait plus rien quand le hub est démarré (F5 = menu principal du hub)
 RegisterCommand(ConfigMenuF5.Commande.CommandeName, function()
-	if GetResourceState('pickax_hub') == 'started' then return end
 	OpenMenu()
 end)
-
--- ───────────── Réglages exposés au menu principal (pickax_hub) ─────────────
-local function HubVeh() local v = GetVehiclePedIsIn(PlayerPedId(), false) if v ~= 0 then return v end end
-local function HubDriver() local v = HubVeh() return v and GetPedInVehicleSeat(v, -1) == PlayerPedId() and v or nil end
-local function HubDoor(i) local v = HubDriver() if not v then return end if GetVehicleDoorAngleRatio(v, i) == 0 then SetVehicleDoorOpen(v, i, false, false) else SetVehicleDoorShut(v, i, false) end end
-local HubCross = false
-local function HubSetCross(on)
-	Action.Cross = on
-	if on and not HubCross then
-		HubCross = true
-		CreateThread(function()
-			while HubCross do
-				if IsPedArmed(PlayerPedId(), 6) then DisableControlAction(1, 140, true) DisableControlAction(1, 141, true) DisableControlAction(1, 142, true) Wait(0) else Wait(200) end
-			end
-		end)
-	elseif not on then HubCross = false end
-end
-local function OptList(list, idx) local o = {} for i, v in ipairs(list) do o[#o + 1] = { v = i, l = type(v) == 'table' and v[2] or v } end return o end
-
-exports('HubSettings', function()
-	HudRefresh() PrefsRefresh()
-	local L, inV, drv = {}, HubVeh() ~= nil, HubDriver() ~= nil
-	local function add(t) L[#L + 1] = t end
-	-- Jeu
-	add({ id = 'cross', tab = 'general', grp = 'Jeu', type = 'toggle', l = 'Désactiver les coups de crosse', d = 'Empêche de frapper avec la crosse de votre arme.', v = Action.Cross })
-	add({ id = 'radar', tab = 'general', grp = 'Jeu', type = 'toggle', l = 'Désactiver le radar', d = 'Masque la minimap de GTA.', v = Action.Radar })
-	add({ id = 'hudoff', tab = 'general', grp = 'Jeu', type = 'toggle', l = 'Désactiver le HUD du jeu', d = 'Masque le HUD d\'origine de GTA (santé, arme…).', v = Action.Hud })
-	add({ id = 'rec_start', tab = 'general', grp = 'Rockstar editor', type = 'button', l = 'Lancer un enregistrement', d = 'Démarre l\'enregistrement d\'un clip pour le Rockstar editor.', b = 'Enregistrer' })
-	add({ id = 'rec_stop', tab = 'general', grp = 'Rockstar editor', type = 'button', l = 'Arrêter et sauvegarder le clip', d = 'Arrête l\'enregistrement et sauvegarde le clip.', b = 'Sauvegarder' })
-	-- Véhicule
-	local vname = inV and GetDisplayNameFromVehicleModel(GetEntityModel(HubVeh())) or nil
-	local vinfo = inV and (' — ' .. GetLabelText(vname) .. ' · ' .. GetVehicleNumberPlateText(HubVeh()) .. ' · moteur ' .. math.floor(GetVehicleEngineHealth(HubVeh()) / 10) .. ' %') or ' Vous devez être dans un véhicule (conducteur pour les actions).'
-	local g = 'Véhicule'
-	add({ id = 'v_carplay', tab = 'general', grp = g, type = 'button', l = 'Ouvrir CarPlay', d = 'Autoradio : musique, radios, volume.' .. vinfo, b = 'Ouvrir', off = not inV })
-	add({ id = 'v_engine', tab = 'general', grp = g, type = 'button', l = 'Allumer / éteindre le moteur', d = 'Conducteur uniquement.' .. vinfo, b = 'Basculer', off = not drv })
-	add({ id = 'v_hood', tab = 'general', grp = g, type = 'button', l = 'Ouvrir / fermer le capot', d = 'Conducteur uniquement.', b = 'Basculer', off = not drv })
-	add({ id = 'v_trunk', tab = 'general', grp = g, type = 'button', l = 'Ouvrir / fermer le coffre', d = 'Conducteur uniquement.', b = 'Basculer', off = not drv })
-	add({ id = 'v_doors', tab = 'general', grp = g, type = 'button', l = 'Fermer toutes les portes', d = 'Conducteur uniquement.', b = 'Fermer', off = not drv })
-	add({ id = 'v_window', tab = 'general', grp = g, type = 'choice', l = 'Fenêtres', d = 'Ouvre / ferme la fenêtre choisie.', o = OptList(Action.WindowsList), v = Action.WindowsIndex, off = not drv, act = true })
-	add({ id = 'v_door', tab = 'general', grp = g, type = 'choice', l = 'Portes', d = 'Ouvre / ferme la porte choisie.', o = OptList(Action.DoorList), v = Action.DoorIndex, off = not drv, act = true })
-	add({ id = 'v_limit', tab = 'general', grp = g, type = 'choice', l = 'Limiteur de vitesse', d = 'Plafonne la vitesse de votre véhicule.', o = OptList(Action.LimitateurList), v = Action.LimitateurIndex, off = not drv, act = true })
-	-- Affichage
-	add({ id = 'size', tab = 'affichage', grp = 'Menus', type = 'choice', l = 'Taille des menus', d = 'Petit, moyen ou grand.', o = OptList({ 'Petit', 'Moyen', 'Grand' }), v = PrefsStyleIndex(Prefs.Sizes, PrefsCfg.size) })
-	add({ id = 'hud', tab = 'affichage', grp = 'HUD', type = 'toggle', l = 'Afficher le HUD', d = 'Active ou désactive tout le HUD en haut à droite.', v = HudCfg.hud })
-	add({ id = 'hud_server', tab = 'affichage', grp = 'HUD', type = 'toggle', l = 'Carte serveur', d = 'Nom du serveur, votre ID et le nombre de joueurs.', v = HudCfg.server })
-	add({ id = 'hud_job', tab = 'affichage', grp = 'HUD', type = 'toggle', l = 'Carte métier', d = 'Votre métier, votre grade et votre statut.', v = HudCfg.job })
-	add({ id = 'hud_money', tab = 'affichage', grp = 'HUD', type = 'toggle', l = 'Carte argent', d = 'Liquide, argent sale et banque.', v = HudCfg.money })
-	if GetResourceState('pickax_compass') == 'started' then
-		local ok, cs = pcall(function() return exports['pickax_compass']:GetSettings() end)
-		add({ id = 'compass', tab = 'affichage', grp = 'HUD', type = 'toggle', l = 'Boussole', d = 'Cap, points cardinaux, rue et quartier en haut de l\'écran.', v = ok and cs and cs.enabled or false })
-	end
-	add({ id = 'hud_scale', tab = 'affichage', grp = 'HUD', type = 'choice', l = 'Taille du HUD', d = 'Agrandit ou réduit tout le HUD.', o = OptList(HudScale), v = PrefsRadiusIndex(HudScale, HudCfg.scale) })
-	add({ id = 'hud_radius', tab = 'affichage', grp = 'HUD', type = 'choice', l = 'Bords du HUD', d = 'Carré, arrondi ou très arrondi.', o = OptList(HudRadius), v = PrefsRadiusIndex(HudRadius, HudCfg.radius) })
-	add({ id = 'hud_reset', tab = 'affichage', grp = 'HUD', type = 'button', l = 'Réinitialiser le HUD', d = 'Affiche tout et remet les bords par défaut.', b = 'Réinitialiser' })
-	if PickaxPerf then
-		local names = {} for i, p in ipairs(PickaxPerf.Presets) do names[i] = p.name end
-		add({ id = 'perf', tab = 'affichage', grp = 'Performances', type = 'choice', l = 'Mode de performances', d = 'Allégez le rendu du jeu pour gagner des FPS.', o = OptList(names), v = PickaxPerf.PresetIndex() })
-		add({ id = 'fps', tab = 'affichage', grp = 'Performances', type = 'toggle', l = 'Afficher le compteur de FPS', d = 'Affiche vos FPS en haut à gauche de l\'écran.', v = PickaxPerf.Get().fps })
-	end
-	-- Son
-	add({ id = 'sound', tab = 'son', grp = 'Interfaces', type = 'toggle', l = 'Sons des menus', d = 'Active ou désactive les sons de toutes les interfaces.', v = PrefsCfg.sound })
-	local vols = {} for i = 1, 10 do vols[i] = i * 10 .. ' %' end
-	add({ id = 'volume', tab = 'son', grp = 'Interfaces', type = 'choice', l = 'Volume des sons', d = 'Volume des sons de toutes les interfaces.', o = OptList(vols), v = PrefsVolumeIndex() })
-	return L
-end)
-
-exports('HubSet', function(id, val)
-	local veh, on, idx = HubDriver(), val == true, tonumber(val)
-	if id == 'cross' then HubSetCross(on)
-	elseif id == 'radar' then Action.Radar = on DisplayRadar(not on)
-	elseif id == 'hudoff' then Action.Hud = on DisplayHideHud(on)
-	elseif id == 'rec_start' then if IsRecording() then ESX.ShowNotification('Un enregistrement est déjà en cours.') else StartRecording(1) end
-	elseif id == 'rec_stop' then if not IsRecording() then ESX.ShowNotification('Aucun enregistrement en cours.') else StopRecordingAndSaveClip() end
-	elseif id == 'v_carplay' then TriggerEvent('carplay:client:open')
-	elseif id == 'v_engine' and veh then
-		if GetIsVehicleEngineRunning(veh) then SetVehicleEngineOn(veh, false, false, true) SetVehicleUndriveable(veh, true) else SetVehicleEngineOn(veh, true, false, true) SetVehicleUndriveable(veh, false) end
-	elseif id == 'v_hood' then HubDoor(4)
-	elseif id == 'v_trunk' then HubDoor(5)
-	elseif id == 'v_doors' and veh then for i = 0, 5 do SetVehicleDoorShut(veh, i, false) end
-	elseif id == 'v_window' and veh and idx then
-		Action.WindowsIndex = idx
-		local k = idx - 1
-		if Action.WindowsState[k] then RollUpWindow(veh, k) else RollDownWindow(veh, k) end
-		Action.WindowsState[k] = not Action.WindowsState[k]
-	elseif id == 'v_door' and veh and idx then Action.DoorIndex = idx HubDoor(idx - 1)
-	elseif id == 'v_limit' and veh and idx then
-		Action.LimitateurIndex = idx
-		local speeds = { 49, 79, 119 }
-		if speeds[idx] then SetVehicleMaxSpeed(veh, speeds[idx] / 3.6) ESX.ShowNotification('Limiteur activé.')
-		elseif idx == 5 then SetVehicleMaxSpeed(veh, 1000 / 3.6) ESX.ShowNotification('Limiteur désactivé.') end
-	elseif id == 'size' and idx then PrefsSet('size', Prefs.Sizes[idx].id)
-	elseif id == 'hud' then HudSet('hud', on)
-	elseif id == 'hud_server' then HudSet('server', on)
-	elseif id == 'hud_job' then HudSet('job', on)
-	elseif id == 'hud_money' then HudSet('money', on)
-	elseif id == 'compass' then pcall(function() exports['pickax_compass']:SetEnabled(on) end)
-	elseif id == 'hud_scale' and idx then HudSet('scale', HudScale[idx][1])
-	elseif id == 'hud_radius' and idx then HudSet('radius', HudRadius[idx][1])
-	elseif id == 'hud_reset' then HudCall('ResetSettings') HudRefresh()
-	elseif id == 'perf' and idx and PickaxPerf then PickaxPerf.SetPreset(PickaxPerf.Presets[idx].id)
-	elseif id == 'fps' and PickaxPerf then PickaxPerf.SetFps(on)
-	elseif id == 'sound' then PrefsSet('sound', on)
-	elseif id == 'volume' and idx then PrefsSet('volume', idx * 10) PrefsCall('Sound', 'click')
-	end
-end)
-
-exports('OpenClassicMenu', function() OpenMenu() end)
-exports('HubKeys', function() return MenuKeys() end)
-exports('HubCommands', function() return MenuCommands() end)

@@ -10,9 +10,9 @@
   --ok: #4ade80;
   --warn: #fbbf24;
   --danger: #f87171;
-  --accent: var(--pk-accent,#d9c48c);
-  --accent-rgb: var(--pk-accent-rgb,217,196,140);
-  --font: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --accent: var(--pk-accent,#fdc27d);
+  --accent-rgb: var(--pk-accent-rgb,253,194,125);
+  --font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; background: transparent; color: var(--text); font-family: var(--font); font-size: 14px; letter-spacing: -.01em; overflow: hidden; user-select: none; -webkit-font-smoothing: antialiased; }
@@ -207,7 +207,7 @@ textarea:focus { border-color: rgba(255, 255, 255, .45); }
 
 /* ═════════════ Thème accent (couleur modifiable en jeu : Paramètres → Apparence) ═════════════ */
 :root {
-  --accent-rgb: var(--pk-accent-rgb,217,196,140);
+  --accent-rgb: var(--pk-accent-rgb,253,194,125);
   --accent: rgb(var(--accent-rgb));
   --accent-soft: rgba(var(--accent-rgb), .12);
   --accent-line: rgba(var(--accent-rgb), .5);
@@ -242,7 +242,7 @@ input[type=checkbox]:checked::after { border-color: var(--on-accent); }
 .chip.ok { color: var(--ok); background: rgba(74, 222, 128, .1); border-color: rgba(74, 222, 128, .35); }
 .chip.warn { color: var(--warn); background: rgba(251, 191, 36, .1); border-color: rgba(251, 191, 36, .35); }
 .chip.bad { color: var(--danger); background: rgba(248, 113, 113, .1); border-color: rgba(248, 113, 113, .35); }
-.chip.info { color: var(--pk-accent,#d9c48c); background: rgba(var(--pk-accent-rgb,217,196,140),.1); border-color: rgba(var(--pk-accent-rgb,217,196,140),.35); }
+.chip.info { color: var(--pk-accent,#fdc27d); background: rgba(var(--pk-accent-rgb,253,194,125),.1); border-color: rgba(var(--pk-accent-rgb,253,194,125),.35); }
 .chip.mute { color: var(--muted); background: rgba(255, 255, 255, .04); border-color: var(--line); }
 #placement, #announce { border-color: var(--accent-line); }
 #placement .dots i.cur { outline-color: var(--accent); }
@@ -278,10 +278,10 @@ kbd { border-color: var(--accent-line); }
 #zonehud b { display: block; font-size: 16px; margin: 8px 0 2px; letter-spacing: -.01em; }
 #zonehud small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 12px; }
 #zonehud .bar > i { background: var(--zone, var(--accent)); transition: width .8s linear; }
-#objhud { position: fixed; right: 22px; top: 50%; transform: translateY(-50%); width: min(300px, 80vw); z-index: 90; background: rgba(22, 23, 28, .94); border: 1px solid var(--pk-accent, #d9c48c); border-radius: 16px; padding: 14px 18px; box-shadow: 0 20px 60px rgba(0, 0, 0, .6); animation: pop .15s; }
+#objhud { position: fixed; right: 22px; top: 50%; transform: translateY(-50%); width: min(300px, 80vw); z-index: 90; background: rgba(22, 23, 28, .94); border: 1px solid var(--pk-accent, #fdc27d); border-radius: 16px; padding: 14px 18px; box-shadow: 0 20px 60px rgba(0, 0, 0, .6); animation: pop .15s; }
 #objhud b { display: block; font-size: 15px; margin: 6px 0 2px; letter-spacing: -.01em; }
 #objhud small { display: block; color: var(--muted); font-size: 12px; margin-bottom: 10px; }
-#objhud .bar > i { background: var(--pk-accent, #d9c48c); transition: width .8s linear; }
+#objhud .bar > i { background: var(--pk-accent, #fdc27d); transition: width .8s linear; }
 #objhud.warn { border-color: #ef4444; }
 #objhud.warn .bar > i { background: #ef4444; }
 #zonehud .conf { margin-top: 10px; padding-top: 10px; border-top: 1px solid rgba(255, 255, 255, .08); display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
@@ -300,7 +300,7 @@ kbd { border-color: var(--accent-line); }
 .profile .pname { display: none; }
 
 /* niveau d'un territoire dans le HUD de capture */
-.zlvl { margin-left: 6px; padding: 1px 7px; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--pk-accent, #d9c48c); color: var(--pk-accent, #d9c48c); }
+.zlvl { margin-left: 6px; padding: 1px 7px; font-size: 10px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--pk-accent, #fdc27d); color: var(--pk-accent, #fdc27d); }
 
 /* ═══ Style pro sombre commun (builders, garage, fourrière, banque…) : plusieurs noirs, couleur du serveur en petits détails ═══ */
 .shell, .gx { background: #101012; border: 1px solid #232326; border-radius: 12px; box-shadow: 0 24px 60px rgba(0, 0, 0, .8); position: relative; }
