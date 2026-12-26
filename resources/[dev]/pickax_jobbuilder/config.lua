@@ -6,7 +6,7 @@ local function PK_BSF(default) return (PickaxTheme and PickaxTheme.blipScale) or
 -- Un réglage fait en jeu dans le builder (Paramètres / éditeur) est enregistré et reste prioritaire.
 local PK_MK = PickaxTheme and PickaxTheme.marker
 local PK_MKT = PK_MK and PK_MK.type or 23
-local function PK_MKC() return PK_MK and { PK_MK.color[1], PK_MK.color[2], PK_MK.color[3] } or { 253, 194, 125 } end
+local function PK_MKC() return PK_MK and { PK_MK.color[1], PK_MK.color[2], PK_MK.color[3] } or { 217,196,140 } end
 
 -- ─────────────────────────────── Général ───────────────────────────────
 Config.AllowedGroups   = { '_dev' }      -- groupes ESX autorisés à ouvrir le builder
@@ -538,7 +538,7 @@ Config.Gov = {
 -- ─────────────────────────────── Apparence des menus ───────────────────────────────
 -- Couleur d'accentuation de toute l'interface (boutons, onglet actif, pastilles, icônes, bordures teintées).
 -- Modifiable en direct par les _dev : /jobbuilder → Paramètres → Apparence (appliquée à tous les joueurs).
-Config.UI = { Accent = (PickaxTheme and PickaxTheme.rgb) or { 253, 194, 125 } }   -- bleu #fdc27d (modifiable en jeu)
+Config.UI = { Accent = (PickaxTheme and PickaxTheme.rgb) or { 217,196,140 } }   -- bleu #d9c48c (modifiable en jeu)
 
 -- ─────────────────────────────── Immobilier ───────────────────────────────
 Config.Real = {

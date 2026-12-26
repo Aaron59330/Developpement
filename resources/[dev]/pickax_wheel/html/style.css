@@ -1,4 +1,4 @@
-:root { --a: var(--pk-accent, #fdc27d); --ar: var(--pk-accent-rgb, 253, 194, 125); }
+:root { --a: var(--pk-accent, #d9c48c); --ar: var(--pk-accent-rgb, 217,196,140); }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; background: transparent; color: #f2f2f3; font: 600 13px/1.3 Inter, 'Segoe UI', system-ui, sans-serif; overflow: hidden; user-select: none; }
 .hidden { display: none !important; }

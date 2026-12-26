@@ -10,8 +10,8 @@
   --ok: #4ade80;
   --warn: #fbbf24;
   --danger: #f87171;
-  --accent: var(--pk-accent,#fdc27d);
-  --font: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  --accent: var(--pk-accent,#d9c48c);
+  --font: 'Plus Jakarta Sans', 'Segoe UI', system-ui, -apple-system, sans-serif;
 }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { height: 100%; background: transparent; color: var(--text); font-family: var(--font); font-size: 14px; letter-spacing: -.01em; overflow: hidden; user-select: none; -webkit-font-smoothing: antialiased; }

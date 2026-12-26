@@ -114,6 +114,7 @@ local function addXP(src, action, o)
     if #p.parts < 3 then p.parts[#p.parts + 1] = def.label end
     if after > before or after > d.granted then grantUpTo(src, d, after) end
     save(d)
+    TriggerEvent('pickax_hub:action', src, action, 1)
     return xp
 end
 

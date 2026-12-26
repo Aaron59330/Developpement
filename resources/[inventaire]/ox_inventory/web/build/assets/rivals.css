@@ -1,0 +1,26 @@
+/* Inventaire — style « verre » : fond de jeu flouté, panneaux translucides arrondis, onglets blancs, accents à la couleur du serveur. */
+html:root { --pk-accent: #d9c48c !important; --pk-accent-rgb: 217,196,140 !important; --pk-accent-light: #e8d9ab !important; --pk-accent-dark: #b9a46c !important; }
+html body #app { --a: #d9c48c; --ar: 217,196,140; --al: #e8d9ab; --ad: #b9a46c; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+html body #app #backdrop { background: rgba(6,7,10,.6) !important; -webkit-backdrop-filter: blur(16px) !important; backdrop-filter: blur(16px) !important; }
+html body #app :is(.panel, .card, .box) { background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.1) !important; border-radius: 20px !important; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: none !important; }
+html body #app .panel-title h2 { font-family: inherit !important; font-style: normal !important; font-weight: 700 !important; font-size: 22px !important; letter-spacing: -.02em !important; text-transform: none !important; }
+html body #app .hex { border-radius: 12px !important; background: rgba(255,255,255,.08) !important; border: 1px solid rgba(255,255,255,.12) !important; }
+html body #app .hex svg { stroke: #fff !important; }
+html body #app .panel-head::after { background: rgba(255,255,255,.08) !important; }
+html body #app .weight-bar { border-radius: 99px !important; background: rgba(255,255,255,.12) !important; } html body #app .weight-bar i { border-radius: 99px !important; background: #fff !important; }
+html body #app .weight-text { font-family: inherit !important; font-style: normal !important; font-weight: 600 !important; font-size: 14px !important; letter-spacing: 0 !important; }
+html body #app .slot { border-radius: 14px !important; background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.09) !important; box-shadow: none !important; background-image: none !important; }
+html body #app .slot:not(.has) { background: rgba(0,0,0,.22) !important; }
+html body #app .slot:hover, html body #app .slot.over { background: rgba(255,255,255,.1) !important; border-color: rgba(255,255,255,.4) !important; box-shadow: none !important; transform: none !important; }
+html body #app .slot .label { font-family: inherit !important; font-style: normal !important; font-weight: 600 !important; font-size: 12px !important; letter-spacing: 0 !important; text-transform: none !important; color: #fff !important; }
+html body #app .slot .count, html body #app .slot.hasnum .count, html body #hotbar .slot .count { background: rgba(255,255,255,.14) !important; color: #fff !important; border-radius: 7px !important; padding: 0 6px !important; font-family: inherit !important; font-size: 12px !important; font-weight: 700 !important; }
+html body #app .search input { border-radius: 12px !important; background: rgba(255,255,255,.06) !important; border: 1px solid rgba(255,255,255,.1) !important; font: 500 14px 'Plus Jakarta Sans', sans-serif !important; letter-spacing: 0 !important; font-style: normal !important; }
+html body #app .search input:focus { box-shadow: none !important; border-color: rgba(255,255,255,.35) !important; }
+html body #app button { border-radius: 11px !important; font-family: inherit !important; font-style: normal !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; }
+html body #app ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.25) !important; border-radius: 99px !important; }
+html body #app .rail button, html body #app .tabs button { background: transparent !important; border: 0 !important; box-shadow: none !important; color: #d9d9df !important; border-radius: 11px !important; }
+html body #app :is(.rail button.active, .tabs button.active, .tabs button.on) { background: #fff !important; color: #0b0b0d !important; box-shadow: none !important; }
+html body #app :is(.rail, .tabs) { background: rgba(255,255,255,.06) !important; border: 1px solid rgba(255,255,255,.12) !important; border-radius: 16px !important; padding: 5px !important; }
+html body #app label, html body #app .qty label { font-family: inherit !important; font-style: normal !important; font-weight: 600 !important; font-size: 13px !important; letter-spacing: 0 !important; text-transform: none !important; }
+html body #app :is(.qty, .qty *, .exit, [class*=exit]) { border-radius: 11px !important; }
+html body #app :is(.primary, .btn-primary, button.pri) { background: #d9c48c !important; color: #04121c !important; border: 0 !important; }

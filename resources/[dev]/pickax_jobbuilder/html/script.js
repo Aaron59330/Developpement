@@ -587,7 +587,7 @@ const Builder = {
   // Une seule carte pour les markers du job : couleur en un clic + options avancées (forme, taille, animation) repliées
   jobMarkerCard(s) {
     const mk = s.marker && s.marker.color, m = s.marker, types = this.catalog.pointTypes || {};
-    const presets = [['Rouge', [239, 68, 68]], ['Orange', [249, 115, 22]], ['Jaune', [250, 204, 21]], ['Vert', [34, 197, 94]], ['Turquoise', [253, 194, 125]], ['Bleu', [59, 130, 246]], ['Violet', [168, 85, 247]], ['Rose', [236, 72, 153]]];
+    const presets = [['Rouge', [239, 68, 68]], ['Orange', [249, 115, 22]], ['Jaune', [250, 204, 21]], ['Vert', [34, 197, 94]], ['Turquoise', [217,196,140]], ['Bleu', [59, 130, 246]], ['Violet', [168, 85, 247]], ['Rose', [236, 72, 153]]];
     const base = Object.values(types)[0] || {};
     const adv = this.markerEditor('job.settings.marker', m || {}, 'Markers du job', false, base, { bare: true, noColor: true });
     return `<div class="card"><div class="card-h"><div class="t">${ic('target', 16)} Markers du job</div>${chip(m && Object.keys(m).length ? 'Personnalisés' : 'Style global', m && Object.keys(m).length ? 'ok' : 'mute')}</div>
@@ -601,7 +601,7 @@ const Builder = {
 
   // Couleur des menus du job (champs de la carte « Couleur des menus » de l'onglet Personnaliser)
   menuColorFields(s) {
-    const acc = s.ui_accent, presets = [['Rouge', [239, 68, 68]], ['Orange', [249, 115, 22]], ['Jaune', [250, 204, 21]], ['Vert', [34, 197, 94]], ['Sable', [253, 194, 125]], ['Bleu', [59, 130, 246]], ['Violet', [168, 85, 247]], ['Rose', [236, 72, 153]]];
+    const acc = s.ui_accent, presets = [['Rouge', [239, 68, 68]], ['Orange', [249, 115, 22]], ['Jaune', [250, 204, 21]], ['Vert', [34, 197, 94]], ['Sable', [217,196,140]], ['Bleu', [59, 130, 246]], ['Violet', [168, 85, 247]], ['Rose', [236, 72, 153]]];
     return `${acc ? `<div class="row wrap" style="gap:10px"><input type="color" data-path="job.settings.ui_accent" data-t="c" value="${rgbHex(acc)}" style="width:64px;height:38px;padding:0;border-radius:8px">${presets.map(([n, c]) => `<button class="swatch-pick ${c.join() === acc.join() ? 'on' : ''}" title="${n}" data-a="accentPick" data-v="${c.join(',')}" style="background:rgb(${c.join(',')})"></button>`).join('')}</div>`
         : `<button class="sm" data-a="accentOn">${ic('edit', 14)} Choisir une couleur pour ce job</button>`}
 `;
@@ -887,12 +887,12 @@ const Builder = {
       case 'storeOff': { delete c.points[+v].data.store; return this.render(); }
       case 'styleOff': setPath(this.cur, v, null); return this.render();
       case 'preview': await rpc('previewMarker', getPath(this.cur, v)); return toast('Aperçu affiché devant toi (8 s)');
-      case 'mkOn': c.job.settings.marker = c.job.settings.marker || {}; c.job.settings.marker.color = [...((Object.values(this.catalog.pointTypes || {})[0] || {}).color || [253, 194, 125])]; return this.render();
+      case 'mkOn': c.job.settings.marker = c.job.settings.marker || {}; c.job.settings.marker.color = [...((Object.values(this.catalog.pointTypes || {})[0] || {}).color || [217,196,140])]; return this.render();
       case 'mkPick': c.job.settings.marker = c.job.settings.marker || {}; c.job.settings.marker.color = v.split(',').map(Number); return this.render();
       case 'mkOff': { const m = c.job.settings.marker; if (m) { delete m.color; if (!Object.keys(m).length) c.job.settings.marker = null; } return this.render(); }
       case 'bankDefaults': c.job.settings.bank_fees = clone((this.catalog.bank || {}).DefaultFees || []); return this.render();
       case 'careDefaults': c.job.settings.care_prices = clone((this.catalog.ems || {}).DefaultCare || []); return this.render();
-      case 'accentOn': c.job.settings.ui_accent = c.job.settings.ui_accent || [253, 194, 125]; return this.render();
+      case 'accentOn': c.job.settings.ui_accent = c.job.settings.ui_accent || [217,196,140]; return this.render();
       case 'accentOff': c.job.settings.ui_accent = null; return this.render();
       case 'accentPick': c.job.settings.ui_accent = v.split(',').map(Number); return this.render();
       case 'delPoint': c.points.splice(+v, 1); this.activePoint = Math.max(0, this.activePoint - 1); return this.render();
@@ -1099,7 +1099,7 @@ Object.assign(Builder, {
 
   set_ui() {
     const u = this.S.draft.ui, hex = rgbHex(u.Accent), b = 'S.draft.ui';
-    const presets = [['Rouge', [239, 68, 68]], ['Orange', [249, 115, 22]], ['Jaune', [250, 204, 21]], ['Vert', [34, 197, 94]], ['Turquoise', [253, 194, 125]], ['Bleu', [59, 130, 246]], ['Violet', [168, 85, 247]], ['Rose', [236, 72, 153]], ['Blanc', [244, 244, 245]]];
+    const presets = [['Rouge', [239, 68, 68]], ['Orange', [249, 115, 22]], ['Jaune', [250, 204, 21]], ['Vert', [34, 197, 94]], ['Turquoise', [217,196,140]], ['Bleu', [59, 130, 246]], ['Violet', [168, 85, 247]], ['Rose', [236, 72, 153]], ['Blanc', [244, 244, 245]]];
     return `<div class="grid2"><div class="card"><div class="card-h"><div class="t">${ic('sliders', 16)} Couleur d'accentuation</div></div>
         ${fld('Couleur personnalisée', `<input type="color" data-path="${b}.Accent" data-t="c" value="${hex}" style="max-width:200px">`)}
         <div class="lbl" style="margin:16px 0 8px">Couleurs prédéfinies</div>
@@ -1229,7 +1229,7 @@ Object.assign(Builder, {
       case 'fnDel': if (!need()) return false; S.draft.police.DefaultFines.splice(Number(v), 1); this.render(); return true;
       case 'lmAdd': { if (!need()) return false; const r = await rpc('getCoords'); const c = r && r.coords ? r.coords : (r || {}); S.draft.police.Landmarks.push(['Nouveau lieu', Math.round(c.x || 0), Math.round(c.y || 0)]); this.render(); return true; }
       case 'lmDel': if (!need()) return false; S.draft.police.Landmarks.splice(Number(v), 1); this.render(); return true;
-      case 'atAdd': if (!need()) return false; S.draft.announce.Types.push({ id: 'type' + (S.draft.announce.Types.length + 1), label: 'Nouveau type', color: [253, 194, 125] }); this.render(); return true;
+      case 'atAdd': if (!need()) return false; S.draft.announce.Types.push({ id: 'type' + (S.draft.announce.Types.length + 1), label: 'Nouveau type', color: [217,196,140] }); this.render(); return true;
       case 'atDel': if (!need()) return false; S.draft.announce.Types.splice(Number(v), 1); this.render(); return true;
       case 'setTab': if (!need()) return false; S.sec = v; this.render(); return true;
       case 'preview': { if (!need()) return false; await rpc('previewMarker', getPath(this, v)); toast('Aperçu affiché devant toi (8 s)'); return true; }
@@ -1541,7 +1541,7 @@ const Dealer = {
     const adjusted = this.draft.filter(v => v._o || v.src !== 'table').length;
     const gsel = (i, v) => `<select data-path="draft.${i}.min_grade" data-t="n" title="Grade min. pour vendre">${d.grades.map((g, k) => `<option value="${k}" ${Number(v) === k ? 'selected' : ''}>${k} · ${esc(g.label)}</option>`).join('')}</select>`;
     const cols = '1fr 1.4fr 110px 80px 1.2fr 80px 36px 118px';
-    const rowAdmin = i => { const v = this.draft[i]; return `<div class="cat-row ${v.enabled ? '' : 'off'}" style="grid-template-columns:${cols};${v._o || v.src !== 'table' ? 'border-color:rgba(var(--pk-accent-rgb,253,194,125),.45)' : ''}">
+    const rowAdmin = i => { const v = this.draft[i]; return `<div class="cat-row ${v.enabled ? '' : 'off'}" style="grid-template-columns:${cols};${v._o || v.src !== 'table' ? 'border-color:rgba(var(--pk-accent-rgb,217,196,140),.45)' : ''}">
         <input placeholder="modèle" data-path="draft.${i}.model" value="${esc(v.model)}" ${v.src === 'custom' ? '' : 'disabled'}><input placeholder="Nom" data-path="draft.${i}.label" value="${esc(v.label)}">
         <input type="number" min="0" placeholder="Prix" data-path="draft.${i}.price" data-t="n" value="${v.price}"><input type="number" min="-1" title="-1 = illimité" data-path="draft.${i}.stock" data-t="n" value="${v.stock}">
         ${gsel(i, v.min_grade)}<select data-path="draft.${i}.vtype">${['car', 'bike', 'boat', 'aircraft'].map(t => `<option value="${t}" ${v.vtype === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
@@ -1960,7 +1960,7 @@ const Tablet = {
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     const g = cv.getContext('2d'), M = this.M, mp = this.d.map, L = this.live || { units: [], calls: [] };
     const sx = x => W / 2 + (x - M.cx) * M.scale, sy = y => H / 2 - (y - M.cy) * M.scale;
-    const acc = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() || '253,194,125';
+    const acc = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() || '217,196,140';
     g.fillStyle = '#0b0d10'; g.fillRect(0, 0, W, H);
     const tilesOn = this.drawTiles(g, W, H, sx, sy);
     if (!tilesOn) {
@@ -1985,7 +1985,7 @@ const Tablet = {
     // appels
     if (M.layers.calls) (L.calls || []).filter(c => c.status !== 'closed').forEach(c => {
       const px = sx(c.x), py = sy(c.y), pulse = c.kind === 'panic' ? 8 + 5 * Math.abs(Math.sin(Date.now() / 250)) : 8;
-      g.fillStyle = c.kind === 'panic' ? '#ef4444' : c.kind === 'pursuit' ? '#f59e0b' : (window.PICKAX_ACCENT || '#fdc27d'); g.globalAlpha = .9; g.beginPath(); g.arc(px, py, pulse, 0, 7); g.fill(); g.globalAlpha = 1;
+      g.fillStyle = c.kind === 'panic' ? '#ef4444' : c.kind === 'pursuit' ? '#f59e0b' : (window.PICKAX_ACCENT || '#d9c48c'); g.globalAlpha = .9; g.beginPath(); g.arc(px, py, pulse, 0, 7); g.fill(); g.globalAlpha = 1;
       g.fillStyle = '#000'; g.font = 'bold 10px sans-serif'; g.textAlign = 'center'; g.fillText('#' + c.id, px, py + 3.5);
     });
     // traînée + fugitif

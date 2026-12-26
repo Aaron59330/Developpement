@@ -12,6 +12,7 @@ files {
     'html/index.html',
     'html/style.css',
     'html/karat.css',
+    'html/glass.css',
     'html/fonts/*.woff2',
     'html/app.js'
 }

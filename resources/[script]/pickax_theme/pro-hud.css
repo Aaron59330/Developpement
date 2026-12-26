@@ -1,0 +1,100 @@
+/* ═══ STYLE PRO — HUD, boussole, notifications, menu contextuel, compteur : graphite uni, filets fins, texte 'Plus Jakarta Sans', accent sable ═══ */
+html:root{--pro-accent:#d9c48c;--pro-bg:#131313;--pro-line:#262626;--pro-t1:#f2f3f5;--pro-t2:#a0a6b2;--pro-t3:#6c7380;
+ --pk-accent:#d9c48c!important;--pk-accent-rgb:217,196,140!important}
+html *{font-family:'Plus Jakarta Sans',"SF Pro Text","Segoe UI",system-ui,sans-serif!important}
+/* hud2 : carte serveur / métier / argent */
+html .card{background:var(--pro-bg)!important;border:1px solid var(--pro-line)!important;border-radius:8px!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important;padding:10px 14px 10px 12px!important}
+html .card::after{width:2px!important;background:var(--pro-accent)!important;opacity:.9}
+html .server{font-size:17px!important;font-weight:700!important;letter-spacing:.02em!important;color:var(--pro-t1)!important;text-shadow:none!important}
+html .discord{font-size:12px!important;color:var(--pro-t3)!important;letter-spacing:0!important}
+html .chip{font-size:13px!important;font-weight:500!important;color:var(--pro-t1)!important}
+html .chip svg{stroke:var(--pro-t3)!important}
+html .jobicon{background:rgba(255,255,255,.05)!important;border:1px solid var(--pro-line)!important;border-radius:8px!important}
+html .jobicon svg{stroke:var(--pro-accent)!important}
+html .jobname{font-size:16px!important;font-weight:600!important;color:var(--pro-t1)!important}
+html .jobgrade{font-size:13px!important;color:var(--pro-t3)!important}
+html .tag{font-size:11px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;border-radius:4px!important;background:rgba(255,255,255,.06)!important;color:var(--pro-t2)!important}
+html .tag.on{background:rgba(217,196,140,.16)!important;color:var(--pro-accent)!important}
+html .row{height:28px!important}
+html .row .lbl{font-size:12px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;color:var(--pro-t3)!important}
+html .row .state{font-size:16px!important;font-weight:600!important}
+html .row.cash .ico svg,html .row.black .ico svg,html .row.bank .ico svg{stroke:var(--pro-t2)!important}
+/* hud1 : jauges rondes + barre de vie */
+html .hud-element{background:var(--pro-bg)!important;box-shadow:inset 0 0 0 1px var(--pro-line),0 4px 14px rgba(0,0,0,.45)!important}
+html .hud-circle{box-shadow:none!important}
+html .hud-circle .progress{stroke:var(--pro-accent)!important}
+html .hud-icon{color:var(--pro-t1)!important}
+html .hh-bar{background:rgba(255,255,255,.1)!important;border-radius:4px!important;height:9px!important}
+html .hh-fill{background:var(--pro-accent)!important;box-shadow:none!important;border-radius:4px!important}
+html .hh-ghost{border-radius:4px!important}
+html .hh-ticks{display:none!important}
+html .hh-val{font-weight:600!important;font-size:11px!important}
+/* boussole */
+html .strip{background:var(--pro-bg)!important;border:1px solid var(--pro-line)!important;border-radius:8px!important}
+html .t.n span{color:var(--pro-accent)!important;text-shadow:none!important}
+html .caret{filter:none!important;border-top-color:var(--pro-accent)!important}
+html .deg span{color:var(--pro-accent)!important}
+html .where{font-weight:500!important;color:var(--pro-t2)!important}
+/* notifications */
+html:root{--radius:6px;--icon-radius:6px;--counter-radius:6px;--side-line-width:2px;--panel-rgb:19,19,19;--panel-alpha:.97;--accent:#d9c48c;--accent-rgb:217,196,140;--blue-text:#d9c48c;--success:#7bc99a;--error:#e57a7a;--warning:#e2c26b;--title-weight:600;--message-weight:500;--title-size:13px;--message-size:13px}
+html .notify{border:1px solid var(--pro-line)!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important;backdrop-filter:none!important}
+/* menu contextuel */
+html .panel{background:var(--pro-bg)!important;border:1px solid var(--pro-line)!important;border-radius:8px!important;box-shadow:0 12px 36px rgba(0,0,0,.5)!important;padding:4px!important}
+html .row:hover{background:rgba(255,255,255,.05)!important}
+html .notification{background:var(--pro-bg)!important;border:1px solid var(--pro-line)!important;border-left:2px solid var(--pro-accent)!important;border-radius:6px!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important}
+html .notification::after{background:var(--pro-accent)!important;height:2px!important;opacity:.7!important}
+html .notify-header{color:var(--pro-t1)!important}
+html .notify-icon{border-radius:6px!important}
+html .srv{overflow:hidden}
+html .discord{font-size:11px!important;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+html .server{font-size:16px!important}
+/* cohérence : mêmes arrondis que les écrans (cartes 10, pastilles 6, icônes 8, fenêtres 12) */
+
+
+
+
+html .notification{border-radius:10px!important}
+html .panel{border-radius:10px!important}
+
+html .hh-bar,html .hh-fill,html .hh-ghost{border-radius:5px!important}
+
+/* ═════ Style « verre » : cartes translucides floutées à bords fins arrondis, texte 'Plus Jakarta Sans' gras serré, accents à la couleur du serveur ═════ */
+html body, html body *:not(svg):not(path):not(circle):not(rect):not(line) { font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important; font-style: normal !important; text-transform: none !important; letter-spacing: -.01em !important; }
+html body :is(.card, .strip, .hud-element, #notifHistory) { border-radius: var(--r, 16px) !important; }
+html body .card { background: rgba(14,15,19,.6) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.12) !important; box-shadow: 0 10px 30px rgba(0,0,0,.35) !important; }
+html body .card::after { display: none !important; }
+html body :is(.server, .jobname) { font-size: 17px !important; font-weight: 700 !important; color: #fff !important; }
+html body :is(.discord, .jobgrade, .row .lbl) { font-size: 12px !important; font-weight: 500 !important; color: #a3a3ad !important; }
+html body :is(.row .state, .money .row b) { font-size: 17px !important; font-weight: 700 !important; color: #fff !important; }
+html body .tag { background: #fff !important; color: #0b0b0d !important; font-size: 12px !important; font-weight: 700 !important; padding: 2px 9px !important; border-radius: 8px !important; }
+html body .tag:not(.on) { background: rgba(255,255,255,.12) !important; color: #fff !important; }
+html body .jobicon { background: rgba(255,255,255,.1) !important; border: 1px solid rgba(255,255,255,.14) !important; border-radius: calc(var(--r, 12px) * .75) !important; } html body .jobicon svg { color: #fff !important; stroke: #fff !important; }
+html body .notification { background: rgba(14,15,19,.78) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.14) !important; border-radius: 16px !important; box-shadow: 0 10px 30px rgba(0,0,0,.4) !important; }
+html body .notify-subject { font-size: 15px !important; font-weight: 700 !important; color: #fff !important; }
+html body .notify-message { font-size: 13px !important; font-weight: 500 !important; color: #d4d4da !important; letter-spacing: -.005em !important; }
+html body .notification::after { background: #d9c48c !important; height: 2px !important; border-radius: 2px !important; }
+html body .help-prompt { background: rgba(255,255,255,.07) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.14) !important; border-radius: 14px !important; box-shadow: none !important; font-size: 13px !important; font-weight: 500 !important; color: #e4e4e8 !important; }
+html body .help-prompt :is(.key, .hp-key) { background: rgba(255,255,255,.14) !important; border: 1px solid rgba(255,255,255,.18) !important; color: #fff !important; border-radius: 6px !important; font-size: 11px !important; font-weight: 700 !important; }
+html body #notifHistory h2 { font-size: 20px !important; font-weight: 700 !important; }
+
+/* ═════ HUD du haut à droite : logo, date/heure, ID, joueurs en ligne — texte direct, sans cadre (comme les captures) ═════ */
+html body #serverCard { background: transparent !important; border: 0 !important; box-shadow: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; display: flex !important; flex-direction: column !important; align-items: flex-end !important; gap: 4px !important; padding: 0 !important; }
+html body #serverCard .logo { height: 54px !important; width: auto !important; max-width: 190px !important; object-fit: contain !important; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)) !important; }
+html body #serverCard .srv { display: none !important; }
+html body #serverCard .clockline { display: flex !important; gap: 8px !important; align-items: baseline !important; font-size: 13px !important; font-weight: 500 !important; color: #d9d9df !important; text-shadow: 0 1px 4px rgba(0,0,0,.8) !important; }
+html body #serverCard .clockline b { font-size: 17px !important; font-weight: 700 !important; color: #fff !important; }
+html body #serverCard .chips { display: flex !important; gap: 12px !important; align-items: center !important; justify-content: flex-end !important; }
+html body #serverCard .chip { background: transparent !important; border: 0 !important; padding: 0 !important; gap: 5px !important; font-size: 13px !important; font-weight: 600 !important; color: #e4e4e8 !important; text-shadow: 0 1px 4px rgba(0,0,0,.8) !important; height: auto !important; }
+html body #serverCard .chip b { font-size: 14px !important; font-weight: 700 !important; color: #fff !important; }
+html body #serverCard .chip svg { width: 14px !important; height: 14px !important; opacity: .8; }
+html body #serverCard .chip svg { display: none !important; }
+html body #serverCard .chip:nth-child(1)::before { content: 'ID'; font-size: 12px; font-weight: 500; color: #a3a3ad; margin-right: 4px; }
+html body #serverCard .chip:nth-child(2)::after { content: ' en ligne'; font-size: 12px; font-weight: 500; color: #a3a3ad; margin-left: 4px; }
+
+/* argent intégré au bloc du haut, sans cadre */
+html body #serverCard .moneyline { display: flex !important; gap: 14px !important; align-items: baseline !important; justify-content: flex-end !important; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin-top: 2px !important; }
+html body #serverCard .moneyline::after { display: none !important; }
+html body #serverCard .moneyline .row { display: flex !important; align-items: baseline !important; gap: 5px !important; padding: 0 !important; background: none !important; border: 0 !important; }
+html body #serverCard .moneyline .ico { display: none !important; }
+html body #serverCard .moneyline .lbl { font-size: 12px !important; font-weight: 500 !important; color: #a3a3ad !important; text-shadow: 0 1px 4px rgba(0,0,0,.8) !important; }
+html body #serverCard .moneyline .state { font-size: 14px !important; font-weight: 700 !important; color: #fff !important; text-shadow: 0 1px 4px rgba(0,0,0,.8) !important; }
