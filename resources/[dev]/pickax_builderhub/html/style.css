@@ -132,3 +132,28 @@ html body input[type=checkbox]:checked { background: var(--accent); border-color
 html body input[type=checkbox]:checked::after { border-color: #fff; }
 html body .nav-item:not(.active) { background: transparent; box-shadow: none; border-color: transparent; } html body .nav-item:not(.active):hover { background: rgba(255,255,255,.05); }
 html body .item, html body .jobitem, html body .tpl { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); box-shadow: none; } html body .item.click:hover { background: rgba(var(--accent-rgb),.08); border-color: rgba(var(--accent-rgb),.5); }
+
+/* ── Style menu v2 : fond gris neutre, arrondis doux, couleur du serveur en détails ── */
+html body .shell, html body .panel:not(.corner) { border-radius: 30px; background: linear-gradient(160deg, #1c1d21 0%, #141518 60%, #101113 100%); border-color: rgba(255,255,255,.09); box-shadow: 0 30px 90px rgba(0,0,0,.6); }
+html body .profile { background: rgba(255,255,255,.04); border-color: rgba(255,255,255,.1); border-radius: 18px; }
+html body .avatar { background: var(--accent); }
+html body .nav-item { border-radius: 16px; }
+html body .nav-item.active { background: rgba(255,255,255,.07); border-color: rgba(255,255,255,.14); box-shadow: inset 3px 0 0 var(--accent); }
+html body .nav-item.active::before { display: none; }
+html body .card, html body .panel .card { border-radius: 22px; background: rgba(255,255,255,.035); }
+html body .stat { border-radius: 18px; border-top: 1px solid rgba(255,255,255,.08); box-shadow: inset 0 2px 0 var(--accent); }
+html body .item { border-radius: 18px; }
+html body .head .tile, html body .tile, html body .panel .tile { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.14); color: var(--accent); border-radius: 14px; }
+html body button { border-radius: 14px; }
+html body button.primary, html body .panel button.primary { border-radius: 14px; text-transform: uppercase; letter-spacing: .07em; font-weight: 800; font-size: 12px; box-shadow: 0 6px 16px rgba(var(--accent-rgb),.25), inset 0 1px 0 rgba(255,255,255,.22); }
+html body button:not(.primary):not(.icon):not(.nav-item) { text-transform: uppercase; letter-spacing: .05em; font-weight: 700; font-size: 12px; }
+html body button.icon { border-radius: 50%; }
+html body .chip, html body .panel .chip { background: rgba(255,255,255,.06); border-color: rgba(255,255,255,.16); color: #e5e5e8; border-radius: 999px; }
+html body .chip.ok { color: var(--ok); background: rgba(74,222,128,.1); border-color: rgba(74,222,128,.35); }
+html body .chip.warn { color: var(--warn); background: rgba(251,191,36,.1); border-color: rgba(251,191,36,.35); }
+html body .chip.bad { color: var(--danger); background: rgba(248,113,113,.1); border-color: rgba(248,113,113,.35); }
+html body .chip.info { color: var(--accent); }
+html body input, html body select { border-radius: 14px; }
+html body .seg { border-radius: 999px; } html body .seg button { border-radius: 999px; }
+html body .item.click:hover, html body .item.vc.on { background: rgba(255,255,255,.06); border-color: rgba(var(--accent-rgb),.6); }
+html body .seg button.active, html body .pt.active, html body .tpl.sel, html body .jobitem.active, html body .paybtn.on { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.2); box-shadow: inset 0 -2px 0 var(--accent); }

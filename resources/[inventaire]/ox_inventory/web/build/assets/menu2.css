@@ -1,0 +1,20 @@
+/* Style menu v2 : gris neutre, arrondis doux, couleur du serveur en détails */
+html body .panel { background: linear-gradient(160deg, #1c1d21, #141518 65%, #101113) !important; border: 1px solid rgba(255,255,255,.09) !important; border-radius: 26px !important; box-shadow: 0 24px 70px rgba(0,0,0,.55) !important; }
+html body .panel-head { border-bottom-color: rgba(255,255,255,.07) !important; }
+html body .panel-title { letter-spacing: .12em; }
+html body .slot { background: rgba(255,255,255,.04) !important; border: 1px solid rgba(255,255,255,.08) !important; border-radius: 16px !important; box-shadow: none !important; transition: border-color .15s, background .15s; }
+html body .slot:hover { background: rgba(255,255,255,.07) !important; border-color: rgba(var(--pk-accent-rgb, 224,56,62), .65) !important; }
+html body .weight-bar { background: rgba(255,255,255,.08) !important; border-radius: 999px !important; overflow: hidden; }
+html body .weight-bar > * { background: var(--pk-accent, #e0383e) !important; border-radius: 999px !important; box-shadow: none !important; }
+html body .search, html body .amount-box { background: rgba(0,0,0,.28) !important; border: 1px solid rgba(255,255,255,.1) !important; border-radius: 999px !important; }
+html body .rail button, html body .rail > * { background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.1) !important; border-radius: 14px !important; box-shadow: none !important; }
+html body .rail .on, html body .rail .active, html body .rail button[aria-pressed="true"] { background: rgba(255,255,255,.1) !important; border-color: rgba(var(--pk-accent-rgb, 224,56,62), .7) !important; color: var(--pk-accent, #e0383e) !important; }
+html body .panel-head .hex, html body .head-right button { border-radius: 14px !important; background: rgba(255,255,255,.06) !important; border: 1px solid rgba(255,255,255,.12) !important; color: var(--pk-accent, #e0383e); }
+html body .ctx-list { background: #17181c !important; border: 1px solid rgba(255,255,255,.1) !important; border-radius: 18px !important; }
+html body .ctx-item { border-radius: 12px !important; }
+html body .ctx-item:hover { background: rgba(255,255,255,.07) !important; }
+html body .notif { background: #17181c !important; border: 1px solid rgba(255,255,255,.1) !important; border-radius: 16px !important; }
+html body .shop-pay button { background: linear-gradient(180deg, var(--pk-accent, #e0383e), color-mix(in srgb, var(--pk-accent, #e0383e) 72%, #000)) !important; border: 0 !important; border-radius: 14px !important; text-transform: uppercase; letter-spacing: .07em; font-weight: 800; color: #fff !important; }
+html body .panel { padding: 14px !important; box-sizing: border-box !important; border-radius: 22px !important; } html body .weight-bar { height: 6px; }
+html body .panel { padding: 0 !important; border-radius: 16px !important; overflow: hidden; }
+html body .panel { overflow: visible !important; }
