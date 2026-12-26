@@ -539,3 +539,23 @@ html body .pill.short { background: rgba(255,255,255,.05) !important; border: 1p
 html body .pill.short i { background: #6d6e75 !important; }
 html body .hero h1 em, html body .tb-l h1 em { color: #fff !important; } html body .tb-l h1 { position: relative; } html body .hero .hi { color: var(--acc); }
 html body .tb-l > img, html body .brand .mark img { display: none !important; }
+
+/* ═════ Bouton de coins + arrondis plus doux ═════ */
+html body .coins, html body .tb-r .coins { height: 48px; padding: 0 20px 0 6px !important; gap: 12px; border-radius: 999px !important; background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(255,255,255,.03)) !important; border: 1px solid rgba(255,255,255,.16) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.1) !important; }
+html body .coins .c { width: 36px; height: 36px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--acc) 60%, #fff), var(--acc) 55%, color-mix(in srgb, var(--acc) 70%, #000)) !important; box-shadow: inset 0 0 0 2px rgba(255,255,255,.28), inset 0 -3px 5px rgba(0,0,0,.25); font-size: 15px; text-shadow: 0 1px 2px rgba(0,0,0,.35); }
+html body .coins small { font-size: 9.5px; letter-spacing: .14em; color: #9a9ba3; line-height: 1.2; }
+html body .coins b { font-size: 18px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+html body .xbtn { width: 48px; height: 48px; border-radius: 50% !important; }
+html body .gbtn { height: 48px; border-radius: 999px !important; padding: 0 18px; text-transform: uppercase; letter-spacing: .07em; font-weight: 800; font-size: 12px; background: linear-gradient(180deg, var(--acc), var(--acc-d)) !important; border: 1px solid var(--acc-d); color: #fff; }
+html body #root { border-radius: 30px !important; }
+html body .card { border-radius: 22px !important; }
+html body .card .pic { border-radius: 16px !important; }
+html body .brand, html body .side .nav button, html body .side .nav button.on, html body .side .foot button { border-radius: 16px !important; }
+html body .search { border-radius: 16px !important; }
+html body .sort button { border-radius: 999px !important; padding: 0 16px; }
+html body .mini, html body .card .mini, html body .price .mini { border-radius: 14px !important; }
+html body .pill, html body .pill.short { border-radius: 14px !important; }
+html body .panel, html body .sheet, html body .paybox, html body .cfbox { border-radius: 26px !important; }
+html body input, html body select, html body textarea, html body .btn, html body .row { border-radius: 14px !important; }
+html body .grid { border-radius: 24px; }
+html body .sort button { height: 36px; display: inline-flex; align-items: center; }
