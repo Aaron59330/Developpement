@@ -559,3 +559,14 @@ html body .panel, html body .sheet, html body .paybox, html body .cfbox { border
 html body input, html body select, html body textarea, html body .btn, html body .row { border-radius: 14px !important; }
 html body .grid { border-radius: 24px; }
 html body .sort button { height: 36px; display: inline-flex; align-items: center; }
+
+/* ═════ Pastille de prix : pièce en relief + montant ═════ */
+html body .pill { display: inline-flex; align-items: center; gap: 9px; height: 38px; padding: 0 14px 0 6px !important; border-radius: 999px !important; background: rgba(0,0,0,.28) !important; border: 1px solid rgba(255,255,255,.12) !important; box-shadow: inset 0 2px 5px rgba(0,0,0,.35) !important; color: #fff !important; font-weight: 800; font-size: 14px; font-variant-numeric: tabular-nums; letter-spacing: .01em; }
+html body .pill i { width: 26px; height: 26px; border-radius: 50%; flex: none; display: grid; place-items: center; background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--acc) 55%, #fff), var(--acc) 55%, color-mix(in srgb, var(--acc) 65%, #000)) !important; box-shadow: inset 0 0 0 2px rgba(255,255,255,.28), inset 0 -2px 4px rgba(0,0,0,.25); }
+html body .pill i::after { content: 'C'; font-style: normal; font-size: 12px; font-weight: 800; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+html body .pill.short { background: rgba(0,0,0,.2) !important; border-color: rgba(255,255,255,.08) !important; color: #8f9097 !important; }
+html body .pill.short i { background: radial-gradient(circle at 35% 30%, #8c8d94, #5c5d63 60%, #404146) !important; box-shadow: inset 0 0 0 2px rgba(255,255,255,.12), inset 0 -2px 4px rgba(0,0,0,.3); }
+html body .pill.short i::after { color: #cfd0d4; }
+html body .price .pill s.old { color: #7d7e85; font-weight: 600; font-size: 11.5px; }
+html body .mini, html body .card .mini, html body .price .mini { height: 38px !important; }
+html body .pill.short, html body .price .pill.short { border: 1px solid rgba(255,255,255,.1) !important; }
