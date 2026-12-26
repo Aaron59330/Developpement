@@ -1,7 +1,7 @@
 /* Menu contextuel — style « verre » : cartes translucides floutées, bords fins arrondis, ligne active en pilule blanche, texte gras serré. */
 html body #root .panel { background: rgba(255,255,255,.12) !important; border: 1px solid rgba(255,255,255,.22) !important; border-radius: 20px !important; -webkit-backdrop-filter: blur(22px) saturate(1.2); backdrop-filter: blur(22px) saturate(1.2); box-shadow: 0 14px 40px rgba(0,0,0,.35) !important; padding: 8px !important; }
 html body #root .panel::before { display: none !important; }
-html body #root .row { height: 40px !important; margin-bottom: 2px; background: transparent !important; border: 0 !important; border-radius: 12px !important; color: #fff !important; box-shadow: none !important; font-family: Inter, system-ui, sans-serif !important; font-style: normal !important; font-weight: 700 !important; font-size: 14px !important; letter-spacing: -.02em !important; text-transform: none !important; }
+html body #root .row { height: 40px !important; margin-bottom: 2px; background: transparent !important; border: 0 !important; border-radius: 12px !important; color: #fff !important; box-shadow: none !important; font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important; font-style: normal !important; font-weight: 700 !important; font-size: 14px !important; letter-spacing: -.02em !important; text-transform: none !important; }
 html body #root .row::before, html body #root .row::after { display: none !important; }
 html body #root .row:last-child { margin-bottom: 0; }
 html body #root .row:hover, html body #root .row.on { background: rgba(255,255,255,.94) !important; color: #0b0b0d !important; box-shadow: none !important; }
@@ -9,7 +9,7 @@ html body #root .row .ic, html body #root .row .chev, html body #root .row .ck {
 html body #root .row:hover :is(.ic, .chev, .ck, .lb, .rt), html body #root .row.on :is(.ic, .chev, .ck, .lb, .rt) { color: #0b0b0d !important; }
 html body #root .row.dis { opacity: .45; }
 html body #root .row .bx { border-color: rgba(255,255,255,.55) !important; border-radius: 6px !important; }
-html body #root .row .bx.on { background: #00a4ff !important; border-color: #00a4ff !important; }
+html body #root .row .bx.on { background: #d9c48c !important; border-color: #d9c48c !important; }
 html body #root .row .bx.on svg { stroke: #04121c !important; }
 html body #root .sep { background: rgba(255,255,255,.18) !important; }
 html body #root .row *:not(svg):not(path) { font: inherit !important; letter-spacing: inherit !important; text-transform: inherit !important; }

@@ -1,6 +1,6 @@
 /* ═════ Style « verre » commun à toutes les interfaces : fond de jeu flouté et assombri, panneaux translucides à bords fins et arrondis,
    onglets actifs en pilule blanche, boutons principaux à la couleur du serveur, rappel des touches en bas. Chargé en dernier. ═════ */
-html:root { --pk-accent: #00a4ff !important; --pk-accent-rgb: 0,164,255 !important; --pro-accent: #00a4ff !important; --accent: #00a4ff !important; --accent-rgb: 0,164,255 !important; --acc: #00a4ff !important; --acc-rgb: 0,164,255 !important; --eb-a: #00a4ff !important; --eb-b: #00a4ff !important; --eb-rgb: 0,164,255 !important; --ed-a: #00a4ff; --ed-rgb: 0,164,255; --rv: #00a4ff; --rv-rgb: 0,164,255; }
+html:root { --pk-accent: #d9c48c !important; --pk-accent-rgb: 217,196,140 !important; --pro-accent: #d9c48c !important; --accent: #d9c48c !important; --accent-rgb: 217,196,140 !important; --acc: #d9c48c !important; --acc-rgb: 217,196,140 !important; --eb-a: #d9c48c !important; --eb-b: #d9c48c !important; --eb-rgb: 217,196,140 !important; --ed-a: #d9c48c; --ed-rgb: 217,196,140; --rv: #d9c48c; --rv-rgb: 217,196,140; }
 html:root { --g-bg: rgba(255,255,255,.045); --g-bg2: rgba(255,255,255,.07); --g-line: rgba(255,255,255,.1); --g-r: 18px; --g-text: #f4f4f6; --g-mute: #a3a3ad; }
 
 /* cadre principal des builders : panneau de verre */
@@ -30,7 +30,7 @@ html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .card { padding:
 /* boutons */
 html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(button, .btn):not(.nav-item):not(.xbtn):not(.close):not(.swatch-pick) { border-radius: 11px !important; font-family: inherit !important; font-style: normal !important; font-weight: 600 !important; font-size: 13px !important; letter-spacing: 0 !important; text-transform: none !important; }
 html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(.btn:not(.pri):not(.primary), button:not(.pri):not(.primary):not(.btn):not(.nav-item)) { background: var(--g-bg2) !important; border: 1px solid var(--g-line) !important; color: #fff !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(.pri, .primary, .btn.pri, button.primary) { background: #00a4ff !important; border: 0 !important; color: #04121c !important; box-shadow: none !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(.pri, .primary, .btn.pri, button.primary) { background: #d9c48c !important; border: 0 !important; color: #04121c !important; box-shadow: none !important; }
 html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(.pri, .primary) :is(*, svg) { color: #04121c !important; stroke: #04121c !important; }
 html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .card-h :is(.btn, button) { height: 34px !important; padding: 0 16px !important; }
 html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(input, select, textarea):not([type=checkbox]):not([type=radio]):not([type=range]) { border-radius: 11px !important; background: var(--g-bg) !important; border: 1px solid var(--g-line) !important; color: #fff !important; font-size: 13px !important; }

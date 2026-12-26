@@ -1,6 +1,6 @@
-/* ═══ STYLE PRO — HUD, boussole, notifications, menu contextuel, compteur : graphite uni, filets fins, texte Inter, accent sable ═══ */
-html:root{--pro-accent:#00a4ff;--pro-bg:#131313;--pro-line:#262626;--pro-t1:#f2f3f5;--pro-t2:#a0a6b2;--pro-t3:#6c7380;
- --pk-accent:#00a4ff!important;--pk-accent-rgb:0,164,255!important}
+/* ═══ STYLE PRO — HUD, boussole, notifications, menu contextuel, compteur : graphite uni, filets fins, texte 'Plus Jakarta Sans', accent sable ═══ */
+html:root{--pro-accent:#d9c48c;--pro-bg:#131313;--pro-line:#262626;--pro-t1:#f2f3f5;--pro-t2:#a0a6b2;--pro-t3:#6c7380;
+ --pk-accent:#d9c48c!important;--pk-accent-rgb:217,196,140!important}
 html *{font-family:"Inter","SF Pro Text","Segoe UI",system-ui,sans-serif!important}
 /* hud2 : carte serveur / métier / argent */
 html .card{background:var(--pro-bg)!important;border:1px solid var(--pro-line)!important;border-radius:8px!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important;padding:10px 14px 10px 12px!important}
@@ -14,7 +14,7 @@ html .jobicon svg{stroke:var(--pro-accent)!important}
 html .jobname{font-size:16px!important;font-weight:600!important;color:var(--pro-t1)!important}
 html .jobgrade{font-size:13px!important;color:var(--pro-t3)!important}
 html .tag{font-size:11px!important;font-weight:600!important;letter-spacing:0!important;text-transform:none!important;border-radius:4px!important;background:rgba(255,255,255,.06)!important;color:var(--pro-t2)!important}
-html .tag.on{background:rgba(0,164,255,.16)!important;color:var(--pro-accent)!important}
+html .tag.on{background:rgba(217,196,140,.16)!important;color:var(--pro-accent)!important}
 html .row{height:28px!important}
 html .row .lbl{font-size:12px!important;font-weight:500!important;letter-spacing:0!important;text-transform:none!important;color:var(--pro-t3)!important}
 html .row .state{font-size:16px!important;font-weight:600!important}
@@ -36,7 +36,7 @@ html .caret{filter:none!important;border-top-color:var(--pro-accent)!important}
 html .deg span{color:var(--pro-accent)!important}
 html .where{font-weight:500!important;color:var(--pro-t2)!important}
 /* notifications */
-html:root{--radius:6px;--icon-radius:6px;--counter-radius:6px;--side-line-width:2px;--panel-rgb:19,19,19;--panel-alpha:.97;--accent:#00a4ff;--accent-rgb:0,164,255;--blue-text:#00a4ff;--success:#7bc99a;--error:#e57a7a;--warning:#e2c26b;--title-weight:600;--message-weight:500;--title-size:13px;--message-size:13px}
+html:root{--radius:6px;--icon-radius:6px;--counter-radius:6px;--side-line-width:2px;--panel-rgb:19,19,19;--panel-alpha:.97;--accent:#d9c48c;--accent-rgb:217,196,140;--blue-text:#d9c48c;--success:#7bc99a;--error:#e57a7a;--warning:#e2c26b;--title-weight:600;--message-weight:500;--title-size:13px;--message-size:13px}
 html .notify{border:1px solid var(--pro-line)!important;box-shadow:0 8px 24px rgba(0,0,0,.45)!important;backdrop-filter:none!important}
 /* menu contextuel */
 html .panel{background:var(--pro-bg)!important;border:1px solid var(--pro-line)!important;border-radius:8px!important;box-shadow:0 12px 36px rgba(0,0,0,.5)!important;padding:4px!important}
@@ -58,8 +58,8 @@ html .panel{border-radius:10px!important}
 html .row{border-radius:8px!important}
 html .hh-bar,html .hh-fill,html .hh-ghost{border-radius:5px!important}
 
-/* ═════ Style « verre » : cartes translucides floutées à bords fins arrondis, texte Inter gras serré, accents à la couleur du serveur ═════ */
-html body, html body *:not(svg):not(path):not(circle):not(rect):not(line) { font-family: Inter, system-ui, sans-serif !important; font-style: normal !important; text-transform: none !important; letter-spacing: -.01em !important; }
+/* ═════ Style « verre » : cartes translucides floutées à bords fins arrondis, texte 'Plus Jakarta Sans' gras serré, accents à la couleur du serveur ═════ */
+html body, html body *:not(svg):not(path):not(circle):not(rect):not(line) { font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important; font-style: normal !important; text-transform: none !important; letter-spacing: -.01em !important; }
 html body :is(.card, .chip, .strip, .hud-element, #notifHistory) { border-radius: 16px !important; }
 html body .card { background: rgba(14,15,19,.6) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.12) !important; box-shadow: 0 10px 30px rgba(0,0,0,.35) !important; }
 html body .card::after { display: none !important; }
@@ -72,7 +72,7 @@ html body .jobicon { background: rgba(255,255,255,.1) !important; border: 1px so
 html body .notification { background: rgba(14,15,19,.78) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.14) !important; border-radius: 16px !important; box-shadow: 0 10px 30px rgba(0,0,0,.4) !important; }
 html body .notify-subject { font-size: 15px !important; font-weight: 700 !important; color: #fff !important; }
 html body .notify-message { font-size: 13px !important; font-weight: 500 !important; color: #d4d4da !important; letter-spacing: -.005em !important; }
-html body .notification::after { background: #00a4ff !important; height: 2px !important; border-radius: 2px !important; }
+html body .notification::after { background: #d9c48c !important; height: 2px !important; border-radius: 2px !important; }
 html body .help-prompt { background: rgba(255,255,255,.07) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.14) !important; border-radius: 14px !important; box-shadow: none !important; font-size: 13px !important; font-weight: 500 !important; color: #e4e4e8 !important; }
 html body .help-prompt :is(.key, .hp-key) { background: rgba(255,255,255,.14) !important; border: 1px solid rgba(255,255,255,.18) !important; color: #fff !important; border-radius: 6px !important; font-size: 11px !important; font-weight: 700 !important; }
 html body #notifHistory h2 { font-size: 20px !important; font-weight: 700 !important; }

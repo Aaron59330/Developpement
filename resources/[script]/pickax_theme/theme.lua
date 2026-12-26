@@ -1,6 +1,6 @@
 -- Identité du serveur (couleur, nom, slogan, Discord, logo) lue dans pickax_core/config.lua, sinon valeurs par défaut.
 -- Utilisation : dans le fxmanifest d'une ressource → shared_script '@pickax_theme/theme.lua'
---   PickaxTheme.hex ('#00a4ff'), PickaxTheme.rgb ({0,164,255}), PickaxTheme.r / .g / .b
+--   PickaxTheme.hex ('#d9c48c'), PickaxTheme.rgb ({217,196,140}), PickaxTheme.r / .g / .b
 --   PickaxTheme.name, .short, .tagline, .discord ('discord.gg/xxx'), .logo (nom de fichier ou lien)
 PickaxTheme = PickaxTheme or {}
 
@@ -12,8 +12,8 @@ do
         if v and v ~= '' then return v end
         return default
     end
-    local hex = str('AccentColor', '#00a4ff')
-    if not hex:match('^#%x%x%x%x%x%x$') then hex = '#00a4ff' end
+    local hex = str('AccentColor', '#d9c48c')
+    if not hex:match('^#%x%x%x%x%x%x$') then hex = '#d9c48c' end
     PickaxTheme.hex = hex:lower()
     PickaxTheme.r = tonumber(hex:sub(2, 3), 16)
     PickaxTheme.g = tonumber(hex:sub(4, 5), 16)

@@ -1,18 +1,26 @@
 /* Feuille de style commune de toutes les interfaces : assemblage (dans cet ordre) de edrp-ui.css + edrp-builder.css + pro.css + menu-style.css + rivals.css.
    Modifie les fichiers sources puis relance :  python3 tools/build_css.py   (ou modifie directement ce fichier). */
 
+/* ═════ fonts.css ═════ */
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:400;font-display:swap;src:url(https://cfx-nui-pickax_theme/fonts/PlusJakartaSans-400.ttf) format('truetype');}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:500;font-display:swap;src:url(https://cfx-nui-pickax_theme/fonts/PlusJakartaSans-500.ttf) format('truetype');}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:600;font-display:swap;src:url(https://cfx-nui-pickax_theme/fonts/PlusJakartaSans-600.ttf) format('truetype');}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:700;font-display:swap;src:url(https://cfx-nui-pickax_theme/fonts/PlusJakartaSans-700.ttf) format('truetype');}
+@font-face{font-family:'Plus Jakarta Sans';font-style:normal;font-weight:800;font-display:swap;src:url(https://cfx-nui-pickax_theme/fonts/PlusJakartaSans-800.ttf) format('truetype');}
+
+
 /* ═════ edrp-ui.css ═════ */
 /* ═════════════ Style « launcher » pour tous les gros écrans (noir profond, panneaux plats, accent bleu) ═════════════
    Charge APRÈS le style de la page. N'agit que sur l'apparence : couleurs, bordures, ombres, arrondis. Aucune logique.
    Pour changer la couleur de tous les écrans : modifie --fx-a / --fx-b / --fx-rgb ci-dessous (une seule fois).  */
 :root {
-  --fx-a: #00a4ff; --fx-b: #0077c2; --fx-rgb: 0,164,255; --fx-bg: #09090b; --fx-glass: rgba(255,255,255,.035); --fx-line: rgba(255,255,255,.08);
+  --fx-a: #d9c48c; --fx-b: #b9a46c; --fx-rgb: 217,196,140; --fx-bg: #09090b; --fx-glass: rgba(255,255,255,.035); --fx-line: rgba(255,255,255,.08);
 }
 /* accent : remplace la couleur d'accent de chaque page (les pages utilisent des noms de variable différents) */
 html:root {
-  --pk-accent: #00a4ff !important; --pk-accent-rgb: 0,164,255 !important; --pk-accent-light: #d6b87d !important; --pk-accent-dark: #0077c2 !important;
-  --acc: #00a4ff !important; --acc-rgb: 0,164,255 !important; --acc2: #0077c2 !important; --accent: #00a4ff !important; --accent-rgb: 0,164,255 !important;
-  --a: #00a4ff !important; --a2: rgba(0,164,255,.16) !important; --ar: 0,164,255 !important; --accl: #d6b87d !important; --accv: #0077c2 !important;
+  --pk-accent: #d9c48c !important; --pk-accent-rgb: 217,196,140 !important; --pk-accent-light: #d6b87d !important; --pk-accent-dark: #b9a46c !important;
+  --acc: #d9c48c !important; --acc-rgb: 217,196,140 !important; --acc2: #b9a46c !important; --accent: #d9c48c !important; --accent-rgb: 217,196,140 !important;
+  --a: #d9c48c !important; --a2: rgba(217,196,140,.16) !important; --ar: 217,196,140 !important; --accl: #d6b87d !important; --accv: #b9a46c !important;
   --line: rgba(255,255,255,.08) !important;
 }
 html, body { font-family: 'PJS', 'Plus Jakarta Sans', 'Segoe UI', system-ui, sans-serif; }
@@ -94,13 +102,13 @@ html :is(.day.now, .rw.next) { background: rgba(var(--fx-rgb), .2) !important; }
 /* ═════ edrp-builder.css ═════ */
 /* ═════════════ Builders — style « launcher » : barre latérale bleu en biais, rangées plates, cartes sombres ═════════════
    Commun à tous les builders (même gabarit .shell / .side / .main / .head / .body).  Couleur : --eb-a / --eb-b / --eb-rgb. */
-:root { --eb-a: #00a4ff; --eb-b: #0077c2; --eb-rgb: 0,164,255; --eb-row: rgba(255,255,255,.04); --eb-line: rgba(255,255,255,.07); }
-html:root { --pk-accent: #00a4ff !important; --pk-accent-rgb: 0,164,255 !important; --accent: #00a4ff !important; --accent-rgb: 0,164,255 !important; --acc: #00a4ff !important; --acc-rgb: 0,164,255 !important; --line: rgba(255,255,255,.07) !important; }
+:root { --eb-a: #d9c48c; --eb-b: #b9a46c; --eb-rgb: 217,196,140; --eb-row: rgba(255,255,255,.04); --eb-line: rgba(255,255,255,.07); }
+html:root { --pk-accent: #d9c48c !important; --pk-accent-rgb: 217,196,140 !important; --accent: #d9c48c !important; --accent-rgb: 217,196,140 !important; --acc: #d9c48c !important; --acc-rgb: 217,196,140 !important; --line: rgba(255,255,255,.07) !important; }
 html:root #root > .shell { width: min(1500px, 97vw); height: min(820px, 94vh); background: #09090b !important; background-image: none !important; border: 1px solid rgba(255,255,255,.08) !important; border-radius: 6px !important; box-shadow: 0 40px 120px rgba(0,0,0,.85) !important; font-family: 'PJS', 'Plus Jakarta Sans', 'Segoe UI', sans-serif; }
 html:root #root > .shell { display: grid; grid-template-columns: 310px 1fr; grid-template-rows: auto minmax(0, 1fr); }
 /* barre latérale */
 html .shell .side { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--eb-line) !important; position: relative; overflow: hidden;
-  background: linear-gradient(180deg, rgba(0,164,255,.13) 0%, rgba(0,164,255,.04) 38%, transparent 70%), #0d0d0d !important; }
+  background: linear-gradient(180deg, rgba(217,196,140,.13) 0%, rgba(217,196,140,.04) 38%, transparent 70%), #0d0d0d !important; }
 html .shell .side::after { display: none; }
 html .shell .profile { position: relative; z-index: 1; display: flex; align-items: center; gap: 14px; padding: 26px 24px 20px; background: transparent !important; border: 0 !important; }
 html .shell .plogo { width: 46px; height: 46px; object-fit: contain; filter: drop-shadow(0 4px 14px rgba(0,0,0,.4)); }
@@ -217,8 +225,8 @@ html .toast, html #toasts > * { background: #101010 !important; border: 1px soli
 /* ═══ STYLE « PRO » (test) — sobre, texte épuré : graphite uni, filets fins, phrases normales, un seul accent discret ═══
    Pas encore branché. Pour l'essayer sur un écran : ajouter  <link rel="stylesheet" href="https://cfx-nui-pickax_theme/pro.css">
    APRÈS edrp-ui.css / edrp-builder.css dans son index.html (et 'pro.css' dans fxmanifest files). Couleur : --pro-accent. */
-html:root{--pro-accent:#00a4ff;--pro-bg:#131313;--pro-bg2:#0f0f0f;--pro-card:#181818;--pro-line:#262626;--pro-line2:#363636;--pro-t1:#f2f3f5;--pro-t2:#a0a6b2;--pro-t3:#6c7380;
- --pk-accent:#00a4ff!important;--pk-accent-rgb:0,164,255!important;--accent:#00a4ff!important;--accent-rgb:0,164,255!important;--acc:#00a4ff!important;--acc-rgb:0,164,255!important;--fx-a:#00a4ff;--fx-b:#00a4ff;--fx-rgb:0,164,255;--eb-a:#00a4ff;--eb-b:#00a4ff;--eb-rgb:0,164,255;--line:#272727!important}
+html:root{--pro-accent:#d9c48c;--pro-bg:#131313;--pro-bg2:#0f0f0f;--pro-card:#181818;--pro-line:#262626;--pro-line2:#363636;--pro-t1:#f2f3f5;--pro-t2:#a0a6b2;--pro-t3:#6c7380;
+ --pk-accent:#d9c48c!important;--pk-accent-rgb:217,196,140!important;--accent:#d9c48c!important;--accent-rgb:217,196,140!important;--acc:#d9c48c!important;--acc-rgb:217,196,140!important;--fx-a:#d9c48c;--fx-b:#d9c48c;--fx-rgb:217,196,140;--eb-a:#d9c48c;--eb-b:#d9c48c;--eb-rgb:217,196,140;--line:#272727!important}
 html,html body,html #root,html #root *,html #modal *,html #confirm *,html #wrap *,html #wrap{font-family:"Inter","SF Pro Text","Segoe UI",system-ui,-apple-system,sans-serif!important;text-transform:none!important;letter-spacing:0!important}
 /* fenêtres */
 html #root > :is(.shell,.win,.cn,.jm2,.panel,.gx,.cp-wrap,.app,.sheet,.wrap,.gb,.eb,.sb,.ib,.tun-view),html #root > div:only-child:not(.hidden),html .win,html #win,html #lab,html:root #root > .shell,#root.edrp{background:var(--pro-bg)!important;background-image:none!important;border:1px solid var(--pro-line)!important;border-radius:14px!important;box-shadow:0 30px 80px rgba(0,0,0,.55)!important;backdrop-filter:none!important}
@@ -234,7 +242,7 @@ html .shell .nav-label::before,html .shell .eyebrow::before,html .shell .stat::b
 /* navigation */
 html .shell .nav-item,html .shell .nav[data-a],#root.edrp .lr{height:38px!important;padding:0 12px!important;font-size:14px!important;font-weight:500!important;color:var(--pro-t2)!important;background:transparent!important;border:0!important;border-radius:9px!important;box-shadow:none!important}
 html .shell .nav-item:hover,#root.edrp .lr:hover{background:rgba(255,255,255,.04)!important;color:var(--pro-t1)!important}
-html .shell .nav-item.on,html .shell .nav-item.active,html .shell .nav[data-a].on,#root.edrp .lr.on{background:rgba(0,164,255,.16)!important;color:var(--pro-t1)!important;box-shadow:none!important}
+html .shell .nav-item.on,html .shell .nav-item.active,html .shell .nav[data-a].on,#root.edrp .lr.on{background:rgba(217,196,140,.16)!important;color:var(--pro-t1)!important;box-shadow:none!important}
 html .shell .nav-item.on::before,#root.edrp .lr.on::before{display:none!important}
 html .shell .nav-item svg,#root.edrp .lr .ico{color:var(--pro-t3)!important;stroke:currentColor}
 html .shell .nav-item.on svg,#root.edrp .lr.on .ico{color:var(--pro-t1)!important}
@@ -259,7 +267,7 @@ html :is(.btn,.sec,button.sec,.ghost,.gbtn,.b-sec):not(.pri):not(.primary):not(.
 html :is(.xbtn,.close,.x,button.x){background:transparent!important;border:1px solid var(--pro-line)!important;border-radius:9px!important}
 /* champs */
 html :is(input:not([type=range]):not([type=checkbox]):not([type=radio]),select,textarea),#root.edrp .search{background:var(--pro-bg2)!important;border:1px solid var(--pro-line)!important;border-radius:10px!important;box-shadow:none!important;color:var(--pro-t1)!important;font-size:14px!important}
-html :is(input,select,textarea):focus{border-color:var(--pro-line2)!important;box-shadow:0 0 0 3px rgba(0,164,255,.25)!important}
+html :is(input,select,textarea):focus{border-color:var(--pro-line2)!important;box-shadow:0 0 0 3px rgba(217,196,140,.25)!important}
 /* barres, badges, fenêtres */
 html :is(.bar > i,.progress > i,.prog > i,.fill,.meter > i,.pb > i,.bar i){background:var(--pro-accent)!important;box-shadow:none!important}
 html :is(.badge,.dtag),#root.edrp .card .dtag{background:var(--pro-accent)!important;color:#fff!important;border-radius:6px!important}
@@ -298,7 +306,7 @@ html #wrap[data-style] .it,html #wrap[data-style] .it.off{box-shadow:none!import
 html #wrap[data-style] .it:not(.act){background:transparent!important}
 
 /* ═══ couleur principale : lignes actives, menu personnel + bannière ═══ */
-html #wrap[data-style] .it.act{background:rgba(0,164,255,.18)!important;color:#fff!important;box-shadow:inset 3px 0 0 var(--pro-accent)!important}
+html #wrap[data-style] .it.act{background:rgba(217,196,140,.18)!important;color:#fff!important;box-shadow:inset 3px 0 0 var(--pro-accent)!important}
 html #wrap[data-style] .it.act .arr,html #wrap[data-style] .it.act svg{color:#fff!important}
 html #wrap[data-style] .box.on{background:var(--pro-accent)!important;border-color:var(--pro-accent)!important}
 html #wrap[data-style] .box.on::after{border-color:#fff!important}
@@ -369,8 +377,8 @@ html .shell .head .tile,html .shell .head [class*=icon],html .shell .head>div:fi
 html .shell .side-foot button,html .shell .side-foot button *{color:#17130a!important}
 html .shell .side-foot button svg{stroke:#17130a!important}
 /* variables d'accent des anciens styles (edrp-ui, boutique) : tout passe au sable */
-html:root{--a:#00a4ff!important;--a2:rgba(0,164,255,.16)!important;--ar:0,164,255!important;--accl:#d6b87d!important;--accv:#0077c2!important;--acc2:#0077c2!important;--pk-accent-light:#d6b87d!important;--pk-accent-dark:#0077c2!important}
-html #root.edrp{--ed-a:#00a4ff;--ed-b:#0077c2;--ed-rgb:0,164,255;--acc:#00a4ff;--acc-rgb:0,164,255}
+html:root{--a:#d9c48c!important;--a2:rgba(217,196,140,.16)!important;--ar:217,196,140!important;--accl:#d6b87d!important;--accv:#b9a46c!important;--acc2:#b9a46c!important;--pk-accent-light:#d6b87d!important;--pk-accent-dark:#b9a46c!important}
+html #root.edrp{--ed-a:#d9c48c;--ed-b:#b9a46c;--ed-rgb:217,196,140;--acc:#d9c48c;--acc-rgb:217,196,140}
 html h1,html h2,html h3,html h4{text-transform:none!important;letter-spacing:-.01em!important}
 /* ═══ COHÉRENCE : mêmes arrondis, mêmes images, mêmes tailles de texte partout ═══
    fenêtres 12 · cartes 10 · boutons / champs / lignes / onglets 8 · pastilles 6 · images et icônes 8 */
@@ -415,10 +423,10 @@ html #root.edrp .lr:hover, html #root.edrp .tn-tabs button:hover, html #root.edr
 
 /* actif : contour fin de couleur, trait + lueur à gauche */
 html #root.edrp .lr.on, html .shell .nav-item.on, html .shell .nav-item.active {
-  background: linear-gradient(var(--pk-accent, #00a4ff), var(--pk-accent, #00a4ff)) 0 50%/2px 18px no-repeat,
-              radial-gradient(26px 20px at 0 50%, rgba(var(--pk-accent-rgb, 0,164,255), .38), transparent) 0 0/100% 100% no-repeat,
+  background: linear-gradient(var(--pk-accent, #d9c48c), var(--pk-accent, #d9c48c)) 0 50%/2px 18px no-repeat,
+              radial-gradient(26px 20px at 0 50%, rgba(var(--pk-accent-rgb, 217,196,140), .38), transparent) 0 0/100% 100% no-repeat,
               linear-gradient(80deg, #343333 0%, #403e3e 55%, #5f5c59 100%) !important;
-  border-color: rgba(var(--pk-accent-rgb, 0,164,255), .55) !important; color: #fff !important; box-shadow: none !important; }
+  border-color: rgba(var(--pk-accent-rgb, 217,196,140), .55) !important; color: #fff !important; box-shadow: none !important; }
 
 /* matière : petits points au milieu, un peu plus gros vers l'extérieur */
 html #root.edrp .lr::before, html #root.edrp .tn-tabs button::before, html #root.edrp .sort button::before, html .shell .nav-item::before,
@@ -434,18 +442,18 @@ html #root.edrp .lr::after, html #root.edrp .tn-tabs button::after, html #root.e
 
 /* boutons de toutes les interfaces : même matière que les menus */
 html :is(.btn,.sec,button.sec,.ghost,.gbtn,.b-sec):not(.pri):not(.primary):not(.on),html .shell button:not(.primary):not(.pri):not(.nav-item):not(.close):not(.xbtn),html .box .row button:not(.primary),#root.edrp .lp-foot button:not(:first-child),#root.edrp .btn:not(.pri),#modal .sheet .btn:not(.pri){background:linear-gradient(80deg,#2b2a2b 0%,#353434 55%,#4b4947 100%)!important;border:1px solid var(--mn-hair)!important;color:#d6d6db!important;border-radius:8px!important}
-html :is(.pri,.primary,.btn.pri,button.pri,.go,.cta,.ok,.save,.buy,.validate,.btn-primary,.b-pri),html .shell button.primary,html .box button.primary,html #modal button.primary,html .shell .side-foot button,#root.edrp .card .price .mini,#root.edrp .lp-foot button:first-child,#root.edrp .btn.pri,#modal .sheet .btn.pri{background:linear-gradient(80deg,#343333 0%,#403e3e 55%,#5f5c59 100%)!important;border:1px solid rgba(var(--pk-accent-rgb,0,164,255),.8)!important;color:#fff!important;border-radius:8px!important}
+html :is(.pri,.primary,.btn.pri,button.pri,.go,.cta,.ok,.save,.buy,.validate,.btn-primary,.b-pri),html .shell button.primary,html .box button.primary,html #modal button.primary,html .shell .side-foot button,#root.edrp .card .price .mini,#root.edrp .lp-foot button:first-child,#root.edrp .btn.pri,#modal .sheet .btn.pri{background:linear-gradient(80deg,#343333 0%,#403e3e 55%,#5f5c59 100%)!important;border:1px solid rgba(var(--pk-accent-rgb,217,196,140),.8)!important;color:#fff!important;border-radius:8px!important}
 
 /* onglets et filtres actifs : pas de trait, un contour fin de couleur */
 html #root.edrp .tn-tabs button.on, html #root.edrp .sort button.on {
   background: linear-gradient(80deg, #343333 0%, #403e3e 55%, #5f5c59 100%) !important;
-  border: 1px solid rgba(var(--pk-accent-rgb, 0,164,255), .8) !important; color: #fff !important; box-shadow: none !important; }
+  border: 1px solid rgba(var(--pk-accent-rgb, 217,196,140), .8) !important; color: #fff !important; box-shadow: none !important; }
 
 
 /* ═════ rivals.css ═════ */
 /* ═════ Style « verre » commun à toutes les interfaces : fond de jeu flouté et assombri, panneaux translucides à bords fins et arrondis,
    onglets actifs en pilule blanche, boutons principaux à la couleur du serveur, rappel des touches en bas. Chargé en dernier. ═════ */
-html:root { --pk-accent: #00a4ff !important; --pk-accent-rgb: 0,164,255 !important; --pro-accent: #00a4ff !important; --accent: #00a4ff !important; --accent-rgb: 0,164,255 !important; --acc: #00a4ff !important; --acc-rgb: 0,164,255 !important; --eb-a: #00a4ff !important; --eb-b: #00a4ff !important; --eb-rgb: 0,164,255 !important; --ed-a: #00a4ff; --ed-rgb: 0,164,255; --rv: #00a4ff; --rv-rgb: 0,164,255; }
+html:root { --pk-accent: #d9c48c !important; --pk-accent-rgb: 217,196,140 !important; --pro-accent: #d9c48c !important; --accent: #d9c48c !important; --accent-rgb: 217,196,140 !important; --acc: #d9c48c !important; --acc-rgb: 217,196,140 !important; --eb-a: #d9c48c !important; --eb-b: #d9c48c !important; --eb-rgb: 217,196,140 !important; --ed-a: #d9c48c; --ed-rgb: 217,196,140; --rv: #d9c48c; --rv-rgb: 217,196,140; }
 html:root { --g-bg: rgba(255,255,255,.045); --g-bg2: rgba(255,255,255,.07); --g-line: rgba(255,255,255,.1); --g-r: 18px; --g-text: #f4f4f6; --g-mute: #a3a3ad; }
 
 /* cadre principal des builders : panneau de verre */
@@ -475,7 +483,7 @@ html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .card { padding:
 /* boutons */
 html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(button, .btn):not(.nav-item):not(.xbtn):not(.close):not(.swatch-pick) { border-radius: 11px !important; font-family: inherit !important; font-style: normal !important; font-weight: 600 !important; font-size: 13px !important; letter-spacing: 0 !important; text-transform: none !important; }
 html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(.btn:not(.pri):not(.primary), button:not(.pri):not(.primary):not(.btn):not(.nav-item)) { background: var(--g-bg2) !important; border: 1px solid var(--g-line) !important; color: #fff !important; }
-html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(.pri, .primary, .btn.pri, button.primary) { background: #00a4ff !important; border: 0 !important; color: #04121c !important; box-shadow: none !important; }
+html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(.pri, .primary, .btn.pri, button.primary) { background: #d9c48c !important; border: 0 !important; color: #04121c !important; box-shadow: none !important; }
 html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(.pri, .primary) :is(*, svg) { color: #04121c !important; stroke: #04121c !important; }
 html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) .shell .card-h :is(.btn, button) { height: 34px !important; padding: 0 16px !important; }
 html:root body :is(#root,#modal,#confirm,#wrap,#dlgwrap) :is(input, select, textarea):not([type=checkbox]):not([type=radio]):not([type=range]) { border-radius: 11px !important; background: var(--g-bg) !important; border: 1px solid var(--g-line) !important; color: #fff !important; font-size: 13px !important; }
