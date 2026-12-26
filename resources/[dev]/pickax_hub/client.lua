@@ -1,6 +1,7 @@
 -- Hub F5 : une seule interface qui regroupe le menu personnel. Toutes les données viennent de pickax_core / ESX (aucune logique dupliquée).
 local ESX = exports['es_extended']:getSharedObject()
 local open = false
+local mode = 'main'
 
 local function call(name, ...)
     local p = promise.new()
@@ -27,8 +28,15 @@ local function Collect()
         vip = call('CorePickax:Vip:info') or false,
         status = (GetResourceState('pickax_jobbuilder') == 'started') and (call('jobbuilder:dutyStatus') or {}) or {},
         keys = {}, cmds = {},
+        vehicles = {}, xp = call('pickax_hub:xp') or false,
         coins = nil,
     }
+    for _, v in ipairs(call('pickax_hub:vehicles') or {}) do
+        local label = v.model and GetDisplayNameFromVehicleModel(v.model) or ''
+        label = (label ~= '' and label ~= 'CARNOTFOUND') and GetLabelText(label) or (label ~= '' and label or 'Véhicule')
+        if label == 'NULL' then label = 'Véhicule' end
+        data.vehicles[#data.vehicles + 1] = { plate = v.plate, label = label, fuel = v.fuel, engine = v.engine, stored = v.stored }
+    end
     local okK, k = pcall(function() return exports['pickax_core']:HubKeys() end)
     local okC, c = pcall(function() return exports['pickax_core']:HubCommands() end)
     if okK and type(k) == 'table' then for _, x in ipairs(k) do data.keys[#data.keys + 1] = { x[1], tostring(x[2]) } end end
@@ -36,12 +44,13 @@ local function Collect()
     return data
 end
 
-local function Open()
+local function Open(m)
+    mode = m or 'main'
     if open or IsPauseMenuActive() or LocalPlayer.state.isDead == true then return end
     open = true
     SetNuiFocus(true, true)
     TriggerEvent('pickax:inventory', true)          -- masque les HUD, comme l'inventaire
-    SendNUIMessage({ action = 'open', tabs = Config.Tabs, discord = Config.Discord, data = Collect() })
+    SendNUIMessage({ action = 'open', mode = mode, discord = Config.Discord, data = Collect() })
 end
 
 local function Close()
@@ -54,8 +63,9 @@ end
 
 exports('Open', Open)
 exports('Close', Close)
-exports('Toggle', function() if open then Close() else Open() end end)
+exports('Toggle', function(m) if open then Close() else Open(m) end end)
 
+RegisterNUICallback('gta', function(_, cb) Close() cb(1) Wait(150) ActivateFrontendMenu(`FE_MENU_VERSION_LANDING_MENU`, false, -1) end)
 RegisterNUICallback('close', function(_, cb) Close() cb(1) end)
 RegisterNUICallback('boutique', function(_, cb) Close() cb(1) Wait(150) pcall(function() exports['pickax_boutique']:Open() end) end)
 RegisterNUICallback('classic', function(_, cb) Close() cb(1) Wait(150) pcall(function() exports['pickax_core']:OpenClassicMenu() end) end)
@@ -96,3 +106,9 @@ CreateThread(function()
     end
 end)
 AddEventHandler('onResourceStop', function(r) if r == GetCurrentResourceName() and open then SetNuiFocus(false, false) TriggerEvent('pickax:inventory', false) end end)
+
+-- F5 : menu principal (remplace le menu personnel) ; F6 : entreprise / organisation / groupe
+RegisterCommand('hubmenu', function() if open then Close() else Open('main') end end, false)
+RegisterKeyMapping('hubmenu', 'Menu principal', 'keyboard', 'F5')
+RegisterCommand('hubentreprise', function() if open then Close() else Open('orga') end end, false)
+RegisterKeyMapping('hubentreprise', 'Entreprise / organisation / groupe', 'keyboard', 'F6')

@@ -1,5 +1,11 @@
 const $ = s => document.querySelector(s);
-const NAMES = { accueil: 'Accueil', factures: 'Factures', documents: 'Documents', entreprises: 'Entreprises', organisation: 'Organisation', groupe: 'Groupe', vip: 'VIP', touches: 'Touches', commandes: 'Commandes' };
+
+const MODES = {
+  main: { tabs: ['accueil', 'quetes', 'interim', 'factures', 'vehicules', 'proprietes', 'animaux'], btn: 'Boutique', rail: true },
+  settings: { tabs: ['reglages', 'journal', 'sanctions'], btn: 'Menu de GTA', rail: true },
+  orga: { tabs: ['entreprise', 'organisation', 'groupe'], btn: '', rail: false },
+};
+const NAMES = { accueil: 'Accueil', quetes: 'Quêtes', interim: 'Intérim', factures: 'Factures', vehicules: 'Véhicules', proprietes: 'Propriétés', animaux: 'Animaux', reglages: 'Réglages', journal: 'Journal hors ligne', sanctions: 'Sanctions', entreprise: 'Entreprise', organisation: 'Organisation', groupe: 'Groupe' };
 const ICO = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
   file: '<path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/>',
@@ -11,15 +17,18 @@ const ICO = {
   wallet: '<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16 14h2"/>',
   case: '<rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5h6v2M3 12h18"/>',
 };
-const svg = n => `<svg viewBox="0 0 24 24">${ICO[n]}</svg>`;
+
+ICO.car = '<path d="M5 16V11l2-5h10l2 5v5M3 16h18M7 16v2M17 16v2M7 12h10"/>'; ICO.paw = '<circle cx="7" cy="10" r="1.8"/><circle cx="12" cy="7" r="1.8"/><circle cx="17" cy="10" r="1.8"/><path d="M12 12c-3 0-5 3-4 5 .8 1.600 2.600 1 4 1s3.200.600 4-1c1-2-1-5-4-5z"/>'; ICO.wrench = '<path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-2z"/>'; ICO.medal = '<circle cx="12" cy="9" r="5"/><path d="M9 13l-2 8 5-3 5 3-2-8"/>'; ICO.gear = '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>'; ICO.mail = '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'; ICO.shield2 = '<path d="M12 3l7 3v5c0 4.500-3 8-7 10-4-2-7-5.500-7-10V6z"/>'; ICO.building = ICO.build; ICO.home = '<path d="M4 11l8-7 8 7v9H4z"/>';
+const svg = n => `<svg viewBox="0 0 24 24">${ICO[n] || ICO.file}</svg>`;
 const fmt = n => (Number(n) || 0).toLocaleString('fr-FR').replace(/\u202f/g, ' ');
 const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-let S = { tab: 'accueil', tabs: [], data: {} };
+let S = { mode: 'main', tab: 'accueil', tabs: [], data: {}, sub: 'general', sel: 0, vf: 'all' };
 const post = (n, d) => fetch(`https://${GetParentResourceName()}/${n}`, { method: 'POST', body: JSON.stringify(d || {}) }).then(r => r.json()).catch(() => null);
 
 const head = (icon, title, sub, stats) => `<div class="head"><div class="tile">${svg(icon)}</div><div><h1>${title}</h1><p>${sub}</p></div>${stats ? `<div class="stats">${stats.map(s => `<div><small>${s[0]}</small><b>${s[1]}</b></div>`).join('')}</div>` : ''}</div>`;
-const empty = (t, s) => `<div class="empty">${svg('file')}<b>${t}</b>${s}</div>`;
-
+const empty = (t, s, ic) => `<div class="empty">${svg(ic || 'file')}<b>${t}</b>${s}</div>`;
+const card = (icon, title, sub, body, cls) => `<div class="card ${cls || ''}"><h2><span class="tile">${svg(icon)}</span><span>${title}${sub ? `<small class="hsub">${sub}</small>` : ''}</span></h2>${body}</div>`;
+const tile = ic => `<span class="tile" style="width:34px;height:34px;border-radius:10px">${svg(ic)}</span>`;
 const ICO2 = { shield: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>', users: '<circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3.3 2.7-5.4 6-5.4s6 2.1 6 5.4M15.5 14c3 0 5.5 1.7 5.5 4.6"/>', trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>', bank: '<path d="M3 9l9-5 9 5M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', star: ICO.star, home: '<path d="M4 11l8-7 8 7v9H4z"/>' };
 const ico2 = n => `<svg viewBox="0 0 24 24">${ICO2[n]}</svg>`;
 function aff(title, sub, icon, bigTitle, bigText, btn, listTitle, list) {
@@ -28,97 +37,145 @@ function aff(title, sub, icon, bigTitle, bigText, btn, listTitle, list) {
     <div class="card mid"><h2>${title}</h2><p class="mut">Vous n'en avez pas encore</p><div class="ctr"><span class="tile">${ico2(icon)}</span><h3>${bigTitle}</h3><p>${bigText}</p>${btn ? `<button class="btn a">${btn}</button>` : ''}</div></div>
     <div class="card rt"><h2>${listTitle}</h2><div class="rows">${list.map(l => `<div class="row"><span class="tile" style="width:34px;height:34px;border-radius:10px">${ico2(l[0])}</span><span style="display:flex;flex-direction:column;gap:2px">${l[1]}<small class="mut">${l[2]}</small></span></div>`).join('')}</div></div></div>`;
 }
+
+const ICO3 = ICO2; Object.assign(ICO, ICO2);
+const pct = (a, b) => b > 0 ? Math.max(0, Math.min(100, a / b * 100)) : 0;
+const bar = p => `<div class="pbar"><i style="width:${p}%"></i></div>`;
+
+const SETTINGS = {
+  general: [
+    { sec: 'Jeu' },
+    { id: 'docs', l: 'Documents officiels', d: 'Carte d\'identité, permis de conduire et permis de port d\'armes. « Montrer » les présente à la personne la plus proche.', acts: [['Carte — regarder', 'doc', { mode: 'look', kind: '' }], ['Carte — montrer', 'doc', { mode: 'show', kind: '' }], ['Permis — regarder', 'doc', { mode: 'look', kind: 'driver' }], ['Permis — montrer', 'doc', { mode: 'show', kind: 'driver' }], ['Armes — regarder', 'doc', { mode: 'look', kind: 'weapon' }], ['Armes — montrer', 'doc', { mode: 'show', kind: 'weapon' }]] },
+    { id: 'vip', l: 'Espace VIP', d: 'Avantages de votre statut et récompense quotidienne.', vip: true },
+    { id: 'ent', l: 'Statut des entreprises', d: 'En ligne = au moins un employé en service.', ent: true },
+    { sec: 'Serveur' },
+    { id: 'keys', l: 'Touches du serveur', d: 'Les raccourcis clavier du serveur.', keys: true },
+    { id: 'cmds', l: 'Commandes du serveur', d: 'Cliquez sur une commande pour l\'exécuter.', cmds: true },
+    { id: 'tuto', l: 'Revoir le tutoriel', d: 'Relance le tutoriel d\'arrivée.', acts: [['Lancer', 'run', { cmd: 'tutoriel' }]] },
+    { id: 'discord', l: 'Serveur Discord', d: 'Copie le lien d\'invitation du serveur.', acts: [['Copier le lien', 'discord', {}]] },
+  ],
+  affichage: [
+    { sec: 'Interface' },
+    { id: 'prefs', l: 'Préférences d\'affichage', d: 'Taille et sons des menus, affichage du HUD, performances (FPS). Ouvre le menu de préférences.', acts: [['Ouvrir les préférences', 'classic', {}]] },
+  ],
+  son: [
+    { sec: 'Ambiance' },
+    { id: 'son', l: 'Volumes et sons', d: 'Les réglages de son se trouvent dans les préférences.', acts: [['Ouvrir les préférences', 'classic', {}]] },
+  ],
+};
+
+function detail(it, d) {
+  let body = '';
+  if (it.acts) body = `<div class="acts">${it.acts.map((a, i) => `<button class="btn " data-act="${i}">${a[0]}</button>`).join('')}</div>`;
+  if (it.vip) { const v = d.vip; if (!v) body = '<p class="mut">L\'espace VIP n\'est pas disponible.</p>'; else { const c = v.current || v.tier || {}; body = `<div class="rows"><div class="row">${esc(c.label || c.name || 'Statut')}</div>${v.canClaim !== undefined ? `<div class="row">Récompense quotidienne<span class="m">${v.canClaim ? 'Disponible' : 'Déjà récupérée'}</span>${v.canClaim ? '<button class="btn a" data-vip="1">Récupérer</button>' : ''}</div>` : ''}${c.salaryMult ? `<div class="row">Salaire<span class="v">x${esc(c.salaryMult)}</span></div>` : ''}${c.maxWeight ? `<div class="row">Poids d\'inventaire<span class="v">${esc(c.maxWeight)} kg</span></div>` : ''}</div>`; } }
+  if (it.ent) body = `<div class="rows">${(d.status || []).map(j => `<div class="row"><span class="dot ${j.online ? '' : 'off'}"></span>${esc(j.label)}<span class="m">${j.online ? esc(j.count) + ' en service' : 'Hors service'}</span></div>`).join('') || '<p class="mut">Aucune entreprise.</p>'}</div>`;
+  if (it.keys) body = `<div class="rows">${(d.keys || []).map(x => `<div class="row">${esc(x[0])}<span class="m"><span class="kbd">${esc(String(x[1]).toUpperCase())}</span></span></div>`).join('') || '<p class="mut">Aucune touche.</p>'}</div>`;
+  if (it.cmds) body = `<div class="rows">${(d.cmds || []).map(x => `<div class="row click" data-run="${esc(x[0])}">${esc(x[1])}<span class="m"><span class="kbd">/${esc(x[0])}</span></span></div>`).join('') || '<p class="mut">Aucune commande.</p>'}</div>`;
+  return `<small class="mut">Réglages · ${it.grp || ''}</small><h3>${it.l}</h3><p class="dsc">${it.d}</p>${body}<div class="foot">${svg('user')}Réglage de votre personnage</div>`;
+}
+
 const PAGES = {
-  organisation() { return aff('Organisation', 'Organisation, aucune affiliation', 'shield', 'Aucune organisation', 'Les organisations recrutent directement en jeu : un membre qui en a le droit vous propose de rejoindre la sienne.', '', 'Ce qu\'une organisation apporte', [['target', 'Des missions illégales', 'Contrats clandestins et activités réservées aux organisations.'], ['trophy', 'Des paliers et un classement', 'De Petite frappe à Organisation / Cartel : chaque tranche ouvre plus de membres, une autre drogue et de plus gros braquages.'], ['bank', 'Des business illégaux', 'Des installations illégales à revendiquer et à défendre.'], ['mail', 'Le Dark Chat', 'Un canal anonyme commun à toutes les organisations, sur les laptops des bureaux.']]); },
-  groupe() { return aff('Groupe indépendant', 'Groupe indépendant, aucune affiliation', 'users', 'Montez votre groupe', 'Créez un groupe indépendant pour jouer avec vos amis, réaliser diverses activités et bénéficier d\'options comme la fouille.', '+ Créer un groupe indépendant', 'Ce qu\'il vous apporte', [['users', 'Jusqu\'à 8 membres', 'Vos amis rejoignent le groupe et partagent ses activités.'], ['star', 'Des rangs et des permissions', 'Modifier les permissions, Recruter, Promouvoir, Rétrograder, Licencier'], ['trophy', 'Une expérience commune', 'Jusqu\'à 250 000 XP, gagnée par les ventes et les braquages de commerces.'], ['eye', 'Des options comme la fouille', 'Réservées aux membres d\'un groupe.']]); },
   accueil(d) {
-    const bills = d.bills || [], owe = bills.reduce((a, b) => a + (Number(b.amount) || 0), 0);
-    const on = (d.status || []).filter(j => j.online).length;
-    return head('user', `Bonjour, ${esc(d.first)}`, `${esc(d.name)} · ${esc(d.job)}${d.grade ? ' · ' + esc(d.grade) : ''}`, [['ID joueur', d.sid], ['Factures', bills.length], ['À régler', fmt(owe) + ' $']]) + `
-    <div class="grid">
-      <div class="card c4"><h2><span class="tile">${svg('wallet')}</span>Portefeuille</h2><div class="sub">Votre argent</div>
-        <div class="rows"><div class="row">Liquide<span class="v">${fmt(d.cash)} $</span></div><div class="row">Banque<span class="v">${fmt(d.bank)} $</span></div><div class="row">Argent sale<span class="v">${fmt(d.black)} $</span></div></div></div>
-      <div class="card c4"><h2><span class="tile">${svg('case')}</span>Mon métier</h2><div class="sub">${esc(d.job)}</div>
-        <div class="big">${esc(d.grade || d.job)}</div><div class="mut" style="margin-top:6px">${on} entreprise(s) avec un employé en service</div></div>
-      <div class="card c4"><h2><span class="tile">${svg('file')}</span>Factures</h2><div class="sub">${bills.length ? bills.length + ' à régler' : 'Aucune facture à régler'}</div>
-        <div class="big">${fmt(owe)} $</div><div style="margin-top:14px"><button class="btn w" data-go="factures">Voir les factures</button></div></div>
-      <div class="card c12"><h2><span class="tile">${svg('star')}</span>Raccourcis</h2><div class="rows two" style="margin-top:16px">
-        <div class="row click" data-go="documents"><span class="tile" style="width:34px;height:34px;border-radius:10px">${svg('id')}</span>Documents officiels<span class="m">Carte, permis, armes</span></div>
-        <div class="row click" data-go="entreprises"><span class="tile" style="width:34px;height:34px;border-radius:10px">${svg('build')}</span>Statut des entreprises<span class="m">${on} en service</span></div>
-        <div class="row click" data-go="vip"><span class="tile" style="width:34px;height:34px;border-radius:10px">${svg('star')}</span>Espace VIP<span class="m">Avantages et récompense</span></div>
-        <div class="row click" data-go="touches"><span class="tile" style="width:34px;height:34px;border-radius:10px">${svg('key')}</span>Touches du serveur<span class="m">Raccourcis clavier</span></div>
-      </div></div>
+    const bills = d.bills || [], owe = bills.reduce((a, b) => a + (Number(b.amount) || 0), 0), x = d.xp, v = (d.vehicles || [])[0];
+    return head('user', `Bonjour, ${esc(d.first)}`, `${esc(d.name)} · ${esc(d.job)}${d.grade ? ' · ' + esc(d.grade) : ''}`, [['ID personnage', d.sid], ['Liquide', fmt(d.cash) + ' $'], ['Banque', fmt(d.bank) + ' $']]) + `<div class="grid">
+      ${card('wallet', 'Portefeuille', 'Votre argent', `<div class="three"><div><small>Liquide</small><b>${fmt(d.cash)} $</b></div><div><small>Banque</small><b>${fmt(d.bank)} $</b></div><div><small>Argent sale</small><b>${fmt(d.black)} $</b></div></div>`, 'c8')}
+      ${card('medal', 'Niveau', x ? `${fmt(x.xp)} XP` : 'Indisponible', x ? `<div class="big">Niveau ${x.level}</div>${bar(pct(x.xp - x.floor, (x.nextXp || x.xp + 1) - x.floor))}<div class="mut" style="margin-top:8px">${x.nextXp ? fmt(x.nextXp - x.xp) + ' XP avant le niveau ' + (x.level + 1) : 'Niveau maximum'}</div>` : '', 'c4')}
+      ${card('medal', 'Quêtes du jour', '', empty('Aucune quête', 'Les quêtes du jour arriveront ici.', 'medal'), 'c4')}
+      ${card('car', 'Mes véhicules', `${(d.vehicles || []).length} véhicule(s)`, v ? `<div class="vh"><b>${esc(v.label)}</b><span class="mut">${esc(v.plate)}</span><span class="tag">${v.stored ? 'Au garage' : 'Sorti'}</span></div><div style="margin-top:14px"><button class="btn w" data-go="vehicules">Tout voir</button></div>` : empty('Aucun véhicule', '', 'car'), 'c4')}
+      ${card('file', 'Factures', bills.length ? bills.length + ' à régler' : 'Aucune facture à régler', bills.length ? `<div class="big">${fmt(owe)} $</div><div style="margin-top:14px"><button class="btn w" data-go="factures">Voir les factures</button></div>` : empty('Aucune facture à régler', 'Les factures des entreprises et de l\'État arriveront ici.'), 'c4')}
     </div>`;
+  },
+  quetes() { return head('medal', 'Quêtes', 'Journalières, permanentes et défis groupés', [['À réclamer', 0], ['Journalières', '0 / 0'], ['Permanentes', '0 / 0']]) + `<div class="grid">${card('medal', 'Prêtes à réclamer', 'Rien à réclamer pour le moment', empty('Rien à réclamer', 'Terminez une quête pour réclamer sa récompense ici.', 'medal'), 'c4')}${card('medal', 'Quêtes', 'Journalières · Permanentes · Défis groupés', empty('Aucune quête disponible', 'Les quêtes apparaîtront ici dès qu\'elles seront activées.', 'medal'), 'c8')}</div>`; },
+  interim(d) {
+    const x = d.xp; if (!x) return head('wrench', 'Métiers d\'intérim', 'Votre progression') + card('wrench', 'Progression', '', empty('Indisponible', 'Le système de niveaux n\'est pas démarré.', 'wrench'), 'c12');
+    return head('wrench', 'Progression', 'Votre niveau et ce qui rapporte de l\'XP', [['Niveau', x.level], ['XP', fmt(x.xp)], ['Niveau max', x.max]]) + `<div class="grid">
+      ${card('medal', 'Niveau ' + x.level, x.nextXp ? `${fmt(x.xp)} / ${fmt(x.nextXp)} XP` : 'Niveau maximum', `<div class="big">${Math.round(pct(x.xp - x.floor, (x.nextXp || x.xp + 1) - x.floor))} %</div>${bar(pct(x.xp - x.floor, (x.nextXp || x.xp + 1) - x.floor))}<p class="mut" style="margin-top:10px">${x.nextXp ? 'Encore ' + fmt(x.nextXp - x.xp) + ' XP pour passer au niveau ' + (x.level + 1) + '.' : ''}</p>`, 'c4')}
+      ${card('wrench', 'Ce qui rapporte de l\'XP', '', `<div class="rows two">${(x.actions || []).map(a => `<div class="row">${esc(a.label)}<span class="m">${esc(a.txt)}</span></div>`).join('')}</div>`, 'c8')}</div>`;
   },
   factures(d) {
     const b = d.bills || [], tot = b.reduce((a, x) => a + (Number(x.amount) || 0), 0);
-    return head('file', 'Factures', 'Les factures des entreprises et des services de l\'État', [['À régler', fmt(tot) + ' $'], ['Nombre', b.length]]) +
-      `<div class="card c12"><h2><span class="tile">${svg('file')}</span>Registre</h2><div class="sub">Cliquez sur « Payer » pour régler depuis votre compte</div>` +
-      (b.length ? `<div class="rows">${b.map(x => `<div class="row"><span>${esc(x.label)}</span><span class="v" style="margin-left:auto">${fmt(x.amount)} $</span><button class="btn a" data-pay="${esc(x.id)}">Payer</button></div>`).join('')}</div>` : empty('Aucune facture à régler', 'Les factures arriveront ici.')) + '</div>';
+    return head('file', 'Factures', 'Les factures des entreprises et des services de l\'État', [['Solde à régler', fmt(tot) + ' $'], ['À régler', b.length]]) + `<div class="grid">
+      ${card('wallet', 'Solde à régler', `${b.length} facture(s)`, `<div class="big" style="font-size:54px">${fmt(tot)} $</div><p class="mut" style="margin-top:8px">${b.length ? '' : 'Vous n\'avez aucune facture à régler.'}</p>`, 'c4')}
+      ${card('file', 'Registre des paiements', 'Du plus récent au plus ancien', b.length ? `<div class="rows">${b.map(x => `<div class="row"><span>${esc(x.label)}</span><span class="v">${fmt(x.amount)} $</span><button class="btn a" data-pay="${esc(x.id)}">Payer</button></div>`).join('')}</div>` : empty('Aucune facture à régler', 'Les factures des entreprises et de l\'État arriveront ici.'), 'c8')}</div>`;
   },
-  documents() {
-    const doc = (kind, label) => `<div class="row"><span class="tile" style="width:34px;height:34px;border-radius:10px">${svg('id')}</span>${label}<span class="m" style="display:flex;gap:8px"><button class="btn" data-doc="look" data-kind="${kind}">Regarder</button><button class="btn w" data-doc="show" data-kind="${kind}">Montrer</button></span></div>`;
-    return head('id', 'Documents', 'Votre identité et vos permis') + `<div class="card c12"><h2><span class="tile">${svg('id')}</span>Documents officiels</h2><div class="sub">« Montrer » les présente à la personne la plus proche</div><div class="rows">${doc('', 'Carte d\'identité')}${doc('driver', 'Permis de conduire')}${doc('weapon', 'Permis de port d\'armes')}</div></div>`;
+  vehicules(d) {
+    const all = d.vehicles || [], list = all.filter(v => S.vf === 'all' || (S.vf === 'out' ? !v.stored : v.stored));
+    const f = (id, l, n) => `<button data-vf="${id}" class="${S.vf === id ? 'on' : ''}">${l}<i>${n}</i></button>`;
+    return head('car', 'Véhicules', 'Vos véhicules, leur état et leurs clés', [['Véhicules', all.length], ['Sortis', all.filter(v => !v.stored).length], ['Rangés', all.filter(v => v.stored).length]]) +
+      `<div class="card c12"><h2><span class="tile">${svg('car')}</span><span>Garage<small class="hsub">${all.length} véhicule(s)</small></span><span class="seg">${f('all', 'Tous', all.length)}${f('out', 'Sortis', all.filter(v => !v.stored).length)}${f('in', 'Au garage', all.filter(v => v.stored).length)}</span></h2>` +
+      (list.length ? `<div class="vgrid">${list.map(v => `<div class="vcard"><div class="vimg">${svg('car')}</div><b>${esc(v.label)}</b><span class="mut">${esc(v.plate)} · ${v.stored ? 'Au garage' : 'Sorti'}</span></div>`).join('')}</div>` : empty('Aucun véhicule', 'Vos véhicules apparaîtront ici.', 'car')) + '</div>';
   },
-  entreprises(d) {
+  proprietes() { return head('build', 'Propriétés', 'Vos biens et leur position sur la carte', [['Biens', 0], ['En location', 0], ['Achetés', 0]]) + `<div class="card c12">${empty('Vous ne possédez aucun bien', 'Vos logements, achetés ou loués, apparaîtront ici avec leur position.', 'build')}</div>`; },
+  animaux() { return head('paw', 'Animaux', 'Vos compagnons, leurs besoins et leurs soins', [['Compagnons', '0 / 5']]) + `<div class="card c12"><h2><span class="tile">${svg('paw')}</span><span>Compagnons<small class="hsub">0 / 5 emplacements · un seul compagnon peut vous accompagner à la fois</small></span></h2><div class="rows">${[1, 2, 3, 4, 5].map(() => '<div class="row slot-free">+ <b>Emplacement libre</b><span class="mut">Adoption à l\'animalerie de Sandy Shores</span></div>').join('')}</div></div>`; },
+  reglages(d) {
+    const list = SETTINGS[S.sub], items = list.filter(x => !x.sec); S.sel = Math.min(S.sel, items.length - 1);
+    let sec = '', n = -1;
+    const rows = list.map(x => { if (x.sec) { sec = x.sec; return `<small class="sec">${x.sec}</small>`; } n++; x.grp = sec; return `<div class="srow ${n === S.sel ? 'on' : ''}" data-sel="${n}">${esc(x.l)}<span class="chev">›</span></div>`; }).join('');
+    const subs = [['general', 'Général'], ['affichage', 'Affichage'], ['son', 'Son']];
+    return `<div class="head2"><h1>Réglages</h1><p>Vos réglages, rangés par thème</p></div><div class="subtabs">${subs.map(s => `<button data-sub="${s[0]}" class="${S.sub === s[0] ? 'on' : ''}">${s[1]}</button>`).join('')}</div>
+      <div class="split"><div class="card list">${rows}</div><div class="card detail">${detail(items[S.sel], d)}</div></div>`;
+  },
+  journal() { return `<div class="head2"><h1>Journal hors ligne</h1><p>Ce qui s'est passé pendant votre absence</p></div><div class="card c12 tall">${empty('Aucun événement en votre absence', 'Ce qui se passe pendant que vous êtes hors ligne s\'affichera ici.', 'mail')}</div>`; },
+  sanctions() { return `<div class="head2"><h1>Sanctions</h1><p>Les sanctions de votre compte</p></div><div class="card c12 tall">${empty('Aucune sanction', 'Votre casier est vierge.', 'shield2')}</div>`; },
+  organisation() { return aff('Organisation', 'Organisation, aucune affiliation', 'shield', 'Aucune organisation', 'Les organisations recrutent directement en jeu : un membre qui en a le droit vous propose de rejoindre la sienne.', '', 'Ce qu\'une organisation apporte', [['target', 'Des missions illégales', 'Contrats clandestins et activités réservées aux organisations.'], ['trophy', 'Des paliers et un classement', 'De Petite frappe à Organisation / Cartel : chaque tranche ouvre plus de membres, une autre drogue et de plus gros braquages.'], ['bank', 'Des business illégaux', 'Des installations illégales à revendiquer et à défendre.'], ['mail', 'Le Dark Chat', 'Un canal anonyme commun à toutes les organisations, sur les laptops des bureaux.']]); },
+  groupe() { return aff('Groupe indépendant', 'Groupe indépendant, aucune affiliation', 'users', 'Montez votre groupe', 'Créez un groupe indépendant pour jouer avec vos amis, réaliser diverses activités et bénéficier d\'options comme la fouille.', '+ Créer un groupe indépendant', 'Ce qu\'il vous apporte', [['users', 'Jusqu\'à 8 membres', 'Vos amis rejoignent le groupe et partagent ses activités.'], ['star', 'Des rangs et des permissions', 'Modifier les permissions, Recruter, Promouvoir, Rétrograder, Licencier'], ['trophy', 'Une expérience commune', 'Jusqu\'à 250 000 XP, gagnée par les ventes et les braquages de commerces.'], ['eye', 'Des options comme la fouille', 'Réservées aux membres d\'un groupe.']]); },
+  entreprise(d) {
     const l = d.status || [];
-    return head('build', 'Entreprises', 'En ligne = au moins un employé en service', [['En service', l.filter(j => j.online).length], ['Total', l.length]]) +
-      `<div class="card c12"><h2><span class="tile">${svg('build')}</span>Statut des entreprises</h2>` +
-      (l.length ? `<div class="rows two">${l.map(j => `<div class="row"><span class="dot ${j.online ? '' : 'off'}"></span>${esc(j.label)}<span class="m">${j.online ? esc(j.count) + ' en service' : 'Hors service'}</span></div>`).join('')}</div>` : empty('Aucune entreprise', 'Aucune entreprise n\'est disponible.')) + '</div>';
-  },
-  vip(d) {
-    const v = d.vip;
-    if (!v) return head('star', 'Espace VIP', 'Avantages, récompense quotidienne et coffre') + `<div class="card c12">${empty('Indisponible', 'L\'espace VIP n\'est pas disponible pour le moment.')}</div>`;
-    const cur = v.current || v.tier || {};
-    return head('star', 'Espace VIP', 'Avantages, récompense quotidienne et coffre') + `<div class="grid"><div class="card c6"><h2><span class="tile">${svg('star')}</span>${esc(cur.label || cur.name || 'Votre statut')}</h2>
-      <div class="rows">${v.canClaim !== undefined ? `<div class="row">Récompense quotidienne<span class="m">${v.canClaim ? 'Disponible' : 'Déjà récupérée'}</span>${v.canClaim ? '<button class="btn a" data-vip="1">Récupérer</button>' : ''}</div>` : ''}
-      ${cur.salaryMult ? `<div class="row">Salaire<span class="v">x${esc(cur.salaryMult)}</span></div>` : ''}${cur.maxWeight ? `<div class="row">Poids d'inventaire<span class="v">${esc(cur.maxWeight)} kg</span></div>` : ''}${cur.coinsPerHour ? `<div class="row">Coins boutique<span class="v">+${esc(cur.coinsPerHour)} / heure</span></div>` : ''}</div></div></div>`;
-  },
-  touches(d) {
-    const k = d.keys || [];
-    return head('key', 'Touches', 'Les raccourcis clavier du serveur', [['Raccourcis', k.length]]) + `<div class="card c12"><h2><span class="tile">${svg('key')}</span>Touches du serveur</h2>` +
-      (k.length ? `<div class="rows two">${k.map(x => `<div class="row">${esc(x[0])}<span class="m"><span class="kbd">${esc(String(x[1]).toUpperCase())}</span></span></div>`).join('')}</div>` : empty('Aucune touche', '')) + '</div>';
-  },
-  commandes(d) {
-    const c = d.cmds || [];
-    return head('cmd', 'Commandes', 'Les commandes utiles aux joueurs', [['Commandes', c.length]]) + `<div class="card c12"><h2><span class="tile">${svg('cmd')}</span>Commandes du serveur</h2><div class="sub">Cliquez pour l'exécuter</div>` +
-      (c.length ? `<div class="rows two">${c.map(x => `<div class="row click" data-run="${esc(x[0])}">${esc(x[1])}<span class="m"><span class="kbd">/${esc(x[0])}</span></span></div>`).join('')}</div>` : empty('Aucune commande', '')) + '</div>';
+    return head('build', 'Entreprise', `Entreprise, ${d.job && d.job !== 'Chômeur' ? esc(d.job) : 'aucune affiliation'}`) + `<div class="aff">
+      <div class="card side"><small>Général</small><div class="nv on">${svg('home')}Accueil</div><div class="nv">${svg('mail')}Candidatures</div></div>
+      <div class="card mid"><h2>Entreprise</h2><p class="mut">${d.job && d.job !== 'Chômeur' ? esc(d.job) : 'Vous n\'en avez pas encore'}</p><div class="ctr"><span class="tile">${svg('build')}</span><h3>Trouvez un emploi</h3><p>Postulez auprès des entreprises qui recrutent et suivez vos candidatures depuis ce menu.</p></div></div>
+      <div class="card rt"><h2>Entreprises qui recrutent</h2><p class="mut">${l.length}</p><div class="rows scroll">${l.map(j => `<div class="row"><span class="dot ${j.online ? '' : 'off'}"></span><span style="display:flex;flex-direction:column;gap:2px">${esc(j.label)}<small class="mut">${j.online ? esc(j.count) + ' en service' : 'Recrutement ouvert'}</small></span><span class="m">›</span></div>`).join('') || '<p class="mut">Aucune entreprise.</p>'}</div></div></div>`;
   },
 };
+function aff(title, sub, icon, bigTitle, bigText, btn, listTitle, list) {
+  return head('build', title, sub) + `<div class="aff">
+    <div class="card side"><small>Général</small><div class="nv on">${ico2('home')}Accueil</div></div>
+    <div class="card mid"><h2>${title}</h2><p class="mut">Vous n'en avez pas encore</p><div class="ctr"><span class="tile">${ico2(icon)}</span><h3>${bigTitle}</h3><p>${bigText}</p>${btn ? `<button class="btn a">${btn}</button>` : ''}</div></div>
+    <div class="card rt"><h2>${listTitle}</h2><div class="rows">${list.map(l => `<div class="row"><span class="tile" style="width:34px;height:34px;border-radius:10px">${ico2(l[0])}</span><span style="display:flex;flex-direction:column;gap:2px">${l[1]}<small class="mut">${l[2]}</small></span></div>`).join('')}</div></div></div>`;
+}
 
 function render() {
+  const M = MODES[S.mode];
+  S.tabs = M.tabs;
+  document.body.dataset.mode = S.mode;
   $('#tabs').innerHTML = S.tabs.map(t => `<button data-tab="${t}" class="${t === S.tab ? 'on' : ''}">${NAMES[t] || t}</button>`).join('');
+  const b = $('#btnShop'); b.style.display = M.btn ? '' : 'none'; b.querySelector('span').textContent = M.btn;
+  $('.rail').style.display = M.rail ? '' : 'none';
+  document.querySelectorAll('.rail [data-r]').forEach(x => x.classList.toggle('on', (x.dataset.r === 'home' && S.mode === 'main') || (x.dataset.r === 'settings' && S.mode === 'settings')));
   $('#page').innerHTML = (PAGES[S.tab] || PAGES.accueil)(S.data);
-  $('#page').scrollTop = 0;
-  document.querySelectorAll('.rail [data-r]').forEach(b => b.classList.toggle('on', b.dataset.r === 'home' && S.tab === 'accueil'));
+  $('#hints').innerHTML = S.mode === 'orga' ? '<span><b>Échap</b> Fermer</span>' : '<span><b>↑</b><b>↓</b> Se déplacer</span><span><b>A</b><b>E</b> Onglets</span><span><b>Retour arrière</b> Accueil</span><span><b>Échap</b> Fermer</span>';
 }
-function go(t) { if (S.tabs.includes(t)) { S.tab = t; render(); } }
+function go(t) { if (S.tabs.includes(t)) { S.tab = t; render(); $('#page').scrollTop = 0; } }
+function setMode(m) { S.mode = m; S.tab = MODES[m].tabs[0]; render(); }
 
 document.addEventListener('click', async e => {
-  const t = e.target.closest('[data-tab],[data-go],[data-pay],[data-doc],[data-vip],[data-run],[data-r],#btnShop'); if (!t) return;
+  const t = e.target.closest('[data-tab],[data-go],[data-pay],[data-doc],[data-vip],[data-run],[data-r],[data-vf],[data-sub],[data-sel],[data-act],#btnShop'); if (!t) return;
   if (t.dataset.tab) go(t.dataset.tab);
   else if (t.dataset.go) go(t.dataset.go);
-  else if (t.id === 'btnShop') post('boutique');
-  else if (t.dataset.r === 'home') go('accueil');
+  else if (t.id === 'btnShop') { if (S.mode === 'settings') post('gta'); else post('boutique'); }
+  else if (t.dataset.r === 'home') setMode('main');
   else if (t.dataset.r === 'shop') post('boutique');
-  else if (t.dataset.r === 'settings') post('classic');
+  else if (t.dataset.r === 'settings') setMode('settings');
   else if (t.dataset.r === 'close') post('close');
+  else if (t.dataset.vf) { S.vf = t.dataset.vf; render(); }
+  else if (t.dataset.sub) { S.sub = t.dataset.sub; S.sel = 0; render(); }
+  else if (t.dataset.sel) { S.sel = +t.dataset.sel; render(); }
+  else if (t.dataset.act !== undefined) { const items = SETTINGS[S.sub].filter(x => !x.sec), a = items[S.sel].acts[+t.dataset.act]; post(a[1], a[2]); }
   else if (t.dataset.pay) { S.data = (await post('pay', { id: t.dataset.pay })) || S.data; render(); }
   else if (t.dataset.vip) { S.data = (await post('vipClaim')) || S.data; render(); }
-  else if (t.dataset.doc) post('doc', { mode: t.dataset.doc, kind: t.dataset.kind });
   else if (t.dataset.run) post('run', { cmd: t.dataset.run });
 });
 document.addEventListener('keydown', e => {
-  if (!$('#hub') || $('#hub').classList.contains('hidden')) return;
+  if ($('#hub').classList.contains('hidden')) return;
   const i = S.tabs.indexOf(S.tab);
-  if (e.key === 'Escape' || e.key === 'Backspace' && S.tab === 'accueil') post('close');
-  else if (e.key === 'Backspace') go('accueil');
-  else if (e.key.toLowerCase() === 'e' || e.key === 'ArrowRight') go(S.tabs[(i + 1) % S.tabs.length]);
-  else if (e.key.toLowerCase() === 'a' || e.key === 'ArrowLeft') go(S.tabs[(i - 1 + S.tabs.length) % S.tabs.length]);
+  if (e.key === 'Escape') post('close');
+  else if (e.key === 'Backspace') { if (S.mode === 'main' && S.tab === 'accueil') post('close'); else if (S.mode === 'main') go('accueil'); else setMode('main'); }
+  else if (e.key.toLowerCase() === 'e') go(S.tabs[(i + 1) % S.tabs.length]);
+  else if (e.key.toLowerCase() === 'a') go(S.tabs[(i - 1 + S.tabs.length) % S.tabs.length]);
 });
 window.addEventListener('message', e => {
   const m = e.data;
-  if (m.action === 'open') { S = { tab: 'accueil', tabs: m.tabs || Object.keys(NAMES), data: m.data || {} }; $('#hub').classList.remove('hidden'); render(); }
+  if (m.action === 'open') { S.data = m.data || {}; S.mode = m.mode || 'main'; S.tab = MODES[S.mode].tabs[0]; S.sub = 'general'; S.sel = 0; $('#hub').classList.remove('hidden'); render(); }
   else if (m.action === 'close') $('#hub').classList.add('hidden');
   else if (m.action === 'copy') { try { navigator.clipboard.writeText(m.text); } catch (_) {} }
 });

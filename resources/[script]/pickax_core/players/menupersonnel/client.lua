@@ -828,7 +828,7 @@ local function OpenMenu()
 end
 
 --Register
-RegisterKeyMapping(ConfigMenuF5.Commande.CommandeName, ConfigMenuF5.Commande.DescCommande, 'keyboard', ConfigMenuF5.Commande.Bind)
+if GetResourceState('pickax_hub') ~= 'started' then RegisterKeyMapping(ConfigMenuF5.Commande.CommandeName, ConfigMenuF5.Commande.DescCommande, 'keyboard', ConfigMenuF5.Commande.Bind) end
 
 -- Menu regroupé (pickax_hub) : s'il est démarré, F5 ouvre le hub ; l'ancien menu RageUI reste accessible depuis le hub (Réglages avancés)
 exports('OpenClassicMenu', function() OpenMenu() end)

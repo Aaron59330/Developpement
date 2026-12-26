@@ -63,3 +63,32 @@ main::-webkit-scrollbar { width: 6px; } main::-webkit-scrollbar-thumb { backgrou
 .aff .ctr { margin-top: 90px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
 .aff .ctr h3 { font-size: 22px; letter-spacing: -.02em; } .aff .ctr p { color: var(--mute); font-size: 14px; max-width: 390px; line-height: 1.45; }
 .aff .row small { font-size: 12px; font-weight: 500; line-height: 1.35; }
+.rail button.on { background: var(--acc); color: #04121c; }
+.logo { position: absolute; left: 0; top: 50%; transform: translateY(-50%); }
+.top { left: 12.5%; right: 12.5%; }
+.hsub { display: block; color: var(--mute); font-size: 12px; font-weight: 500; margin-top: 2px; letter-spacing: 0; }
+.card h2 { align-items: center; }
+.c8 { grid-column: span 8; } .c4 { grid-column: span 4; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; } .three small { display: block; color: var(--mute); font-size: 12px; } .three b { font-size: 28px; letter-spacing: -.03em; }
+.pbar { height: 6px; border-radius: 9px; background: rgba(255,255,255,.14); margin-top: 12px; } .pbar i { display: block; height: 100%; border-radius: 9px; background: var(--acc); }
+.tag { display: inline-block; margin-left: 8px; padding: 3px 10px; border-radius: 8px; background: rgba(255,255,255,.1); font-size: 12px; font-weight: 600; }
+.vh { margin-top: 18px; display: flex; flex-direction: column; gap: 4px; } .vh b { font-size: 24px; letter-spacing: -.02em; }
+.seg { margin-left: auto; display: flex; gap: 3px; padding: 4px; border-radius: 12px; background: rgba(255,255,255,.06); border: 1px solid var(--line); }
+.seg button, .subtabs button { height: 32px; padding: 0 14px; border-radius: 9px; font-size: 13px; font-weight: 600; color: #d4d4da; display: flex; align-items: center; gap: 7px; }
+.seg button i { font-style: normal; font-size: 11px; padding: 1px 6px; border-radius: 6px; background: rgba(255,255,255,.14); }
+.seg button.on, .subtabs button.on { background: #fff; color: #0b0b0d; } .seg button.on i { background: rgba(0,0,0,.12); }
+.vgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; margin-top: 18px; }
+.vcard { padding: 14px; border-radius: 16px; background: rgba(255,255,255,.04); border: 1px solid var(--line); display: flex; flex-direction: column; gap: 4px; } .vcard b { font-size: 15px; }
+.vimg { height: 90px; border-radius: 12px; background: rgba(255,255,255,.05); display: grid; place-items: center; margin-bottom: 8px; } .vimg svg { width: 42px; height: 42px; opacity: .5; }
+.slot-free { border-style: dashed; color: var(--mute); font-weight: 500; gap: 10px; } .slot-free b { color: #fff; font-weight: 700; }
+.head2 { margin-bottom: 18px; } .head2 h1 { font-size: 44px; letter-spacing: -.035em; line-height: 1; } .head2 p { color: var(--mute); font-size: 14px; margin-top: 8px; }
+.subtabs { display: inline-flex; gap: 3px; padding: 4px; border-radius: 13px; background: rgba(255,255,255,.05); border: 1px solid var(--line); margin-bottom: 18px; } .subtabs button { height: 36px; padding: 0 18px; }
+.split { display: grid; grid-template-columns: 1.55fr 1fr; gap: 24px; height: calc(100vh - 120px - 96px - 190px); }
+.split .card { overflow: auto; }
+.list .sec { display: block; color: var(--mute); font-size: 12px; font-weight: 600; margin: 8px 0 8px 2px; }
+.srow { height: 46px; padding: 0 16px; border-radius: 12px; display: flex; align-items: center; justify-content: space-between; font-size: 14px; font-weight: 600; margin-bottom: 6px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.07); cursor: pointer; } .srow.on, .srow:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.28); }
+.detail h3 { font-size: 28px; letter-spacing: -.03em; margin: 8px 0; } .detail .dsc { color: #d4d4da; font-size: 14px; line-height: 1.5; margin-bottom: 16px; } .detail .acts { display: flex; flex-wrap: wrap; gap: 8px; } .detail .foot { margin-top: 22px; color: var(--mute); font-size: 12px; display: flex; gap: 8px; align-items: center; } .detail .foot svg { width: 14px; height: 14px; }
+.tall { height: calc(100vh - 120px - 96px - 120px); display: grid; place-items: center; }
+.rows.scroll { max-height: 380px; overflow: auto; }
+body[data-mode="orga"] .rail { display: none; }
+.vh .tag{align-self:flex-start;margin:8px 0 0}
