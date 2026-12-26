@@ -132,7 +132,7 @@ RegisterNUICallback('search', function(d, cb)
 end)
 
 -- ───────────── Repères sur la scène + relevés (police) ─────────────
-local COLORS = { casing = { 0,164,255 }, blood = { 220, 60, 60 } }
+local COLORS = { casing = { 217,196,140 }, blood = { 220, 60, 60 } }
 local busy = false
 
 local function collectCasing(e)

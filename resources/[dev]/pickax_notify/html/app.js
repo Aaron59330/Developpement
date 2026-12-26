@@ -46,7 +46,7 @@ let uiSettings = {
     counterEnabled: true
 };
 
-function normalizeHexColor(value, fallback = (window.PICKAX_ACCENT || '#00a4ff')) {
+function normalizeHexColor(value, fallback = (window.PICKAX_ACCENT || '#d9c48c')) {
     const raw = String(value || '').trim();
     const hex = raw.startsWith('#') ? raw.slice(1) : raw;
     if (/^[0-9a-fA-F]{3}$/.test(hex)) return `#${hex.split('').map(c => c + c).join('')}`;
@@ -91,7 +91,7 @@ function cssLength(value, fallback) {
 function applyConfig(config = {}) {
     const root = document.documentElement;
 
-    const accent = normalizeHexColor(config.mainColor, (window.PICKAX_ACCENT || '#00a4ff'));
+    const accent = normalizeHexColor(config.mainColor, (window.PICKAX_ACCENT || '#d9c48c'));
     const accentRgb = hexToRgb(accent);
     const panel = normalizeHexColor(config.backgroundColor, '#070c12');
     const panelRgb = hexToRgb(panel, '#070c12');
@@ -360,8 +360,9 @@ function createNotification(data) {
         <div class="notify-repeat">1</div>
         <div class="notify-header">
             <div class="notify-icon ${iconKind}${named ? ' named' : ''}">${icon}</div>
-            <div>${title}</div>
+            <div class="notify-title">${title}</div>
             ${subject}
+            <span class="notify-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
         </div>
         <div class="notify-message">${formatGtaText(data.message)}</div>
     `;

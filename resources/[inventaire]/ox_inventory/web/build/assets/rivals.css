@@ -1,27 +1,26 @@
-/* Inventaire — style « lobby » : noir + rouge, titres italiques condensés en capitales, angles vifs. Retire le <link> de rivals.css pour revenir au rendu précédent. */
-@font-face { font-family: 'RV'; src: url('https://cfx-nui-pickax_theme/teko.woff') format('woff'); font-weight: 300 700; }
-html:root { --pk-accent: #00a4ff !important; --pk-accent-rgb: 0,164,255 !important; --pk-accent-light: #4cc2ff !important; --pk-accent-dark: #0077c2 !important; }
-html body #app { --a: #00a4ff; --ar: 0,164,255; --al: #4cc2ff; --ad: #0077c2; font-family: 'Inter', sans-serif; }
-html body #app #backdrop { background: rgba(0,0,0,.55) !important; backdrop-filter: none !important; }
-html body #app .panel-title h2 { font: italic 700 26px/1 'RV', sans-serif !important; letter-spacing: .04em !important; text-transform: uppercase !important; }
-html body #app .hex { border-radius: 0 !important; background: var(--a) !important; border: 0 !important; }
-html body #app .hex svg { stroke: #0b0b0d !important; }
-html body #app .panel-head::after { background: linear-gradient(90deg, var(--a) 0, var(--a) 60px, rgba(255,255,255,.08) 60px) !important; }
-html body #app .weight-bar, html body #app .weight-bar i, html body #app .slot, html body #app .slot .count, html body #app .search input { border-radius: 0 !important; }
-html body #app .weight-text { font: italic 600 15px 'RV', sans-serif !important; letter-spacing: .08em !important; }
-html body #app .slot { background: rgba(0,0,0,.5) !important; border: 0 !important; box-shadow: none !important; }
-html body #app .slot:not(.has) { background: rgba(0,0,0,.28) !important; }
-html body #app .slot:hover, html body #app .slot.over { background: rgba(0,0,0,.62) !important; box-shadow: inset 0 0 0 2px var(--a) !important; transform: none !important; }
-html body #app .slot .label { font: italic 600 14px 'RV', sans-serif !important; letter-spacing: .06em !important; text-transform: uppercase !important; color: #fff !important; }
-html body #app .slot .count { background: var(--a) !important; border: 0 !important; color: #04121c !important; font-family: 'RV', sans-serif !important; font-size: 13px !important; }
-html body #app .search input { background: rgba(0,0,0,.55) !important; border: 0 !important; font: italic 600 15px 'RV', sans-serif !important; letter-spacing: .06em !important; }
-html body #app .search input:focus { box-shadow: inset 0 0 0 2px var(--a) !important; }
-html body #app button { border-radius: 0 !important; font-family: 'RV', sans-serif !important; font-style: italic !important; font-weight: 700 !important; letter-spacing: .08em !important; text-transform: uppercase !important; }
-html body #app ::-webkit-scrollbar-thumb { background: rgba(0,164,255,.55) !important; border-radius: 0 !important; }
-html body #app .rail button, html body #app .exit, html body #app [class*=exit], html body #app .qty, html body #app .qty * { border-radius: 0 !important; }
-html body #app .rail button { background: rgba(0,0,0,.55) !important; border: 0 !important; box-shadow: none !important; }
-html body #app .rail button.active { background: var(--a) !important; color: #04121c !important; box-shadow: none !important; }
-html body #app label, html body #app .qty label { font: italic 600 16px 'RV', sans-serif !important; letter-spacing: .12em !important; text-transform: uppercase !important; }
-html body #app .slot { background-image: linear-gradient(135deg, transparent 0 85%, rgba(0,164,255,.25) 85%) !important; }
-html body #app .count, html body .count { background: #00a4ff !important; color: #04121c !important; }
-html body #app .slot .count, html body #app .slot.hasnum .count, html body #hotbar .slot .count { background: #00a4ff !important; color: #04121c !important; border-radius: 0 !important; padding: 0 4px !important; }
+/* Inventaire — style « verre » : fond de jeu flouté, panneaux translucides arrondis, onglets blancs, accents à la couleur du serveur. */
+html:root { --pk-accent: #d9c48c !important; --pk-accent-rgb: 217,196,140 !important; --pk-accent-light: #e8d9ab !important; --pk-accent-dark: #b9a46c !important; }
+html body #app { --a: #d9c48c; --ar: 217,196,140; --al: #e8d9ab; --ad: #b9a46c; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+html body #app #backdrop { background: rgba(6,7,10,.6) !important; -webkit-backdrop-filter: blur(16px) !important; backdrop-filter: blur(16px) !important; }
+html body #app :is(.panel, .card, .box) { background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.1) !important; border-radius: 20px !important; -webkit-backdrop-filter: blur(20px); backdrop-filter: blur(20px); box-shadow: none !important; }
+html body #app .panel-title h2 { font-family: inherit !important; font-style: normal !important; font-weight: 700 !important; font-size: 22px !important; letter-spacing: -.02em !important; text-transform: none !important; }
+html body #app .hex { border-radius: 12px !important; background: rgba(255,255,255,.08) !important; border: 1px solid rgba(255,255,255,.12) !important; }
+html body #app .hex svg { stroke: #fff !important; }
+html body #app .panel-head::after { background: rgba(255,255,255,.08) !important; }
+html body #app .weight-bar { border-radius: 99px !important; background: rgba(255,255,255,.12) !important; } html body #app .weight-bar i { border-radius: 99px !important; background: #fff !important; }
+html body #app .weight-text { font-family: inherit !important; font-style: normal !important; font-weight: 600 !important; font-size: 14px !important; letter-spacing: 0 !important; }
+html body #app .slot { border-radius: 14px !important; background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.09) !important; box-shadow: none !important; background-image: none !important; }
+html body #app .slot:not(.has) { background: rgba(0,0,0,.22) !important; }
+html body #app .slot:hover, html body #app .slot.over { background: rgba(255,255,255,.1) !important; border-color: rgba(255,255,255,.4) !important; box-shadow: none !important; transform: none !important; }
+html body #app .slot .label { font-family: inherit !important; font-style: normal !important; font-weight: 600 !important; font-size: 12px !important; letter-spacing: 0 !important; text-transform: none !important; color: #fff !important; }
+html body #app .slot .count, html body #app .slot.hasnum .count, html body #hotbar .slot .count { background: rgba(255,255,255,.14) !important; color: #fff !important; border-radius: 7px !important; padding: 0 6px !important; font-family: inherit !important; font-size: 12px !important; font-weight: 700 !important; }
+html body #app .search input { border-radius: 12px !important; background: rgba(255,255,255,.06) !important; border: 1px solid rgba(255,255,255,.1) !important; font: 500 14px 'Plus Jakarta Sans', sans-serif !important; letter-spacing: 0 !important; font-style: normal !important; }
+html body #app .search input:focus { box-shadow: none !important; border-color: rgba(255,255,255,.35) !important; }
+html body #app button { border-radius: 11px !important; font-family: inherit !important; font-style: normal !important; font-weight: 600 !important; letter-spacing: 0 !important; text-transform: none !important; }
+html body #app ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.25) !important; border-radius: 99px !important; }
+html body #app .rail button, html body #app .tabs button { background: transparent !important; border: 0 !important; box-shadow: none !important; color: #d9d9df !important; border-radius: 11px !important; }
+html body #app :is(.rail button.active, .tabs button.active, .tabs button.on) { background: #fff !important; color: #0b0b0d !important; box-shadow: none !important; }
+html body #app :is(.rail, .tabs) { background: rgba(255,255,255,.06) !important; border: 1px solid rgba(255,255,255,.12) !important; border-radius: 16px !important; padding: 5px !important; }
+html body #app label, html body #app .qty label { font-family: inherit !important; font-style: normal !important; font-weight: 600 !important; font-size: 13px !important; letter-spacing: 0 !important; text-transform: none !important; }
+html body #app :is(.qty, .qty *, .exit, [class*=exit]) { border-radius: 11px !important; }
+html body #app :is(.primary, .btn-primary, button.pri) { background: #d9c48c !important; color: #04121c !important; border: 0 !important; }

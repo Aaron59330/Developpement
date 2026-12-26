@@ -1,5 +1,5 @@
 /* Hub — style « verre » : fond de jeu flouté et assombri, panneaux translucides arrondis, pilule blanche pour l'onglet actif. */
-:root { --acc: #00a4ff; --line: rgba(255,255,255,.1); --glass: rgba(255,255,255,.05); --mute: #a3a3ad; }
+:root { --acc: #d9c48c; --line: rgba(255,255,255,.1); --glass: rgba(255,255,255,.05); --mute: #a3a3ad; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html, body { width: 100%; height: 100%; overflow: hidden; background: transparent; font-family: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif; color: #fff; letter-spacing: -.01em; user-select: none; }
 .hidden { display: none !important; }

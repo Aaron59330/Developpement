@@ -46,7 +46,7 @@ const App = {
   themeInput(k, label, ph, extra) { const v = this.theme[k] ?? ''; return `<label class="f"><span>${label}</span><input data-th="${k}" value="${esc(v)}" placeholder="${esc(ph || '')}" ${extra || ''}></label>`; },
   renderTheme() {
     const t = this.theme; if (!t) return '<div class="card muted">Chargement…</div>';
-    const acc = /^#[0-9a-f]{6}$/i.test(t.AccentColor) ? t.AccentColor : '#00a4ff';
+    const acc = /^#[0-9a-f]{6}$/i.test(t.AccentColor) ? t.AccentColor : '#d9c48c';
     const logo = /^https:/.test(t.ServerLogo || '') ? t.ServerLogo : 'https://cfx-nui-pickax_theme/logo/' + (t.ServerLogo || 'logo.png');
     return `<div class="th"><div class="card"><div class="grid2">
         <label class="f"><span>Couleur principale</span><div class="row"><input type="color" id="th-pick" value="${acc}" style="width:54px;height:42px;padding:3px"><input data-th="AccentColor" value="${esc(t.AccentColor)}" maxlength="7" style="flex:1"></div></label>

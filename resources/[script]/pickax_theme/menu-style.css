@@ -14,10 +14,10 @@ html #root.edrp .lr:hover, html #root.edrp .tn-tabs button:hover, html #root.edr
 
 /* actif : contour fin de couleur, trait + lueur à gauche */
 html #root.edrp .lr.on, html .shell .nav-item.on, html .shell .nav-item.active {
-  background: linear-gradient(var(--pk-accent, #00a4ff), var(--pk-accent, #00a4ff)) 0 50%/2px 18px no-repeat,
-              radial-gradient(26px 20px at 0 50%, rgba(var(--pk-accent-rgb, 0,164,255), .38), transparent) 0 0/100% 100% no-repeat,
+  background: linear-gradient(var(--pk-accent, #d9c48c), var(--pk-accent, #d9c48c)) 0 50%/2px 18px no-repeat,
+              radial-gradient(26px 20px at 0 50%, rgba(var(--pk-accent-rgb, 217,196,140), .38), transparent) 0 0/100% 100% no-repeat,
               linear-gradient(80deg, #343333 0%, #403e3e 55%, #5f5c59 100%) !important;
-  border-color: rgba(var(--pk-accent-rgb, 0,164,255), .55) !important; color: #fff !important; box-shadow: none !important; }
+  border-color: rgba(var(--pk-accent-rgb, 217,196,140), .55) !important; color: #fff !important; box-shadow: none !important; }
 
 /* matière : petits points au milieu, un peu plus gros vers l'extérieur */
 html #root.edrp .lr::before, html #root.edrp .tn-tabs button::before, html #root.edrp .sort button::before, html .shell .nav-item::before,
@@ -33,9 +33,9 @@ html #root.edrp .lr::after, html #root.edrp .tn-tabs button::after, html #root.e
 
 /* boutons de toutes les interfaces : même matière que les menus */
 html :is(.btn,.sec,button.sec,.ghost,.gbtn,.b-sec):not(.pri):not(.primary):not(.on),html .shell button:not(.primary):not(.pri):not(.nav-item):not(.close):not(.xbtn),html .box .row button:not(.primary),#root.edrp .lp-foot button:not(:first-child),#root.edrp .btn:not(.pri),#modal .sheet .btn:not(.pri){background:linear-gradient(80deg,#2b2a2b 0%,#353434 55%,#4b4947 100%)!important;border:1px solid var(--mn-hair)!important;color:#d6d6db!important;border-radius:8px!important}
-html :is(.pri,.primary,.btn.pri,button.pri,.go,.cta,.ok,.save,.buy,.validate,.btn-primary,.b-pri),html .shell button.primary,html .box button.primary,html #modal button.primary,html .shell .side-foot button,#root.edrp .card .price .mini,#root.edrp .lp-foot button:first-child,#root.edrp .btn.pri,#modal .sheet .btn.pri{background:linear-gradient(80deg,#343333 0%,#403e3e 55%,#5f5c59 100%)!important;border:1px solid rgba(var(--pk-accent-rgb,0,164,255),.8)!important;color:#fff!important;border-radius:8px!important}
+html :is(.pri,.primary,.btn.pri,button.pri,.go,.cta,.ok,.save,.buy,.validate,.btn-primary,.b-pri),html .shell button.primary,html .box button.primary,html #modal button.primary,html .shell .side-foot button,#root.edrp .card .price .mini,#root.edrp .lp-foot button:first-child,#root.edrp .btn.pri,#modal .sheet .btn.pri{background:linear-gradient(80deg,#343333 0%,#403e3e 55%,#5f5c59 100%)!important;border:1px solid rgba(var(--pk-accent-rgb,217,196,140),.8)!important;color:#fff!important;border-radius:8px!important}
 
 /* onglets et filtres actifs : pas de trait, un contour fin de couleur */
 html #root.edrp .tn-tabs button.on, html #root.edrp .sort button.on {
   background: linear-gradient(80deg, #343333 0%, #403e3e 55%, #5f5c59 100%) !important;
-  border: 1px solid rgba(var(--pk-accent-rgb, 0,164,255), .8) !important; color: #fff !important; box-shadow: none !important; }
+  border: 1px solid rgba(var(--pk-accent-rgb, 217,196,140), .8) !important; color: #fff !important; box-shadow: none !important; }
