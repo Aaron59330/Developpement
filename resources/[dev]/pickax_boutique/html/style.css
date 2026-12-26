@@ -462,3 +462,53 @@ button { font: inherit; color: inherit; cursor: pointer; border: 0; background: 
 /* offres du jour : l'étiquette de remise reste dans la carte, rien ne dépasse */
 .of em { top: 4px; right: 4px; }
 .offers .of { overflow: hidden; } .ofl { padding-top: 2px; }
+
+/* ═════ Style menu : coque très sombre teintée à la couleur du serveur, navigation arrondie, boutons en capitales ═════ */
+html body { --acc-d: color-mix(in srgb, var(--acc) 72%, #000); }
+html body #root { border-radius: 24px; border: 1px solid rgba(var(--acc-rgb), .28); overflow: hidden; box-shadow: 0 30px 90px rgba(0,0,0,.65);
+  background: radial-gradient(1100px 520px at 100% 0%, rgba(var(--acc-rgb), .16), transparent 65%), radial-gradient(800px 500px at 0% 100%, rgba(var(--acc-rgb), .07), transparent 60%), #0e0d0f; }
+html body #root::before { display: none; }
+html body .side { background: rgba(0,0,0,.28); border-right: 1px solid rgba(255,255,255,.06); padding: 18px 14px; }
+html body .brand { background: linear-gradient(135deg, rgba(var(--acc-rgb), .2), rgba(var(--acc-rgb), .06)); border: 1px solid rgba(var(--acc-rgb), .4); border-radius: 18px; }
+html body .brand .mark { background: rgba(0,0,0,.35); border-color: rgba(255,255,255,.1); border-radius: 14px; }
+html body .cap { color: #6d6a6e; letter-spacing: .18em; }
+html body .side .nav button, html body .side .foot button { border-radius: 13px; border: 1px solid transparent; background: transparent; color: #cfcdd1; box-shadow: none; padding: 11px 12px; }
+html body .side .nav button:hover, html body .side .foot button:hover { background: rgba(255,255,255,.05); }
+html body .side .nav button.on { background: rgba(var(--acc-rgb), .16); border-color: rgba(var(--acc-rgb), .55); color: #fff; box-shadow: none; }
+html body .side .nav button.on .ico, html body .side .nav .ico { color: var(--acc); }
+html body .tbar, html body .main > .tbar { background: transparent; border-bottom: 1px solid rgba(255,255,255,.06); }
+html body .tb-l h1, html body .hero h1 { color: #fff; }
+html body .tb-l h1 span, html body .hero h1 span { color: var(--acc); }
+html body .coins { background: rgba(var(--acc-rgb), .14); border: 1px solid rgba(var(--acc-rgb), .5); border-radius: 14px; box-shadow: none; color: #fff; }
+html body .coins .c { background: var(--acc); color: #fff; }
+html body .xbtn { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; }
+html body .xbtn:hover { background: rgba(var(--acc-rgb), .18); border-color: rgba(var(--acc-rgb), .5); }
+html body .search { background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.09); border-radius: 12px; }
+html body .sort button { background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.1); border-radius: 10px; color: #cfcdd1; text-transform: uppercase; letter-spacing: .06em; font-weight: 700; font-size: 11.5px; box-shadow: none; }
+html body .sort button.on { background: rgba(var(--acc-rgb), .18); border-color: rgba(var(--acc-rgb), .6); color: #fff; }
+html body .grid { background: transparent; border: 0; }
+html body .card { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); border-radius: 18px; box-shadow: none; transition: border-color .15s, background .15s, transform .15s; }
+html body .card:hover { background: rgba(var(--acc-rgb), .07); border-color: rgba(var(--acc-rgb), .5); transform: translateY(-2px); }
+html body .card .pic { background: linear-gradient(180deg, rgba(var(--acc-rgb), .1), rgba(255,255,255,.015)); border-radius: 14px; }
+html body .card .pic svg.art { color: var(--acc); opacity: .85; }
+html body .pill { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.12); border-radius: 12px; color: #fff; box-shadow: none; font-weight: 700; }
+html body .pill i { background: var(--acc); }
+html body .buy, html body .btn.pri, html body .panel .btn.pri { background: linear-gradient(180deg, var(--acc), var(--acc-d)); border: 1px solid var(--acc-d); color: #fff; border-radius: 12px; text-transform: uppercase; letter-spacing: .07em; font-weight: 800; font-size: 12px; box-shadow: 0 8px 20px rgba(var(--acc-rgb), .28), inset 0 1px 0 rgba(255,255,255,.25); text-shadow: none; }
+html body .buy:hover, html body .btn.pri:hover { filter: brightness(1.1); }
+html body .btn { background: rgba(255,255,255,.04); border: 1px solid rgba(var(--acc-rgb), .35); color: #fff; border-radius: 12px; text-transform: uppercase; letter-spacing: .07em; font-weight: 700; font-size: 12px; box-shadow: none; }
+html body .btn:hover { background: rgba(var(--acc-rgb), .14); border-color: rgba(var(--acc-rgb), .7); }
+html body .chip, html body .tag, html body .dtag { background: rgba(var(--acc-rgb), .12); border: 1px solid rgba(var(--acc-rgb), .45); color: var(--acc); border-radius: 999px; text-transform: uppercase; letter-spacing: .1em; font-weight: 800; font-size: 10.5px; }
+html body .panel, html body .sheet, html body .paybox, html body .cfbox { background: #121013; border: 1px solid rgba(var(--acc-rgb), .3); border-radius: 20px; box-shadow: 0 30px 80px rgba(0,0,0,.7); }
+html body input, html body select, html body textarea { background: rgba(255,255,255,.035); border: 1px solid rgba(255,255,255,.1); border-radius: 11px; color: #fff; }
+html body input:focus, html body select:focus, html body textarea:focus { border-color: rgba(var(--acc-rgb), .7); outline: none; }
+html body .row { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; }
+html body .scroll::-webkit-scrollbar-thumb { background: rgba(var(--acc-rgb), .4); }
+html body .mini, html body .card .mini, html body .price .mini { background: linear-gradient(180deg, var(--acc), var(--acc-d)) !important; border: 1px solid var(--acc-d); border-radius: 11px !important; color: #fff; box-shadow: 0 6px 16px rgba(var(--acc-rgb), .28), inset 0 1px 0 rgba(255,255,255,.25) !important; text-transform: uppercase; letter-spacing: .07em; font-weight: 800; }
+html body .coins, html body .tb-r .coins { background: rgba(var(--acc-rgb), .14) !important; border: 1px solid rgba(var(--acc-rgb), .5); border-radius: 14px !important; box-shadow: none !important; }
+html body .side .nav button, html body .side .foot button, html body .side .nav button.on { background-image: none !important; }
+html body .side .nav button.on { background: rgba(var(--acc-rgb), .16) !important; border-color: rgba(var(--acc-rgb), .55) !important; }
+html body .side .nav button:not(.on), html body .side .foot button { background: transparent !important; border-color: transparent !important; box-shadow: none !important; border-radius: 13px !important; }
+html body .card .pic { background: linear-gradient(180deg, rgba(var(--acc-rgb), .1), rgba(255,255,255,.015)) !important; }
+html body .card { background: rgba(255,255,255,.03) !important; border-radius: 18px !important; }
+html body .card:hover { background: rgba(var(--acc-rgb), .07) !important; }
+html body .pill { background: rgba(255,255,255,.05) !important; border-radius: 12px !important; box-shadow: none !important; }
