@@ -537,3 +537,4 @@ html body .mini, html body .card .mini, html body .price .mini { box-shadow: ins
 html body .tb-l h1 span, html body .hero h1, html body .hero h1 span, html body .hero h1 .hcode { color: #fff !important; }
 html body .pill.short { background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.12) !important; color: #b9babf !important; }
 html body .pill.short i { background: #6d6e75 !important; }
+html body .hero h1 em, html body .tb-l h1 em { color: #fff !important; } html body .tb-l h1 { position: relative; } html body .hero .hi { color: var(--acc); }
