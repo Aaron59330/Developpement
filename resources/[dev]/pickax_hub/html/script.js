@@ -174,10 +174,9 @@ function render() {
   document.body.dataset.mode = S.mode;
   $('#tabs').innerHTML = S.tabs.map(t => `<button data-tab="${t}" class="${t === S.tab ? 'on' : ''}">${NAMES[t] || t}</button>`).join('');
   const b = $('#btnShop'); b.style.display = M.btn ? '' : 'none'; b.querySelector('span').textContent = M.btn;
-  document.querySelectorAll('.rail [data-r]').forEach(x => x.classList.toggle('on', (x.dataset.r === 'home' && S.mode === 'main') || (x.dataset.r === 'settings' && S.mode === 'settings')));
   $('#pname').textContent = S.data.name || 'Menu principal'; $('#pav').textContent = ((S.data.name || '?').split(' ').map(w => w[0]).join('').slice(0, 2) || '?').toUpperCase(); $('#pjob').textContent = [S.data.job, S.data.grade].filter(Boolean).join(' · ') || 'Joueur'; $('#navlabel').textContent = { main: 'Menu', settings: 'Réglages', orga: 'Société' }[S.mode];
   $('#page').innerHTML = (PAGES[S.tab] || PAGES.accueil)(S.data);
-  $('#hints').innerHTML = S.mode === 'orga' ? '<span><b>Échap</b> Fermer</span>' : '<span><b>↑</b><b>↓</b> Se déplacer</span><span><b>A</b><b>E</b> Onglets</span><span><b>Retour arrière</b> Accueil</span><span><b>Échap</b> Fermer</span>';
+  $('#hints').innerHTML = '<span>Échap : fermer</span>' + (S.mode === 'orga' ? '' : '<span>A / E : onglets</span>');
 }
 function go(t) { if (S.tabs.includes(t)) { S.tab = t; render(); $('#page').scrollTop = 0; } }
 function setMode(m) { S.mode = m; S.tab = MODES[m].tabs[0]; render(); }
