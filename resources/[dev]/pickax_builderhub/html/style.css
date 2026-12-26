@@ -131,3 +131,4 @@ html body input:focus, html body select:focus { border-color: rgba(var(--accent-
 html body input[type=checkbox]:checked { background: var(--accent); border-color: var(--accent); }
 html body input[type=checkbox]:checked::after { border-color: #fff; }
 html body .nav-item:not(.active) { background: transparent; box-shadow: none; border-color: transparent; } html body .nav-item:not(.active):hover { background: rgba(255,255,255,.05); }
+html body .item, html body .jobitem, html body .tpl { background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.08); box-shadow: none; } html body .item.click:hover { background: rgba(var(--accent-rgb),.08); border-color: rgba(var(--accent-rgb),.5); }
