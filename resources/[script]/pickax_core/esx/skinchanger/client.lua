@@ -147,7 +147,7 @@ local sexLocked = false      -- vrai pendant la création : le sexe choisi sur l
 local skinFinished = false   -- vrai dès que le personnage est validé : tous les menus de création (imbriqués) se terminent d'un coup
 function SkinChanger()
     -- Nouvel écran « Apparence » (pickax_creator) : visage, yeux, traits, coiffure ; la tenue se choisit ensuite comme avant
-    if GetResourceState('pickax_creator') == 'started' and not Config.DisableCreatorUI and exports['pickax_creator']:ScreenEnabled('Skin') then
+    if GetResourceState('pickax_creator') == 'started' and not Config.DisableCreatorUI then
         InRegisterMenu = true
         skinFinished = false
         local done = false
@@ -169,26 +169,7 @@ function SkinChanger()
             for k,v in pairs(comp) do
 				zoomOffset = comp[1].zoomOffset
 				camOffset = comp[1].camOffset
-                if v.name == 'skin' and ConfigSkinTones and #ConfigSkinTones > 0 then
-					-- Couleur de peau : teintes nommées (ConfigSkinTones) au lieu d'une liste de numéros
-					if not v.toneLabels then
-						v.toneLabels = {}
-						for i, t in ipairs(ConfigSkinTones) do v.toneLabels[i] = t.label end
-					end
-					local ti = indexface2.skinTone
-					if not ti then
-						ti = 1
-						for i, t in ipairs(ConfigSkinTones) do if t.id == v.value then ti = i break end end
-					end
-					RageUI.List('Couleur de peau', v.toneLabels, ti, nil, {}, true, function(Hovered, Active, Selected, Index)
-						if Index ~= indexface2.skinTone then
-							indexface2.skinTone = Index
-							TriggerEvent('skinchanger:change', 'skin', ConfigSkinTones[Index].id)
-						end
-						if Active then zoomOffset = comp[k].zoomOffset camOffset = comp[k].camOffset end
-						if Selected and not skinFinished then openValidate() end
-					end)
-                elseif v.table[1] ~= nil and not CreationClothes[v.name] and not (sexLocked and v.name == 'sex') then
+                if v.table[1] ~= nil and not CreationClothes[v.name] and not (sexLocked and v.name == 'sex') then
 					RageUI.List(v.label, v.table, indexface2[v.name], nil, {}, true, function(Hovered, Active, Selected, Index)
 						indexface2[v.name] = Index;
 						TriggerEvent("skinchanger:change", v.name, Index - 1)
@@ -300,14 +281,14 @@ function CreationOutfitFlow()
 	for i, st in ipairs(cfg.Styles) do options[i] = { label = st.label, description = st.description, icon = st.icon } end
 
 	while true do
-		local idx = exports['pickax_ui']:Choose({ title = cfg.Title or 'Ta tenue', hint = cfg.Hint, options = options, cancellable = false, align = 'right' }) or 1
+		local idx = (ConfigContextList and ConfigContextList.Enabled ~= false and ChooseList or function(o) return exports['pickax_ui']:Choose(o) end)({ title = cfg.Title or 'Ta tenue', hint = cfg.Hint, options = options, cancellable = false, align = 'right' }) or 1
 		local style = cfg.Styles[idx] or cfg.Styles[1]
 		TriggerEvent('skinchanger:getSkin', function(skin)
 			local clothes = (skin.sex == 1) and style.female or style.male
 			if clothes then TriggerEvent('skinchanger:loadClothes', skin, clothes) end
 		end)
 		Citizen.Wait(400)
-		local ok = exports['pickax_ui']:Choose({
+		local ok = (ConfigContextList and ConfigContextList.Enabled ~= false and ChooseList or function(o) return exports['pickax_ui']:Choose(o) end)({
 			title = style.label, hint = 'Cette tenue te plaît ?', cancellable = false, align = 'right',
 			options = { { label = 'Valider cette tenue', description = 'Continuer vers la destination.', icon = 'pin' }, { label = 'Choisir une autre tenue', description = 'Revenir au choix des styles.', icon = 'house' } },
 		})

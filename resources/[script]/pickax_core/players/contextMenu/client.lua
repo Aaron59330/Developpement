@@ -32,7 +32,7 @@ function ScreenToWorld(screenPosition, maxDistance)
         local direction = (to - camPos) * maxDistance
         local endPoint = camPos + direction
         
-        local rayHandle = StartShapeTestRay(camPos.x, camPos.y, camPos.z, endPoint.x, endPoint.y, endPoint.z, -1, PlayerPedId(), 0)
+        local rayHandle = StartShapeTestRay(camPos.x, camPos.y, camPos.z, endPoint.x, endPoint.y, endPoint.z, -1, nil, 0)
         local _, hit, worldPosition, normalDirection, entity = GetShapeTestResult(rayHandle)
         
         if (hit == 1) then
@@ -44,48 +44,949 @@ end
 function DegreesToRadians(degrees)
     return (degrees * 3.14) / 180.0
 end
-
--- ═══════════ Adaptateur d'affichage ═══════════
--- L'ancien moteur de dessin natif est remplacé : ce fichier garde toute la logique (actions, conditions, sous-menus) et construit seulement
--- un arbre de menus, affiché par la ressource pickax_context (menu en cascade, style ox_lib). Les clics reviennent par ContextRun.
-CtxActions = {}
-Text = function(s) return tostring(s) end
-
-local Menu = {}
-Menu.__index = Menu
-local function newMenu(pool) return setmetatable({ pool = pool, items = {}, visible = false }, Menu) end
-function Menu:AddItem(title, fleche) local it = { label = title, fleche = fleche } table.insert(self.items, it) return it end
-function Menu:AddTextItem(title) local it = { label = title } table.insert(self.items, it) return it end
-function Menu:AddCheckboxItem(title, value) local it = { label = title, checkbox = true, checked = value == true } table.insert(self.items, it) return it end
-function Menu:AddSeparator() table.insert(self.items, { sep = true }) end
-function Menu:AddSubmenu(title, submenu) local it = { label = title, submenu = submenu } submenu.parent = self table.insert(self.items, it) return it end
-function Menu:SetPosition() end
-function Menu:Visible(v) if v ~= nil then self.visible = v end return self.visible end
-
-menuPool = { menus = {} }
-function menuPool:Reset() self.menus = {} end
-function menuPool:AddMenu() local m = newMenu(self) table.insert(self.menus, m) return m end
-function menuPool:AddSubmenu(parent, title) local m = newMenu(self) table.insert(self.menus, m) local it = parent:AddSubmenu(title, m) return m, it end
-function menuPool:CloseAllMenus() TriggerEvent('pickax_context:closeRequest') end
-function menuPool:IsAnyMenuOpen() return false end
-
-local function serialize(menu, out)
-    for _, it in ipairs(menu.items) do
-        if it.sep then out[#out + 1] = { sep = true }
-        elseif it.submenu then out[#out + 1] = { label = it.label, children = serialize(it.submenu, {}) }
-        else
-            CtxActions[#CtxActions + 1] = it
-            out[#out + 1] = { label = it.label, right = it.rightText, box = it.checkbox or nil, checked = it.checkbox and it.checked or nil, k = #CtxActions }
+--Color.lua
+Color = {}
+Color.__index = Color
+setmetatable(Color, {
+    __call = function(cls, ...)
+        return cls.CreateNew(...)
+    end
+})
+function Color.CreateNew(r, g, b, a)
+    local self = setmetatable({}, Color)
+    self.r = r and math.floor(r) or 0
+    self.g = g and math.floor(g) or 0
+    self.b = b and math.floor(b) or 0
+    self.a = a and math.floor(a) or 255
+    return self
+end
+function Color:Alpha(alpha)
+    return Color(self.r, self.g, self.b, alpha)
+end
+Colors = setmetatable({
+    White           = Color(255, 255, 255),
+    Black           = Color(0, 0, 0),
+    Grey            = Color(60, 64, 67),
+    LightGrey       = Color(75, 76, 79),
+    DarkGrey        = Color(41, 42, 45),
+    Gray            = Color(60, 64, 67),
+    LightGray       = Color(75, 76, 79),
+    DarkGray        = Color(41, 42, 45),
+    -- RGB
+    Red             = Color(255, 0, 0),
+    Green           = Color(0, 255, 0),
+    Blue            = Color(0, 0, 255),
+    LightRed        = Color(255, 127, 127),
+    LightGreen      = Color(127, 255, 127),
+    LightBlue       = Color(127, 127, 255),
+    DarkRed         = Color(127, 0, 0),
+    DarkGreen       = Color(0, 127, 0),
+    DarkBlue        = Color(0, 0, 127),
+    -- CMY
+    Cyan            = Color(0, 255, 255),
+    Magenta         = Color(255, 0, 255),
+    Yellow          = Color(255, 255, 0),
+    LightCyan       = Color(127, 255, 255),
+    LightMagenta    = Color(255, 127, 255),
+    LightYellow     = Color(255, 255, 127),
+    DarkCyan        = Color(0, 127, 127),
+    DarkMagenta     = Color(127, 0, 127),
+    DarkYellow      = Color(127, 127, 0),
+    -- missing color
+    MISSING_COLOR   = Color(255, 0, 255)
+}, {
+    __index = function(table, key)
+        return table.MISSING_COLOR
+    end
+})
+--Rect.lua
+Rect = {}
+Rect.__index = Rect
+setmetatable(Rect, {
+    __call = function(cls, ...)
+        return cls.CreateNew(...)
+    end
+})
+function Rect.CreateNew(position, size)
+    local self = setmetatable({}, Rect)
+    self.position = position or vector2(0, 0)
+    self.size = size or vector2(1, 1)
+    return self
+end
+-- Découpe en bandes sans texture supplémentaire ; rayon exprimé en pixels.
+local function RoundedMenuGeometry(position, size)
+    local screenWidth, screenHeight = GetActiveScreenResolution()
+    local radius = math.min(math.max(tonumber(ConfigContextMenu.Menu.CornerRadius) or 8, 0),
+        size.x * screenWidth * 0.5, size.y * screenHeight * 0.5)
+    return radius, screenWidth, screenHeight
+end
+local function RoundedInset(y, height, radius)
+    local distance = math.min(y, height - y)
+    if distance >= radius then return 0 end
+    return radius - math.sqrt(math.max(0, radius * radius - (radius - distance) ^ 2))
+end
+local function DrawMenuBand(x, y, width, height, color)
+    if width > 0 and height > 0 then
+        DrawRect(x + width * 0.5, y + height * 0.5, width, height,
+            color.r, color.g, color.b, color.a)
+    end
+end
+-- Nombre de bandes borné : aucune accumulation flottante dans une boucle while.
+local function RoundedMenuBands(height, radius, draw)
+    local steps = math.ceil(radius)
+    for i = 0, steps - 1 do
+        local top = i * radius / steps
+        local bandHeight = radius / steps
+        draw(top, bandHeight)
+    end
+    if height > 2 * radius then draw(radius, height - 2 * radius) end
+    for i = 0, steps - 1 do
+        local top = height - radius + i * radius / steps
+        draw(top, radius / steps)
+    end
+end
+function Rect:Draw(color, menu)
+    if CTXQUIET then return end
+    if menu and ConfigContextMenu.Menu.RoundedCorners == true then
+        local size = menu.lowerRight - menu.position
+        local radius, screenWidth, screenHeight = RoundedMenuGeometry(menu.position, size)
+        if radius > 0 then
+            local top = self.position.y
+            local bottom = top + self.size.y
+            RoundedMenuBands(size.y * screenHeight, radius, function(bandTop, bandHeight)
+                local y = math.max(top, menu.position.y + bandTop / screenHeight)
+                local bandBottom = math.min(bottom, menu.position.y + (bandTop + bandHeight) / screenHeight)
+                local height = bandBottom - y
+                if height <= 0 then return end
+                local inset = RoundedInset((y + height * 0.5 - menu.position.y) * screenHeight,
+                    size.y * screenHeight, radius) / screenWidth
+                local left = math.max(self.position.x, menu.position.x + inset)
+                local right = math.min(self.position.x + self.size.x, menu.lowerRight.x - inset)
+                DrawMenuBand(left, y, right - left, height, color)
+            end)
+            return
         end
     end
-    return out
+    local pos = self.position + self.size * 0.5
+    DrawRect(pos.x, pos.y, self.size.x, self.size.y, color.r, color.g, color.b, color.a)
+end
+--Text.lua
+Text = {}
+Text.__index = Text
+setmetatable(Text, {
+    __call = function(cls, ...)
+        return cls.CreateNew(...)
+    end
+})
+function Text.CreateNew(title, color)
+    local self = setmetatable({}, Text)
+    self.title = title
+    self.color = color or Colors.White
+    self.position = vector2(0, 0)
+    self.scale = vector2(0.3, 0.3)
+    return self
+end
+-- Découpe "Votre argent : ~g~1 234$" en [texte][chiffres] pour réduire uniquement les chiffres d'argent
+local MONEY_DIGITS_SCALE = 0.24
+function Text:SetMoneySegments(title)
+    if type(title) ~= "string" then return end
+    local first, last = title:find("%d[%d%s,%.]*%$")
+    if not first then return end
+
+    local before, money, after = title:sub(1, first - 1), title:sub(first, last), title:sub(last + 1)
+    local activeTag = ""
+    for tag in before:gmatch("~%a~") do activeTag = tag end
+
+    self.segments = {}
+    -- Libellé sans espace ni code couleur final : les chiffres se collent juste après les ":"
+    local label = before:gsub("%s*~%a~%s*$", ""):gsub("%s+$", "")
+    if label ~= "" then
+        table.insert(self.segments, { text = label, scale = self.scale.y, dy = 0.0, gap = 0.0 })
+    end
+    table.insert(self.segments, { text = activeTag .. money, scale = MONEY_DIGITS_SCALE, dy = (self.scale.y - MONEY_DIGITS_SCALE) * 0.04, gap = 0.0 })
+    if after ~= "" then
+        self.segments[#self.segments].gap = 0.0
+        table.insert(self.segments, { text = activeTag .. after, scale = self.scale.y, dy = 0.0, gap = 0.0 })
+    end
+end
+function Text:Draw()
+    if CTXQUIET then return end
+    if self.segments then
+        local x = self.position.x
+        for _, seg in ipairs(self.segments) do
+            SetTextScale(seg.scale, seg.scale)
+            SetTextColour(self.color.r, self.color.g, self.color.b, self.color.a)
+            BeginTextCommandDisplayText("CELL_EMAIL_BCON")
+            AddTextComponentSubstringPlayerName(seg.text)
+            EndTextCommandDisplayText(x, self.position.y + seg.dy)
+            if not seg.width then
+                BeginTextCommandWidth("CELL_EMAIL_BCON")
+                AddTextComponentSubstringPlayerName(seg.text)
+                SetTextScale(seg.scale, seg.scale)
+                seg.width = EndTextCommandGetWidth(true)
+            end
+            x = x + seg.width + seg.gap
+        end
+        return
+    end
+    SetTextScale(self.scale.x, self.scale.y)
+    SetTextColour(self.color.r, self.color.g, self.color.b, self.color.a)
+    BeginTextCommandDisplayText("CELL_EMAIL_BCON")
+    AddTextComponentSubstringPlayerName(self.title)
+    EndTextCommandDisplayText(self.position.x, self.position.y)
+end
+function Text:GetWidth()
+    BeginTextCommandWidth("CELL_EMAIL_BCON")
+    AddTextComponentSubstringPlayerName(self.title)
+    SetTextScale(self.scale.x, self.scale.y)
+    return EndTextCommandGetWidth(true)
+end
+--Sprite.lua
+Sprite = {}
+Sprite.__index = Sprite
+setmetatable(Sprite, {
+    __call = function(cls, ...)
+        return cls.CreateNew(...)
+    end
+})
+function Sprite.CreateNew(dict, name, position, size, heading, color)
+    local self = setmetatable({}, Sprite)
+    self.dict = dict
+    self.name = name
+    self.position = position or vector2(0, 0)
+    self.size = size or vector2(1, 1)
+    self.heading = heading or 0.0
+    self.color = color or Colors.White
+    return self
+end
+function Sprite:Draw()
+    if CTXQUIET then return end
+    if not HasStreamedTextureDictLoaded(self.dict) then
+        RequestStreamedTextureDict(self.dict, true)
+    end
+    local pos = self.position + self.size * 0.5
+    DrawSprite(self.dict, self.name, pos.x, pos.y, self.size.x, self.size.y, self.heading, self.color.r, self.color.g, self.color.b, self.color.a)
+end
+function Sprite:SetPosition(position)
+    self.position = position
+end
+--Separator.lua
+Separator = {}
+Separator.__index = Separator
+setmetatable(Separator, {
+    __call = function(cls, ...)
+        return cls.CreateNew(...)
+    end
+})
+function Separator.CreateNew(menu, index, lineColor, bgColor, alpha)
+    local self = setmetatable({}, Separator)
+    self.parent = menu
+    self.index = index
+    
+    self.position = vector2(0, 0)
+    self.background = Rect(vector2(0, 0), vector2(self.parent.width, 0.012))
+    self.line = Rect(vector2(0, 0), vector2(self.parent.width - 0.004, 0.001 * GetAspectRatio(false)))
+    self.alpha = alpha
+    self.colors = {
+        -- line = lineColor or Colors.Grey,
+        -- background = bgColor or Colors.DarkGrey
+        line = Color(ConfigContextMenu.Color.ColorSeparator[1], ConfigContextMenu.Color.ColorSeparator[2], ConfigContextMenu.Color.ColorSeparator[3]) or Colors.Grey,
+        background = Color(ConfigContextMenu.Color.ColorMenu[1], ConfigContextMenu.Color.ColorMenu[2], ConfigContextMenu.Color.ColorMenu[3]) or Colors.DarkGrey
+    }
+    return self
+end
+function Separator:Process()
+    self.background:Draw(Color(self.colors.background.r, self.colors.background.g, self.colors.background.b, self.alpha), self.parent)
+    self.line:Draw(self.colors.line:Alpha(tonumber(ConfigContextMenu.Color.SeparatorAlpha) or 38))
+end
+function Separator:SetPosition(position)
+    self.position = position
+    self.background.position = self.position
+    self.line.position = self.position + vector2(0.0025, 0.0045)
+end
+--Item.lua
+Item = {}
+Item.__index = Item
+setmetatable(Item, {
+    __call = function(cls, ...)
+        local self = setmetatable({}, cls)
+        self:Init(...)
+        return self
+    end
+})
+function Item:Init(menu, title, textColor, disabledTextColor, bgColor, bgHoveredColor, alpha, flecheactive)
+    self.parent = menu
+    
+    self.position = vector2(0, 0)
+    
+    self.height = CTXNUI and 0.030 or 0.032
+    self.text = Text(title)
+    self.text:SetMoneySegments(title)
+    self.rightText = nil
+    if flecheactive then
+        self.rightSprite = Sprite("commonmenu", "arrowright", nil, vector2(0.015, 0.015 * GetAspectRatio(false)))
+    else
+        self.rightSprite = nil
+    end
+    
+    self.colors = {
+        text                = textColor or Colors.White,
+        disabledText        = disabledTextColor or Colors.LightGrey,
+        background          = bgColor or Colors.DarkGrey,
+        backgroundHovered   = bgHoveredColor or Colors.LightGrey,
+        sprite              = textColor or Colors.White,
+        disabledSprite      = disabledTextColor or Colors.LightGrey
+    }
+    self.alpha = alpha
+    self.background = Rect(self.position, vector2(self.parent.width, self.height))
+    self.OnClick = function() end
+    self.OnRelease = function() end
+    self.OnStartHover = function() end
+    self.OnStopHover = function() end
+    self.closeMenuOnClick = false
+    self.enabled = true
+    self.hovered = nil
+end
+function Item:Process(cursorPosition)
+    local alpha = self.alpha
+    local menuOverlapped = self.parent:IsOverlapped()
+    if (menuOverlapped) then
+        alpha = math.floor(alpha * 0.5)
+    end
+    self.background:Draw((self.hovered and self.enabled) and self.colors.backgroundHovered:Alpha(alpha) or self.colors.background:Alpha(alpha), self.parent)
+    if (self:IsOverlapped()) then
+        return
+    end
+    
+    if (self.enabled) then
+        local hovered = self:InBounds(cursorPosition)
+        if (hovered ~= self.hovered) then
+            self.hovered = hovered
+            if (self.hovered) then
+                self:OnStartedHovering()
+            else
+                self:OnStoppedHovering()
+            end
+        end
+    end
+    local textAlpha = 255
+    if (menuOverlapped) then
+        textAlpha = 127
+    end
+    self.text.color = self.enabled and self.colors.text:Alpha(textAlpha) or self.colors.disabledText:Alpha(textAlpha)
+    self.text:Draw()
+    if (self.rightText) then
+        self.rightText.position = self.position + vector2(self.parent.width - self.rightText:GetWidth() - 0.006, 0.0045)
+        self.rightText.color = self.enabled and self.colors.text:Alpha(textAlpha) or self.colors.disabledText:Alpha(textAlpha)
+        self.rightText:Draw()
+    end
+    if (self.rightSprite) then
+        self.rightSprite:Draw(self.enabled and self.colors.text:Alpha(textAlpha) or self.colors.disabledText:Alpha(textAlpha))
+    end
+end
+function Item:IsOverlapped()
+    for k, item in pairs(self.parent.items) do
+        if (item.submenu ~= nil and item.submenu:Visible()) then
+            for j, subItems in pairs(item.submenu.items) do
+                if (subItems.submenu ~= nil and subItems.submenu:Visible()) then
+                    for i, sub2Item in pairs(subItems.submenu.items) do
+                        if (sub2Item:InBounds(self.position + vector2(self.parent.width, self.height) * 0.5)) then
+                            return true
+                        end
+                    end
+                end
+            end
+        end
+    end
+    return false
+end
+function Item:OnStartedHovering()
+    Citizen.CreateThread(function()
+        self.OnStartHover()
+    end)
+end
+function Item:OnStoppedHovering()
+    Citizen.CreateThread(function()
+        self.OnStopHover()
+    end)
+end
+function Item:Clicked()
+    if (not self.enabled) then
+        return
+    end
+    
+    Citizen.CreateThread(function()
+        self.OnClick()
+    end)
+    
+    if (self.closeMenuOnClick) then
+        self.parent.pool:CloseAllMenus()
+    end
+end
+function Item:Released()
+    if (not self.enabled) then
+        return
+    end
+    
+    Citizen.CreateThread(function()
+        self.OnRelease()
+    end)
+end
+function Item:SetPosition(position)
+    self.position = position
+    self.background.position = self.position
+    self.text.position = self.position + vector2(0.005, 0.0045)
+    if (self.rightSprite) then
+        self.rightSprite:SetPosition(position + vector2(0.132, 0.0025))
+    end
+end
+function Item:InBounds(position)
+    return position.x >= self.position.x and position.y >= self.position.y and position.x < self.position.x + self.parent.width and position.y < self.position.y + self.height
+end
+--TextItem.lua
+TextItem = {}
+TextItem.__index = TextItem
+setmetatable(TextItem, {
+    __index = Item,
+    __call = function(cls, ...)
+        local self = setmetatable({}, cls)
+        self:Init(...)
+        return self
+    end
+})
+function TextItem:Init(menu, title, textColor, bgColor, alpha)
+    Item.Init(self, menu, title, nil, textColor, nil, bgColor, alpha)  
+    
+    self.enabled = false
+end
+--CheckboxItem.lua
+CheckboxItem = {}
+CheckboxItem.__index = CheckboxItem
+setmetatable(CheckboxItem, {
+    __index = Item,
+    __call = function(cls, ...)
+        local self = setmetatable({}, cls)
+        self:Init(...)
+        return self
+    end
+})
+function CheckboxItem:Init(menu, text, value, textColor, disabledTextColor, bgColor, bgHoveredColor, alpha)
+    Item.Init(self, menu, text, textColor, disabledTextColor, bgColor, bgHoveredColor, alpha)    
+    
+    self.checked = value
+    self.colors.sprite = self.colors.text
+    self.colors.disabledSprite = self.colors.disabledText
+    self.OnValueChanged = function(checked) end
+    self.closeMenuOnClick = false
+    
+    if (self.checked) then
+        self.sprite = Sprite("commonmenu", "shop_box_tick", nil, vector2(0.02, 0.02 * GetAspectRatio(false)))
+    else
+        self.sprite = Sprite("commonmenu", "shop_box_blank", nil, vector2(0.02, 0.02 * GetAspectRatio(false)))
+    end
+end
+function CheckboxItem:Process(cursorPosition)
+    Item.Process(self, cursorPosition)
+    self.sprite:Draw(self.enabled and self.colors.sprite or self.colors.disabledSprite)
+end
+function CheckboxItem:Clicked()
+    if (not self.enabled) then
+        return
+    end
+    self.OnClick()
+    self.checked = not self.checked
+    
+    self.OnValueChanged(self.checked)
+    
+    if (self.checked) then
+        self.sprite.name = "shop_box_tick"
+    else
+        self.sprite.name = "shop_box_blank"
+    end
+end
+function CheckboxItem:SetPosition(position)
+    Item.SetPosition(self, position)
+    self.sprite:SetPosition(position + vector2(0.131, -0.0029))
+end
+function CheckboxItem:InBounds(position)
+    return Item.InBounds(self, position)
+end
+--SubmenuItem.lua
+SubmenuItem = {}
+SubmenuItem.__index = SubmenuItem
+setmetatable(SubmenuItem, {
+    __index = Item,
+    __call = function(cls, ...)
+        local self = setmetatable({}, cls)
+        self:Init(...)
+        return self
+    end
+})
+function SubmenuItem:Init(menu, title, submenu, textColor, disabledTextColor, bgColor, bgHoveredColor, alpha)
+    Item.Init(self, menu, title, textColor, disabledTextColor, bgColor, bgHoveredColor, alpha)    
+    
+    self.submenu = submenu
+    self.colors.sprite = Colors.White
+    self.colors.disabledSprite = Colors.LightGrey
+    
+    self.closeMenuOnClick = false
+    self.rightSprite = Sprite("commonmenu", "arrowright", nil, vector2(0.015, 0.015 * GetAspectRatio(false)))
+end
+function SubmenuItem:Process(cursorPosition)
+    Item.Process(self, cursorPosition)
+end
+function SubmenuItem:Clicked()
+    if (not self.enabled) then
+        return
+    end
+    
+    Citizen.CreateThread(function()
+        self.OnClick()
+    end)
+    
+    OpenSubmenu(self)
+end
+function SubmenuItem:OnStartedHovering()
+    Citizen.CreateThread(function()
+        self.OnStartHover()
+    end)
+    
+    Coroutine_StartedHoveringForSubmenu(self)
+end
+function SubmenuItem:OnStoppedHovering()
+    Citizen.CreateThread(function()
+        self.OnStopHover()
+    end)
+    
+    Coroutine_StoppedHoveringForSubmenu(self)
+end
+function SubmenuItem:CloseSubmenu()
+    CloseSubmenu(self)
+end
+function OpenSubmenu(item)
+    for i = 1, #item.parent.items, 1 do
+        if (item.parent.items[i] ~= item and item.parent.items[i].submenu and item.parent.items[i].submenu:Visible()) then
+            item.parent.items[i]:CloseSubmenu()
+        end
+    end
+    item.submenu:SetPosition(item.position + vector2(item.parent.width, 0.0))
+    item.submenu:Visible(true)
+end
+function CloseSubmenu(item)
+    for i = 1, #item.submenu.items, 1 do
+        if (item.submenu.items[i].submenu and item.submenu.items[i].submenu:Visible()) then
+            item.submenu.items[i]:CloseSubmenu()
+        end
+    end
+    item.submenu:Visible(false)
+end
+function Coroutine_StartedHoveringForSubmenu(item)
+    Citizen.CreateThread(function()
+        local startTime = GetGameTimer()
+        while (true) do
+            if (not item.hovered or item.submenu:Visible() or not item.parent:Visible()) then
+                return
+            end
+            if (GetGameTimer() - item.parent.hoverTimeout >= startTime) then
+                OpenSubmenu(item)
+                return
+            end
+            
+            Citizen.Wait(0)
+        end
+    end)
+end
+function Coroutine_StoppedHoveringForSubmenu(item)
+    Citizen.CreateThread(function()
+        local startTime = GetGameTimer()
+        while (true) do
+            if (item.hovered or not item.submenu:Visible() or item.submenu:InBounds(GetCursorScreenPosition())) then
+                return
+            end
+            if (GetGameTimer() - item.parent.hoverTimeout >= startTime) then
+                CloseSubmenu(item)
+                
+                return
+            end
+            
+            Citizen.Wait(0)
+        end
+    end)
+end
+--Border.lua
+Border = {}
+Border.__index = Border
+setmetatable(Border, {
+    __call = function(cls, ...)
+        return cls.CreateNew(...)
+    end
+})
+function Border.CreateNew(position, size, thickness, color)
+    local self = setmetatable({}, Border)
+    self.position = position or vector2(0, 0)
+    self.size = size or vector2(0, 0)
+    self.thickness = thickness or 0.001
+    -- self.color = color or Colors.Grey
+    if ConfigContextMenu.Color.ColorBorder ~= nil then
+        self.color = Color(ConfigContextMenu.Color.ColorBorder[1], ConfigContextMenu.Color.ColorBorder[2], ConfigContextMenu.Color.ColorBorder[3], tonumber(ConfigContextMenu.Color.BorderAlpha) or 150) or Colors.Grey
+    end
+    
+    self.rects = {}
+    return self
+end
+function Border:SetPositionAndSize(position, size)
+    local aspectRatio = GetAspectRatio(false)
+    self.position = position
+    self.size = size
+    self.rects = {
+        Rect(self.position, vector2(self.thickness, self.size.y)),
+        Rect(self.position + vector2(self.size.x, 0), vector2(self.thickness, self.size.y + self.thickness)),
+        Rect(self.position, vector2(self.size.x, self.thickness * aspectRatio)),
+        Rect(self.position + vector2(0, self.size.y), vector2(self.size.x + self.thickness, self.thickness * aspectRatio))
+    }
+end
+function Border:Draw()
+    if CTXQUIET then return end
+    if ConfigContextMenu.Menu.RoundedCorners == true then
+        local radius, screenWidth, screenHeight = RoundedMenuGeometry(self.position, self.size)
+        if radius > 0 then
+            local thickness = self.thickness * screenWidth
+            local width, height = self.size.x * screenWidth, self.size.y * screenHeight
+            RoundedMenuBands(height, math.max(radius, math.min(thickness, height * 0.5)), function(y, bandHeight)
+                local mid = y + bandHeight * 0.5
+                local outer = RoundedInset(mid, height, radius)
+                local inner = width * 0.5
+                if mid >= thickness and mid < height - thickness then
+                    inner = thickness + RoundedInset(mid - thickness, height - 2 * thickness,
+                        math.max(0, radius - thickness))
+                end
+                inner = math.min(inner, width * 0.5)
+                local edgeWidth = math.max(0, inner - outer) / screenWidth
+                DrawMenuBand(self.position.x + outer / screenWidth, self.position.y + y / screenHeight,
+                    edgeWidth, bandHeight / screenHeight, self.color)
+                DrawMenuBand(self.position.x + (width - inner) / screenWidth, self.position.y + y / screenHeight,
+                    edgeWidth, bandHeight / screenHeight, self.color)
+            end)
+            return
+        end
+    end
+    for i = 1, #self.rects, 1 do
+        self.rects[i]:Draw(self.color)
+    end
+end
+--Menu.lua
+Menu = {}
+Menu.__index = Menu
+setmetatable(Menu, {
+    __call = function(cls, ...)
+        return cls.CreateNew(...)
+    end
+})
+function Menu.CreateNew(pool)
+    local self = setmetatable({}, Menu)
+    self.pool = pool
+    self.visible = false
+    self.parent = nil
+    self.position = vector2(0, 0)
+    self.lowerRight = vector2(0, 0)
+    self.width = CTXNUI and 0.128 or 0.15
+    self.hoverTimeout = 250
+    self.colors = {
+        -- background = Colors.DarkGrey,
+        -- backgroundHovered = Colors.LightGrey,
+        -- text = Colors.White,
+        -- textDisabled = Colors.LightGrey
+        background = Color(ConfigContextMenu.Color.ColorMenu[1], ConfigContextMenu.Color.ColorMenu[2], ConfigContextMenu.Color.ColorMenu[3]) or Colors.DarkGrey,
+        backgroundHovered = Color(ConfigContextMenu.Color.ColorMenuHovered[1], ConfigContextMenu.Color.ColorMenuHovered[2], ConfigContextMenu.Color.ColorMenuHovered[3]) or Colors.LightGrey,
+        text = Color(ConfigContextMenu.Color.ColorText[1], ConfigContextMenu.Color.ColorText[2], ConfigContextMenu.Color.ColorText[3]) or Colors.White,
+        textDisabled = Color(ConfigContextMenu.Color.ColorTextDisable[1], ConfigContextMenu.Color.ColorTextDisable[2], ConfigContextMenu.Color.ColorTextDisable[3]) or Colors.LightGrey
+    }
+    self.alpha = ConfigContextMenu.Menu.ColorAlpha
+    self.border = Border(nil, nil, 0.001)
+    self.items = {}
+    self.separators = {}
+    self.OnClosed = function() end
+    return self
+end
+function Menu:AddItem(title, flecheactive)
+    table.insert(self.items, Item(self, title, self.colors.text, self.colors.textDisabled, self.colors.background, self.colors.backgroundHovered, self.alpha, flecheactive))
+    self:RecalculatePosition(self.position)
+    return self.items[#self.items]
+end
+function Menu:AddTextItem(title)
+    table.insert(self.items, TextItem(self, title, self.colors.text, self.colors.background, self.alpha))
+    self:RecalculatePosition(self.position)
+    return self.items[#self.items]
+end
+function Menu:AddCheckboxItem(title, value)
+    table.insert(self.items, CheckboxItem(self, title, value, self.colors.text, self.colors.textDisabled, self.colors.background, self.colors.backgroundHovered, self.alpha))
+    self:RecalculatePosition(self.position)
+    return self.items[#self.items]
+end
+function Menu:AddSubmenu(title, submenu)
+    table.insert(self.items, SubmenuItem(self, title, submenu, self.colors.text, self.colors.textDisabled, self.colors.background, self.colors.backgroundHovered, self.alpha))
+    self.items[#self.items].submenu.parent = self
+    self.items[#self.items].submenu.colors = self.colors
+    self.items[#self.items].submenu.alpha = self.alpha
+    self:RecalculatePosition(self.position)
+    return self.items[#self.items]
+end
+function Menu:AddSeparator()
+    table.insert(self.separators, Separator(self, #self.items, self.colors.border, self.colors.background, self.alpha))
+    self:RecalculatePosition(self.position)
+end
+function Menu:Clicked(cursorPosition)
+    for i = 1, #self.items, 1 do
+        if (self.items[i]:InBounds(cursorPosition)) then
+            self.items[i]:Clicked()
+            return self.items[i]
+        end
+    end
+end
+function Menu:Released(cursorPosition)
+    for i = 1, #self.items, 1 do
+        if (self.items[i]:InBounds(cursorPosition)) then
+            self.items[i]:Released()
+            return self.items[i]
+        end
+    end
+end
+function Menu:Process(cursorPosition)
+    CTXQUIET = CTXNUI
+    for i = 1, #self.items, 1 do
+        self.items[i]:Process(cursorPosition)
+        for j = 1, #self.separators, 1 do
+            if (self.separators[j].index == i) then
+                self.separators[j]:Process()
+                break
+            end
+        end
+    end
+    if ConfigContextMenu.Color.ColorBorder ~= nil then
+        self.border:Draw()
+    end
+    CTXQUIET = false
+end
+function Menu:SetPosition(position)
+    self:RecalculatePosition(position)
+end
+function Menu:Visible(visible)
+    if (visible == nil) then
+        return self.visible
+    end
+    if (visible == false) then
+        Citizen.CreateThread(function()
+            self.OnClosed()
+        end)
+    end
+    self.visible = visible
+end
+function Menu:InBounds(position)
+    return position.x >= self.position.x and position.x < self.lowerRight.x and position.y >= self.position.y and position.y < self.lowerRight.y
+end
+function Menu:IsOverlapped()
+    for k, item in pairs(self.items) do
+        if (item.submenu and item.submenu:Visible()) then
+            for j, subItem in pairs(item.submenu.items) do
+                if (subItem.submenu and subItem.submenu:Visible()) then
+                    for i, sub2Item in pairs(subItem.submenu.items) do
+                        if (self:InBounds(sub2Item.position + vector2(sub2Item.parent.width, sub2Item.height) * 0.5)) then
+                            return true
+                        end
+                    end
+                end
+            end
+        end
+    end
+    return false
+end
+function Menu:RecalculatePosition(position)
+    local headerH = (CTXNUI and self.parent ~= nil) and 0.026 or 0   -- titre du sous-menu (ex : « Action FDO »)
+    local totalHeight = 0.012 * #self.separators + headerH
+    for k, item in pairs(self.items) do
+        totalHeight = totalHeight + item.height
+    end
+    self.position = position
+    self.lowerRight = self.position + vector2(self.width, totalHeight)
+    if (self.lowerRight.x > 1.0) then
+        self.position = self.position - vector2(self.lowerRight.x - 1.0, 0.0)
+        self.lowerRight = vector2(1.0, self.lowerRight.y)
+        
+        if (self.parent ~= nil) then
+            self.position = vector2(self.position.x - (1.0 - self.parent.position.x), self.position.y)
+            self.lowerRight = vector2(self.lowerRight.x - (1.0 - self.parent.position.x), self.lowerRight.y)
+        end
+    end
+    if (self.lowerRight.y > 1.0) then
+        self.position = self.position - vector2(0.0, self.lowerRight.y - 1.0)
+        self.lowerRight = vector2(self.lowerRight.x, 1.0)
+    end
+    self.border:SetPositionAndSize(self.position, self.lowerRight - self.position)
+    local currPos = self.position + vector2(0.0, headerH)
+    for i = 1, #self.items, 1 do
+        self.items[i]:SetPosition(currPos)
+        currPos = currPos + vector2(0.0, self.items[i].height)
+        
+        for j = 1, #self.separators, 1 do
+            if (self.separators[j].index == i) then
+                self.separators[j]:SetPosition(currPos)
+                currPos = vector2(currPos.x, currPos.y + 0.012)
+                break
+            end
+        end
+    end
+end
+--Menupool.lua
+
+-- ───────────── Pont vers pickax_ui : envoie l'état des menus visibles (positions natives, donc mêmes zones de clic) ─────────────
+local ctxLast = ''
+local function ctxRound(v) return math.floor(v * 10000 + 0.5) / 10000 end
+local ctxAva, ctxAvaWait = {}, {}
+local function ctxAvatar(sid)
+    local v = ctxAva[sid]
+    if v ~= nil then return v or nil end
+    if not ctxAvaWait[sid] then
+        ctxAvaWait[sid] = true
+        ESX.TriggerServerCallback('ContextMenu:DiscordAvatar', function(url) ctxAva[sid] = url or false ctxAvaWait[sid] = nil ctxLast = '' end, sid)
+    end
+    return nil
 end
 
--- Préparation à l'ouverture (ce que faisait l'ancien moteur quand on appuyait sur la touche) : droits admin, factures, soldes société / gang
-local function ctxPrepare()
-    ESX.PlayerData = ESX.GetPlayerData()
-    AdminPlayerJoueur = false
-    local billsReady = false
+-- En-tête du menu : cible sous le curseur (joueur, véhicule, passant, objet) + distance
+local function ctxHead()
+    local e = LastEntityHit
+    if not e or e == 0 or not DoesEntityExist(e) then return nil end
+    local me = PlayerPedId()
+    local d = #(GetEntityCoords(me) - GetEntityCoords(e))
+    local h = { d = math.floor(d * 10 + 0.5) / 10 }
+    do   -- direction relative à soi : devant / derrière / à gauche / à droite
+        local to = GetEntityCoords(e) - GetEntityCoords(me)
+        local fwd = GetEntityForwardVector(me)
+        local len = math.sqrt(to.x * to.x + to.y * to.y)
+        if len > 0.05 then
+            local dot = (fwd.x * to.x + fwd.y * to.y) / len
+            local cross = fwd.x * to.y - fwd.y * to.x
+            h.dir = dot > 0.7 and 'devant toi' or dot < -0.7 and 'derrière toi' or (cross > 0 and 'à ta gauche' or 'à ta droite')
+        end
+    end
+    if e == me then h.kind, h.name, h.sub, h.d = 'self', 'Moi-même', 'Vous', nil h.img = ctxAvatar(GetPlayerServerId(PlayerId()))
+    elseif IsEntityAPed(e) then
+        local pl = IsPedAPlayer(e) and NetworkGetPlayerIndexFromPed(e) or -1
+        if pl ~= -1 then h.kind, h.name, h.sub = 'player', GetPlayerName(pl) or 'Joueur', 'Joueur' h.img = ctxAvatar(GetPlayerServerId(pl))
+        else h.kind, h.name, h.sub = 'ped', 'Passant', 'PNJ' end
+    elseif IsEntityAVehicle(e) then
+        local lbl = GetLabelText(GetDisplayNameFromVehicleModel(GetEntityModel(e)))
+        h.kind, h.name, h.sub = 'vehicle', (lbl and lbl ~= 'NULL') and lbl or 'Véhicule', 'Plaque ' .. (GetVehicleNumberPlateText(e) or ''):gsub('%s+$', '')
+    else h.kind, h.name, h.sub = 'object', 'Objet', nil end
+    return h
+end
+
+function CtxPush(pool)
+    local menus = {}
+    local head = nil   -- plus d'en-tête (nom / distance) en haut du menu
+    for i = 1, #pool.menus do
+        local m = pool.menus[i]
+        if m:Visible() then
+            local items = {}
+            for k, it in ipairs(m.items) do
+                local kind = it.submenu and 'sub' or (it.checked ~= nil and 'check') or (getmetatable(it) == TextItem and 'text') or 'item'
+                local sep = false
+                for _, sp in ipairs(m.separators) do if sp.index == k then sep = true break end end
+                items[#items + 1] = { y = ctxRound(it.position.y), h = ctxRound(it.height), text = it.text and it.text.title or '', right = it.rightText and it.rightText.title or nil,
+                    kind = kind, enabled = it.enabled ~= false, hovered = it.hovered == true, open = (it.submenu and it.submenu:Visible()) or false, checked = it.checked == true, sep = sep }
+            end
+            local title
+            if m.parent then
+                for _, pit in ipairs(m.parent.items) do if pit.submenu == m then title = pit.text and pit.text.title break end end
+            end
+            menus[#menus + 1] = { x = ctxRound(m.position.x), y = ctxRound(m.position.y), w = ctxRound(m.width), h = ctxRound(m.lowerRight.y - m.position.y), title = title, items = items, head = (not m.parent) and head or nil }
+        end
+    end
+    local sig = json.encode(menus)
+    if sig ~= ctxLast then
+        ctxLast = sig
+        if #menus > 0 then exports.pickax_ui:CtxShow(menus) else exports.pickax_ui:CtxHide() end
+    end
+end
+-- Curseur dessiné PAR-DESSUS le menu (le curseur du jeu passe derrière l'interface) : envoyé seulement quand la souris est sur un menu
+local ctxCurIn, ctxCurX, ctxCurY = false, -1, -1
+function CtxCursor(pool, pos)
+    local inside = false
+    for i = 1, #pool.menus do
+        local m = pool.menus[i]
+        if m:Visible() and m:InBounds(pos) then inside = true break end
+    end
+    if inside then
+        if not ctxCurIn or math.abs(pos.x - ctxCurX) > 0.0006 or math.abs(pos.y - ctxCurY) > 0.0006 then
+            ctxCurIn, ctxCurX, ctxCurY = true, pos.x, pos.y
+            pcall(function() exports.pickax_ui:CtxCursor(pos.x, pos.y) end)
+        end
+    elseif ctxCurIn then
+        ctxCurIn = false
+        pcall(function() exports.pickax_ui:CtxCursor(nil, nil) end)
+    end
+end
+
+function CtxPop()
+    if ctxCurIn then ctxCurIn = false pcall(function() exports.pickax_ui:CtxCursor(nil, nil) end) end
+    if ctxLast ~= '' then ctxLast = '' pcall(function() exports.pickax_ui:CtxHide() end) end
+end
+MenuPool = {}
+MenuPool.__index = MenuPool
+setmetatable(MenuPool, {
+    __call = function(cls, ...)
+        return cls.CreateNew(...)
+    end
+})
+
+function MenuPool.CreateNew(holdKey, clickKey, altFunctionKey, activateItemKey)
+    local self = setmetatable({}, MenuPool)
+    self.menus = {}
+    self.keys = {
+        keyboard = {
+            holdForCursor   = holdKey or ConfigContextMenu.Menu.OpenMenuBind,
+            openMenu        = clickKey or ConfigContextMenu.Menu.OpenMenu,
+            altFunction     = altFunctionKey or ConfigContextMenu.Menu.ClickInMenu,
+            activateItem    = activateItemKey or ConfigContextMenu.Menu.ClickInMenu
+        },
+    }
+    self.settings = {
+        screenEdgeScroll = true
+    }
+    self.resolution = vector2(0, 0)
+    self.OnOpenMenu     = nil
+    self.OnAltFunction  = nil
+    self.OnMouseOver    = nil
+    
+    Citizen.CreateThread(function()
+        while (true) do
+            Citizen.Wait(0)
+            self:Process()
+        end
+    end)
+    return self
+end
+function MenuPool:AddMenu()
+    table.insert(self.menus, Menu(self))
+    return self.menus[#self.menus]
+end
+function MenuPool:AddSubmenu(parentMenu, title)
+    table.insert(self.menus, Menu(self))
+    local item = parentMenu:AddSubmenu(title, self.menus[#self.menus])
+    return self.menus[#self.menus], item
+end
+function MenuPool:Reset()
+    self.menus = {}
+    collectgarbage()
+end
+
+function MenuPool:Process()
+    if (IsControlJustPressed(0, self.keys.keyboard.holdForCursor) or IsDisabledControlJustPressed(0, self.keys.keyboard.holdForCursor)) then
+        CTXNUI = ConfigContextMenu.Menu.UseNUI ~= false and GetResourceState('pickax_ui') == 'started'
+        SetCursorLocation(0.5, 0.5)
+        local resX, resY = GetActiveScreenResolution()
+        self.resolution = vector2(resX, resY)
+
         for k, v in pairs(ConfigContextMenu.adminGroup) do
             if ESX.PlayerData.group == v then
                 AdminPlayerJoueur = true
@@ -94,7 +995,6 @@ local function ctxPrepare()
 
         ESX.TriggerServerCallback('ContextMenu:Bill_getBills', function(bills)
             BillData = bills
-            billsReady = true
         end)
         if ESX.PlayerData.job and ESX.PlayerData.job.grade_name == "boss" then
             ESX.TriggerServerCallback(ConfigContextMenu.Callback.CallBackCheckSocietyMoney, function(money)
@@ -118,61 +1018,120 @@ local function ctxPrepare()
         else
             societymoney2 = 0
         end
-    -- les factures arrivent par callback : on attend un court instant pour qu'elles soient dans le menu dès la première ouverture
-    local t = GetGameTimer() + 350
-    while not billsReady and GetGameTimer() < t do Wait(0) end
-end
-
--- Construit un menu pour une entité (même logique qu'avant) et renvoie ses lignes
-local function buildFor(entity, coords, label)
-    local ok, err = pcall(CreateMenu, vector2(0.0, 0.0), coords or GetEntityCoords(PlayerPedId()), entity)
-    if not ok then print(('^1[contextMenu] erreur de construction (%s) : %s^0'):format(tostring(label), tostring(err))) return {} end
-    local m = menuPool.menus[1]
-    return m and serialize(m, {}) or {}
-end
-
--- Menu d'une cible (soi, véhicule, joueur, passant, objet, lieu ; entity = nil : météo) : mêmes actions et conditions qu'avant
-exports('ContextBuildTarget', function(entity, coords)
-    CtxActions = {}
-    local okp, errp = pcall(ctxPrepare)
-    if not okp then print(('^1[contextMenu] préparation : %s^0'):format(tostring(errp))) end
-    -- En noclip, comme avant : le menu ne propose que la case « No-Clip » (cochée) pour le désactiver
-    if noclip then
-        local it = { label = ButtonContextMenu.NoClipItem or 'No-Clip', checkbox = true, checked = true }
-        it.OnClick = function()
-            CheckboxApuyer = false
-            noclip = false
-            local ped = PlayerPedId()
-            FreezeEntityPosition(ped, false)
-            SetEntityInvincible(ped, false)
-            SetEntityCollision(ped, true, true)
-            SetEntityVisible(ped, true, false)
-            SetEveryoneIgnorePlayer(PlayerId(), false)
-            SetPoliceIgnorePlayer(PlayerId(), false)
-            ESX.ShowNotification(NotificationContextMenu.NoclipOFF)
+    end
+    if (IsControlPressed(0, self.keys.keyboard.holdForCursor) or IsDisabledControlPressed(0, self.keys.keyboard.holdForCursor)) then
+        SetMouseCursorActiveThisFrame()
+        local cursorPos = GetCursorScreenPosition()
+        
+        for i = 1, #self.menus, 1 do
+            if (self.menus[i]:Visible()) then
+                self.menus[i]:Process(cursorPos)
+            end
         end
-        CtxActions[#CtxActions + 1] = it
-        return { { label = it.label, box = true, checked = true, k = #CtxActions } }
+        if CTXNUI then CtxPush(self) CtxCursor(self, cursorPos) end
+        DisableControlAction(0, 1, true)
+        DisableControlAction(0, 2, true)
+        DisableControlAction(0, self.keys.keyboard.activateItem, true)
+        DisableControlAction(0, self.keys.keyboard.openMenu, true)
+        DisableControlAction(0, 68, true)
+        DisableControlAction(0, 69, true)
+        DisableControlAction(0, 70, true)
+        DisableControlAction(0, 91, true)
+        DisableControlAction(0, 92, true)
+        DisableControlAction(0, 330, true)
+        DisableControlAction(0, 331, true)
+        DisableControlAction(0, 347, true)
+        DisableControlAction(0, 257, true)
+        local screenPosition = nil
+        local hitSomething, worldPosition, normalDirection, hitEntityHandle = nil
+        if (self.OnMouseOver) then
+            screenPosition = GetCursorScreenPosition()
+            hitSomething, worldPosition, normalDirection, hitEntityHandle = ScreenToWorld(screenPosition, 10000.0)
+            self.OnMouseOver(screenPosition, hitSomething, worldPosition, hitEntityHandle, normalDirection)
+        end
+        if (self.OnOpenMenu and IsDisabledControlJustPressed(0, self.keys.keyboard.openMenu)) then
+            if (screenPosition == nil) then
+                screenPosition = GetCursorScreenPosition()
+                hitSomething, worldPosition, normalDirection, hitEntityHandle = ScreenToWorld(screenPosition, 10000.0)
+            end
+            Citizen.CreateThread(function()
+                self.OnOpenMenu(screenPosition, hitSomething, worldPosition, hitEntityHandle, normalDirection)
+            end)
+        end
+        
+        if (self.OnAltFunction and IsDisabledControlJustPressed(0, self.keys.keyboard.altFunction)) then
+            if (screenPosition == nil) then
+                screenPosition = GetCursorScreenPosition()
+                hitSomething, worldPosition, normalDirection, hitEntityHandle = ScreenToWorld(screenPosition, 10000.0)
+            end
+            Citizen.CreateThread(function()
+                self.OnAltFunction(screenPosition, hitSomething, worldPosition, hitEntityHandle, normalDirection)
+            end)
+        end
+        
+        if (IsDisabledControlJustPressed(0, self.keys.keyboard.activateItem)) then
+            local clickedMenu = false
+            for i = #self.menus, 1, -1 do
+                if (self.menus[i]:Visible() and self.menus[i]:InBounds(cursorPos)) then
+                    local item = self.menus[i]:Clicked(cursorPos)
+                    clickedMenu = true
+                    break
+                end
+            end
+            if (not clickedMenu) then
+                self:CloseAllMenus()
+            end
+        elseif (IsDisabledControlJustReleased(0, self.keys.keyboard.activateItem)) then
+            for i = #self.menus, 1, -1 do
+                if (self.menus[i]:Visible() and self.menus[i]:InBounds(cursorPos)) then
+                    local item = self.menus[i]:Released(cursorPos)
+                    break
+                end
+            end
+        end
+        if (self.settings.screenEdgeScroll) then
+            if (screenPosition == nil) then
+                screenPosition = GetCursorScreenPosition()
+            end
+            SetMouseCursorSprite(1)
+            local frameTime = GetFrameTime()
+            if (screenPosition.x > (self.resolution.x - 10.0) / self.resolution.x) then
+                SetGameplayCamRelativeHeading(GetGameplayCamRelativeHeading() - 60.0 * frameTime)
+                SetMouseCursorSprite(7)
+            elseif (screenPosition.x < 10.0 / self.resolution.x) then
+                SetGameplayCamRelativeHeading(GetGameplayCamRelativeHeading() + 60.0 * frameTime)
+                SetMouseCursorSprite(6)
+            end
+            -- causes camera problems
+            --if (screenPosition.y > (self.resolution.y - 10.0) / self.resolution.y) then
+            --    SetGameplayCamRelativePitch(GetGameplayCamRelativePitch() - 25.0 * frameTime, 1.0)
+            --    SetMouseCursorSprite(9)
+            --elseif (screenPosition.y < 10.0 / self.resolution.y) then
+            --    SetGameplayCamRelativePitch(GetGameplayCamRelativePitch() + 25.0 * frameTime, 1.0)
+            --    SetMouseCursorSprite(8)
+            --end
+        end
+    elseif (IsControlJustReleased(0, self.keys.keyboard.holdForCursor) or IsDisabledControlJustReleased(0, self.keys.keyboard.holdForCursor)) then
+        self:CloseAllMenus()
     end
-    if entity and not DoesEntityExist(entity) then entity = nil end
-    return buildFor(entity, coords or GetEntityCoords(PlayerPedId()), entity == PlayerPedId() and 'moi' or 'cible')
-end)
+end
 
--- Clic sur une ligne : exécute l'action (comme l'ancien « relâcher sur la ligne »). Renvoie { close = bool, checked = bool|nil }
-exports('ContextRun', function(k)
-    local it = CtxActions[tonumber(k) or 0]
-    if not it then return { close = false } end
-    if it.checkbox then
-        it.checked = not it.checked
-        if it.OnClick then CreateThread(function() pcall(it.OnClick) end) end
-        if it.OnValueChanged then CreateThread(function() pcall(it.OnValueChanged, it.checked) end) end
-        return { close = false, checked = it.checked }
+function MenuPool:IsAnyMenuOpen()
+    for i = 1, #self.menus, 1 do
+        if (self.menus[i]:Visible()) then
+            return true
+        end
     end
-    local f = it.OnRelease or it.OnClick
-    if f then CreateThread(function() pcall(f) end) end
-    return { close = it.closeMenuOnRelease == true }
-end)
+    return false
+end
 
+function MenuPool:CloseAllMenus()
+    for i = 1, #self.menus, 1 do
+        self.menus[i]:Visible(false)
+    end
+    CtxPop()
+    collectgarbage()
+end
 
 --Init.lua
 BillData = {}
@@ -407,6 +1366,10 @@ societymoney = 0
 societymoney2 = 0
 --Seat
 IlestAssis = false
+local menuPool = MenuPool()
+menuPool.OnOpenMenu = function(screenPosition, hitSomething, worldPosition, hitEntity, normalDirection)
+    CreateMenu(screenPosition, worldPosition, hitEntity)
+end
 
 -- S'asseoir sur n'importe quel prop (chaise, banc, canapé...) via le menu contextuel
 local CPSitting = false
@@ -2621,7 +3584,7 @@ function ESXCustomFonctionContextMenu:GiveItems(Item, Count, NomItem, LastEntity
 end
 
 function ESXCustomFonctionContextMenu:KeyboardInput(TextEntry, ExampleText, MaxStringLenght)
-    if GetResourceState('pickax_ui') == 'started' then
+    if GetResourceState('pickax_ui') == 'started' and not (ConfigContextList and ConfigContextList.NativeKeyboard ~= false) then
         blockinput = true
         local result = exports['pickax_ui']:Input({ title = TextEntry, default = ExampleText, max = MaxStringLenght })
         Citizen.Wait(200)

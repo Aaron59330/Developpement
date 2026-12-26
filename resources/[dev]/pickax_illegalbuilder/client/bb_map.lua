@@ -48,7 +48,7 @@ BB.Alias = { driving = 'school', carlot = 'dealer', general = 'shop', custom = '
 -- Défaut = marker de tout le serveur (pickax_core/config.lua → Config.GlobalMarker, lu via PickaxTheme) ; sinon valeurs ci-dessous.
 -- Ce que l'admin règle EN JEU dans un builder (module / point) reste prioritaire : voir BB.Style.
 local GM = PickaxTheme and PickaxTheme.marker
-BB.Marker = { marker = GM and GM.type or 23, color = GM and { GM.color[1], GM.color[2], GM.color[3] } or { 217,196,140 }, alpha = GM and GM.alpha or 150,
+BB.Marker = { marker = GM and GM.type or 23, color = GM and { GM.color[1], GM.color[2], GM.color[3] } or { 253, 194, 125 }, alpha = GM and GM.alpha or 150,
     scale = GM and { x = GM.scale.x, y = GM.scale.y, z = GM.scale.z } or { x = 1.0, y = 1.0, z = 0.5 }, offset = -0.95, bob = false, rotate = false, help = true }
 
 local function cleanColor(c)
@@ -133,12 +133,8 @@ function BB.Blip(coords, b, opts)
         local base = name:gsub('%s+[nN]°%s*%d+%s*$', ''):gsub('%s+#?%d+%s*$', '')
         if base ~= '' then name = base end
     end
-    -- les codes de couleur GTA (~p~, ~s~, ~h~…) ne doivent pas séparer deux blips de même nom : ils sont retirés du nom du blip
-    local raw = (name:gsub('%s+', ' '):gsub('^%s+', ''):gsub('%s+$', ''))   -- nom tel que saisi (avec ses codes de couleur éventuels)
-    name = name:gsub('~[%w_]+~', ''):gsub('%s+', ' '):gsub('^%s+', ''):gsub('%s+$', '')
-    if name == '' then name = 'Point' end
     -- clé de groupe insensible à la casse et aux espaces multiples (« Garage », « garage », « Garage  »)
-    local norm = name:lower()
+    local norm = name:lower():gsub('%s+', ' '):gsub('^%s+', ''):gsub('%s+$', '')
     local key = ('PKBLIP_%x'):format(GetHashKey(norm))
     BB._groups = BB._groups or {}
     local g = BB._groups[key]
@@ -146,38 +142,15 @@ function BB.Blip(coords, b, opts)
         g = { blip = blip, sprite = tonumber(b.sprite) or cat.sprite, color = tonumber(b.color) or (PickaxTheme and PickaxTheme.blipColor) or cat.color, short = b.shortRange ~= false }
         BB._groups[key] = g
     end
-    g.blips = g.blips or {}
-    g.blips[#g.blips + 1] = blip
-    g.name = name
     SetBlipSprite(blip, g.sprite)
     SetBlipColour(blip, g.color)
     -- taille : identique pour TOUS les blips (Config.GlobalBlip.Scale du core, 0.5 par défaut)
     SetBlipScale(blip, ((PickaxTheme and PickaxTheme.blipScale) or 0.5) + 0.0)
     SetBlipDisplay(blip, 4)
     SetBlipAsShortRange(blip, g.short)
-    -- le texte du groupe garde la couleur : s'il y a un code de couleur dans le nom d'un des blips, tout le groupe l'affiche
-    BB._names = BB._names or {}
-    local hasCode = raw:find('~[%w_]+~') ~= nil
-    if BB._names[key] == nil or (hasCode and BB._names[key] == false) then
-        AddTextEntry(key, hasCode and raw or name)
-        BB._names[key] = hasCode
-    end
+    if not BB._names then BB._names = {} end
+    if not BB._names[key] then AddTextEntry(key, name) BB._names[key] = true end
     BeginTextCommandSetBlipName(key)
     EndTextCommandSetBlipName(blip)
     return blip
 end
-
--- Diagnostic : liste les groupes de blips de cette ressource (nom, icône, couleur, nombre de blips vivants).
--- Commande : <ressource>_blips (ex. pickax_worldbuilder_blips) ; résultat dans la console F8. Deux blips de même nom doivent être dans le même groupe.
-CreateThread(function()
-    RegisterCommand(GetCurrentResourceName() .. '_blips', function()
-        local n = 0
-        print(('^3[%s] groupes de blips (même nom + même icône + même couleur = une seule ligne de légende « Nom 1/N »)^0'):format(GetCurrentResourceName()))
-        for key, g in pairs(BB._groups or {}) do
-            local alive = 0
-            for _, b in ipairs(g.blips or {}) do if DoesBlipExist(b) then alive = alive + 1 end end
-            if alive > 0 then n = n + 1 print(('  « %s » : %d blip(s), icône %s, couleur %s [%s]'):format(tostring(g.name), alive, tostring(g.sprite), tostring(g.color), key)) end
-        end
-        print(('^3%d groupe(s)^0'):format(n))
-    end, false)
-end)

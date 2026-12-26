@@ -1,6 +1,6 @@
 'use strict';
 var $ = function (id) { return document.getElementById(id); };
-var COLORS = { r: '#f87171', g: '#4ade80', b: (window.PICKAX_ACCENT || '#d9c48c'), y: '#fbbf24', o: '#fb923c', p: '#c084fc', c: '#9ca3af', m: '#6b7280', u: '#000', w: '#fff', q: '#f472b6' };
+var COLORS = { r: '#f87171', g: '#4ade80', b: (window.PICKAX_ACCENT || '#fdc27d'), y: '#fbbf24', o: '#fb923c', p: '#c084fc', c: '#9ca3af', m: '#6b7280', u: '#000', w: '#fff', q: '#f472b6' };
 
 function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
@@ -56,7 +56,7 @@ function item(it) {
   var col = it.act ? it.hl : it.bg;
   if (col) style = ' style="background:rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',.28);border-color:rgba(' + col[0] + ',' + col[1] + ',' + col[2] + ',.7)"';
   var h = '<div class="' + cls + '"' + style + '>';
-  h += it.lb ? badge(it.lb) : '<i class="ico0"></i>';
+  h += badge(it.lb);
   h += '<span class="lb">' + gta(it.l) + '</span>';
   if (it.k === 'l') h += '<span class="lst"><i>‹</i>' + gta(it.v) + '<i>›</i></span>';
   if (it.r) h += rightLabel(it.r);
@@ -69,31 +69,27 @@ function item(it) {
 
 function hexRgb(h) {
   var m = /^#([0-9a-f]{2})([0-9a-f]{2})([0-9a-f]{2})$/i.exec(h || '');
-  return m ? parseInt(m[1], 16) + ',' + parseInt(m[2], 16) + ',' + parseInt(m[3], 16) : (window.PICKAX_ACCENT_RGB || '217,196,140');
+  return m ? parseInt(m[1], 16) + ',' + parseInt(m[2], 16) + ',' + parseInt(m[3], 16) : (window.PICKAX_ACCENT_RGB || '253,194,125');
 }
 
-var STYLE_ALPHA = {};
+var STYLE_ALPHA = { dore: .86 };
 var OVERRIDES = ['--card-bg', '--text', '--text-2', '--muted', '--act-bg', '--act-border', '--act-text', '--r-btn', '--r-card'];
 
 function applyCfg(c) {
   if (!c) return;
   [$('wrap'), $('dlgwrap'), $('chwrap')].forEach(function (w) { applyCfgTo(w, c); });
   $('banner').classList.toggle('hidden', c.banner === false);
-  $('wrap').classList.toggle('sx', true);
-  var bn = $('banner'), want = true ? 'https://cfx-nui-pickax_theme/logo/logo.png' : (bn.getAttribute('data-orig') || bn.getAttribute('src'));
-  if (!bn.getAttribute('data-orig')) bn.setAttribute('data-orig', bn.getAttribute('src'));
-  if (bn.getAttribute('src') !== want) bn.setAttribute('src', want);
 }
 
 // Un seul style de menus : « Doré » (bandeau, lignes sombres arrondies, ligne active à la couleur du serveur)
-function effStyle() { return 'moderne'; }
+function effStyle() { return 'dore'; }
 
 function applyCfgTo(w, c) {
   var st = w.style;
-  var es = effStyle(c);
+  var es = effStyle();
   w.setAttribute('data-style', es);
   w.setAttribute('data-size', c.size || 'md');
-  st.setProperty('--accent', c.accent || (window.PICKAX_ACCENT || '#d9c48c'));
+  st.setProperty('--accent', c.accent || (window.PICKAX_ACCENT || '#fdc27d'));
   st.setProperty('--accent-rgb', hexRgb(c.accent));
   OVERRIDES.forEach(function (k) { st.removeProperty(k); });
   if (c.bg) st.setProperty('--card-bg', 'rgba(' + hexRgb(c.bg) + ',' + (STYLE_ALPHA[es] || .94) + ')');

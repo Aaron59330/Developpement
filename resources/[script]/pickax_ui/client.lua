@@ -1,13 +1,13 @@
 -- Affichage des menus (aucune prise de focus NUI) + fenêtre de saisie exports.pickax_ui:Input (seul moment où le focus est pris).
 local KVP = 'pickax_ui:settings2'
 local DEFAULTS = {
-    banner = true, style = 'moderne', size = 'md',
-    accent = (PickaxTheme and PickaxTheme.hex) or '#d9c48c', bg = '', text = '', selbg = '', selborder = '',
+    banner = true, style = 'dore', size = 'md',
+    accent = (PickaxTheme and PickaxTheme.hex) or '#fdc27d', bg = '', text = '', selbg = '', selborder = '',
     btnRadius = 12, cardRadius = 18,
     uiBtn = -1, uiTab = -1, uiCard = -1, uiField = -1, uiFrame = -1, uiFill = 'def',   -- forme de TOUTES les interfaces (-1 = défaut du style)
     sound = true, volume = 60,
 }
-local STYLES = { moderne = true }   -- un seul style de menus
+local STYLES = { dore = true }   -- un seul style de menus
 local SIZES = { sm = true, md = true, lg = true }
 local COLOR_KEYS = { accent = true, bg = true, text = true, selbg = true, selborder = true }
 local SHAPE_ROUND = { -1, 0, 6, 12, 18, 24, 999 }
@@ -43,7 +43,7 @@ if saved and saved ~= '' then
     if ok and type(t) == 'table' then
         for k in pairs(DEFAULTS) do
             local good, v = validate(k, t[k])
-            if k == 'accent' and v == '#d9c48c' then v = DEFAULTS.accent end   -- ancien défaut mémorisé : on suit la couleur du thème
+            if k == 'accent' and v == '#fdc27d' then v = DEFAULTS.accent end   -- ancien défaut mémorisé : on suit la couleur du thème
             if good then settings[k] = v end
         end
     end
@@ -53,25 +53,19 @@ end
 -- Les anciens choix mémorisés (style, fond, texte, bordure, formes, bannière) sont remis à zéro une seule fois.
 if GetResourceKvpString('pickax_ui:simple_prefs') ~= '1' then
     for _, k in ipairs({ 'bg', 'text', 'selborder' }) do settings[k] = '' end
-    settings.cardRadius, settings.banner = DEFAULTS.cardRadius, true
+    settings.cardRadius, settings.banner, settings.style = DEFAULTS.cardRadius, true, 'dore'
     for _, k in ipairs({ 'uiBtn', 'uiTab', 'uiCard', 'uiField', 'uiFrame' }) do settings[k] = -1 end
     settings.uiFill = 'def'
     SetResourceKvp('pickax_ui:simple_prefs', '1')
     SetResourceKvp(KVP, json.encode(settings))
 end
--- Seuls la taille et les sons restent réglables : style, couleurs et formes sont imposés (couleur = AccentColor du core).
-settings.style = 'moderne'
-for _, k in ipairs({ 'accent', 'bg', 'text', 'selbg', 'selborder', 'btnRadius', 'cardRadius', 'uiBtn', 'uiTab', 'uiCard', 'uiField', 'uiFrame', 'uiFill' }) do settings[k] = DEFAULTS[k] end
-local EDITABLE = { size = true, sound = true, volume = true }
+settings.style = 'dore'
 
 local shown, last = false, nil
-local look = ''
-exports('SetLook', function(v) look = v or '' if shown and last then last.cfg = settings last.cfg.look = look SendNUIMessage({ a = 'menu', d = last }) end end)
 
 local function push()
     if shown and last then
         last.cfg = settings
-        last.cfg.look = look
         SendNUIMessage({ a = 'menu', d = last })
     end
 end
@@ -106,7 +100,6 @@ exports('GetSettings', function()
 end)
 
 exports('SetSetting', function(key, value)
-    if not EDITABLE[key] then return false end
     local good, v = validate(key, value)
     if not good then return false end
     settings[key] = v
@@ -118,7 +111,6 @@ end)
 
 exports('ResetSettings', function()
     for k, v in pairs(DEFAULTS) do settings[k] = v end
-    settings.style = 'moderne'
     save()
     push()
     soundEvent()

@@ -41,7 +41,7 @@ CreateThread(function()
         for _, s in ipairs(Config.Spots) do
             if #(p - s.coords) < 25.0 then
                 w = 0
-                DrawMarker(23, s.coords.x, s.coords.y, s.coords.z - 0.95, 0, 0, 0, 0, 0, 0, 1.2, 1.2, 0.6, 217,196,140, 150, false, false, 2, false, nil, nil, false)
+                DrawMarker(23, s.coords.x, s.coords.y, s.coords.z - 0.95, 0, 0, 0, 0, 0, 0, 1.2, 1.2, 0.6, 253, 194, 125, 150, false, false, 2, false, nil, nil, false)
                 if #(p - s.coords) < (s.radius or 3.0) then
                     if GetResourceState('pickax_notify') == 'started' then exports['pickax_notify']:ShowHelpNotification('~INPUT_CONTEXT~ Hôtel des ventes')
                     else BeginTextCommandDisplayHelp('STRING') AddTextComponentSubstringPlayerName('~INPUT_CONTEXT~ Hôtel des ventes') EndTextCommandDisplayHelp(0, false, false, -1) end

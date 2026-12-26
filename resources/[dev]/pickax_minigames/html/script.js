@@ -262,11 +262,11 @@ function tabPoints(d, T) {
 function tabMap(d) {
   const mk = d.marker || {}, ui = d.uiColor;
   const hexOf = c => '#' + c.map(n => Math.max(0, Math.min(255, n | 0)).toString(16).padStart(2, '0')).join('');
-  const col = Array.isArray(mk.color) ? hexOf(mk.color) : '#d9c48c';
+  const col = Array.isArray(mk.color) ? hexOf(mk.color) : '#fdc27d';
   return BBMap.customizeTab({ noun: 'de ce mini-jeu',
     blip: BBMap.blipCard({ base: 'blip', b: d.blip || {}, hint: 'Blip placé à l\'entrée du lobby. Champs vides = style commun du serveur.' }),
     marker: BBMap.markerCard({ base: 'marker', m: d.marker || {}, typeKey: 'type', colorHtml: fld('Couleur du marker', `<div class="row"><input type="color" data-path="__color" value="${col}" style="width:60px"><span class="muted sm-t">${mk.color ? 'personnalisée' : 'couleur du serveur'}</span>${mk.color ? '<button class="sm" data-a="colorReset">Réinitialiser</button>' : ''}</div>`) }),
-    menu: `<div class="row"><input type="color" data-path="__ui" value="${ui ? hexOf(ui) : '#d9c48c'}" style="width:60px"><span class="muted sm-t">${ui ? 'personnalisée' : 'couleur du serveur'}</span></div>`,
+    menu: `<div class="row"><input type="color" data-path="__ui" value="${ui ? hexOf(ui) : '#fdc27d'}" style="width:60px"><span class="muted sm-t">${ui ? 'personnalisée' : 'couleur du serveur'}</span></div>`,
     menuSet: !!ui, menuReset: 'uiReset', menuHint: "Couleur de l'interface en partie (compte à rebours, score, résultats). Par défaut : la couleur du serveur." });
 }
 
@@ -344,7 +344,7 @@ const Placement = {
   render() {
     const el = document.getElementById('placement'), t = this.targets[this.i], c = getPath(t.root, t.path), has = c && c.x != null;
     el.innerHTML = `<div class="eyebrow">Mode placement · ${this.i + 1}/${this.targets.length}</div><b>${esc(t.label)}</b>
-      <div class="coords ${has ? 'ok' : ''}">${has ? `✓ ${c.x}, ${c.y}, ${c.z}` : 'Position non définie'}</div>
+      <div class="coords ${has ? 'ok' : ''}">${has ? `✔ ${c.x}, ${c.y}, ${c.z}` : '⚠ position non définie'}</div>
       <div class="dots">${this.targets.map((x, k) => { const cc = getPath(x.root, x.path); return `<i class="${cc && cc.x != null ? 'set' : ''} ${k === this.i ? 'cur' : ''}"></i>`; }).join('')}</div>
       <div class="keys"><span><kbd>Entrée</kbd> Enregistrer ma position ici</span><span><kbd>←</kbd><kbd>→</kbd> Changer de cible</span><span><kbd>Retour</kbd> Revenir au menu</span></div>`;
     el.classList.remove('hidden');

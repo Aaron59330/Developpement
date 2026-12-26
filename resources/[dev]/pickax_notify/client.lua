@@ -31,7 +31,7 @@ local playerRadius = tonumber(GetResourceKvpString(KVP_RADIUS) or '')
 
 local function getUiConfig()
     local cfg = {
-        mainColor = Config.MainColor or (PickaxTheme and PickaxTheme.hex) or '#d9c48c',
+        mainColor = Config.MainColor or (PickaxTheme and PickaxTheme.hex) or '#fdc27d',
         backgroundColor = Config.BackgroundColor or '#070c12',
         backgroundTransparency = getNumber(Config.BackgroundTransparency, 0.68),
 
@@ -292,7 +292,3 @@ AddEventHandler('pickax_settings:changed', function(all, ov)
     if ov.notify_bottom ~= nil then Config.PositionBottom = tostring(all.notify_bottom) .. 'vh' touched = true end
     if touched then sendUiConfig() end
 end)
-
--- Historique des notifications : /notifs affiche les 30 dernières pendant quelques secondes (touche à choisir dans Paramètres FiveM → Raccourcis clavier)
-RegisterCommand('notifs', function() SendNUIMessage({ action = 'showHistory', seconds = 8 }) end, false)
-RegisterKeyMapping('notifs', 'Historique des notifications', 'keyboard', '')

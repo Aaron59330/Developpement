@@ -181,7 +181,7 @@ const Placement = {
     const el = document.getElementById('placement'), t = this.targets[this.i], c = getPath(t.root, t.path);
     const has = c && c.x != null;
     el.innerHTML = `<div class="eyebrow">Mode placement · ${this.i + 1}/${this.targets.length}</div><b>${esc(t.label)}</b>
-      <div class="coords ${has ? 'ok' : ''}">${has ? `✓ ${c.x}, ${c.y}, ${c.z}` : 'Position non définie'}</div>
+      <div class="coords ${has ? 'ok' : ''}">${has ? `✔ ${c.x}, ${c.y}, ${c.z}` : '⚠ position non définie'}</div>
       <div class="dots">${this.targets.map((x, k) => { const cc = getPath(x.root, x.path); return `<i class="${cc && cc.x != null ? 'set' : ''} ${k === this.i ? 'cur' : ''}"></i>`; }).join('')}</div>
       <div class="keys"><span><kbd>Entrée</kbd> Enregistrer ma position ici</span><span><kbd>←</kbd><kbd>→</kbd> Changer de cible</span><span><kbd>Retour</kbd> Revenir au menu</span></div>`;
     el.classList.remove('hidden');
@@ -753,7 +753,7 @@ const Builder = {
 
   /* ── Onglet Général ── */
   tabGeneral() {
-    const c = this.cur, col = c.settings.color, hex = col ? '#' + col.map(n => Math.round(n).toString(16).padStart(2, '0')).join('') : '#d9c48c';
+    const c = this.cur, col = c.settings.color, hex = col ? '#' + col.map(n => Math.round(n).toString(16).padStart(2, '0')).join('') : '#fdc27d';
     return `<div class="card"><div class="card-h"><div class="t">${ic('edit', 17)} Informations</div>${this.fC('Module actif', 'enabled')}</div>
         <div class="grid2">${this.fS('Nom', 'label', { max: 100 })}${this.fS('Note (interne)', 'settings.note', { max: 200 })}</div>
         <div class="hint mt-s">Type : <b>${esc(this.type(c.type).one)}</b>. Un module désactivé est invisible pour les joueurs.</div></div>`;
@@ -761,10 +761,10 @@ const Builder = {
 
   /* ── Onglet Personnaliser (commun à tous les builders) : blip · marker · couleur des menus ── */
   tabCustom() {
-    const c = this.cur, col = c.settings.color, hex = col ? '#' + col.map(n => Math.round(n).toString(16).padStart(2, '0')).join('') : '#d9c48c';
+    const c = this.cur, col = c.settings.color, hex = col ? '#' + col.map(n => Math.round(n).toString(16).padStart(2, '0')).join('') : '#fdc27d';
     return BBMap.customizeTab({ noun: 'de ce module', blip: this.blipCard(),
       marker: BBMap.markerCard({ base: 'settings.marker', m: this.v('settings.marker') || {}, typeKey: 'type', colorHtml: fld('Couleur du marker', `<div class="row"><input type="color" data-path="__color" value="${hex}" style="width:60px"><span class="muted sm-t">${col ? 'personnalisée' : 'couleur du serveur'}</span>${col ? '<button class="sm" data-a="colorReset">Réinitialiser</button>' : ''}</div>`) }),
-      menu: this.colorField('Couleur des menus de ce module (joueurs)', 'settings.uiColor', this.cat.accent || [217,196,140]),
+      menu: this.colorField('Couleur des menus de ce module (joueurs)', 'settings.uiColor', this.cat.accent || [253, 194, 125]),
       menuSet: !!c.settings.uiColor, menuReset: 'coordDel', menuResetV: 'settings.uiColor', menuHint: "Les menus de ce module (garage, banque, annonces…) s'affichent avec cette couleur. Par défaut : la couleur du serveur." });
   },
 
@@ -1050,7 +1050,7 @@ const Builder = {
 
   markerCard(base, p) {
     const sec = p.store || p.ret || (p.kind === 'door' && p.inside);
-    return `<div class="card"><div class="card-h"><div class="t">${ic('target', 17)} Couleur des markers</div></div><div class="grid2">${this.colorField('Marker principal', `${base}.color`, this.v('settings.color') || [217,196,140])}${sec ? this.colorField('Marker secondaire (rangement / retour / sortie)', `${base}.color2`, [255, 140, 60]) : ''}</div>
+    return `<div class="card"><div class="card-h"><div class="t">${ic('target', 17)} Couleur des markers</div></div><div class="grid2">${this.colorField('Marker principal', `${base}.color`, this.v('settings.color') || [253, 194, 125])}${sec ? this.colorField('Marker secondaire (rangement / retour / sortie)', `${base}.color2`, [255, 140, 60]) : ''}</div>
       <div class="hint mt-s">Par défaut, la couleur générale du module (onglet Général) est utilisée.</div></div>`;
   },
 

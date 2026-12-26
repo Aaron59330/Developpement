@@ -1,4 +1,5 @@
 ConfigMenuEmote = {
+    UseNUI = false,   -- false = menu RageUI d'origine ; true = écran « Gestionnaire d'animations » de pickax_creator
     Key = {
         DescriptionCrouch = "S'accroupir",
         DescriptionCrawl = "Ramper",
@@ -31,7 +32,7 @@ ConfigMenuEmote = {
     MenuTitle = "Menu emote",
 
     RagdollEnabled = false,
-    RagdollKeybind = 'pagedown',
+    RagdollKeybind = 'u',
     RagdollAsToggle = true,
 
     ExpressionsEnabled = true,

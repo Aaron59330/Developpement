@@ -21,9 +21,7 @@ files({
 	'html/index.html',
 	'html/css/*.css',
 	'html/js/*.js',
-	'html/img/*.png',
-	'html/fonts/*.woff2',
-	'html/fonts/*.woff'
+	'html/img/*.png'
 })
 
 escrow_ignore {

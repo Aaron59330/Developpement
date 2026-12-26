@@ -3,7 +3,7 @@
 Les armes de l'inventaire (ox_inventory) sont affichées sur le personnage selon le placement choisi :
 **dans le dos**, **bas du dos**, **ceinture (devant)**, **hanche droite / gauche**, **cuisse droite / gauche (holster)**, **poitrine (bandoulière)**, **poche**, **cheville** ou **cachée** (invisible, comportement de base du jeu). Les emplacements proposés dépendent du type d'arme.
 
-- **Choisir le placement :** menu contextuel (maintenir Alt gauche, `/moi`) → groupe « Moi » → **Gestion armes** → une entrée par arme possédée → choisis l'endroit.
+- **Choisir le placement :** menu contextuel (ALT) → clic sur toi → **Gestion armes** → une entrée par arme possédée → choisis l'endroit.
 - **Style de visée :** menu contextuel → clic sur toi → **Style de visée** → une arme → Standard / Gangster / Campagnard / Tactique (selon le type d'arme). Mémorisé par arme.
 - Une arme sortie en main disparaît de son emplacement, et y revient quand tu la ranges.
 - Les autres joueurs proches voient tes armes rangées. Masquées en véhicule (`Config.HideInVehicle`).

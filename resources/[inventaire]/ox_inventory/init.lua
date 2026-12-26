@@ -114,7 +114,7 @@ else
         blurstrength = math.max(0, math.min(100, GetConvarInt('inventory:blurstrength', 100))) / 100,
         blurdelay = GetConvarInt('inventory:blurdelay', 400),   -- filet de sécurité : réapplique le flou après l'activation du personnage (le flou, lui, est immédiat)
         blurfade = math.max(0, GetConvarInt('inventory:blurfade', 80)),   -- durée d'apparition du flou en ms (80 = quasi instantané)
-        keys = json.decode(GetConvar('inventory:keys', '')) or { 'F2' },
+        keys = json.decode(GetConvar('inventory:keys', '')) or { 'F2', 'K', 'TAB' },
         enablekeys = json.decode(GetConvar('inventory:enablekeys', '[249]')),
         aimedfiring = GetConvarInt('inventory:aimedfiring', 0) == 1,
         giveplayerlist = GetConvarInt('inventory:giveplayerlist', 0) == 1,

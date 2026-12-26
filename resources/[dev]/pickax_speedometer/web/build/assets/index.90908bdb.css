@@ -1,11 +1,4 @@
-@font-face{font-family:"Manrope";font-weight:200;font-style:normal;font-display:swap;src:url(./manrope-latin-200.woff2) format("woff2")}
-@font-face{font-family:"Manrope";font-weight:300;font-style:normal;font-display:swap;src:url(./manrope-latin-300.woff2) format("woff2")}
-@font-face{font-family:"Manrope";font-weight:400;font-style:normal;font-display:swap;src:url(./manrope-latin-400.woff2) format("woff2")}
-@font-face{font-family:"Manrope";font-weight:500;font-style:normal;font-display:swap;src:url(./manrope-latin-500.woff2) format("woff2")}
-@font-face{font-family:"Manrope";font-weight:600;font-style:normal;font-display:swap;src:url(./manrope-latin-600.woff2) format("woff2")}
-@font-face{font-family:"Manrope";font-weight:700;font-style:normal;font-display:swap;src:url(./manrope-latin-700.woff2) format("woff2")}
-@font-face{font-family:"Manrope";font-weight:800;font-style:normal;font-display:swap;src:url(./manrope-latin-800.woff2) format("woff2")}
-
+@import"https://fonts.googleapis.com/css2?family=Manrope:wght@200;300;400;500;600;700;800&display=swap";
 .nui-wrapper {
     text-align: center;
     height: 100%;
@@ -23,7 +16,7 @@ pre {
 }
 
 .popup-thing {
-    background: #2d2d2d;
+    background: #282c34;
     border-radius: 10px;
     width: 500px;
     height: 400px;
@@ -45,18 +38,18 @@ pre {
 :root {
     --black: rgba(0, 0, 0, 1);
     --red: #C33131;
-    --blue: var(--pk-accent,#d9c48c);
+    --blue: var(--pk-accent,#fdc27d);
     --white: rgba(255, 255, 255, 1);
     --white-70: rgba(255, 255, 255, .7);
     --white-50: rgba(255, 255, 255, .5);
     --white-30: rgba(255, 255, 255, .3);
     --white-0: rgba(255, 255, 255, 0);
     --green: #3DDE98;
-    --grey: rgba(22, 22, 22, .5);
-    --degrade-radial-sombre: linear-gradient(180deg, rgba(21, 77, 187, .02) 0%, rgba(21, 77, 187, .08) 100%), radial-gradient(50% 50% at 50% 50%, rgba(28, 28, 28, .48) 0%, rgba(28, 28, 28, .36) 100%);
+    --grey: rgba(20, 22, 24, .5);
+    --degrade-radial-sombre: linear-gradient(180deg, rgba(21, 77, 187, .02) 0%, rgba(21, 77, 187, .08) 100%), radial-gradient(50% 50% at 50% 50%, rgba(27, 28, 30, .48) 0%, rgba(27, 28, 30, .36) 100%);
     --degrade-radial-clair: linear-gradient(180deg, rgba(152, 191, 228, .2) 0%, rgba(154, 191, 224, .04) 100%);
-    --degrade-radial: radial-gradient(50% 50% at 50% 50%, rgba(38, 38, 38, .48) 0%, rgba(38, 38, 38, .36) 100%);
-    --degrade-radial-noir: radial-gradient(50% 50% at 50% 50%, rgba(43, 43, 43, .64) 0%, rgba(43, 43, 43, .48) 100%);
+    --degrade-radial: radial-gradient(50% 50% at 50% 50%, rgba(26, 36, 53, .48) 0%, rgba(26, 36, 53, .36) 100%);
+    --degrade-radial-noir: radial-gradient(50% 50% at 50% 50%, rgba(39, 42, 48, .64) 0%, rgba(39, 42, 48, .48) 100%);
     --degrade-radial-bleu: radial-gradient(50% 50% at 50% 50%, rgba(49, 70, 106, .64) 0%, rgba(39, 64, 104, .48) 100%);
     --degrade-radial-rouge: radial-gradient(50% 50% at 50% 50%, rgba(106, 49, 49, .64) 0%, rgba(104, 39, 39, .48) 100%)
 }

@@ -14,11 +14,22 @@ lib.progressBar = function(cfg) return exports.pickax_skillgames:Progress(cfg) e
 
 local contexts = {}
 lib.registerContext = function(c) if type(c) == 'table' and c.id then contexts[c.id] = c end end
+-- Menus à liste : RageUI (pickax_core/players/contextlist, réglable dans son config.lua) ; repli sur le menu NUI si le core est arrêté ou l'option désactivée
+local function ragelist()
+    if GetResourceState('pickax_core') ~= 'started' then return false end
+    local ok, on = pcall(function() return exports.pickax_core:ContextListEnabled() end)
+    return ok and on == true
+end
 lib.showContext = function(id)
     local c = contexts[id]
-    if c then exports.pickax_skillgames:ShowMenu({ title = c.title, options = c.options }) end
+    if not c then return end
+    if ragelist() then exports.pickax_core:ShowContext({ id = id, contexts = contexts })
+    else exports.pickax_skillgames:ShowMenu({ title = c.title, options = c.options }) end
 end
-lib.hideContext = function() exports.pickax_skillgames:CloseKit() end
+lib.hideContext = function()
+    if ragelist() then pcall(function() exports.pickax_core:CloseContext() end) end
+    exports.pickax_skillgames:CloseKit()
+end
 
 lib.inputDialog = function(title, fields, opts) return exports.pickax_skillgames:Input({ title = title, fields = fields }) end
 lib.alertDialog = function(cfg) return exports.pickax_skillgames:Confirm(cfg) end

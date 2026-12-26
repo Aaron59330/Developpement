@@ -46,7 +46,7 @@ let uiSettings = {
     counterEnabled: true
 };
 
-function normalizeHexColor(value, fallback = (window.PICKAX_ACCENT || '#d9c48c')) {
+function normalizeHexColor(value, fallback = (window.PICKAX_ACCENT || '#fdc27d')) {
     const raw = String(value || '').trim();
     const hex = raw.startsWith('#') ? raw.slice(1) : raw;
     if (/^[0-9a-fA-F]{3}$/.test(hex)) return `#${hex.split('').map(c => c + c).join('')}`;
@@ -91,7 +91,7 @@ function cssLength(value, fallback) {
 function applyConfig(config = {}) {
     const root = document.documentElement;
 
-    const accent = normalizeHexColor(config.mainColor, (window.PICKAX_ACCENT || '#d9c48c'));
+    const accent = normalizeHexColor(config.mainColor, (window.PICKAX_ACCENT || '#fdc27d'));
     const accentRgb = hexToRgb(accent);
     const panel = normalizeHexColor(config.backgroundColor, '#070c12');
     const panelRgb = hexToRgb(panel, '#070c12');
@@ -360,9 +360,8 @@ function createNotification(data) {
         <div class="notify-repeat">1</div>
         <div class="notify-header">
             <div class="notify-icon ${iconKind}${named ? ' named' : ''}">${icon}</div>
-            <div class="notify-title">${title}</div>
+            <div>${title}</div>
             ${subject}
-            <span class="notify-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
         </div>
         <div class="notify-message">${formatGtaText(data.message)}</div>
     `;
@@ -445,32 +444,6 @@ window.addEventListener('message', (event) => {
     if (data.action === 'notify') {
         // On réapplique la config à chaque notif : aucun problème de cache/timing NUI.
         if (data.config) applyConfig(data.config);
-        pushHistory(data);
         createNotification(data);
     }
-
-    if (data.action === 'showHistory') showHistory(data.seconds || 8);
 });
-
-/* ===== Historique des notifications : les 30 dernières, affichées quelques secondes par /notifs ===== */
-const NOTIF_HISTORY = [];
-let historyTimer = null;
-
-function pushHistory(data) {
-    const text = String(data.message || '').replace(/~[a-zA-Z]~/g, '').replace(/<[^>]*>/g, '').trim();
-    if (!text) return;
-    const d = new Date();
-    NOTIF_HISTORY.unshift({ text, title: String(data.title || data.subject || '').replace(/~[a-zA-Z]~/g, ''), time: d.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' }) });
-    if (NOTIF_HISTORY.length > 30) NOTIF_HISTORY.pop();
-}
-
-function showHistory(seconds) {
-    let box = document.getElementById('notifHistory');
-    if (!box) { box = document.createElement('section'); box.id = 'notifHistory'; document.body.appendChild(box); }
-    box.innerHTML = '<h2>Notifications récentes</h2>' + (NOTIF_HISTORY.length
-        ? NOTIF_HISTORY.map(n => '<div class="nh-row"><time>' + n.time + '</time><span>' + (n.title ? '<b>' + escapeHtml(n.title) + '</b> ' : '') + escapeHtml(n.text) + '</span></div>').join('')
-        : '<p>Aucune notification pour le moment.</p>');
-    box.classList.add('show');
-    clearTimeout(historyTimer);
-    historyTimer = setTimeout(() => box.classList.remove('show'), seconds * 1000);
-}

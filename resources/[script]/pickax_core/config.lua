@@ -1,8 +1,8 @@
 Config = {
-	MenusNatifs = false,--Rendu par défaut des menus : false = Lobby (noir et rouge, pickax_ui) ; true = RageUI natif GTA. Chaque joueur peut changer dans Menu personnel > Préférences > Style des menus
+    DisableCreatorUI = true,   -- true = menu d'apparence RageUI d'origine (skinchanger) ; false = écran NUI « Apparence » de pickax_creator
 	-- ══════════ IDENTITÉ DU SERVEUR (appliquée à toutes les interfaces) ══════════
 	-- Après modification : restart pickax_theme puis relance des ressources (ou reconnexion).
-	AccentColor = '#d9c48c',--COULEUR PRINCIPALE de toutes les interfaces (format #RRGGBB)
+	AccentColor = '#00a4ff',--COULEUR PRINCIPALE de toutes les interfaces (format #RRGGBB)
 	InventoryColor = '',--Couleur de l'inventaire (#RRGGBB) ; laisser vide = même couleur que AccentColor. Ex : '#dc2626' pour un inventaire rouge
 	ServerName = 'Bluebay Roleplay',--Nom complet du serveur (menu pause, identité, textes…)
 	ServerShortName = 'BLUEBAY',--Nom court (HUD, écran de connexion, Discord, menus RageUI…)

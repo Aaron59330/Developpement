@@ -89,8 +89,6 @@ const P = {
   down: '<path d="M12 5v14"/><path d="m19 12-7 7-7-7"/>',
   link: '<path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>',
   bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
-  eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
-  refresh: '<path d="M21 12a9 9 0 0 1-15.4 6.4L3 16"/><path d="M3 12A9 9 0 0 1 18.4 5.6L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/>',
   target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
   edit: '<path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z"/>',
   clock: '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
@@ -165,7 +163,7 @@ function header({ icon, title, sub, acts = '' }) {
 }
 
 function shellSide({ profile, nav, active, foot = '', head, body }) {
-  return `<div class="shell"><div class="n-top"><div class="n-logo">${ic('briefcase', 22)}</div><div class="n-title"><b>Job builder</b><small>${esc(profile.sub)}</small></div><div class="n-sp"></div><button class="icon" data-a="close" title="Fermer (Échap)">${ic('x', 16)}</button></div><div class="n-row"><aside class="side">
+  return `<div class="shell"><div class="n-top"><div class="n-logo">${ic('briefcase', 22)}</div><div class="n-title"><b>JOB <span>BUILDER</span></b><small>${esc(profile.sub)}</small></div><div class="n-sp"></div><button class="icon" data-a="close" title="Fermer (Échap)">${ic('x', 16)}</button></div><div class="n-row"><aside class="side">
     <div class="profile logo-only" title="${esc(profile.title)}"><img class="plogo" data-pk-logo src="${esc(window.PICKAX_LOGO || 'https://cfx-nui-pickax_theme/logo/logo.png')}" alt="" onerror="this.style.visibility='hidden'"><b class="pname">${esc(profile.title)}</b></div>
     <div class="nav">${nav.map(sec => `${sec.label ? `<div class="nav-label">${esc(sec.label)}</div>` : ''}${sec.items.map(it => `<div class="nav-item ${it.id === active ? 'active' : ''}" data-a="nav" data-v="${esc(it.id)}">${ic(it.icon)}<span class="grow">${esc(it.text)}</span>${it.count != null ? `<span class="count">${it.count}</span>` : ''}</div>`).join('')}`).join('')}</div>
     <div class="side-foot">${foot}</div></aside>
@@ -276,7 +274,7 @@ const Placement = {
     const el = document.getElementById('placement'), t = this.targets[this.i], c = getPath(t.root, t.path);
     const has = c && c.x != null;
     el.innerHTML = `<div class="eyebrow">Mode placement · ${this.i + 1}/${this.targets.length}</div><b>${esc(t.label)}</b>
-      <div class="coords ${has ? 'ok' : ''}">${has ? `✓ ${c.x}, ${c.y}, ${c.z}` : 'Position non définie'}</div>
+      <div class="coords ${has ? 'ok' : ''}">${has ? `✔ ${c.x}, ${c.y}, ${c.z}` : '⚠ position non définie'}</div>
       <div class="dots">${this.targets.map((x, k) => { const cc = getPath(x.root, x.path); return `<i class="${cc && cc.x != null ? 'set' : ''} ${k === this.i ? 'cur' : ''}"></i>`; }).join('')}</div>
       <div class="keys"><span><kbd>Entrée</kbd> Enregistrer ma position ici</span><span><kbd>←</kbd><kbd>→</kbd> Changer de cible</span><span><kbd>Retour</kbd> Revenir au menu</span></div>`;
     el.classList.remove('hidden');
@@ -306,54 +304,11 @@ const Placement = {
 let Mod = null;
 const close = () => rpc('close');
 
-document.addEventListener('mousedown', e => {   // atelier : maintenir ◀ / ▶ pour tourner autour du véhicule
-  const b = e.target.closest && e.target.closest('[data-hold]'); if (!b || typeof Tuning === 'undefined') return;
-  const dir = Number(b.dataset.hold); clearInterval(Tuning.holdT); rpc('tuning:cam', dir * 14, 0, 0);
-  Tuning.holdT = setInterval(() => rpc('tuning:cam', dir * 14, 0, 0), 50);
-});
-window.addEventListener('mouseup', () => { if (typeof Tuning !== 'undefined') clearInterval(Tuning.holdT); });
-document.addEventListener('keydown', e => {
-  const typing0 = ['INPUT', 'TEXTAREA', 'SELECT'].includes((document.activeElement || {}).tagName);
-  // Retour : revient au menu précédent (Backspace, même dans un champ s'il est vide ; Échap pour les formulaires ouverts depuis le menu F6)
-  if (!$root.classList.contains('hidden') && typeof Runtime !== 'undefined' && Mod === Runtime && Runtime.rage) {
-    const bk = document.querySelector('[data-a="back"]');
-    const emptyField = typing0 && !(document.activeElement.value || '').length;
-    if (bk && ((e.key === 'Backspace' && (!typing0 || emptyField)) || (e.key === 'Escape' && ['invoiceForm', 'serve', 'jobannounce', 'emscalls', 'vehctl', 'props'].includes(Runtime.kind)))) { bk.click(); e.preventDefault(); return; }
-  }
-  if (e.key === 'Backspace' && !typing0 && !$root.classList.contains('hidden')) {
-    const bk = document.querySelector('[data-a="back"]'); if (bk) { bk.click(); e.preventDefault(); return; }
-  }
-  if (typeof Tuning !== 'undefined' && Mod === Tuning && !typing0 && !$root.classList.contains('hidden')) {   // atelier : raccourcis de vue
-    const VK = ['front34', 'rear34', 'front', 'rear', 'left', 'right', 'top', 'wheels', 'lights', 'plate'];
-    if (/^[0-9]$/.test(e.key)) { const i = e.key === '0' ? 9 : Number(e.key) - 1; Tuning.auto = false; Tuning.goView(VK[i], true); Tuning.render(); e.preventDefault(); return; }
-    if (e.key === 'ArrowLeft') { rpc('tuning:cam', -16, 0, 0); e.preventDefault(); return; }
-    if (e.key === 'ArrowRight') { rpc('tuning:cam', 16, 0, 0); e.preventDefault(); return; }
-    if (e.key === 'ArrowUp') { rpc('tuning:cam', 0, -16, 0); e.preventDefault(); return; }
-    if (e.key === 'ArrowDown') { rpc('tuning:cam', 0, 16, 0); e.preventDefault(); return; }
-    if (e.key === '+' || e.key === '=') { rpc('tuning:cam', 0, 0, -9); e.preventDefault(); return; }
-    if (e.key === '-') { rpc('tuning:cam', 0, 0, 9); e.preventDefault(); return; }
-    if (e.key === ' ') { Tuning.spin = Tuning.spin ? 0 : 1; rpc('tuning:spin', Tuning.spin); Tuning.render(); e.preventDefault(); return; }
-  }
-  const typing = ['INPUT', 'TEXTAREA', 'SELECT'].includes((document.activeElement || {}).tagName);
-  if (typeof Runtime !== 'undefined' && Runtime.kind === 'menu' && Mod === Runtime && !typing && !$root.classList.contains('hidden')) {
-    if (e.key === 'Escape') { if (Runtime.mv.view !== 'main') { Runtime.mv = { view: 'main', sel: 0 }; Runtime.render(); } else close(); return; }
-    if (Runtime.menuKey(e)) { e.preventDefault(); return; }
-  }
-  if (e.key === 'Escape') close();
-});
-document.addEventListener('mouseover', e => {   // souris : la ligne survolée devient la sélection du menu F6
-  const el = e.target.closest && e.target.closest('.jm2-it'); if (!el || typeof Runtime === 'undefined' || Runtime.kind !== 'menu') return;
-  const n = Number(el.dataset.n); if (n === Runtime.mv.sel) return; Runtime.mv.sel = n;
-  const m = Runtime.menuModel(Runtime.data || Runtime.menuData);   // mise à jour sans redessiner (pas de clignotement)
-  $root.querySelectorAll('.jm2-it').forEach(b => b.classList.toggle('on', Number(b.dataset.n) === n));
-  const c = $root.querySelector('.jm2-cnt'); if (c) c.textContent = (n + 1) + '/' + m.flat.length;
-  const dsc = $root.querySelector('.jm2-desc'); if (dsc && m.flat[n] && (m.onDuty || Runtime.mv.view !== 'main')) dsc.textContent = m.flat[n].desc;
-});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-a]');
   if (!el) return;
   if (el.dataset.a === 'close') return close();
-  if (el.dataset.a === 'back' && typeof Runtime !== 'undefined' && Mod === Runtime && Runtime.rage) return rpc('openJobMenu', Runtime.menuGroup);   // menu F6 en RageUI : retour = on rouvre le menu RageUI
   if (el.dataset.a === 'back') {         // retour au menu métier (F6) : sous-écran du menu, ou panneau ouvert depuis une action
     if (Mod === Runtime && Runtime.menuData && ['invoiceForm', 'serve', 'jobannounce', 'emscalls'].includes(Runtime.kind)) { Runtime.data = Runtime.menuData; Runtime.kind = 'menu'; return Runtime.render(); }
     return rpc('openJobMenu');
@@ -371,13 +326,6 @@ window.addEventListener('message', e => {
   if (d.action === 'death') return showDeath(d);
   if (d.action === 'deathHide') { document.getElementById('death').classList.add('hidden'); return; }
   if (d.action === 'tuningResult') return Tuning.result(d);
-  if (d.action === 'menuAct') {   // action choisie dans le menu RageUI (F6) qui ouvre une tablette / un formulaire : on exécute l'action NUI correspondante
-    if (d.theme) applyTheme(d.theme);
-    applyStyle();
-    $root.innerHTML = ''; $root.classList.remove('hidden'); $root.classList.add('corner');
-    Mod = Runtime; Runtime.rage = true; Runtime.menuGroup = d.group || null; Runtime.menuData = d.data; Runtime.data = d.data; Runtime.kind = 'menu'; window.JBBackFromMenu = true;
-    return Runtime.onA({ dataset: { a: 'act', id: d.id } });
-  }
   if (d.action === 'close') { $root.classList.add('hidden', 'x'); $root.classList.remove('tuning', 'x'); $root.innerHTML = ''; Placement.hide(); return; }
   if (d.action === 'placementSave') return Placement.save(d.coords);
   if (d.action === 'placementNav') return Placement.nav(d.dir);
@@ -435,56 +383,26 @@ const Builder = {
     this.render();
   },
 
-  slugify(label) {
-    let n = String(label || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
-    if (!/^[a-z]/.test(n)) n = 'job_' + n;
-    n = n.slice(0, 20).replace(/_+$/, '');
-    if (n.length < 2) n = 'job_' + Math.floor(Math.random() * 90 + 10);
-    let out = n, i = 2;
-    while (this.jobs.some(j => j.name === out)) { const suf = '_' + i++; out = n.slice(0, 20 - suf.length) + suf; }
-    return out;
-  },
-
   newJobDialog() {
     const types = this.catalog.jobTypes;
     const c = document.getElementById('confirm');
-    c.innerHTML = `<div class="box" style="width:720px"><h2>Nouveau job</h2><p>1. Choisis un modèle &nbsp;·&nbsp; 2. Donne-lui un nom &nbsp;·&nbsp; 3. Clique sur « Création rapide » : le job est créé avec tous ses points et grades, tu n'as plus qu'à te placer aux bons endroits.</p>
+    c.innerHTML = `<div class="box" style="width:700px"><h2>Nouveau job</h2><p>Choisis un modèle : grades, blip et actions sont pré-remplis, tout reste modifiable.</p>
       <div class="grid4" style="margin-bottom:18px">${Object.entries(types).map(([k, t]) => `<div class="tpl ${k === this.draftType ? 'sel' : ''}" data-type="${k}">${tile(TYPE_ICON[k] || 'briefcase')}${esc(t.label)}</div>`).join('')}</div>
-      ${fld('Nom du job', '<input id="nj-label" placeholder="ex : LSPD, Police de Sandy Shores, Taxi Downtown" maxlength="50" autofocus>')}
-      <details style="margin-top:12px"><summary class="hint" style="cursor:pointer">Avancé : nom interne (sinon généré automatiquement)</summary><div style="margin-top:8px">${fld('Nom interne', '<input id="nj-name" placeholder="généré à partir du nom" maxlength="20">')}</div></details>
-      <div class="row" style="margin-top:22px"><span class="spacer"></span><button id="nj-no">Annuler</button><button id="nj-draft">Brouillon vide</button><button class="primary" id="nj-quick">${ic('plus', 15)} Création rapide</button></div></div>`;
+      <div class="grid2">${fld('Nom interne', '<input id="nj-name" placeholder="ex: lspd2, taxi_ls" maxlength="20">')}${fld('Label affiché', '<input id="nj-label" placeholder="Los Santos Police" maxlength="50">')}</div>
+      <div class="row" style="margin-top:22px"><span class="spacer"></span><button id="nj-no">Annuler</button><button class="primary" id="nj-yes">Créer le brouillon</button></div></div>`;
     c.classList.remove('hidden');
     const closeDlg = () => { c.classList.add('hidden'); c.innerHTML = ''; };
     document.getElementById('nj-no').onclick = closeDlg;
     c.querySelectorAll('.tpl').forEach(el => el.onclick = () => { this.draftType = el.dataset.type; c.querySelectorAll('.tpl').forEach(t => t.classList.toggle('sel', t === el)); });
-    const read = () => {
+    document.getElementById('nj-yes').onclick = () => {
+      const name = document.getElementById('nj-name').value.trim().toLowerCase();
       const label = document.getElementById('nj-label').value.trim();
-      let name = document.getElementById('nj-name').value.trim().toLowerCase();
-      if (!label) { toast('Donne un nom au job', 'err'); return null; }
-      if (!name) name = this.slugify(label);
-      if (!/^[a-z][a-z0-9_]{1,19}$/.test(name)) { toast('Nom interne invalide : minuscules, chiffres, _ (2-20), commence par une lettre', 'err'); return null; }
-      if (this.jobs.some(j => j.name === name)) { toast('Ce nom interne existe déjà', 'err'); return null; }
-      return { name, label };
+      if (!/^[a-z][a-z0-9_]{1,19}$/.test(name)) return toast('Nom invalide : minuscules, chiffres, _ (2-20), commence par une lettre', 'err');
+      if (!label) return toast('Label obligatoire', 'err');
+      if (this.jobs.some(j => j.name === name)) return toast('Ce job existe déjà', 'err');
+      closeDlg();
+      this.create(name, label, this.draftType);
     };
-    document.getElementById('nj-draft').onclick = () => { const r = read(); if (!r) return; closeDlg(); this.create(r.name, r.label, this.draftType); };
-    document.getElementById('nj-quick').onclick = () => { const r = read(); if (!r) return; closeDlg(); this.quick(r.name, r.label, this.draftType); };
-  },
-
-  /* Création rapide : le job reçoit TOUS ses points (garage, vestiaire, armurerie, coffre, patron…) avec des réglages utiles, puis le mode placement démarre. */
-  QUICK_VEHICLES: { police: [['police', 'Voiture de patrouille'], ['police2', 'Buffalo'], ['police3', 'Interceptor'], ['policeb', 'Moto de police']], ems: [['ambulance', 'Ambulance']], mecano: [['flatbed', 'Dépanneuse'], ['towtruck', 'Remorqueuse']], taxi: [['taxi', 'Taxi']] },
-  QUICK_ARMORY: { police: [['WEAPON_COMBATPISTOL', 'Pistolet de service', 1, 60, 0], ['WEAPON_NIGHTSTICK', 'Matraque', 1, 0, 0], ['WEAPON_STUNGUN', 'Taser', 1, 0, 0], ['WEAPON_CARBINERIFLE', 'Carabine', 1, 120, 2], ['armour', 'Gilet pare-balles', 1, 0, 0]] },
-  async quick(name, label, type) {
-    this.create(name, label, type);
-    const t = this.catalog.jobTypes[type], c = this.cur;
-    c.points = (t.points || []).map(pt => this.newPoint(pt));
-    c.points.forEach(p => {
-      const veh = this.QUICK_VEHICLES[type], arm = this.QUICK_ARMORY[type];
-      if (p.type === 'garage' && veh && Array.isArray(p.data.vehicles)) p.data.vehicles = veh.map(([model, lb]) => ({ model, label: lb, min_grade: 0, color: null }));
-      if (p.type === 'armory' && arm && Array.isArray(p.data.items)) p.data.items = arm.map(([n, lb, count, ammo, mg]) => ({ name: n, label: lb, count, ammo, min_grade: mg }));
-    });
-    this.tab = 'points'; this.activePoint = 0; this.render();
-    toast(`« ${label} » prêt : place chaque point (Entrée = ma position), puis enregistre.`, 'ok');
-    await Placement.start(this);
   },
 
   create(name, label, type) {
@@ -510,9 +428,8 @@ const Builder = {
     const draft = this.cur && this.cur.isNew ? this.cur : this.draft;
     const nav = [
       { label: 'Général', items: [{ id: '__home', icon: 'grid', text: 'Accueil' }, { id: '__settings', icon: 'sliders', text: 'Paramètres' }] },
-      ...(draft ? [{ label: 'Brouillon', items: [{ id: '__new', icon: TYPE_ICON[draft.job.type], text: draft.job.label }] }] : []),
-      ...Object.entries(this.jobs.reduce((m, j) => { (m[j.type] = m[j.type] || []).push(j); return m; }, {})).sort((a, b) => ((this.catalog.jobTypes[a[0]] || {}).label || a[0]).localeCompare((this.catalog.jobTypes[b[0]] || {}).label || b[0]))
-        .map(([t, list]) => ({ label: (this.catalog.jobTypes[t] || {}).label || t, items: list.sort((a, b) => a.label.localeCompare(b.label)).map(j => ({ id: j.name, icon: TYPE_ICON[j.type] || 'briefcase', text: j.label, count: j.online ? `● ${j.online}` : null })) })),
+      { label: 'Jobs', items: [...(draft ? [{ id: '__new', icon: TYPE_ICON[draft.job.type], text: draft.job.label + ' (brouillon)' }] : []),
+        ...this.jobs.map(j => ({ id: j.name, icon: TYPE_ICON[j.type] || 'briefcase', text: j.label, count: j.online ? `${j.online} en ligne` : null }))] },
     ];
     const foot = `<button class="primary" data-a="newJob">${ic('plus', 16)} Nouveau job</button><small>Échap pour fermer : ton brouillon reste en mémoire (pratique pour relever des coordonnées).</small>`;
     const profile = { initials: 'JB', title: 'Job Builder', sub: 'Accès développeur' };
@@ -670,7 +587,7 @@ const Builder = {
   // Une seule carte pour les markers du job : couleur en un clic + options avancées (forme, taille, animation) repliées
   jobMarkerCard(s) {
     const mk = s.marker && s.marker.color, m = s.marker, types = this.catalog.pointTypes || {};
-    const presets = [['Rouge', [239, 68, 68]], ['Orange', [249, 115, 22]], ['Jaune', [250, 204, 21]], ['Vert', [34, 197, 94]], ['Turquoise', [217,196,140]], ['Bleu', [59, 130, 246]], ['Violet', [168, 85, 247]], ['Rose', [236, 72, 153]]];
+    const presets = [['Rouge', [239, 68, 68]], ['Orange', [249, 115, 22]], ['Jaune', [250, 204, 21]], ['Vert', [34, 197, 94]], ['Turquoise', [253, 194, 125]], ['Bleu', [59, 130, 246]], ['Violet', [168, 85, 247]], ['Rose', [236, 72, 153]]];
     const base = Object.values(types)[0] || {};
     const adv = this.markerEditor('job.settings.marker', m || {}, 'Markers du job', false, base, { bare: true, noColor: true });
     return `<div class="card"><div class="card-h"><div class="t">${ic('target', 16)} Markers du job</div>${chip(m && Object.keys(m).length ? 'Personnalisés' : 'Style global', m && Object.keys(m).length ? 'ok' : 'mute')}</div>
@@ -684,7 +601,7 @@ const Builder = {
 
   // Couleur des menus du job (champs de la carte « Couleur des menus » de l'onglet Personnaliser)
   menuColorFields(s) {
-    const acc = s.ui_accent, presets = [['Rouge', [239, 68, 68]], ['Orange', [249, 115, 22]], ['Jaune', [250, 204, 21]], ['Vert', [34, 197, 94]], ['Sable', [217,196,140]], ['Bleu', [59, 130, 246]], ['Violet', [168, 85, 247]], ['Rose', [236, 72, 153]]];
+    const acc = s.ui_accent, presets = [['Rouge', [239, 68, 68]], ['Orange', [249, 115, 22]], ['Jaune', [250, 204, 21]], ['Vert', [34, 197, 94]], ['Sable', [253, 194, 125]], ['Bleu', [59, 130, 246]], ['Violet', [168, 85, 247]], ['Rose', [236, 72, 153]]];
     return `${acc ? `<div class="row wrap" style="gap:10px"><input type="color" data-path="job.settings.ui_accent" data-t="c" value="${rgbHex(acc)}" style="width:64px;height:38px;padding:0;border-radius:8px">${presets.map(([n, c]) => `<button class="swatch-pick ${c.join() === acc.join() ? 'on' : ''}" title="${n}" data-a="accentPick" data-v="${c.join(',')}" style="background:rgb(${c.join(',')})"></button>`).join('')}</div>`
         : `<button class="sm" data-a="accentOn">${ic('edit', 14)} Choisir une couleur pour ce job</button>`}
 `;
@@ -754,7 +671,7 @@ const Builder = {
   /* Onglet Personnaliser (commun à tous les builders) : blip · marker · couleur des menus */
   tab_custom() {
     const b = this.cur.job.blip, s = this.cur.job.settings;
-    const status = b.enabled && !(b.coords && b.coords.x != null) ? chip('Position manquante : le blip ne s\'affichera pas', 'bad nodot') : (b.enabled ? chip('Blip actif', 'ok') : chip('Désactivé', 'mute'));
+    const status = b.enabled && !(b.coords && b.coords.x != null) ? chip('⚠ position manquante : le blip ne s\'affichera pas', 'bad nodot') : (b.enabled ? chip('Blip actif', 'ok') : chip('Désactivé', 'mute'));
     return BBMap.customizeTab({ noun: 'de ce job',
       blip: BBMap.blipCard({ base: 'job.blip', b, title: 'Blip du job sur la carte', labelHint: 'Par défaut : nom du job', hint: status, defSprite: 478,
         extra: `<div class="mt">${coordField('job.blip.coords', b.coords, { tp: true })}</div>` }),
@@ -970,12 +887,12 @@ const Builder = {
       case 'storeOff': { delete c.points[+v].data.store; return this.render(); }
       case 'styleOff': setPath(this.cur, v, null); return this.render();
       case 'preview': await rpc('previewMarker', getPath(this.cur, v)); return toast('Aperçu affiché devant toi (8 s)');
-      case 'mkOn': c.job.settings.marker = c.job.settings.marker || {}; c.job.settings.marker.color = [...((Object.values(this.catalog.pointTypes || {})[0] || {}).color || [217,196,140])]; return this.render();
+      case 'mkOn': c.job.settings.marker = c.job.settings.marker || {}; c.job.settings.marker.color = [...((Object.values(this.catalog.pointTypes || {})[0] || {}).color || [253, 194, 125])]; return this.render();
       case 'mkPick': c.job.settings.marker = c.job.settings.marker || {}; c.job.settings.marker.color = v.split(',').map(Number); return this.render();
       case 'mkOff': { const m = c.job.settings.marker; if (m) { delete m.color; if (!Object.keys(m).length) c.job.settings.marker = null; } return this.render(); }
       case 'bankDefaults': c.job.settings.bank_fees = clone((this.catalog.bank || {}).DefaultFees || []); return this.render();
       case 'careDefaults': c.job.settings.care_prices = clone((this.catalog.ems || {}).DefaultCare || []); return this.render();
-      case 'accentOn': c.job.settings.ui_accent = c.job.settings.ui_accent || [217,196,140]; return this.render();
+      case 'accentOn': c.job.settings.ui_accent = c.job.settings.ui_accent || [253, 194, 125]; return this.render();
       case 'accentOff': c.job.settings.ui_accent = null; return this.render();
       case 'accentPick': c.job.settings.ui_accent = v.split(',').map(Number); return this.render();
       case 'delPoint': c.points.splice(+v, 1); this.activePoint = Math.max(0, this.activePoint - 1); return this.render();
@@ -1182,7 +1099,7 @@ Object.assign(Builder, {
 
   set_ui() {
     const u = this.S.draft.ui, hex = rgbHex(u.Accent), b = 'S.draft.ui';
-    const presets = [['Rouge', [239, 68, 68]], ['Orange', [249, 115, 22]], ['Jaune', [250, 204, 21]], ['Vert', [34, 197, 94]], ['Turquoise', [217,196,140]], ['Bleu', [59, 130, 246]], ['Violet', [168, 85, 247]], ['Rose', [236, 72, 153]], ['Blanc', [244, 244, 245]]];
+    const presets = [['Rouge', [239, 68, 68]], ['Orange', [249, 115, 22]], ['Jaune', [250, 204, 21]], ['Vert', [34, 197, 94]], ['Turquoise', [253, 194, 125]], ['Bleu', [59, 130, 246]], ['Violet', [168, 85, 247]], ['Rose', [236, 72, 153]], ['Blanc', [244, 244, 245]]];
     return `<div class="grid2"><div class="card"><div class="card-h"><div class="t">${ic('sliders', 16)} Couleur d'accentuation</div></div>
         ${fld('Couleur personnalisée', `<input type="color" data-path="${b}.Accent" data-t="c" value="${hex}" style="max-width:200px">`)}
         <div class="lbl" style="margin:16px 0 8px">Couleurs prédéfinies</div>
@@ -1312,7 +1229,7 @@ Object.assign(Builder, {
       case 'fnDel': if (!need()) return false; S.draft.police.DefaultFines.splice(Number(v), 1); this.render(); return true;
       case 'lmAdd': { if (!need()) return false; const r = await rpc('getCoords'); const c = r && r.coords ? r.coords : (r || {}); S.draft.police.Landmarks.push(['Nouveau lieu', Math.round(c.x || 0), Math.round(c.y || 0)]); this.render(); return true; }
       case 'lmDel': if (!need()) return false; S.draft.police.Landmarks.splice(Number(v), 1); this.render(); return true;
-      case 'atAdd': if (!need()) return false; S.draft.announce.Types.push({ id: 'type' + (S.draft.announce.Types.length + 1), label: 'Nouveau type', color: [217,196,140] }); this.render(); return true;
+      case 'atAdd': if (!need()) return false; S.draft.announce.Types.push({ id: 'type' + (S.draft.announce.Types.length + 1), label: 'Nouveau type', color: [253, 194, 125] }); this.render(); return true;
       case 'atDel': if (!need()) return false; S.draft.announce.Types.splice(Number(v), 1); this.render(); return true;
       case 'setTab': if (!need()) return false; S.sec = v; this.render(); return true;
       case 'preview': { if (!need()) return false; await rpc('previewMarker', getPath(this, v)); toast('Aperçu affiché devant toi (8 s)'); return true; }
@@ -1624,7 +1541,7 @@ const Dealer = {
     const adjusted = this.draft.filter(v => v._o || v.src !== 'table').length;
     const gsel = (i, v) => `<select data-path="draft.${i}.min_grade" data-t="n" title="Grade min. pour vendre">${d.grades.map((g, k) => `<option value="${k}" ${Number(v) === k ? 'selected' : ''}>${k} · ${esc(g.label)}</option>`).join('')}</select>`;
     const cols = '1fr 1.4fr 110px 80px 1.2fr 80px 36px 118px';
-    const rowAdmin = i => { const v = this.draft[i]; return `<div class="cat-row ${v.enabled ? '' : 'off'}" style="grid-template-columns:${cols};${v._o || v.src !== 'table' ? 'border-color:rgba(var(--pk-accent-rgb,217,196,140),.45)' : ''}">
+    const rowAdmin = i => { const v = this.draft[i]; return `<div class="cat-row ${v.enabled ? '' : 'off'}" style="grid-template-columns:${cols};${v._o || v.src !== 'table' ? 'border-color:rgba(var(--pk-accent-rgb,253,194,125),.45)' : ''}">
         <input placeholder="modèle" data-path="draft.${i}.model" value="${esc(v.model)}" ${v.src === 'custom' ? '' : 'disabled'}><input placeholder="Nom" data-path="draft.${i}.label" value="${esc(v.label)}">
         <input type="number" min="0" placeholder="Prix" data-path="draft.${i}.price" data-t="n" value="${v.price}"><input type="number" min="-1" title="-1 = illimité" data-path="draft.${i}.stock" data-t="n" value="${v.stock}">
         ${gsel(i, v.min_grade)}<select data-path="draft.${i}.vtype">${['car', 'bike', 'boat', 'aircraft'].map(t => `<option value="${t}" ${v.vtype === t ? 'selected' : ''}>${t}</option>`).join('')}</select>
@@ -2043,7 +1960,7 @@ const Tablet = {
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
     const g = cv.getContext('2d'), M = this.M, mp = this.d.map, L = this.live || { units: [], calls: [] };
     const sx = x => W / 2 + (x - M.cx) * M.scale, sy = y => H / 2 - (y - M.cy) * M.scale;
-    const acc = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() || '217,196,140';
+    const acc = getComputedStyle(document.documentElement).getPropertyValue('--accent-rgb').trim() || '253,194,125';
     g.fillStyle = '#0b0d10'; g.fillRect(0, 0, W, H);
     const tilesOn = this.drawTiles(g, W, H, sx, sy);
     if (!tilesOn) {
@@ -2068,7 +1985,7 @@ const Tablet = {
     // appels
     if (M.layers.calls) (L.calls || []).filter(c => c.status !== 'closed').forEach(c => {
       const px = sx(c.x), py = sy(c.y), pulse = c.kind === 'panic' ? 8 + 5 * Math.abs(Math.sin(Date.now() / 250)) : 8;
-      g.fillStyle = c.kind === 'panic' ? '#ef4444' : c.kind === 'pursuit' ? '#f59e0b' : (window.PICKAX_ACCENT || '#d9c48c'); g.globalAlpha = .9; g.beginPath(); g.arc(px, py, pulse, 0, 7); g.fill(); g.globalAlpha = 1;
+      g.fillStyle = c.kind === 'panic' ? '#ef4444' : c.kind === 'pursuit' ? '#f59e0b' : (window.PICKAX_ACCENT || '#fdc27d'); g.globalAlpha = .9; g.beginPath(); g.arc(px, py, pulse, 0, 7); g.fill(); g.globalAlpha = 1;
       g.fillStyle = '#000'; g.font = 'bold 10px sans-serif'; g.textAlign = 'center'; g.fillText('#' + c.id, px, py + 3.5);
     });
     // traînée + fugitif
@@ -2206,14 +2123,10 @@ const TUN_ICON = { modEngine: 'cog', modBrakes: 'brake', modTransmission: 'gear'
 const tunIc = k => `<span class="tun-ic">${tsv(TUN_ICON[k] || 'wrench')}</span>`;
 const colName = id => (GTA_COLORS.find(c => c[0] === id) || [id, 'Couleur ' + id])[1];
 
-const TUN_KEY_VIEW = { modFrontBumper: 'front', modGrille: 'front', modHood: 'front', modTurbo: 'front', modEngine: 'front', modArmor: 'front34', modTransmission: 'front34', modFender: 'left', modRightFender: 'right', modSideSkirt: 'left',
-  modRearBumper: 'rear', modExhaust: 'rear', modSpoilers: 'rear34', modTrunk: 'rear', modRoof: 'roof', modFrontWheels: 'wheels', modBackWheels: 'wheels', wheels: 'wheels', wheelColor: 'wheels', modSmokeEnabled: 'wheels', tyreSmokeColor: 'wheels', modBrakes: 'wheels', modSuspension: 'left',
-  color1: 'left', color2: 'left', pearlescentColor: 'left', modLivery: 'left', livery: 'left', windowTint: 'left', modXenon: 'lights', xenonColor: 'lights', neonEnabled: 'front34', neonColor: 'front34', plateIndex: 'plate', modPlateHolder: 'plate', modVanityPlate: 'plate' };
-const TUN_TAB_VIEW = { perf: 'front', body: 'front34', wheels: 'wheels', paint: 'left', lights: 'lights', sum: 'front34' };
 const Tuning = {
   d: null, cur: null, tab: 'perf', waiting: false, drag: null, last: 0,
 
-  open(d, pid) { this.d = d; this.pid = pid; this.cur = clone(d.state); this.tab = 'perf'; this.waiting = false; this.view = 'front34'; this.auto = true; this.spin = 0; this.render(); },
+  open(d, pid) { this.d = d; this.pid = pid; this.cur = clone(d.state); this.tab = 'perf'; this.waiting = false; this.render(); },
 
   changes() {
     const out = [];
@@ -2241,23 +2154,7 @@ const Tuning = {
 
   priceTag(key) { const P = this.d.prices, mk = (this.d.markup || 100) / 100; const g = TUN_GROUP[key]; const v = g ? P[g] : TUN_LEVELS[key] ? null : P.cosmetic; return v ? `<span class="price">${money(Math.floor(v * mk))}</span>` : ''; },
 
-  /* ── Vue du véhicule : vues prédéfinies, cadrage automatique sur la pièce modifiée ── */
-  view: 'front34', auto: true,
-  goView(v, manual) { this.view = v; if (manual) this.auto = this.auto; rpc('tuning:view', v); const bar = document.getElementById('tun-vw'); if (bar) bar.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('on', b.dataset.v === v)); },
-  autoView(key) { if (!this.auto) return; const v = TUN_KEY_VIEW[key]; if (v && v !== this.view) this.goView(v); },
-  viewBar() {
-    const V = [['front34', '3/4 avant'], ['rear34', '3/4 arrière'], ['front', 'Avant'], ['rear', 'Arrière'], ['left', 'Gauche'], ['right', 'Droite'], ['top', 'Dessus'], ['wheels', 'Roues'], ['lights', 'Phares'], ['plate', 'Plaque']];
-    return `<div class="tun-vw" id="tun-vw"><div class="vw-t">${ic('eye', 14)} Vue du véhicule</div>
-      <div class="vw-grid">${V.map(([k, l], i) => `<button data-a="view" data-v="${k}" class="${this.view === k ? 'on' : ''}" title="Touche ${i + 1 === 10 ? 0 : i + 1}"><kbd>${i + 1 === 10 ? 0 : i + 1}</kbd>${l}</button>`).join('')}</div>
-      <div class="vw-row"><button data-hold="-1" title="Tourner à gauche (←)">${ic('left', 16)}</button><button data-hold="1" title="Tourner à droite (→)">${ic('chevron', 16)}</button><span class="sp"></span>
-        <button data-a="zoom" data-d="-1" title="Zoom avant (+)">+</button><button data-a="zoom" data-d="1" title="Zoom arrière (−)">−</button><span class="sp"></span>
-        <button data-a="spin" class="${this.spin ? 'on' : ''}" title="Rotation automatique (Espace)">${ic('refresh', 15)} Rotation</button>
-        <button data-a="autov" class="${this.auto ? 'on' : ''}" title="La caméra se place sur la pièce que tu modifies">${ic('target', 15)} Vue auto</button></div>
-      <div class="vw-hint">Glisser = tourner · Molette = zoom · Flèches = tourner · 1–0 = vues · Espace = rotation</div></div>`;
-  },
-
   async set(key, value, extra) {
-    this.autoView(key);
     this.cur[key] = value;
     (extra || []).forEach(([k, v]) => { this.cur[k] = v; });
     this.render();
@@ -2329,7 +2226,7 @@ const Tuning = {
       <div class="tun-head">${tile('wrench', 'lg')}<div class="ttl"><h1>${esc(d.vehicle.name || 'Véhicule')}</h1><p><span class="plate">${esc(d.vehicle.plate)}</span> ${esc(d.jobLabel)}</p></div><button class="icon" data-a="close" title="Fermer">${ic('x', 16)}</button></div>
       <div class="tun-tabs">${tabs.map(([k, i, l]) => `<button class="${this.tab === k ? 'active' : ''}" data-a="tab" data-v="${k}"><em>${i}</em><span>${l}</span></button>`).join('')}</div>
       <div class="tun-body">${this.waiting ? `<div class="empty">${tile('clock')}<h2>En attente du client…</h2><p>Le client doit accepter et payer la facture à l'écran (60 s).</p></div>` : this.tabBody()}</div>
-      <div class="tun-foot"><div><small>Total</small><b>${money(q.total)}</b><small>${n} modification(s)</small></div><button class="primary" data-a="validate" ${n === 0 || this.waiting ? 'disabled' : ''}>${ic('check', 15)} Valider</button></div></div>${this.viewBar()}`;
+      <div class="tun-foot"><div><small>Total</small><b>${money(q.total)}</b><small>${n} modification(s)</small></div><button class="primary" data-a="validate" ${n === 0 || this.waiting ? 'disabled' : ''}>${ic('check', 15)} Valider</button></div></div>`;
     const v = document.getElementById('tun-view');
     v.onmousedown = e => { this.drag = { x: e.clientX, y: e.clientY }; };
     v.onmousemove = e => { if (!this.drag) return; const now = Date.now(); if (now - this.last < 35) return; this.last = now; rpc('tuning:cam', e.clientX - this.drag.x, e.clientY - this.drag.y, 0); this.drag = { x: e.clientX, y: e.clientY }; };
@@ -2340,11 +2237,7 @@ const Tuning = {
   async onA(el) {
     const a = el.dataset.a, k = el.dataset.k, d = this.d;
     switch (a) {
-      case 'tab': this.tab = el.dataset.v; { const tv = TUN_TAB_VIEW[this.tab]; if (this.auto && tv) this.goView(tv); } return this.render();
-      case 'view': this.auto = false; this.goView(el.dataset.v, true); return this.render();
-      case 'zoom': return void rpc('tuning:cam', 0, 0, Number(el.dataset.d) * 9);
-      case 'spin': this.spin = this.spin ? 0 : 1; rpc('tuning:spin', this.spin); return this.render();
-      case 'autov': this.auto = !this.auto; if (this.auto) { const tv = TUN_TAB_VIEW[this.tab]; if (tv) this.goView(tv); } return this.render();
+      case 'tab': this.tab = el.dataset.v; return this.render();
       case 'step': {
         let list;
         if (k === 'wheels') list = d.vehicle.bike ? [[6, 'Moto']] : WHEEL_TYPES;
@@ -2352,7 +2245,6 @@ const Tuning = {
         else if (k === 'livery') list = Array.from({ length: d.mods.livery.n }, (_, i) => [i, `Livrée ${i + 1}`]);
         else list = this.modList(k);
         const i = Math.max(0, list.findIndex(x => x[0] === this.cur[k])), nx = list[(i + Number(el.dataset.d) + list.length) % list.length][0];
-        this.autoView(k);
         if (k === 'wheels') {           // changer de type de jantes recharge la liste des jantes
           this.cur.wheels = nx; await rpc('tuning:preview', 'wheels', nx); this.cur.modFrontWheels = -1; await rpc('tuning:preview', 'modFrontWheels', -1);
           if (d.vehicle.bike) { this.cur.modBackWheels = -1; await rpc('tuning:preview', 'modBackWheels', -1); }
@@ -2450,7 +2342,7 @@ const Ems = {
     const P = this.pat.patient, E = this.pat.entries, adm = this.d.perms.admin;
     return `<div class="card"><div class="card-h"><div class="t">${ic('user', 16)} ${esc(P.firstname + ' ' + P.lastname)}</div><div class="row" style="gap:8px">${P.blood ? chip('Groupe ' + P.blood, 'info') : chip('Groupe inconnu', 'mute')}</div></div>
       <div class="grid3"><div class="stat"><div class="eyebrow">Naissance</div><div class="s" style="font-size:14px;color:var(--text)">${esc(P.birthdate || '—')}</div></div><div class="stat"><div class="eyebrow">Entrées</div><div class="v">${E.length}</div></div><div class="stat"><div class="eyebrow">Soins payés</div><div class="v">${money(this.pat.paid)}</div></div></div>
-      ${P.allergies ? `<p class="hint mt" style="color:var(--danger)">Allergies : ${esc(P.allergies)}</p>` : ''}
+      ${P.allergies ? `<p class="hint mt" style="color:var(--danger)">⚠ Allergies : ${esc(P.allergies)}</p>` : ''}
       <p class="hint mt" style="white-space:pre-wrap">${esc(P.notes || 'Aucune note.')}</p>
       <div class="row wrap mt"><button data-a="patEdit">${ic('edit', 15)} Modifier</button>${this.d.perms.care ? `<button data-a="patCare">${ic('dollar', 15)} Facturer un soin</button>` : ''}${adm ? `<button class="danger" data-a="patDel">${ic('trash', 15)} Supprimer</button>` : ''}</div></div>
       <div class="card"><div class="card-h"><div class="t">Ajouter une entrée</div></div>
@@ -2758,67 +2650,43 @@ document.addEventListener('input', e => {
 const Runtime = {
   kind: null, data: null, pointId: null, bossTab: 'money',
 
-  open(kind, data, pointId) { if (kind === 'menu') { this.menuData = data; this.rage = false; this.mv = { view: 'main', sel: 0 }; } this.kind = kind; this.data = data; this.pointId = pointId; this.bossTab = 'money'; this.q = ''; this.cat = ''; this.render(); },
+  open(kind, data, pointId) { if (kind === 'menu') this.menuData = data; this.kind = kind; this.data = data; this.pointId = pointId; this.bossTab = 'money'; this.q = ''; this.cat = ''; this.render(); },
   set(r) { this.data = { ...this.data, ...r }; this.render(); },
 
-  /* Menu F6 : menu en liste (style menu personnel, charbon) — sections, sous-menus, description, navigation clavier et souris */
-  mv: { view: 'main', sel: 0 },
-  menuModel(d) {
+  /* Menu F6 : carte du métier (statut de service, actions regroupées en tuiles) */
+  renderMenu(d) {
+    $root.classList.add('corner');
     const GROUPS = [
-      ['g0', 'Interactions', 'Actions sur le joueur le plus proche', ['handcuff', 'escort', 'search', 'revive', 'heal', 'invoice', 'serve']],
-      ['g1', 'Véhicule', 'Réparer, nettoyer, contrôler le véhicule', ['repair', 'clean', 'vehctl', 'props']],
-      ['g2', 'Outils & gestion', 'Tablettes, missions, annonces et gestion du métier', ['tablet', 'emstablet', 'banktablet', 'emscalls', 'properties', 'dealership', 'government', 'missions', 'smallquests', 'jobannounce']],
+      ['Interactions', ['handcuff', 'escort', 'search', 'revive', 'heal', 'invoice', 'serve']],
+      ['Véhicule', ['repair', 'clean', 'vehctl', 'props']],
+      ['Outils & gestion', ['tablet', 'emstablet', 'banktablet', 'emscalls', 'properties', 'dealership', 'government', 'missions', 'smallquests', 'jobannounce']],
     ];
     const onDuty = d.actions.some(a => a.id === 'dutyoff');
     const duty = d.actions.find(a => a.id === 'dutyon' || a.id === 'dutyoff');
     const leave = d.actions.find(a => a.id === 'leavejob');
     const rest = d.actions.filter(a => a !== duty && a !== leave);
-    const used = new Set(), groups = [];
-    GROUPS.forEach(([id, label, desc, ids]) => { const items = rest.filter(x => ids.includes(x.id)); items.forEach(x => used.add(x.id)); if (items.length) groups.push({ id, label, desc, items }); });
-    const others = rest.filter(x => !used.has(x.id)); if (others.length) groups.push({ id: 'g9', label: 'Autres', desc: 'Autres actions du métier', items: others });
-    const act = (x, desc) => ({ kind: 'act', id: x.id, label: x.label, desc: desc || (x.target ? 'Joueur proche requis' : x.label) });
-    let sections = [];
-    if (this.mv.view === 'main') {
-      if (duty) sections.push({ h: 'Service', items: [act(duty, onDuty ? 'Quitter le service : les points et véhicules du métier sont verrouillés' : 'Prendre le service pour accéder aux actions du métier')] });
-      if (onDuty && groups.length) sections.push({ h: 'Actions du métier', items: groups.map(g => ({ kind: 'go', id: g.id, label: g.label, desc: g.desc })) });
-      if (leave) sections.push({ h: 'Métier', items: [act(leave, 'Quitter définitivement ce métier')] });
-    } else {
-      const g = groups.find(x => x.id === this.mv.view);
-      sections.push({ h: '', items: g ? g.items.map(x => act(x)) : [] });
-    }
-    const flat = sections.flatMap(x => x.items);
-    return { onDuty, sections, flat, groups };
+    const used = new Set();
+    const sections = GROUPS.map(([title, ids]) => {
+      const items = rest.filter(a => ids.includes(a.id)); items.forEach(a => used.add(a.id));
+      return items.length ? `<div class="jm-sec"><div class="jm-h">${title}</div><div class="jm-grid">${items.map(a => this.menuTile(a)).join('')}</div></div>` : '';
+    }).join('');
+    const others = rest.filter(a => !used.has(a.id));
+    const body = onDuty
+      ? (sections + (others.length ? `<div class="jm-sec"><div class="jm-h">Autres</div><div class="jm-grid">${others.map(a => this.menuTile(a)).join('')}</div></div>` : '') || '<p class="hint">Aucune action pour ton métier.</p>')
+      : `<div class="jm-lock">${ic('lock', 22)}<b>Hors service</b><small>Prends ton service pour accéder aux actions, aux points et aux véhicules du métier.</small></div>`;
+    $root.innerHTML = `<div class="jm">
+      <div class="jm-head"><div class="jm-disc">${ic(TYPE_ICON[d.type] || 'briefcase', 26)}</div>
+        <div class="jm-ttl"><small>Menu métier</small><h1>${esc(d.jobLabel)}</h1><div class="jm-meta"><span class="jm-grade">${esc(d.grade || 'Employé')}</span><span class="jm-st ${onDuty ? 'on' : ''}"><i></i>${onDuty ? 'En service' : 'Hors service'}</span></div></div>
+        <button class="icon" data-a="close" title="Fermer (Échap)">${ic('x', 16)}</button></div>
+      ${duty ? `<button class="jm-duty ${onDuty ? 'off' : 'on'}" data-a="act" data-id="${duty.id}">${ic(onDuty ? 'logout' : 'check', 17)}<span>${esc(duty.label)}</span></button>` : ''}
+      <div class="jm-body">${body}</div>
+      ${leave ? `<div class="jm-foot"><button class="jm-leave" data-a="act" data-id="leavejob">${ic('logout', 14)} Quitter le métier</button><span>Échap pour fermer</span></div>` : '<div class="jm-foot"><span>Échap pour fermer</span></div>'}
+    </div>`;
   },
-  renderMenu(d) {
-    $root.classList.add('corner');
-    const m = this.menuModel(d), sel = Math.max(0, Math.min(this.mv.sel, Math.max(0, m.flat.length - 1)));
-    this.mv.sel = sel;
-    const g = this.mv.view === 'main' ? null : m.groups.find(x => x.id === this.mv.view);
-    const title = g ? g.label : 'Menu Métier';
-    const sub = g ? esc(d.jobLabel) + ' · ' + esc(g.desc) : esc(d.jobLabel) + ' · ' + esc(d.grade || 'Employé') + ' · ' + (m.onDuty ? 'EN SERVICE' : 'HORS SERVICE');
-    let n = -1;
-    const rows = m.sections.map(sec => (sec.h ? `<div class="jm2-sec"><i></i><span>${esc(sec.h)}</span><u></u></div>` : '') + sec.items.map(it => {
-      n++; const cls = n === sel ? ' on' : '';
-      return `<button class="jm2-it${cls}" data-n="${n}" data-a="${it.kind === 'go' ? 'jmgo' : 'act'}" data-id="${esc(it.id)}"><span>${esc(it.label)}</span><span class="jm2-ar">${it.kind === 'go' ? '→→→' : ''}</span></button>`;
-    }).join('')).join('');
-    const cur = m.flat[sel];
-    const desc = !m.onDuty && this.mv.view === 'main' ? 'Prends ton service pour accéder aux actions, aux points et aux véhicules du métier' : (cur ? cur.desc : '');
-    $root.innerHTML = `<div class="jm2"><img class="jm2-ban" src="https://cfx-nui-pickax_ui/html/banner.jpg" alt="" onerror="this.style.display='none'">
-      <div class="jm2-hd"><div><h1>${esc(title)}</h1><small>${sub}</small></div><span class="jm2-cnt">${m.flat.length ? sel + 1 : 0}/${m.flat.length}</span></div>
-      <div class="jm2-body">${rows || '<p class="hint">Aucune action pour le moment.</p>'}</div>
-      <div class="jm2-desc">${esc(desc)}</div>
-      <div class="jm2-keys"><span>↑↓ <em>Naviguer</em></span><span><b>Entrée</b> <em>Valider</em></span><span><b>Retour</b> <em>${this.mv.view === 'main' ? 'Fermer' : 'Précédent'}</em></span></div></div>`;
-    const on = $root.querySelector('.jm2-it.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest' });
+  menuTile(a) {
+    return `<button class="jm-tile" data-a="act" data-id="${a.id}"><span class="jm-ic">${ic(ACTION_ICON[a.id] || 'grid', 19)}</span><span class="jm-tx"><b>${esc(a.label)}</b>${a.target ? '<small>Joueur proche</small>' : ''}</span></button>`;
   },
-  menuKey(e) {   // navigation clavier du menu F6
-    const m = this.menuModel(this.data || this.menuData || { actions: [] });
-    const len = m.flat.length;
-    if (e.key === 'ArrowDown') { this.mv.sel = (this.mv.sel + 1) % Math.max(1, len); this.render(); return true; }
-    if (e.key === 'ArrowUp') { this.mv.sel = (this.mv.sel - 1 + Math.max(1, len)) % Math.max(1, len); this.render(); return true; }
-    if (e.key === 'Enter') { const el = $root.querySelector('.jm2-it.on'); if (el) el.click(); return true; }
-    if (e.key === 'Backspace' || e.key === 'ArrowLeft') { if (this.mv.view !== 'main') { this.mv = { view: 'main', sel: 0 }; this.render(); } else if (e.key === 'Backspace') close(); return true; }
-    return false;
-  },
+
   render() {
     const d = this.data, k = this.kind;
     window.JBBack = ['invoiceForm', 'serve', 'jobannounce', 'emscalls', 'vehctl', 'props'].includes(k) ? true : (!!window.JBBackFromMenu && k !== 'menu');
@@ -3166,8 +3034,7 @@ const Runtime = {
         return toast(a === 'propDel' ? 'Prop retiré' : 'Props retirés', 'ok');
       }
       case 'vc': { const r = await rpc('vehctl:set', el.dataset.k, el.dataset.v); if (!ok(r)) return; this.data = r; return this.render(); }
-      case 'jmgo': this.mv = { view: el.dataset.id, sel: 0 }; return this.render();
-      case 'leaveJobCancel': if (this.rage) return rpc('openJobMenu', this.menuGroup); return this.open('menu', this.menuData);
+      case 'leaveJobCancel': return this.open('menu', this.menuData);
       case 'leaveJobConfirm': { const r = await rpc('leaveJob'); if (!ok(r, 'Tu as quitté ton métier')) return; return close(); }
       case 'act':
         if (el.dataset.id === 'dutyon' || el.dataset.id === 'dutyoff') { const want = el.dataset.id === 'dutyon'; const r = await rpc('duty:toggle', want); if (!ok(r, want ? 'Service pris : tout ton menu et tes points sont disponibles' : 'Service quitté')) return; return close(); }

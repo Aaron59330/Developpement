@@ -1,11 +1,6 @@
 -- Rendu NUI des menus RageUI : la logique (touches, pagination, callbacks, sous-menus) reste celle de RageUI,
 -- seul l'affichage est envoyé à la ressource pickax_ui. Charger après tous les fichiers RageUI.
 
--- Deux rendus au choix (Préférences du menu personnel) : RageUI natif (GTA) ou NUI (style rouge). On mémorise les fonctions
--- d'origine ici, puis celles du rendu NUI en bas de fichier ; RageUI.SetNativeMode permute entre les deux à chaud.
-local NativeFns = {}
-for k, v in pairs(RageUI) do if type(v) == 'function' then NativeFns[k] = v end end
-
 local UI = 'pickax_ui'
 local frame = nil
 local lastJson = nil
@@ -136,39 +131,9 @@ CreateThread(function()
     end
 end)
 
--- Pile de navigation : « Retour » revient toujours au menu précédent, même quand un script ouvre un menu à la main
--- (RageUI.Visible(a, false) puis RageUI.Visible(b, true), ou b ouvert alors que a est encore affiché) sans l'avoir créé avec CreateSubMenu.
--- Le menu ouvert prend alors le précédent comme parent ; un menu ouvert « à neuf » (rien avant) n'a plus de parent.
-local lastClosed, lastClosedAt = nil, 0
-local function isAncestor(a, b)
-    local p = b and b.Parent
-    local guard = 0
-    while p ~= nil and guard < 20 do
-        if p == a then return true end
-        p = p.Parent
-        guard = guard + 1
-    end
-    return false
-end
-
 local _Visible = RageUI.Visible
 function RageUI.Visible(Menu, Value)
     if Value == true and playerIsDead() then return false end
-    if Menu ~= nil and type(Value) == 'boolean' then
-        if Value then
-            local from = RageUI.CurrentMenu
-            if from == nil and lastClosed ~= nil and GetGameTimer() - lastClosedAt < 150 then from = lastClosed end
-            if from ~= nil and from ~= Menu and not isAncestor(Menu, from) and (Menu.Parent == nil or Menu.DynParent) then
-                Menu.Parent = from
-                Menu.DynParent = true
-            elseif from == nil and Menu.DynParent then
-                Menu.Parent = nil
-                Menu.DynParent = nil
-            end
-        else
-            lastClosed, lastClosedAt = Menu, GetGameTimer()
-        end
-    end
     local r = _Visible(Menu, Value)
     if Value == false and shown then closeCheck = true end
     return r
@@ -188,7 +153,6 @@ end)
 
 local _CloseAll = RageUI.CloseAll
 function RageUI.CloseAll()
-    lastClosed = nil
     _CloseAll()
     hide()
 end
@@ -391,25 +355,4 @@ function RageUI.Info(Title, RightText, LeftText)
         rows[i] = { RightText[i] or '', LeftText[i] or '' }
     end
     frame.inf = { t = Title, r = rows }
-end
-
--- ============ Choix du rendu ============
-local NuiFns = {}
-for k, v in pairs(RageUI) do if type(v) == 'function' and NativeFns[k] ~= v then NuiFns[k] = v end end
-
-local KVP = 'pickax_core:menu_native'
-local native = nil
-function RageUI.SetNativeMode(on, save)
-    on = on and true or false
-    if native == on then return end
-    native = on
-    if on then hide() end
-    for k, f in pairs(NuiFns) do RageUI[k] = on and NativeFns[k] or f end
-    if save then SetResourceKvp(KVP, on and '1' or '0') end
-end
-function RageUI.IsNativeMode() return native == true end
-
-do
-    local v = GetResourceKvpString(KVP)
-    if v == nil then RageUI.SetNativeMode(Config and Config.MenusNatifs, false) else RageUI.SetNativeMode(v == '1', false) end
 end

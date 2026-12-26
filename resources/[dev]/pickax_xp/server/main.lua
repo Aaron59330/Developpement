@@ -89,7 +89,6 @@ local function addXP(src, action, o)
     local now = os.time()
     if (def.cooldown or 0) > 0 and d.last[action] and now - d.last[action] < def.cooldown then return 0 end
     local xp = amountFor(def, o)
-    if xp > 0 and GetResourceState('pickax_seasons') == 'started' then xp = math.floor(xp * (exports.pickax_seasons:Multiplier('xp') or 1)) end   -- bonus d'événement saisonnier
     if xp <= 0 then return 0 end
     if (def.dailyCap or 0) > 0 then
         local used = d.day[action] or 0
@@ -115,7 +114,6 @@ local function addXP(src, action, o)
     if #p.parts < 3 then p.parts[#p.parts + 1] = def.label end
     if after > before or after > d.granted then grantUpTo(src, d, after) end
     save(d)
-    TriggerEvent('pickax_hub:action', src, action, 1)
     return xp
 end
 
@@ -183,9 +181,9 @@ CreateThread(function()
 end)
 
 -- ───────────── Écran du joueur ─────────────
-local function info(src)
+ESX.RegisterServerCallback('pickax_xp:info', function(src, cb)
     local d = load(src)
-    if not d then return { ok = false } end
+    if not d then return cb({ ok = false }) end
     local lv = levelOf(d.xp)
     local rewards, levels = {}, {}
     for lvl, list in pairs(C.Rewards) do levels[#levels + 1] = lvl end
@@ -202,11 +200,9 @@ local function info(src)
         if (a.xp or 0) > 0 or a.perDollar or a.items then actions[#actions + 1] = { label = a.label, txt = txt, order = a.xp or 99 } end
     end
     table.sort(actions, function(a, b) return a.label < b.label end)
-    return({ ok = true, level = lv, max = C.MaxLevel, xp = d.xp, floor = xpFor(lv), nextXp = lv >= C.MaxLevel and nil or xpFor(lv + 1), rewards = rewards, actions = actions, log = d.log,
+    cb({ ok = true, level = lv, max = C.MaxLevel, xp = d.xp, floor = xpFor(lv), nextXp = lv >= C.MaxLevel and nil or xpFor(lv + 1), rewards = rewards, actions = actions, log = d.log,
          playtime = C.Playtime.Enabled and { every = C.Playtime.EveryMinutes, xp = C.Playtime.XP } or nil, daily = C.DailyLogin.Enabled and C.DailyLogin.XP or nil })
-end
-exports('Info', info)
-ESX.RegisterServerCallback('pickax_xp:info', function(src, cb) cb(info(src)) end)
+end)
 
 -- Commande admin : /givexp [id] [quantité]
 RegisterCommand('givexp', function(src, args)

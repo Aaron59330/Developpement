@@ -1,3 +1,5 @@
+-- Écrans du créateur (pickax_creator, NUI) : désactivés par défaut -> menus RageUI / formulaire d'origine. Config.UseCreator = true pour les réactiver.
+local function CreatorOn() return Config.UseCreator == true and GetResourceState('pickax_creator') == 'started' end
 local guiEnabled = false
 local myIdentity = {}
 local myIdentifiers = {}
@@ -103,7 +105,7 @@ end)
 
 function EnableGui(state)
 	-- Nouvel écran « Enregistrement du Personnage » (pickax_creator) si la ressource est démarrée ; sinon l'ancien formulaire
-	if GetResourceState('pickax_creator') == 'started' and exports['pickax_creator']:ScreenEnabled('Identity') then
+	if CreatorOn() then
 		guiEnabled = state
 		if state then exports['pickax_creator']:OpenIdentity() else exports['pickax_creator']:Close() end
 		return
@@ -372,7 +374,7 @@ end
 AddEventHandler('CorePickax:Creator:finished', function()
 	if not awaitingDestination then return end
 	awaitingDestination = false
-	if GetResourceState('pickax_creator') == 'started' then exports['pickax_creator']:EndStudio() end   -- la scène de création est finie : on va au point choisi, pas au point de départ
+	if CreatorOn() then exports['pickax_creator']:EndStudio() end   -- la scène de création est finie : on va au point choisi, pas au point de départ
 
 	local D = Dest()
 	if not D or not D.Enabled or not D.Spots or #D.Spots == 0 then return end
@@ -384,21 +386,19 @@ AddEventHandler('CorePickax:Creator:finished', function()
 
 	Citizen.Wait(600)
 	local index = 1
-	local creator = GetResourceState('pickax_creator') == 'started'
-	local useSpawn = creator and exports['pickax_creator']:ScreenEnabled('Spawn')
-	local useWelcome = creator and exports['pickax_creator']:ScreenEnabled('Welcome')
-	if useSpawn and #D.Spots > 1 then
+	local creator = CreatorOn()
+	if creator and #D.Spots > 1 then
 		index = exports['pickax_creator']:ChooseSpawn(D.Spots) or 1
-	elseif GetResourceState('pickax_ui') == 'started' and #D.Spots > 1 then
+	elseif (GetResourceState('pickax_core') == 'started' or GetResourceState('pickax_ui') == 'started') and #D.Spots > 1 then
 		local options = {}
 		for i, spot in ipairs(D.Spots) do
 			options[i] = { label = spot.label, description = spot.description, icon = spot.icon }
 		end
-		index = exports['pickax_ui']:Choose({ title = D.Title or 'Destination', hint = D.Hint, options = options, cancellable = false }) or 1
+		index = (GetResourceState('pickax_core') == 'started' and not CreatorOn() and function(o) return exports['pickax_core']:ChooseList(o) end or function(o) return exports['pickax_ui']:Choose(o) end)({ title = D.Title or 'Destination', hint = D.Hint, options = options, cancellable = false }) or 1
 	end
 
 	local spot = D.Spots[index] or D.Spots[1]
 	teleportTo(spot)
 	ESX.ShowNotification(('Bienvenue ! Tu arrives à ~b~%s~s~.'):format(spot.label))
-	if useWelcome then Citizen.Wait(600) exports['pickax_creator']:ShowWelcome() end
+	if creator then Citizen.Wait(600) exports['pickax_creator']:ShowWelcome() end
 end)

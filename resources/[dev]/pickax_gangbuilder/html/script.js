@@ -212,7 +212,7 @@ const Hud = {
     el.classList.remove('hidden');
     if (d.conflict) {
       const c = d.conflict, m = Math.floor(c.left / 60), sec = String(c.left % 60).padStart(2, '0');
-      el.insertAdjacentHTML('beforeend', `<div class="conf"><span>Affrontement · ${esc(c.ownerLabel)} <b>${c.owner}</b> – <b>${c.intruder}</b> ${esc(c.intruderLabel)}</span><span><b>${m}:${sec}</b></span></div>`);
+      el.insertAdjacentHTML('beforeend', `<div class="conf"><span>⚔ Affrontement · ${esc(c.ownerLabel)} <b>${c.owner}</b> – <b>${c.intruder}</b> ${esc(c.intruderLabel)}</span><span><b>${m}:${sec}</b></span></div>`);
     }
   },
   objective(d) {
@@ -257,7 +257,7 @@ const Placement = {
     const el = document.getElementById('placement'), t = this.targets[this.i], c = getPath(t.root, t.path);
     const has = c && c.x != null;
     el.innerHTML = `<div class="eyebrow">Mode placement · ${this.i + 1}/${this.targets.length}</div><b>${esc(t.label)}</b>
-      <div class="coords ${has ? 'ok' : ''}">${has ? `✓ ${c.x}, ${c.y}, ${c.z}` : 'Position non définie'}</div>
+      <div class="coords ${has ? 'ok' : ''}">${has ? `✔ ${c.x}, ${c.y}, ${c.z}` : '⚠ position non définie'}</div>
       <div class="dots">${this.targets.map((x, k) => { const cc = getPath(x.root, x.path); return `<i class="${cc && cc.x != null ? 'set' : ''} ${k === this.i ? 'cur' : ''}"></i>`; }).join('')}</div>
       <div class="keys"><span><kbd>Entrée</kbd> Enregistrer ma position ici</span><span><kbd>←</kbd><kbd>→</kbd> Changer de cible</span><span><kbd>Retour</kbd> Revenir au menu</span></div>`;
     el.classList.remove('hidden');
@@ -361,30 +361,19 @@ const Builder = {
     const c = document.getElementById('confirm');
     c.innerHTML = `<div class="box" style="width:720px"><h2>Nouveau gang</h2><p>Choisis un modèle : grades, couleur, blip, actions et points suggérés sont pré-remplis, tout reste modifiable.</p>
       <div class="grid4" style="margin-bottom:18px">${Object.entries(types).map(([k, t]) => `<div class="tpl ${k === this.draftType ? 'sel' : ''}" data-type="${k}">${tile(TYPE_ICON[k] || 'flag')}${esc(t.label)}</div>`).join('')}</div>
-      ${fld('Nom du gang', '<input id="ng-label" placeholder="ex : Ballas, Vagos, Families" maxlength="50" autofocus>')}
-      <details style="margin-top:12px"><summary class="hint" style="cursor:pointer">Avancé : nom interne et trésorerie de départ</summary>
-        <div class="grid2 mt">${fld('Nom interne (job2)', `<input id="ng-name" placeholder="généré à partir du nom" maxlength="${this.catalog.nameMax}">`)}${fld('Trésorerie de départ ($)', '<input id="ng-money" type="number" min="0" value="0">')}</div>
-        <p class="hint">Le nom est écrit dans <b>jobs2</b> (${this.catalog.nameMax} caractères max : <b>users.job2</b> est un varchar(20)).</p></details>
-      <div class="row" style="margin-top:22px"><span class="spacer"></span><button id="ng-no">Annuler</button><button class="primary" id="ng-yes">Créer le gang</button></div></div>`;
+      <div class="grid2">${fld('Nom interne (job2)', `<input id="ng-name" placeholder="ex: ballas, vagos" maxlength="${this.catalog.nameMax}">`)}${fld('Label affiché', '<input id="ng-label" placeholder="Ballas" maxlength="50">')}</div>
+      <div class="grid2 mt">${fld('Trésorerie de départ ($)', '<input id="ng-money" type="number" min="0" value="0">')}<p class="hint" style="align-self:end">Le nom est écrit dans <b>jobs2</b> (${this.catalog.nameMax} caractères max : <b>users.job2</b> est un varchar(20)).</p></div>
+      <div class="row" style="margin-top:22px"><span class="spacer"></span><button id="ng-no">Annuler</button><button class="primary" id="ng-yes">Créer le brouillon</button></div></div>`;
     c.classList.remove('hidden');
     const closeDlg = () => { c.classList.add('hidden'); c.innerHTML = ''; };
     document.getElementById('ng-no').onclick = closeDlg;
     c.querySelectorAll('.tpl').forEach(el => el.onclick = () => { this.draftType = el.dataset.type; c.querySelectorAll('.tpl').forEach(t => t.classList.toggle('sel', t === el)); });
     document.getElementById('ng-yes').onclick = () => {
+      const name = document.getElementById('ng-name').value.trim().toLowerCase();
       const label = document.getElementById('ng-label').value.trim();
-      if (!label) return toast('Donne un nom au gang', 'err');
-      const max = this.catalog.nameMax;
-      let name = document.getElementById('ng-name').value.trim().toLowerCase();
-      if (!name) {
-        name = label.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
-        if (!/^[a-z]/.test(name)) name = 'gang_' + name;
-        name = name.slice(0, max).replace(/_+$/, '');
-        let out = name, i = 2;
-        while (this.gangs.some(g => g.name === out)) { const suf = '_' + i++; out = name.slice(0, max - suf.length) + suf; }
-        name = out;
-      }
-      const re = new RegExp(`^[a-z][a-z0-9_]{1,${max - 1}}$`);
-      if (!re.test(name)) return toast(`Nom interne invalide : minuscules, chiffres, _ (2-${max}), commence par une lettre`, 'err');
+      const re = new RegExp(`^[a-z][a-z0-9_]{1,${this.catalog.nameMax - 1}}$`);
+      if (!re.test(name)) return toast(`Nom invalide : minuscules, chiffres, _ (2-${this.catalog.nameMax}), commence par une lettre`, 'err');
+      if (!label) return toast('Label obligatoire', 'err');
       if (this.gangs.some(g => g.name === name)) return toast('Ce gang existe déjà', 'err');
       const money = Math.max(0, Number(document.getElementById('ng-money').value) || 0);
       closeDlg();
@@ -514,14 +503,14 @@ const Builder = {
   /* Onglet Personnaliser (commun à tous les builders) : blip · marker · couleur des menus */
   tab_custom() {
     const g = this.cur.gang, b = g.blip, s = g.settings, acc = s.ui_accent, hexOf = c => '#' + c.map(n => Math.round(n).toString(16).padStart(2, '0')).join('');
-    const status = b.enabled && !(b.coords && b.coords.x != null) ? chip('Position manquante : le blip ne s\'affichera pas', 'bad nodot') : (b.enabled ? chip('Blip actif', 'ok') : chip('Désactivé', 'mute'));
+    const status = b.enabled && !(b.coords && b.coords.x != null) ? chip('⚠ position manquante : le blip ne s\'affichera pas', 'bad nodot') : (b.enabled ? chip('Blip actif', 'ok') : chip('Désactivé', 'mute'));
     const cm = this.catalog.coreMarker || {};
     return BBMap.customizeTab({ noun: 'de ce gang',
       blip: BBMap.blipCard({ base: 'gang.blip', b, title: 'Blip du gang sur la carte (QG)', labelHint: 'Par défaut : nom du gang', hint: status, defSprite: 310,
         extra: `<p class="hint mt">La couleur du blip est aussi celle de la zone sur la carte quand le gang détient un territoire.</p><div class="mt">${coordField('gang.blip.coords', b.coords, { tp: true })}</div>` }),
       marker: BBMap.markerCard({ base: 'gang.settings.marker', m: s.marker || {}, typeKey: 'marker', withEnabled: false, inherit: { marker: cm.type ?? 23, alpha: cm.alpha ?? 150, scale: cm.scale || { x: 1, y: 1, z: 0.5 }, offset: -0.95 },
-        title: 'Markers des points de ce gang', colorHtml: fld('Couleur du marker', `<div class="row"><input type="color" data-path="gang.settings.marker.color" data-t="c" value="${hexOf((s.marker && s.marker.color) || cm.color || [217,196,140])}" style="width:60px"><span class="muted sm-t">${s.marker && s.marker.color ? 'personnalisée' : 'couleur du serveur'}</span>${s.marker && s.marker.color ? '<button class="sm" data-a="gangMkReset">Réinitialiser</button>' : ''}</div>`) }),
-      menu: `<div class="row"><input type="color" data-path="gang.settings.ui_accent" data-t="c" value="${hexOf(acc || (this.catalog.accent || [217,196,140]))}" style="width:60px"><span class="muted sm-t">${acc ? 'personnalisée' : 'couleur du serveur'}</span></div>`,
+        title: 'Markers des points de ce gang', colorHtml: fld('Couleur du marker', `<div class="row"><input type="color" data-path="gang.settings.marker.color" data-t="c" value="${hexOf((s.marker && s.marker.color) || cm.color || [253, 194, 125])}" style="width:60px"><span class="muted sm-t">${s.marker && s.marker.color ? 'personnalisée' : 'couleur du serveur'}</span>${s.marker && s.marker.color ? '<button class="sm" data-a="gangMkReset">Réinitialiser</button>' : ''}</div>`) }),
+      menu: `<div class="row"><input type="color" data-path="gang.settings.ui_accent" data-t="c" value="${hexOf(acc || (this.catalog.accent || [253, 194, 125]))}" style="width:60px"><span class="muted sm-t">${acc ? 'personnalisée' : 'couleur du serveur'}</span></div>`,
       menuSet: !!acc, menuReset: 'gangUiReset', menuHint: "Couleur des menus du gang (F7, trésorerie, tablette…) vue par ses membres. Par défaut : la couleur du serveur. Chaque point peut aussi avoir son propre marker (onglet Points)." });
   },
 
@@ -800,7 +789,7 @@ const MARKER_TYPES = [[0, 'Cône inversé'], [1, 'Cylindre'], [2, 'Chevron épai
   [20, 'Chevron ×1'], [21, 'Chevron ×2'], [22, 'Chevron ×3'], [23, 'Cercle épais'], [24, 'Icône replay'], [25, 'Cercle fin'], [26, 'Cercle fin + flèche'], [27, 'Cercle + flèches'], [28, 'Sphère'],
   [29, 'Symbole dollar'], [30, 'Barres horizontales'], [31, 'Tête de loup'], [32, 'Point d\'interrogation'], [33, 'Symbole avion'], [34, 'Symbole hélico'], [35, 'Symbole bateau'], [36, 'Symbole voiture'],
   [37, 'Symbole moto'], [38, 'Symbole vélo'], [39, 'Symbole camion'], [40, 'Symbole parachute'], [41, 'Lame de scie']];
-const ACCENT_PRESETS = [['Rouge', [239, 68, 68]], ['Orange', [249, 115, 22]], ['Jaune', [250, 204, 21]], ['Vert', [34, 197, 94]], ['Turquoise', [217,196,140]], ['Bleu', [59, 130, 246]], ['Violet', [168, 85, 247]], ['Rose', [236, 72, 153]], ['Blanc', [244, 244, 245]]];
+const ACCENT_PRESETS = [['Rouge', [239, 68, 68]], ['Orange', [249, 115, 22]], ['Jaune', [250, 204, 21]], ['Vert', [34, 197, 94]], ['Turquoise', [253, 194, 125]], ['Bleu', [59, 130, 246]], ['Violet', [168, 85, 247]], ['Rose', [236, 72, 153]], ['Blanc', [244, 244, 245]]];
 
 Object.assign(Builder, {
   async openSettings() {
@@ -874,7 +863,7 @@ Object.assign(Builder, {
     if (!d) return `<div class="card"><div class="card-h"><div class="t">${ic('target', 16)} Marker de ce point</div>${chip('Marker du serveur', 'mute')}</div>
       <p class="hint" style="margin-bottom:12px">Ce point utilise le marker de base du serveur (forme, couleur, taille de pickax_core). Personnalise-le pour ce point uniquement.</p>
       <button class="sm" data-a="styleOn" data-v="${path}">${ic('edit', 14)} Personnaliser ce point</button></div>`;
-    const core = { marker: (this.catalog.coreMarker || {}).type ?? 23, color: (this.catalog.coreMarker || {}).color || [217,196,140], alpha: (this.catalog.coreMarker || {}).alpha ?? 150, scale: (this.catalog.coreMarker || {}).scale || { x: 1, y: 1, z: 0.5 }, offset: -0.95 };
+    const core = { marker: (this.catalog.coreMarker || {}).type ?? 23, color: (this.catalog.coreMarker || {}).color || [253, 194, 125], alpha: (this.catalog.coreMarker || {}).alpha ?? 150, scale: (this.catalog.coreMarker || {}).scale || { x: 1, y: 1, z: 0.5 }, offset: -0.95 };
     return this.markerEditor(path, Object.assign({}, core, d, { scale: Object.assign({}, core.scale, d.scale || {}) }), 'Marker de ce point', false).replace('<button class="sm" data-a="preview"', `<button class="sm danger" data-a="styleOff" data-v="${path}" style="margin-right:8px">Revenir au marker du serveur</button><button class="sm" data-a="preview"`);
   },
 

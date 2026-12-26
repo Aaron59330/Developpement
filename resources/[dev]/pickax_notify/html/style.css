@@ -5,8 +5,8 @@
     --notify-min-height: 65px;
     --notify-gap: 8px;
 
-    --accent: var(--pk-accent,#d9c48c);
-    --accent-rgb: var(--pk-accent-rgb,217,196,140);
+    --accent: var(--pk-accent,#fdc27d);
+    --accent-rgb: var(--pk-accent-rgb,253,194,125);
     --panel-rgb: 22, 23, 28;
     --panel-alpha: .82;
     --text: #f7f7fb;
@@ -14,7 +14,7 @@
     --success: #5be39a;
     --error: #ff7373;
     --warning: #ffd86a;
-    --blue-text: var(--pk-accent,#d9c48c);
+    --blue-text: var(--pk-accent,#fdc27d);
 
     --radius: 0px;
     --side-line-width: 4px;
@@ -60,7 +60,7 @@ html, body {
     height: 100%;
     overflow: hidden;
     background: transparent !important;
-    font-family: 'Plus Jakarta Sans', "Segoe UI", Arial, sans-serif;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
 }
 
 #notifications {
@@ -265,17 +265,9 @@ html, body, #notifications {
 .help-prompt { position: fixed; left: 50%; top: 68%; transform: translate(-50%, -50%); display: flex; align-items: center; gap: 12px; opacity: 0; transition: opacity .15s ease; pointer-events: none; color: #fff; font-weight: 600; font-size: 17px; text-shadow: 0 1px 4px rgba(0,0,0,.85); white-space: nowrap; }
 .help-prompt.show { opacity: 1; }
 .help-prompt .hp-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,.85); box-shadow: 0 0 4px rgba(0,0,0,.6); }
-.help-prompt .hp-key { display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 9px; border-radius: 999px; white-space: nowrap; background: rgba(45,45,45,.55); border: 1px solid rgba(255,255,255,.28); font-size: 15px; box-shadow: 0 0 8px rgba(0,0,0,.35); }
-.help-prompt .key { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 8px; margin: 0 3px; border-radius: 999px; white-space: nowrap; background: rgba(45,45,45,.55); border: 1px solid rgba(255,255,255,.28); font-size: 13px; }
+.help-prompt .hp-key { display: grid; place-items: center; min-width: 34px; height: 34px; padding: 0 9px; border-radius: 999px; white-space: nowrap; background: rgba(40,44,50,.55); border: 1px solid rgba(255,255,255,.28); font-size: 15px; box-shadow: 0 0 8px rgba(0,0,0,.35); }
+.help-prompt .key { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 8px; margin: 0 3px; border-radius: 999px; white-space: nowrap; background: rgba(40,44,50,.55); border: 1px solid rgba(255,255,255,.28); font-size: 13px; }
 
 /* Inventaire ouvert : tout est masqué */
 body.inv-hidden { opacity: 0; transition: opacity .08s linear; }
 body { transition: opacity .12s linear; }
-
-/* historique des notifications (/notifs) */
-#notifHistory { position: fixed; left: var(--notify-left, 1.35vw); bottom: 4vh; width: 360px; max-height: 60vh; overflow: hidden; padding: 12px 14px; border-radius: 10px; background: #131313; border: 1px solid #262626; box-shadow: 0 12px 36px rgba(0,0,0,.5); color: #f2f3f5; opacity: 0; transform: translateY(8px); pointer-events: none; transition: opacity .2s, transform .2s; }
-#notifHistory.show { opacity: 1; transform: none; }
-#notifHistory h2 { margin: 0 0 8px; font-size: 13px; font-weight: 600; color: #a0a6b2; }
-#notifHistory .nh-row { display: flex; gap: 10px; padding: 6px 0; border-top: 1px solid #262626; font-size: 13px; line-height: 1.35; }
-#notifHistory .nh-row time { flex: none; color: #6c7380; font-variant-numeric: tabular-nums; }
-#notifHistory p { margin: 0; color: #6c7380; font-size: 13px; }

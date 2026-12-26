@@ -3,13 +3,13 @@ game 'gta5'
 lua54 'yes'
 
 name 'pickax_wheel'
-description 'Roue d\'armes (maintiens C) : UI GTA VI (React 19) — relâche sur une case pour équiper'
+description 'Roue d\'actions (maintiens TAB) : armes par type, objets, emotes, tenue et raccourcis — sélection à la souris, relâche pour utiliser'
 version '1.0.0'
 
-shared_scripts { 'config.lua' }
+shared_scripts { '@pickax_theme/theme.lua', 'config.lua' }
 client_scripts { 'client/main.lua' }
 
-ui_page 'web/dist/index.html'
-files { 'web/dist/index.html', 'web/dist/assets/*' }
+ui_page 'html/index.html'
+files { 'html/index.html', 'html/style.css', 'html/script.js' }
 
-dependencies { 'ox_inventory' }
+dependencies { 'pickax_theme', 'ox_inventory' }

@@ -15,7 +15,6 @@ ui_page 'html/index.html'
 files {
     'html/index.html',
     'html/style.css',
-    'html/pro.css',
     'html/script.js',
     'html/music/*',
     'html/places/*',

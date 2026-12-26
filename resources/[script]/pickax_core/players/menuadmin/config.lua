@@ -23,7 +23,7 @@ ConfigMenuAdmin = {
     Commande = {
         CommandeName = "menuadmin",
         Desc = "Menu admin",
-        Bind = "DELETE"
+        Bind = "F11"
     },
 
     adminRanks = {
@@ -49,14 +49,14 @@ ConfigMenuAdmin = {
         ["NotAcces"] = "Vous n'avez pas accès à cette commande",
         ["SpectEnCours"] = "~g~Mode spectateur en cours",
         ["SpectStop"] = "~b~Mode spectateur arrêtée",
-        ["UChangePed"] = 'Changement en PED Effectué Avec Succès !',
+        ["UChangePed"] = '✅ Changement en PED Effectué Avec Succès !',
         ["UHaveShield"] = "Vous avez été ~b~blindé~s~ par un (staff)",
         ["NewReport"] = 'Un nouveau report à été effectué par l\'ID : ~p~%s~s~ !',
         ["CloseReport"] = 'Le report de ~b~%s~s~ à été fermé !',
-        ["YouReceiveWeapon"] = "~g~Give d'arme effectué avec succès !",
+        ["YouReceiveWeapon"] = "~g~✅ Give d'arme effectué avec succès !",
         ["ReceiveMessage"] = "~r~Message du staff: ~s~%s",
         ["DeleteWeapon"] = "~r~Vos armes on été supprimé par le staff : %s~s~",
-        ["DeleteWeaponSource"] = "~g~Supression de toutes les armes effectué avec succès !",
+        ["DeleteWeaponSource"] = "~g~✅ Supression de toutes les armes effectué avec succès !",
         ["ReceiveMoney"] = "~g~Vous avez reçu de l'argent par un admin : %s",
         ["ReceiveMoney2"] = "~g~Vous avez reçu de l'argent en banque par un admin : %s",
         ["ReceiveMoney3"] = "~g~Vous avez reçu de l'argent sale par un admin : %s",
@@ -605,8 +605,8 @@ ConfigMenuAdminNoclip = {
     Commande = {
         CommandeName = "noclip",
         Desc = "Noclip admin",
-        Bind = "INSERT",
-        openKey = 121--Correspond à INSERT
+        Bind = "F2",
+        openKey = 289--Correspond au F2
     },
 
     Texte = {
@@ -701,7 +701,7 @@ ConfigMenuAdministrationAdmin = {
     utils = {
         keyboard = function(title,mess, maxamount)
             if maxamount == nil then maxamount = 30 end
-            if GetResourceState('pickax_ui') == 'started' then
+            if GetResourceState('pickax_ui') == 'started' and not (ConfigContextList and ConfigContextList.NativeKeyboard ~= false) then
                 -- Fenêtre de saisie NUI (pickax_ui) ; nil si annulé
                 return exports['pickax_ui']:Input({ title = title, placeholder = mess, max = maxamount })
             end

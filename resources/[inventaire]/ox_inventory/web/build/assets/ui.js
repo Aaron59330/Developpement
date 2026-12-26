@@ -164,10 +164,6 @@
     <div id="backdrop"></div>
     <div id="stage">
       <img id="logo" src="assets/logo.png" alt="" onerror="this.style.display='none'">
-      <header id="topbar">
-        <div class="tb-tabs" data-role="tb-tabs"></div>
-        <label class="tb-search">${ICON.search}<input type="text" data-role="tb-search" placeholder="Rechercher un objet" autocomplete="off" spellcheck="false"></label>
-      </header>
       <section class="panel left" id="panel-left">
         <div class="panel-head">
           <div class="panel-title"><div class="hex">${ICON.user}</div><h2 data-role="title"></h2></div>
@@ -214,8 +210,6 @@
           <div class="grid" data-role="grid"></div>
         </div>
       </section>
-
-      <section id="overview" class="panel ov"></section>
 
       <div class="amount-box">
         <div class="amount-label" data-role="amount-label">Quantité</div>
@@ -292,7 +286,7 @@
     const base = hslToRgb(hsl.h, hsl.s, hsl.l);
     const light = hslToRgb(hsl.h, hsl.s, Math.min(.85, hsl.l + .1));
     const dark = hslToRgb(hsl.h, hsl.s, Math.max(.12, hsl.l - .12));
-    const bg = hslToRgb(hsl.h, 0, .08);
+    const bg = hslToRgb(hsl.h, Math.min(.45, hsl.s), .08);
     root.setProperty('--accent', toHex(base));
     root.setProperty('--accent-2', toHex(light));
     root.setProperty('--accent-light', toHex(hslToRgb(hsl.h, hsl.s, Math.min(.85, hsl.l + .06))));
@@ -304,7 +298,7 @@
   }
   const themeColor = () => {
     const c = window.INVENTORY_THEME && window.INVENTORY_THEME.color;
-    return (!c || c === 'auto') ? (window.PICKAX_INV_COLOR || window.PICKAX_ACCENT || '#d9c48c') : c;
+    return (!c || c === 'auto') ? (window.PICKAX_INV_COLOR || window.PICKAX_ACCENT || '#fdc27d') : c;
   };
   applyTheme(themeColor());
   window.addEventListener('pickax-theme', () => applyTheme(themeColor()));     // la couleur du core est lue après le chargement
@@ -357,12 +351,12 @@
   /* ---------- échelle ---------- */
   let curScale = 1;
   function rescale() {
-    const s = Math.min(window.innerWidth / 1920, window.innerHeight / 1080);
+    const s = Math.min(window.innerWidth / 1590, window.innerHeight / 868);
     curScale = s;
     document.documentElement.style.setProperty('--scale', String(s));
     // mise à l'échelle par « zoom » (texte et images nets) : la scène est centrée à la main, en unités de la scène
-    document.documentElement.style.setProperty('--sx', ((window.innerWidth / s - 1920) / 2) + 'px');
-    document.documentElement.style.setProperty('--sy', ((window.innerHeight / s - 1080) / 2) + 'px');
+    document.documentElement.style.setProperty('--sx', ((window.innerWidth / s - 1590) / 2) + 'px');
+    document.documentElement.style.setProperty('--sy', ((window.innerHeight / s - 868) / 2) + 'px');
     return s;
   }
   window.addEventListener('resize', rescale);
@@ -387,42 +381,6 @@
       applyFilters(side);
     });
     ui[side].search.addEventListener('input', () => { state.search[side] = ui[side].search.value.trim().toLowerCase(); applyFilters(side); });
-  }
-
-
-  /* ---------- barre du haut (onglets + recherche) et aperçu ---------- */
-  const TB = [['all', 'Tout'], ['clothes', 'Vêtements'], ['weapons', 'Armes'], ['other', 'Utilitaires']];
-  function countOf(id) { const f = FILTERS.find(x => x.id === id); return state.left.items.filter(it => hasItem(it) && f.test(it)).length; }
-  function renderTopbar() {
-    const box = $('[data-role=tb-tabs]'); if (!box) return;
-    box.innerHTML = TB.map(([id, l]) => `<button type="button" data-tb="${id}" class="${state.filter.left === id ? 'on' : ''}">${l}<i>${countOf(id)}</i></button>`).join('');
-  }
-  document.addEventListener('click', e => {
-    const b = e.target.closest && e.target.closest('[data-tb]'); if (!b) return;
-    state.filter.left = b.dataset.tb;
-    ui.left.rail.querySelectorAll('button').forEach(x => x.classList.toggle('active', x.dataset.filter === b.dataset.tb));
-    applyFilters('left'); renderTopbar();
-  });
-  const tbs = $('[data-role=tb-search]');
-  if (tbs) tbs.addEventListener('input', () => { state.search.left = tbs.value.trim().toLowerCase(); ui.left.search.value = tbs.value; applyFilters('left'); });
-  function renderOverview() {
-    const ov = $('#overview'); if (!ov) return;
-    const r = state.right, showOv = (r.type === 'drop' || r.type === 'newdrop' || !r.type) && !r.items.some(hasItem);
-    stage.classList.toggle('with-ov', showOv);
-    if (!showOv) return;
-    const inv = state.left, items = inv.items.filter(hasItem);
-    const total = items.reduce((a, it) => a + it.weight, 0), max = inv.maxWeight || 1;
-    const kg = n => (Math.round(n / 100) / 10).toString().replace('.', ',');
-    const top = items.slice().sort((a, b) => b.weight - a.weight).slice(0, 4);
-    const sum = top.reduce((a, it) => a + it.weight, 0) || 1;
-    ov.innerHTML = `
-      <div class="ov-cards">
-        <div class="ov-card"><small>POIDS</small><b>${kg(total)} <span>/ ${kg(max)} kg</span></b><div class="bar"><i style="width:${Math.min(100, total / max * 100)}%"></i></div><em>${kg(Math.max(0, max - total))} kg de libre</em></div>
-        <div class="ov-card"><small>OBJETS</small><b>${items.length} <span>sur vous</span></b></div>
-      </div>
-      <h3>Ce qui pèse le plus <span>${kg(total)} kg sur ${kg(max)} kg</span></h3>
-      <div class="ov-stack">${top.map((it, i) => `<i style="flex:${it.weight};opacity:${1 - i * .22}"></i>`).join('')}</div>
-      <div class="ov-list">${top.map(it => `<div><span>${esc(itemLabel(it))}</span><b>${kg(it.weight)} kg</b></div>`).join('') || '<p>Aucun objet</p>'}</div>`;
   }
 
   function itemLabel(it) {
@@ -533,7 +491,7 @@
     el._num.textContent = it.slot;
     el.classList.toggle('hasnum', el._num.style.display === 'block');
     // poids de la pile (kg) : petit badge en haut à gauche de la case
-    el._wt.textContent = (inv.type === 'shop' || !(it.weight > 0)) ? '' : String(Math.round(((it.weight || 0) / 1000) * 100) / 100);
+    el._wt.textContent = inv.type === 'shop' ? '' : String(Math.round(((it.weight || 0) / 1000) * 10) / 10);
 
     if (inv.type === 'shop' && it.price !== undefined && it.price > 0) {
       el._price.style.display = 'block';
@@ -636,7 +594,7 @@
     }
 
     if (inv.maxWeight) {
-      const p3 = n => String(Math.round(n));
+      const p3 = n => String(Math.round(n)).padStart(3, '0');
       u.weight.innerHTML = `${p3(total / 1000)} kg <small>/ ${p3(inv.maxWeight / 1000)} kg</small>`;
       u.barWrap.style.display = 'block';
       u.bar.style.width = `${Math.min(100, (total / inv.maxWeight) * 100)}%`;
@@ -657,7 +615,6 @@
     renderHead('left'); renderHead('right');
     renderSlots('left'); renderSlots('right');
     renderHotbar();
-    renderTopbar(); renderOverview();
   }
 
   function setPaymentUI() {
