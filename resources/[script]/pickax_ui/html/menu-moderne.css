@@ -124,3 +124,38 @@ html #wrap[data-style="moderne"] #items .it:not(.act) { background: transparent 
 html #wrap[data-style="moderne"] #items .it:not(.act):hover { background: rgba(255,255,255,.08) !important; }
 html #wrap[data-style="moderne"] #items .sep { background: transparent !important; }
 html #wrap[data-style="moderne"] .keys { margin: 8px 12px 4px !important; }
+
+/* ═════ Look « sx » (menu personnel) : bandeau blanc avec le logo, liste noire, sections en gras, ligne active avec trait blanc, bloc de description ═════ */
+html #wrap[data-style="moderne"].sx { left: 29px !important; top: 17px !important; }
+html #wrap.sx #col { width: 432px !important; gap: 0 !important; }
+html #wrap.sx #menu.card { background: #0a0a0a !important; border-radius: 0 !important; width: 432px !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html #wrap.sx #banner { display: block !important; width: 432px !important; height: 107px !important; object-fit: contain !important; background: #fff !important; padding: 14px 40px !important; box-sizing: border-box !important; }
+html #wrap.sx #banner.hidden { display: block !important; }
+html #wrap.sx .ttl h1 { display: none !important; }
+html #wrap.sx .head { display: grid !important; grid-template-columns: 1fr auto !important; background: #0a0a0a !important; padding: 0 16px !important; height: 44px !important; align-items: center !important; }
+html #wrap.sx .ttl { display: block !important; }
+html #wrap.sx .ttl p { display: block !important; background: none !important; margin: 0 !important; padding: 0 !important; font: 600 15px 'Plus Jakarta Sans', sans-serif !important; color: #fff !important; border-radius: 0 !important; }
+html #wrap.sx .ttl p::after { content: none !important; }
+html #wrap.sx .pill { background: none !important; padding: 0 !important; margin: 0 !important; font: 500 13px 'Plus Jakarta Sans', sans-serif !important; color: #fff !important; border-radius: 0 !important; border: 0 !important; display: block !important; }
+html #wrap.sx #items { background: #0a0a0a !important; border-radius: 0 !important; padding: 0 14px 6px 14px !important; }
+html #wrap.sx .sep { background: none !important; border: 0 !important; margin: 0 !important; padding: 10px 0 4px 3px !important; font: 700 18px 'Plus Jakarta Sans', sans-serif !important; color: #fff !important; text-transform: none !important; letter-spacing: -.01em !important; text-align: left !important; }
+html #wrap.sx .it { height: 36px !important; margin: 1px 0 !important; border-radius: 0 !important; background: #141414 !important; border: 0 !important; box-shadow: none !important; padding: 0 12px !important; position: relative; }
+html #wrap.sx .it .lb { font: 400 15px 'Plus Jakarta Sans', sans-serif !important; color: #8e8e8e !important; letter-spacing: .01em !important; text-align: left !important; }
+html #wrap.sx .it.act { background: #1c1c1c !important; }
+html #wrap.sx .it.act::before { content: '' !important; position: absolute !important; left: -1px !important; top: 0; bottom: 0; width: 3px !important; background: #fff !important; border-radius: 0 !important; }
+html #wrap.sx .it.act .lb { color: #fff !important; font-weight: 600 !important; }
+html #wrap.sx #desc { background: #0a0a0a !important; border-radius: 0 !important; border: 0 !important; border-top: 1px solid #1c1c1c !important; padding: 12px 10px !important; font: 400 17px/1.35 'Plus Jakarta Sans', sans-serif !important; color: #fff !important; width: 432px !important; margin-top: 6px !important; backdrop-filter: none !important; }
+html #wrap.sx #desc .dt { color: #fff !important; font-size: 17px !important; }
+html body #wrap.sx .ttl #sub { display: block !important; }
+html body #wrap.sx #menu.card { background: linear-gradient(#fff 0 107px, #0a0a0a 107px) !important; }
+html body #wrap.sx #banner { background: transparent !important; filter: brightness(0) !important; }
+html body #wrap.sx .it .ico, html body #wrap.sx .it .ic { display: none !important; }
+html body #wrap.sx .keys { display: none !important; }
+html body #wrap.sx .it > i, html body #wrap.sx .it > .bd, html body #wrap.sx .it .ico0 { display: none !important; }
+html body #wrap.sx #items .it { background: #141414 !important; border-radius: 0 !important; height: 36px !important; }
+html body #wrap.sx #items .it.act { background: #1c1c1c !important; }
+html body #wrap.sx #items .it:not(.act) .lb { color: #8e8e8e !important; }
+html body #wrap.sx .head { align-items: center !important; } html body #wrap.sx .pill { align-self: center !important; }
+html body #wrap.sx #desc { border-radius: 0 !important; border: 0 !important; border-top: 1px solid #1c1c1c !important; box-shadow: none !important; background: #0a0a0a !important; }
+html body #wrap.sx .desc, html body #wrap.sx #desc.desc { border-radius: 0 !important; border: 0 !important; border-top: 1px solid #1c1c1c !important; background: #0a0a0a !important; box-shadow: none !important; }
+html body #wrap.sx .desc::before, html body #wrap.sx .desc::after { display: none !important; }

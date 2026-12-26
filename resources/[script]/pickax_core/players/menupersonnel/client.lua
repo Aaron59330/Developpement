@@ -304,6 +304,7 @@ local function OpenMenu()
 	PrefsSyncSel()
 
 	RageUI.Visible(mainmenu, not RageUI.Visible(mainmenu))
+	if GetResourceState('pickax_ui') == 'started' then exports['pickax_ui']:SetLook('sx') end
 
 	while mainmenu do
 		Wait(0)
@@ -823,6 +824,7 @@ local function OpenMenu()
 			mainmenu = RMenu:DeleteType("mainmenu")
 		end
 	end
+	if GetResourceState('pickax_ui') == 'started' then exports['pickax_ui']:SetLook('') end
 end
 
 --Register
@@ -833,5 +835,5 @@ exports('OpenClassicMenu', function() OpenMenu() end)
 exports('HubKeys', function() return MenuKeys() end)
 exports('HubCommands', function() return MenuCommands() end)
 RegisterCommand(ConfigMenuF5.Commande.CommandeName, function()
-	if GetResourceState('pickax_hub') == 'started' then exports['pickax_hub']:Toggle() else OpenMenu() end
+	OpenMenu()
 end)

@@ -65,10 +65,13 @@ for _, k in ipairs({ 'accent', 'bg', 'text', 'selbg', 'selborder', 'btnRadius', 
 local EDITABLE = { size = true, sound = true, volume = true }
 
 local shown, last = false, nil
+local look = ''
+exports('SetLook', function(v) look = v or '' if shown and last then last.cfg = settings last.cfg.look = look SendNUIMessage({ a = 'menu', d = last }) end end)
 
 local function push()
     if shown and last then
         last.cfg = settings
+        last.cfg.look = look
         SendNUIMessage({ a = 'menu', d = last })
     end
 end
