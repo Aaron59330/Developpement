@@ -7,7 +7,7 @@ local function call(name, ...)
     local p = promise.new()
     local ok = pcall(ESX.TriggerServerCallback, name, function(...) p:resolve({ ... }) end, ...)
     if not ok then return nil end
-    SetTimeout(3000, function() if p.state == 0 then p:resolve({}) end end)
+    SetTimeout(1500, function() if p.state == 0 then p:resolve({}) end end)
     return Citizen.Await(p)[1]
 end
 
@@ -51,7 +51,9 @@ local function Open(m)
     open = true
     SetNuiFocus(true, true)
     TriggerEvent('pickax:inventory', true)          -- masque les HUD, comme l'inventaire
-    SendNUIMessage({ action = 'open', mode = mode, discord = Config.Discord, data = Collect() })
+    local ok, data = pcall(Collect)
+    if not ok then print('[pickax_hub] Collect : ' .. tostring(data)) data = { name = GetPlayerName(PlayerId()), first = GetPlayerName(PlayerId()), sid = GetPlayerServerId(PlayerId()), cash = 0, bank = 0, black = 0, job = '-', bills = {}, status = {}, keys = {}, cmds = {}, vehicles = {}, state = {} } end
+    SendNUIMessage({ action = 'open', mode = mode, discord = Config.Discord, data = data })
 end
 
 local function Close()
@@ -66,12 +68,12 @@ exports('Open', Open)
 exports('Close', Close)
 exports('Toggle', function(m) if open then Close() else Open(m) end end)
 
-RegisterNUICallback('gta', function(_, cb) Close() cb(1) Wait(150) ActivateFrontendMenu(`FE_MENU_VERSION_LANDING_MENU`, false, -1) end)
+RegisterNUICallback('gta', function(_, cb) Close() cb(1) Wait(150) ActivateFrontendMenu(joaat('FE_MENU_VERSION_LANDING_MENU'), false, -1) end)
 RegisterNUICallback('close', function(_, cb) Close() cb(1) end)
 RegisterNUICallback('boutique', function(_, cb) Close() cb(1) Wait(150) pcall(function() exports['pickax_boutique']:Open() end) end)
 RegisterNUICallback('classic', function(_, cb) Close() cb(1) Wait(150) pcall(function() exports['pickax_core']:OpenClassicMenu() end) end)
 RegisterNUICallback('discord', function(_, cb) cb(1) SendNUIMessage({ action = 'copy', text = Config.Discord }) end)
-RegisterNUICallback('refresh', function(_, cb) cb(Collect()) end)
+RegisterNUICallback('refresh', function(_, cb) local ok, d = pcall(Collect) cb(ok and d or {}) end)
 RegisterNUICallback('pay', function(d, cb)
     call('esx_billing:payBill', d.id)
     cb(Collect())
