@@ -49,18 +49,18 @@ html .srv{overflow:hidden}
 html .discord{font-size:11px!important;overflow:hidden;text-overflow:ellipsis;max-width:150px}
 html .server{font-size:16px!important}
 /* cohérence : mêmes arrondis que les écrans (cartes 10, pastilles 6, icônes 8, fenêtres 12) */
-html .card{border-radius:10px!important}
-html .jobicon,html .notify-icon{border-radius:8px!important}
-html .tag,html .notify-repeat{border-radius:6px!important}
-html .strip{border-radius:10px!important}
+
+
+
+
 html .notification{border-radius:10px!important}
 html .panel{border-radius:10px!important}
-html .row{border-radius:8px!important}
+
 html .hh-bar,html .hh-fill,html .hh-ghost{border-radius:5px!important}
 
 /* ═════ Style « verre » : cartes translucides floutées à bords fins arrondis, texte 'Plus Jakarta Sans' gras serré, accents à la couleur du serveur ═════ */
 html body, html body *:not(svg):not(path):not(circle):not(rect):not(line) { font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important; font-style: normal !important; text-transform: none !important; letter-spacing: -.01em !important; }
-html body :is(.card, .chip, .strip, .hud-element, #notifHistory) { border-radius: 16px !important; }
+html body :is(.card, .strip, .hud-element, #notifHistory) { border-radius: var(--r, 16px) !important; }
 html body .card { background: rgba(14,15,19,.6) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.12) !important; box-shadow: 0 10px 30px rgba(0,0,0,.35) !important; }
 html body .card::after { display: none !important; }
 html body :is(.server, .jobname) { font-size: 17px !important; font-weight: 700 !important; color: #fff !important; }
@@ -68,7 +68,7 @@ html body :is(.discord, .jobgrade, .row .lbl) { font-size: 12px !important; font
 html body :is(.row .state, .money .row b) { font-size: 17px !important; font-weight: 700 !important; color: #fff !important; }
 html body .tag { background: #fff !important; color: #0b0b0d !important; font-size: 12px !important; font-weight: 700 !important; padding: 2px 9px !important; border-radius: 8px !important; }
 html body .tag:not(.on) { background: rgba(255,255,255,.12) !important; color: #fff !important; }
-html body .jobicon { background: rgba(255,255,255,.1) !important; border: 1px solid rgba(255,255,255,.14) !important; border-radius: 12px !important; } html body .jobicon svg { color: #fff !important; stroke: #fff !important; }
+html body .jobicon { background: rgba(255,255,255,.1) !important; border: 1px solid rgba(255,255,255,.14) !important; border-radius: calc(var(--r, 12px) * .75) !important; } html body .jobicon svg { color: #fff !important; stroke: #fff !important; }
 html body .notification { background: rgba(14,15,19,.78) !important; -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,.14) !important; border-radius: 16px !important; box-shadow: 0 10px 30px rgba(0,0,0,.4) !important; }
 html body .notify-subject { font-size: 15px !important; font-weight: 700 !important; color: #fff !important; }
 html body .notify-message { font-size: 13px !important; font-weight: 500 !important; color: #d4d4da !important; letter-spacing: -.005em !important; }
@@ -90,3 +90,11 @@ html body #serverCard .chip svg { width: 14px !important; height: 14px !importan
 html body #serverCard .chip svg { display: none !important; }
 html body #serverCard .chip:nth-child(1)::before { content: 'ID'; font-size: 12px; font-weight: 500; color: #a3a3ad; margin-right: 4px; }
 html body #serverCard .chip:nth-child(2)::after { content: ' en ligne'; font-size: 12px; font-weight: 500; color: #a3a3ad; margin-left: 4px; }
+
+/* argent intégré au bloc du haut, sans cadre */
+html body #serverCard .moneyline { display: flex !important; gap: 14px !important; align-items: baseline !important; justify-content: flex-end !important; background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin-top: 2px !important; }
+html body #serverCard .moneyline::after { display: none !important; }
+html body #serverCard .moneyline .row { display: flex !important; align-items: baseline !important; gap: 5px !important; padding: 0 !important; background: none !important; border: 0 !important; }
+html body #serverCard .moneyline .ico { display: none !important; }
+html body #serverCard .moneyline .lbl { font-size: 12px !important; font-weight: 500 !important; color: #a3a3ad !important; text-shadow: 0 1px 4px rgba(0,0,0,.8) !important; }
+html body #serverCard .moneyline .state { font-size: 14px !important; font-weight: 700 !important; color: #fff !important; text-shadow: 0 1px 4px rgba(0,0,0,.8) !important; }
