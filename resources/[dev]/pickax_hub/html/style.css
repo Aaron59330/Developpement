@@ -136,3 +136,4 @@ body[data-mode="orga"] .rail, body[data-mode="orga"] #btnShop { display: none; }
 .sw.on { background: var(--acc); }
 .pbar i { background: linear-gradient(90deg, var(--acc-d), var(--acc)); }
 .big { color: #fff; -webkit-text-fill-color: #fff; background: none; }
+#tabs button { position: relative; } .stats div { border-radius: 12px; }
