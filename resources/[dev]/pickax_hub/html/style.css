@@ -54,3 +54,12 @@ main::-webkit-scrollbar { width: 6px; } main::-webkit-scrollbar-thumb { backgrou
 .hints { position: absolute; left: 50%; bottom: 34px; transform: translateX(-50%); display: flex; gap: 22px; padding: 10px 18px; border-radius: 15px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); font-size: 13px; color: #e4e4e8; white-space: nowrap; }
 .hints b { display: inline-block; padding: 2px 8px; margin-right: 5px; border-radius: 7px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.18); font-size: 11px; font-weight: 700; color: #fff; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; }
+
+.aff { display: grid; grid-template-columns: 280px 1fr 1fr; gap: 24px; height: calc(100vh - 120px - 96px - 110px); }
+.aff .card { padding: 18px 20px; } .aff h2 { font-size: 18px; }
+.aff .side small { color: var(--mute); font-size: 12px; font-weight: 600; }
+.aff .nv { margin-top: 10px; height: 36px; padding: 0 12px; border-radius: 10px; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 600; }
+.aff .nv.on { background: #fff; color: #0b0b0d; } .aff .nv svg { width: 16px; height: 16px; }
+.aff .ctr { margin-top: 90px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 10px; }
+.aff .ctr h3 { font-size: 22px; letter-spacing: -.02em; } .aff .ctr p { color: var(--mute); font-size: 14px; max-width: 390px; line-height: 1.45; }
+.aff .row small { font-size: 12px; font-weight: 500; line-height: 1.35; }

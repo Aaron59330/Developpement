@@ -1,5 +1,5 @@
 const $ = s => document.querySelector(s);
-const NAMES = { accueil: 'Accueil', factures: 'Factures', documents: 'Documents', entreprises: 'Entreprises', vip: 'VIP', touches: 'Touches', commandes: 'Commandes' };
+const NAMES = { accueil: 'Accueil', factures: 'Factures', documents: 'Documents', entreprises: 'Entreprises', organisation: 'Organisation', groupe: 'Groupe', vip: 'VIP', touches: 'Touches', commandes: 'Commandes' };
 const ICO = {
   user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
   file: '<path d="M7 3h8l4 4v14H7zM15 3v4h4M10 12h6M10 16h6"/>',
@@ -20,7 +20,17 @@ const post = (n, d) => fetch(`https://${GetParentResourceName()}/${n}`, { method
 const head = (icon, title, sub, stats) => `<div class="head"><div class="tile">${svg(icon)}</div><div><h1>${title}</h1><p>${sub}</p></div>${stats ? `<div class="stats">${stats.map(s => `<div><small>${s[0]}</small><b>${s[1]}</b></div>`).join('')}</div>` : ''}</div>`;
 const empty = (t, s) => `<div class="empty">${svg('file')}<b>${t}</b>${s}</div>`;
 
+const ICO2 = { shield: '<path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/>', users: '<circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.4"/><path d="M3 19c0-3.3 2.7-5.4 6-5.4s6 2.1 6 5.4M15.5 14c3 0 5.5 1.7 5.5 4.6"/>', trophy: '<path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M12 13v4M8 20h8"/>', mail: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>', target: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/>', bank: '<path d="M3 9l9-5 9 5M5 9v9M9.5 9v9M14.5 9v9M19 9v9M3 20h18"/>', eye: '<path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>', star: ICO.star, home: '<path d="M4 11l8-7 8 7v9H4z"/>' };
+const ico2 = n => `<svg viewBox="0 0 24 24">${ICO2[n]}</svg>`;
+function aff(title, sub, icon, bigTitle, bigText, btn, listTitle, list) {
+  return head('build', title, sub) + `<div class="aff">
+    <div class="card side"><small>Général</small><div class="nv on">${ico2('home')}Accueil</div></div>
+    <div class="card mid"><h2>${title}</h2><p class="mut">Vous n'en avez pas encore</p><div class="ctr"><span class="tile">${ico2(icon)}</span><h3>${bigTitle}</h3><p>${bigText}</p>${btn ? `<button class="btn a">${btn}</button>` : ''}</div></div>
+    <div class="card rt"><h2>${listTitle}</h2><div class="rows">${list.map(l => `<div class="row"><span class="tile" style="width:34px;height:34px;border-radius:10px">${ico2(l[0])}</span><span style="display:flex;flex-direction:column;gap:2px">${l[1]}<small class="mut">${l[2]}</small></span></div>`).join('')}</div></div></div>`;
+}
 const PAGES = {
+  organisation() { return aff('Organisation', 'Organisation, aucune affiliation', 'shield', 'Aucune organisation', 'Les organisations recrutent directement en jeu : un membre qui en a le droit vous propose de rejoindre la sienne.', '', 'Ce qu\'une organisation apporte', [['target', 'Des missions illégales', 'Contrats clandestins et activités réservées aux organisations.'], ['trophy', 'Des paliers et un classement', 'De Petite frappe à Organisation / Cartel : chaque tranche ouvre plus de membres, une autre drogue et de plus gros braquages.'], ['bank', 'Des business illégaux', 'Des installations illégales à revendiquer et à défendre.'], ['mail', 'Le Dark Chat', 'Un canal anonyme commun à toutes les organisations, sur les laptops des bureaux.']]); },
+  groupe() { return aff('Groupe indépendant', 'Groupe indépendant, aucune affiliation', 'users', 'Montez votre groupe', 'Créez un groupe indépendant pour jouer avec vos amis, réaliser diverses activités et bénéficier d\'options comme la fouille.', '+ Créer un groupe indépendant', 'Ce qu\'il vous apporte', [['users', 'Jusqu\'à 8 membres', 'Vos amis rejoignent le groupe et partagent ses activités.'], ['star', 'Des rangs et des permissions', 'Modifier les permissions, Recruter, Promouvoir, Rétrograder, Licencier'], ['trophy', 'Une expérience commune', 'Jusqu\'à 250 000 XP, gagnée par les ventes et les braquages de commerces.'], ['eye', 'Des options comme la fouille', 'Réservées aux membres d\'un groupe.']]); },
   accueil(d) {
     const bills = d.bills || [], owe = bills.reduce((a, b) => a + (Number(b.amount) || 0), 0);
     const on = (d.status || []).filter(j => j.online).length;
