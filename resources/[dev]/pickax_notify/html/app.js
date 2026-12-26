@@ -360,8 +360,9 @@ function createNotification(data) {
         <div class="notify-repeat">1</div>
         <div class="notify-header">
             <div class="notify-icon ${iconKind}${named ? ' named' : ''}">${icon}</div>
-            <div>${title}</div>
+            <div class="notify-title">${title}</div>
             ${subject}
+            <span class="notify-x" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></span>
         </div>
         <div class="notify-message">${formatGtaText(data.message)}</div>
     `;
