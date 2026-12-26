@@ -167,3 +167,5 @@ html body #wrap.sx #items .it.act { background: #1d1d1d !important; }
 html body #wrap.sx #items .it.act::before { content: '' !important; display: block !important; position: absolute !important; left: 0 !important; top: 0 !important; bottom: 0 !important; width: 3px !important; background: #fff !important; }
 html body #wrap.sx #items .it svg { position: static !important; }
 html body #wrap.sx #items .sep { display: flex !important; align-items: center !important; min-height: 34px !important; height: auto !important; padding: 6px 0 2px 3px !important; margin: 0 !important; font-size: 15px !important; line-height: 1.25 !important; font-weight: 700 !important; }
+html body #wrap.sx #items .it svg { margin: 0 !important; align-self: center !important; transform: translateY(4px); }
+html body #wrap.sx .pill { transform: translateY(1px); }
