@@ -183,7 +183,7 @@
 
       <section class="panel center" id="panel-center">
         <div class="panel-head">
-          <div class="panel-title"><div class="hex">${ICON.hanger}</div><h2>${esc('Vêtements')}</h2></div>
+          <div class="panel-title"><div class="hex">${ICON.hanger}</div><h2>${esc('Tenue')}</h2></div>
         </div>
         <div class="cloth-area">
           <div class="cloth-col l" data-role="cloth-l"></div>
@@ -338,7 +338,7 @@
     else if (typeof cfg.backdropOpacity === 'number') bd.style.setProperty('--backdrop-opacity', String(Math.max(0, Math.min(1, cfg.backdropOpacity))));
     const t = cfg.tenue || {};
     if (t.enabled === false) $('#tenue-row').style.display = 'none';
-    $('[data-role=tenue-label]').textContent = t.label || 'Vêtements';
+    $('[data-role=tenue-label]').textContent = t.label || 'Tenue';
     const img = $('[data-role=tenue-img]');
     if (t.image) img.src = t.image; else img.style.display = 'none';
     const slot = $('#tenue-row .tenue-slot');
@@ -475,7 +475,7 @@
       el.classList.remove('hasnum');
       el._pic.removeAttribute('src');
       el._src = null;
-      if (el._outfit) el._label.textContent = ((window.INVENTORY_THEME || {}).tenue || {}).label || 'Vêtements';
+      if (el._outfit) el._label.textContent = ((window.INVENTORY_THEME || {}).tenue || {}).label || 'Tenue';
       return;
     }
 
