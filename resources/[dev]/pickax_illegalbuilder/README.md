@@ -15,7 +15,7 @@ Le **Gang Builder** (`pickax_gangbuilder`) reste un builder à part.
 
 ## Installation
 - `ensure pickax_illegalbuilder` (après `es_extended`, `oxmysql`).
-- Les tables `illegalbuilder_*` sont créées au premier démarrage (`sql/install.sql`).
+- Les tables `illegalbuilder_*` sont créées par database.sql.
 - Les drogues et braquages déjà créés dans l'ancien World Builder sont **repris automatiquement** (une seule fois) puis retirés de l'ancien builder.
 - Le Go Fast qui était un simple fichier de config dans `pickax_core` est remplacé par le module « Go Fast » : crée-en un depuis le builder (modèle « Go Fast classique »).
 
