@@ -3323,4 +3323,21 @@ INSERT INTO `items` (`name`,`label`,`weight`,`rare`,`can_remove`) SELECT 'rope',
 INSERT INTO `items` (`name`,`label`,`weight`,`rare`,`can_remove`) SELECT 'tablet','Tablette',0.6,0,1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `items` WHERE `name`='tablet');
 INSERT INTO `items` (`name`,`label`,`weight`,`rare`,`can_remove`) SELECT 'powerbank','Batterie externe',0.3,0,1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `items` WHERE `name`='powerbank');
 INSERT INTO `items` (`name`,`label`,`weight`,`rare`,`can_remove`) SELECT 'carplay','Boîtier CarPlay',0.3,0,1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `items` WHERE `name`='carplay');
+
+-- Items définis dans ox_inventory/data/items.lua et absents ci-dessus
+INSERT INTO `items` (`name`,`label`,`weight`,`rare`,`can_remove`) SELECT 'clothes_outfit','Tenue',500,0,1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `items` WHERE `name`='clothes_outfit');
+INSERT INTO `items` (`name`,`label`,`weight`,`rare`,`can_remove`) SELECT 'clothes_hat','Hat',50,0,1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `items` WHERE `name`='clothes_hat');
+INSERT INTO `items` (`name`,`label`,`weight`,`rare`,`can_remove`) SELECT 'clothes_ears','Ear Accessories',50,0,1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `items` WHERE `name`='clothes_ears');
+INSERT INTO `items` (`name`,`label`,`weight`,`rare`,`can_remove`) SELECT 'clothes_tshirt','T-Shirt',50,0,1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `items` WHERE `name`='clothes_tshirt');
+INSERT INTO `items` (`name`,`label`,`weight`,`rare`,`can_remove`) SELECT 'clothes_torso','Jacket',50,0,1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `items` WHERE `name`='clothes_torso');
+INSERT INTO `items` (`name`,`label`,`weight`,`rare`,`can_remove`) SELECT 'clothes_arms','Gloves',50,0,1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `items` WHERE `name`='clothes_arms');
+INSERT INTO `items` (`name`,`label`,`weight`,`rare`,`can_remove`) SELECT 'clothes_pants','Pants',50,0,1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `items` WHERE `name`='clothes_pants');
+INSERT INTO `items` (`name`,`label`,`weight`,`rare`,`can_remove`) SELECT 'clothes_shoes','Shoes',50,0,1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `items` WHERE `name`='clothes_shoes');
+INSERT INTO `items` (`name`,`label`,`weight`,`rare`,`can_remove`) SELECT 'clothes_mask','Mask',50,0,1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `items` WHERE `name`='clothes_mask');
+INSERT INTO `items` (`name`,`label`,`weight`,`rare`,`can_remove`) SELECT 'clothes_glasses','Glasses',50,0,1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `items` WHERE `name`='clothes_glasses');
+INSERT INTO `items` (`name`,`label`,`weight`,`rare`,`can_remove`) SELECT 'clothes_vest','Vest',50,0,1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `items` WHERE `name`='clothes_vest');
+INSERT INTO `items` (`name`,`label`,`weight`,`rare`,`can_remove`) SELECT 'clothes_bag','Bag',50,0,1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `items` WHERE `name`='clothes_bag');
+INSERT INTO `items` (`name`,`label`,`weight`,`rare`,`can_remove`) SELECT 'clothes_watch','Watch',50,0,1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `items` WHERE `name`='clothes_watch');
+INSERT INTO `items` (`name`,`label`,`weight`,`rare`,`can_remove`) SELECT 'clothes_chain','Chain',50,0,1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `items` WHERE `name`='clothes_chain');
+INSERT INTO `items` (`name`,`label`,`weight`,`rare`,`can_remove`) SELECT 'clothes_bracelet','Bracelet',50,0,1 FROM DUAL WHERE NOT EXISTS (SELECT 1 FROM `items` WHERE `name`='clothes_bracelet');
 COMMIT;
