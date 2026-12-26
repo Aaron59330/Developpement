@@ -512,3 +512,28 @@ html body .card .pic { background: linear-gradient(180deg, rgba(var(--acc-rgb), 
 html body .card { background: rgba(255,255,255,.03) !important; border-radius: 18px !important; }
 html body .card:hover { background: rgba(var(--acc-rgb), .07) !important; }
 html body .pill { background: rgba(255,255,255,.05) !important; border-radius: 12px !important; box-shadow: none !important; }
+
+/* ═════ Version grise : fond neutre, la couleur du serveur seulement en détails ═════ */
+html body #root { border: 1px solid rgba(255,255,255,.09) !important; background: linear-gradient(160deg, #1c1d21 0%, #141518 60%, #101113 100%) !important; box-shadow: 0 30px 90px rgba(0,0,0,.6) !important; }
+html body .side { background: rgba(0,0,0,.18) !important; border-right: 1px solid rgba(255,255,255,.06) !important; }
+html body .brand { background: rgba(255,255,255,.04) !important; border: 1px solid rgba(255,255,255,.1) !important; }
+html body .tb-l h1 span, html body .hero h1 span { color: #fff !important; }
+html body .hero h1, html body .head h1 { color: #fff !important; }
+html body .side .nav button.on { background: rgba(255,255,255,.07) !important; border-color: rgba(255,255,255,.14) !important; box-shadow: inset 3px 0 0 var(--acc) !important; }
+html body .coins, html body .tb-r .coins { background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.12) !important; }
+html body .coins .c { background: var(--acc) !important; }
+html body .sort button.on { background: rgba(255,255,255,.08) !important; border-color: rgba(255,255,255,.2) !important; box-shadow: inset 0 -2px 0 var(--acc); }
+html body .card { background: rgba(255,255,255,.035) !important; border: 1px solid rgba(255,255,255,.08) !important; }
+html body .card:hover { background: rgba(255,255,255,.06) !important; border-color: rgba(var(--acc-rgb), .6) !important; }
+html body .card .pic { background: linear-gradient(180deg, rgba(255,255,255,.07), rgba(255,255,255,.015)) !important; }
+html body .card .pic svg.art { color: #9a9ba3 !important; opacity: .9; }
+html body .pill i { background: var(--acc) !important; }
+html body .chip, html body .tag, html body .dtag { background: rgba(255,255,255,.06) !important; border-color: rgba(255,255,255,.16) !important; color: #e5e5e8 !important; }
+html body .btn { border-color: rgba(255,255,255,.16) !important; }
+html body .btn:hover { background: rgba(255,255,255,.08) !important; border-color: rgba(var(--acc-rgb), .6) !important; }
+html body .panel, html body .sheet, html body .paybox, html body .cfbox { background: #16171b !important; border: 1px solid rgba(255,255,255,.1) !important; }
+html body .xbtn:hover { background: rgba(var(--acc-rgb), .2) !important; }
+html body .mini, html body .card .mini, html body .price .mini { box-shadow: inset 0 1px 0 rgba(255,255,255,.22) !important; }
+html body .tb-l h1 span, html body .hero h1, html body .hero h1 span, html body .hero h1 .hcode { color: #fff !important; }
+html body .pill.short { background: rgba(255,255,255,.05) !important; border: 1px solid rgba(255,255,255,.12) !important; color: #b9babf !important; }
+html body .pill.short i { background: #6d6e75 !important; }
