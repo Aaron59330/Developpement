@@ -74,3 +74,20 @@ html body #app .panel .search { padding: 0 !important; display: block !important
 html body #app .panel .search input { width: 100% !important; height: 100% !important; background: rgba(255,255,255,.08) !important; border: 1px solid rgba(255,255,255,.16) !important; border-radius: 12px !important; padding: 0 12px 0 32px !important; }
 html body #app .panel .search svg { position: absolute !important; left: 11px !important; top: 50% !important; transform: translateY(-50%); width: 14px !important; height: 14px !important; stroke: #cdd1dc !important; display: block !important; pointer-events: none; }
 html body #app .panel .search { background: transparent !important; border: 0 !important; }
+
+/* ───── cadrage : ensemble réduit et centré, panneaux de même hauteur, grilles avec marges ───── */
+html body #app { transform: scale(.84); transform-origin: 50% 46%; }
+html body #app .panel.left, html body #app .panel.center, html body #app .panel.right { top: 150px !important; height: 780px !important; }
+html body #app .panel.left .grid-wrap, html body #app .panel.right .grid-wrap { padding: 6px 18px 0 !important; box-sizing: border-box; }
+html body #app .panel.left .grid-wrap { height: 450px !important; max-height: 450px !important; }
+html body #app .panel.right .grid-wrap { height: 630px !important; max-height: 630px !important; }
+html body #app .grid, html body #app .hotrow { grid-template-columns: repeat(5, 1fr) !important; column-gap: 11px !important; row-gap: 11px !important; width: 100% !important; box-sizing: border-box; }
+html body #app .hotrow { padding: 16px 18px 0 !important; margin-top: 8px !important; border-top: 1px solid rgba(255,255,255,.1) !important; }
+html body #app .grid .slot, html body #app .hotrow .slot { width: 100% !important; height: auto !important; aspect-ratio: 1 / 1; }
+html body #app .panel .panel-head { padding: 16px 20px 0 !important; }
+html body #app .amount-box { bottom: auto; }
+html body #app #backdrop { transform: scale(1.1905); transform-origin: 50% 46%; }
+html body #app .panel.left, html body #app .panel.center, html body #app .panel.right { height: 700px !important; }
+html body #app .panel.right .grid-wrap { height: 550px !important; max-height: 550px !important; }
+html body #app .panel.right .search { position: relative !important; left: auto !important; right: auto !important; top: auto !important; bottom: auto !important; width: 100% !important; margin: 0 !important; grid-column: 2 !important; grid-row: 3 !important; }
+html body #app .amount-box { top: 880px !important; }
