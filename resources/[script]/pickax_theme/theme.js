@@ -16,6 +16,16 @@ window.PICKAX_SERVER = { name: 'Bluebay Roleplay', short: 'BLUEBAY', tagline: 'R
 
 /* ─────────────────────────── ne rien modifier sous cette ligne ─────────────────────────── */
 (function () {
+  // Style « interface Valorant » commun (valorant.css). Désactiver : window.PICKAX_VALORANT = false (plus haut) ; exclure une ressource : l'ajouter à VALORANT_SKIP.
+  try {
+    var VALORANT_SKIP = /(pickax_hud1|pickax_hud2|pickax_notify|pickax_compass|pickax_xp|pickax_phone|pickax_carplay|pickax_casino|pickax_minigames|pickax_skillgames|pickax_wheel|pickax_dialog|pickax_boutique|pickax_ui|pma-voice)$/;
+    if (window.PICKAX_VALORANT !== false && !VALORANT_SKIP.test(String(location.hostname || ''))) {
+      var lk = document.createElement('link'); lk.rel = 'stylesheet'; lk.id = 'pk-valorant'; lk.href = 'https://cfx-nui-pickax_theme/valorant.css';
+      (document.head || document.documentElement).appendChild(lk);
+    }
+  } catch (e) { }
+})();
+(function () {
   // Barre de défilement commune : fine, sombre, arrondie, sans flèches. Spécificité minimale (:where) : toute barre définie par une page reste prioritaire.
   try {
     var sc = document.createElement('style'); sc.id = 'pk-scroll';

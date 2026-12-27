@@ -1,0 +1,78 @@
+/* ═════ Style « interface Valorant » commun aux menus Pickax (CSS seulement, aucun changement de fonctionnement) ═════
+   Couleur d'accent : celle du serveur (--pk-accent, réglée dans pickax_core/config.lua).
+   Désactiver partout : window.PICKAX_VALORANT = false dans theme.js.  Exclure une ressource : liste VALORANT_SKIP dans theme.js. */
+html body {
+  --v-bg: #131313; --v-bg2: #181818; --v-card: #212121; --v-line: rgba(236,232,225,.12); --v-txt: #ece8e1; --v-mut: #8d8d8d;
+  --v-ac: var(--pk-accent, #00a4ff); --v-acr: var(--pk-accent-rgb, 0,164,255);
+  color: var(--v-txt);
+}
+
+/* fenêtres principales : graphite, 4 coins légèrement arrondis, aucune bordure */
+html body .shell, html body .win, html body .box, html body #dlg, html body .modal, html body .sheet, html body .dialog, html body .popup {
+  background: linear-gradient(180deg, #1c1c1d 0, #121213 100%) !important; border: 0 !important; border-radius: 12px !important; overflow: hidden;
+  box-shadow: 0 30px 90px rgba(0,0,0,.55) !important;
+}
+html body .side, html body aside, html body .sidebar { background: linear-gradient(180deg, #1d1d1e, #131314) !important; border-right: 0 !important; border-radius: 0 !important; }
+html body .tbar, html body .head, html body .top, html body .ttl, html body header { border-bottom: 0 !important; }
+
+/* cartes, panneaux, lignes */
+html body .card, html body .panel, html body .item, html body .row, html body .stat, html body .tile, html body .tag, html body .box2, html body .cell, html body .rec, html body .group, html body .grp, html body .it {
+  background: linear-gradient(180deg, #262627 0, #1c1c1d 50%, #161617 100%) !important; border: 0 !important; border-radius: 0 !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.06) !important;
+}
+html body .card:hover, html body .item:hover, html body .row:hover, html body .it:hover { background: linear-gradient(180deg, #303031 0, #232324 50%, #1a1a1b 100%) !important; }
+
+/* navigation / onglets / puces : angles droits, majuscules, trait d'accent sur l'actif */
+html body .nav-item, html body .tabs > *, html body .tab, html body .seg > *, html body .chip, html body .chips > *, html body .tun-tabs > * {
+  background: linear-gradient(180deg, #2a2a2b, #1d1d1e) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important;
+  color: #a9a9ac !important; text-transform: uppercase; letter-spacing: .1em; font-weight: 700;
+}
+html body .nav-item:hover, html body .tabs > *:hover, html body .tab:hover, html body .seg > *:hover, html body .chip:hover { color: var(--v-txt) !important; background: linear-gradient(180deg, #333334, #232324) !important; }
+html body .nav-item.active, html body .nav-item.on, html body .tabs > .on, html body .tabs > .active, html body .tab.on, html body .tab.active, html body .seg > .on, html body .seg > .active, html body .chip.on, html body .chip.active, html body .chips > .on {
+  background: linear-gradient(90deg, rgba(var(--v-acr), .30), rgba(var(--v-acr), .06) 70%, transparent) !important; color: #fff !important; box-shadow: inset 3px 0 0 var(--v-ac) !important;
+}
+html body .seg > .on, html body .seg > .active, html body .tabs > .on, html body .tabs > .active { background: linear-gradient(135deg, color-mix(in srgb, var(--v-ac) 88%, #fff), var(--v-ac) 50%, color-mix(in srgb, var(--v-ac) 65%, #000)) !important; box-shadow: none !important; }
+
+/* boutons : carrés, majuscules ; principal = dégradé d'accent */
+html body button, html body .btn { border-radius: 0 !important; text-transform: uppercase; letter-spacing: .1em; font-weight: 700; }
+html body .btn, html body button.btn, html body .sec, html body .ghost { background: linear-gradient(180deg, #2a2a2b, #1d1d1e) !important; border: 0 !important; box-shadow: none !important; color: var(--v-txt) !important; }
+html body .btn:hover, html body .ghost:hover { background: linear-gradient(180deg, #343435, #242425) !important; }
+html body .btn.pri, html body .btn.primary, html body .pri, html body .primary, html body .go, html body button.pri {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--v-ac) 88%, #fff) 0, var(--v-ac) 45%, color-mix(in srgb, var(--v-ac) 64%, #000) 100%) !important;
+  border: 0 !important; color: #fff !important; text-shadow: 0 1px 0 rgba(0,0,0,.25); box-shadow: inset 0 1px 0 rgba(255,255,255,.28) !important;
+}
+html body .btn.pri:hover, html body .pri:hover, html body .primary:hover, html body .go:hover { filter: brightness(1.12); }
+html body .btn:active, html body .pri:active { transform: translateY(1px); }
+html body .btn.bad, html body .btn.del, html body .btn.danger { background: linear-gradient(180deg, #7a2a2e, #5a1f23) !important; color: #fff !important; }
+
+/* fermeture */
+html body .x, html body .close, html body .cn-x, html body .xbtn { background: linear-gradient(180deg, #2a2a2b, #1d1d1e) !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; color: var(--v-txt) !important; }
+html body .x:hover, html body .close:hover, html body .cn-x:hover, html body .xbtn:hover { background: var(--v-ac) !important; color: #fff !important; }
+
+/* champs */
+html body input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]), html body textarea, html body select {
+  background: linear-gradient(180deg, #232324, #19191a) !important; border: 0 !important; border-bottom: 2px solid rgba(255,255,255,.12) !important; border-radius: 0 !important; box-shadow: none !important; color: var(--v-txt) !important; outline: 0 !important;
+}
+html body input:focus, html body textarea:focus, html body select:focus { border-bottom-color: var(--v-ac) !important; box-shadow: none !important; }
+html body input::placeholder, html body textarea::placeholder { color: #7d7d7d !important; letter-spacing: .06em; }
+
+/* barres de progression / jauges */
+html body .pbar, html body .bar, html body .gauge, html body .progress, html body #progress { border-radius: 0 !important; background: rgba(236,232,225,.10) !important; border: 0 !important; }
+html body .pbar > i, html body .pbar > div, html body .bar > i, html body .bar > div, html body .progress > div { background: linear-gradient(90deg, var(--v-ac), color-mix(in srgb, var(--v-ac) 60%, #000)) !important; border-radius: 0 !important; }
+
+/* titres */
+html body h1, html body h2, html body .ttl, html body .title { text-transform: uppercase; letter-spacing: .08em; font-weight: 800; }
+html body h1, html body .ttl { position: relative; }
+html body .brand, html body .logo { letter-spacing: .14em; }
+
+/* petit trait d'accent sous les titres de fenêtre */
+html body .tbar::after, html body .head::after { content: ''; display: block; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--v-ac) 50%, transparent); pointer-events: none; }
+html body .tbar, html body .head { position: relative; }
+
+/* toasts */
+html body .toast { background: linear-gradient(180deg, #262627, #19191a) !important; border: 0 !important; border-radius: 0 !important; box-shadow: inset 3px 0 0 var(--v-ac), 0 12px 30px rgba(0,0,0,.5) !important; color: var(--v-txt) !important; }
+
+/* barre de défilement : trait épais carré aux couleurs d'accent */
+html body ::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
+html body ::-webkit-scrollbar-track { background: rgba(236,232,225,.08); background-clip: padding-box; border: 4px solid transparent; border-radius: 0; }
+html body ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, color-mix(in srgb, var(--v-ac) 88%, #fff), var(--v-ac) 40%, color-mix(in srgb, var(--v-ac) 62%, #000)); background-clip: padding-box; border: 3px solid transparent; border-radius: 0; min-height: 50px; }
+html body ::-webkit-scrollbar-thumb:hover { filter: brightness(1.15); }
