@@ -776,3 +776,6 @@ html body .pill.short i { filter: grayscale(1) brightness(.7) drop-shadow(0 2px 
 
 /* ── alignement : titre / recherche / tri alignés sur le bord gauche des cartes ── */
 html body .hero, html body .tools { padding-left: 22px !important; padding-right: 26px !important; }
+
+/* ── 4 coins principaux de la fenêtre légèrement arrondis ── */
+html body #root { border-radius: 12px !important; overflow: hidden !important; }
