@@ -779,3 +779,7 @@ html body .hero, html body .tools { padding-left: 22px !important; padding-right
 
 /* ── 4 coins principaux de la fenêtre légèrement arrondis ── */
 html body #root { border-radius: 12px !important; overflow: hidden !important; }
+
+/* ── Solde : petite barre d'accent centrée en dessous ── */
+html body .coins { position: relative; }
+html body .coins::after { content: ''; position: absolute; left: 50%; bottom: 0; width: 44px; height: 3px; transform: translateX(-50%); background: var(--acc); pointer-events: none; display: block !important; clip-path: none !important; }
