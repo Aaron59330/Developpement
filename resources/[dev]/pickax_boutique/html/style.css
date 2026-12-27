@@ -722,3 +722,13 @@ html body .coins b, html body .coins strong { color: #f4f0e9 !important; }
 html body .hero p, html body .tb-l p { color: #7e7e80 !important; }
 html body .hero h1::after { background: linear-gradient(90deg, var(--acc), rgba(var(--acc-rgb), .0)) !important; width: 90px; }
 html body .grid { border-top: 1px solid rgba(236,232,225,.07) !important; }
+
+/* ── Valorant : suppression des bordures ── */
+html body #root, html body #root *:not(.pill):not(.search):not(.sbox):not(.coins):not(.card):not(.mini):not(.buy):not(.btn):not(.gbtn) { border-color: transparent !important; border-style: none !important; outline: 0 !important; }
+html body .grid { border: 0 !important; box-shadow: none !important; }
+html body .side { border-right: 0 !important; }
+html body #root > header, html body .top, html body .topbar, html body .tb { border-bottom: 0 !important; }
+html body .scroll { box-shadow: none !important; background: transparent !important; }
+html body .cap::after { background: transparent !important; }
+html body .search, html body .sbox { box-shadow: inset 0 1px 0 rgba(255,255,255,.07) !important; }
+html body .search:focus-within, html body .sbox:focus-within { box-shadow: inset 0 -2px 0 var(--acc) !important; }
