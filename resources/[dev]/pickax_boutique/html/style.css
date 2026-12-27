@@ -740,3 +740,8 @@ html body .btn:not(.pri), html body .gbtn, html body .xbtn, html body .chip, htm
 html body input:not([type=range]):not([type=checkbox]), html body textarea, html body select { background: linear-gradient(180deg, #232324, #19191a) !important; }
 html body .sheet, html body #modal > div { background: linear-gradient(180deg, #1d1d1e, #121213) !important; }
 html body .search, html body .sbox { box-shadow: none !important; }
+
+/* ── Valorant : coins droits (plus aucune coupure) ── */
+html body #root, html body #root *, html body #modal, html body #modal * { clip-path: none !important; }
+html body .card::after, html body #root::after, html body .tb-l h1::before { display: none !important; }
+html body .tb-l h1 { padding-left: 0 !important; }
