@@ -745,3 +745,10 @@ html body .search, html body .sbox { box-shadow: none !important; }
 html body #root, html body #root *, html body #modal, html body #modal * { clip-path: none !important; }
 html body .card::after, html body #root::after, html body .tb-l h1::before { display: none !important; }
 html body .tb-l h1 { padding-left: 0 !important; }
+
+/* ── Valorant : barre de titre / séparateur ── */
+html body .tbar { position: relative; height: 70px; background: linear-gradient(180deg, #232324 0%, #1a1a1b 100%) !important; border: 0 !important; box-shadow: 0 10px 24px -12px rgba(0,0,0,.7) !important; z-index: 2; }
+html body .tbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, var(--acc) 0, var(--acc) 252px, rgba(var(--acc-rgb), .35) 252px, rgba(var(--acc-rgb), .0) 62%), rgba(236,232,225,.06); pointer-events: none; }
+html body .tbar::before { content: ''; position: absolute; left: 252px; bottom: 0; width: 2px; height: 14px; background: var(--acc); pointer-events: none; transform: translateY(0); }
+html body .tb-l h1 { font-size: 20px !important; letter-spacing: .2em !important; }
+html body .tb-l h1 em { color: #f4f0e9 !important; -webkit-text-fill-color: #f4f0e9; }
