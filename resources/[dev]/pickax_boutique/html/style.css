@@ -691,3 +691,34 @@ html body .sort button, html body .sorts button, html body .chips button, html b
 html body .card { clip-path: polygon(0 0, calc(100% - var(--v-cut)) 0, 100% var(--v-cut), 100% 100%, 0 100%) !important; }
 html body .mini, html body .buy, html body .btn.pri, html body .btn, html body .gbtn { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%) !important; }
 html body .modal, html body .mbox, html body #modal > div { clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%) !important; }
+
+/* ── Valorant : palette affinée (graphite neutre + crème, accent en détails) ── */
+html body #root { background: linear-gradient(180deg, #1a1a1b 0, #121213 100%) !important; }
+html body #root::after { content: ''; position: absolute; right: 6px; bottom: 6px; width: 14px; height: 14px; border-right: 2px solid var(--acc); border-bottom: 2px solid var(--acc); opacity: .7; pointer-events: none; z-index: 5; }
+html body #root::before { height: 3px !important; background: linear-gradient(90deg, var(--acc) 0, var(--acc) 120px, rgba(var(--acc-rgb), .35) 360px, rgba(236,232,225,.08) 70%, transparent) !important; }
+html body .tb-l, html body .top, html body .topbar { background: linear-gradient(90deg, rgba(236,232,225,.05), transparent 60%); }
+html body .side { background: linear-gradient(180deg, #1d1d1e, #131314) !important; border-right: 1px solid rgba(236,232,225,.09) !important; }
+html body .nav .ico, html body .nav button .ico { background: rgba(236,232,225,.07) !important; color: #b9b5ae !important; }
+html body .nav button:hover .ico { color: var(--v-txt) !important; }
+html body .nav button.on .ico { color: #fff !important; }
+html body .card { background: linear-gradient(180deg, #262627 0, #1c1c1d 50%, #161617 100%) !important; }
+html body .card .pic { background: linear-gradient(180deg, #202021 0, #131314 100%), repeating-linear-gradient(135deg, rgba(236,232,225,.03) 0 2px, transparent 2px 10px) !important; background-blend-mode: normal; }
+html body .card .pic::before { content: ''; position: absolute; inset: 0; background: repeating-linear-gradient(135deg, rgba(236,232,225,.035) 0 2px, transparent 2px 10px), linear-gradient(160deg, rgba(var(--acc-rgb), .0), rgba(var(--acc-rgb), .0)); transition: background .25s; }
+html body .card:hover .pic::before { background: repeating-linear-gradient(135deg, rgba(236,232,225,.04) 0 2px, transparent 2px 10px), linear-gradient(160deg, rgba(var(--acc-rgb), .22), transparent 65%); }
+html body .card .pic svg.art { color: #6a6a6c; }
+html body .card .pic::after { height: 3px !important; width: 38%; background: var(--acc) !important; transition: width .3s; }
+html body .card:hover .pic::after { width: 100%; }
+html body .card h3, html body .card .n, html body .card .name { color: #f4f0e9 !important; }
+html body .card .kind, html body .card .meta, html body .card small { color: #7e7e80 !important; }
+html body .pill { color: #f4f0e9 !important; background: #0e0e0f !important; }
+html body .pill i { background: linear-gradient(135deg, #f4f0e9, #b9b5ae) !important; }
+html body .pill.short { color: #6f6f71 !important; }
+html body .pill.short i { background: #55555a !important; }
+html body .mini, html body .buy, html body .btn.pri { background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 90%, #fff) 0, var(--acc) 40%, color-mix(in srgb, var(--acc) 62%, #000) 100%) !important; color: #fff !important; text-shadow: 0 1px 0 rgba(0,0,0,.25); }
+html body .sort button.on, html body .sorts button.on, html body .chips button.on { box-shadow: inset 0 -2px 0 rgba(0,0,0,.25), inset 0 1px 0 rgba(255,255,255,.3) !important; }
+html body .coins { background: linear-gradient(135deg, #2c2c2d, #1a1a1b) !important; }
+html body .coins i { background: linear-gradient(135deg, #f4f0e9, #b9b5ae) !important; color: #111 !important; }
+html body .coins b, html body .coins strong { color: #f4f0e9 !important; }
+html body .hero p, html body .tb-l p { color: #7e7e80 !important; }
+html body .hero h1::after { background: linear-gradient(90deg, var(--acc), rgba(var(--acc-rgb), .0)) !important; width: 90px; }
+html body .grid { border-top: 1px solid rgba(236,232,225,.07) !important; }
