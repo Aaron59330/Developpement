@@ -773,3 +773,6 @@ html body .coins .c { width: 38px !important; height: 38px !important; flex: non
 html body .pill i, html body .ofx i { width: 20px !important; height: 20px !important; flex: none; }
 html body .pill i::after, html body .coins .c::after, html body .coins .c::before, html body .pill i::before { display: none !important; content: none !important; }
 html body .pill.short i { filter: grayscale(1) brightness(.7) drop-shadow(0 2px 3px rgba(0,0,0,.45)); background: url(coin.png) center / contain no-repeat !important; }
+
+/* ── alignement : titre / recherche / tri alignés sur le bord gauche des cartes ── */
+html body .hero, html body .tools { padding-left: 22px !important; padding-right: 26px !important; }
