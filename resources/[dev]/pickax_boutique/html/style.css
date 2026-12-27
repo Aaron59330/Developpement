@@ -646,3 +646,29 @@ html body .search, html body .sbox { background: linear-gradient(180deg, #232323
 html body .x, html body .close, html body .tb-r > button:last-child { background: linear-gradient(180deg, #2a2a2a, #1d1d1d) !important; }
 html body .tb-l h1, html body .hero h1 { background: linear-gradient(180deg, #fff, #b9b5ae); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 html body ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--acc), color-mix(in srgb, var(--acc) 55%, #000)); }
+
+/* ── Valorant : finitions UI ── */
+html body #root { padding: 0; }
+html body .tb-l h1 { font-size: 22px !important; letter-spacing: .14em !important; position: relative; padding-left: 16px; }
+html body .tb-l h1::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 4px; background: var(--acc); clip-path: polygon(0 0, 100% 0, 100% 70%, 0 100%); }
+html body .hero h1 { font-size: 24px !important; letter-spacing: .1em !important; position: relative; display: inline-block; padding-bottom: 6px; }
+html body .hero h1::after { content: ''; position: absolute; left: 0; bottom: 0; width: 64px; height: 3px; background: linear-gradient(90deg, var(--acc), transparent); }
+html body .nav button { height: 42px; transition: background .15s, color .15s, padding .15s; }
+html body .nav button:hover { padding-left: 18px; }
+html body .nav button.on::after { content: ''; position: absolute; right: 14px; top: 50%; width: 7px; height: 7px; border-top: 2px solid var(--acc); border-right: 2px solid var(--acc); transform: translateY(-50%) rotate(45deg); }
+html body .card { padding-bottom: 2px; }
+html body .card::after { content: ''; position: absolute; right: 0; top: 0; width: var(--v-cut); height: var(--v-cut); background: linear-gradient(225deg, rgba(var(--acc-rgb), .9) 50%, transparent 50%); opacity: 0; transition: opacity .2s; z-index: 3; }
+html body .card:hover::after { opacity: 1; }
+html body .card h3, html body .card .n, html body .card .name { font-size: 15px; letter-spacing: .08em; }
+html body .card .pic svg.art { transition: transform .25s, color .25s; }
+html body .card:hover .pic svg.art { transform: scale(1.08) translateY(-2px); color: color-mix(in srgb, var(--acc) 55%, #cfcfcf); }
+html body .card .pic img { transition: transform .3s; }
+html body .card:hover .pic img { transform: scale(1.06); }
+html body .mini:active, html body .buy:active, html body .btn.pri:active { transform: translateY(1px) scale(.98); }
+html body .coins { transition: filter .15s; } html body .coins:hover { filter: brightness(1.15); }
+html body .search:focus-within, html body .sbox:focus-within { border-bottom-color: var(--acc) !important; background: linear-gradient(180deg, #2a2a2a, #1d1d1d) !important; }
+html body .nav button .ico svg { width: 16px; height: 16px; }
+@keyframes vIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+html body .card { animation: vIn .35s both; }
+html body .card:nth-child(2) { animation-delay: .04s } html body .card:nth-child(3) { animation-delay: .08s } html body .card:nth-child(4) { animation-delay: .12s }
+html body .card:nth-child(5) { animation-delay: .16s } html body .card:nth-child(6) { animation-delay: .2s } html body .card:nth-child(7) { animation-delay: .24s } html body .card:nth-child(8) { animation-delay: .28s }
