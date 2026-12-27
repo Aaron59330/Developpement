@@ -732,3 +732,11 @@ html body .scroll { box-shadow: none !important; background: transparent !import
 html body .cap::after { background: transparent !important; }
 html body .search, html body .sbox { box-shadow: inset 0 1px 0 rgba(255,255,255,.07) !important; }
 html body .search:focus-within, html body .sbox:focus-within { box-shadow: inset 0 -2px 0 var(--acc) !important; }
+
+/* ── Valorant : plus aucune bordure (fenêtre, panier, historique, modales, champs) ── */
+html body #root *, html body #root *::before, html body #root *::after, html body #modal *, html body #modal, html body #toasts * { border: 0 !important; outline: 0 !important; }
+html body .btn, html body .gbtn, html body .row, html body .panel, html body .sheet, html body .modal, html body .mbox, html body .idcard, html body .deved, html body .contents, html body .chip, html body .xbtn, html body .cfbox, html body .cartwrap, html body .offers, html body .ofi, html body input, html body textarea, html body select { box-shadow: none !important; }
+html body .btn:not(.pri), html body .gbtn, html body .xbtn, html body .chip, html body .row, html body .panel, html body .idcard, html body .deved, html body .contents, html body .ofi { background: linear-gradient(180deg, #262627, #1b1b1c) !important; }
+html body input:not([type=range]):not([type=checkbox]), html body textarea, html body select { background: linear-gradient(180deg, #232324, #19191a) !important; }
+html body .sheet, html body #modal > div { background: linear-gradient(180deg, #1d1d1e, #121213) !important; }
+html body .search, html body .sbox { box-shadow: none !important; }
