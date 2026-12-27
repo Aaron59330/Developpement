@@ -750,3 +750,5 @@ html body .tb-l h1 { padding-left: 0 !important; }
 html body .tbar { position: relative; box-shadow: none !important; }
 html body .tbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(236,232,225,.14); pointer-events: none; }
 html body .tbar::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, transparent 0, rgba(var(--acc-rgb), .0) 15%, var(--acc) 50%, rgba(var(--acc-rgb), .0) 85%, transparent 100%); pointer-events: none; z-index: 1; }
+html body .tb-l h1 { position: relative; padding-left: 18px !important; }
+html body .tb-l h1::before { content: ''; display: block !important; position: absolute; left: 0; top: 50%; width: 3px; height: 26px; transform: translateY(-50%); background: var(--acc); }
