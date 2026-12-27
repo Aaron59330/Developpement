@@ -745,3 +745,7 @@ html body .search, html body .sbox { box-shadow: none !important; }
 html body #root, html body #root *, html body #modal, html body #modal * { clip-path: none !important; }
 html body .card::after, html body #root::after, html body .tb-l h1::before { display: none !important; }
 html body .tb-l h1 { padding-left: 0 !important; }
+
+/* ── Valorant : trait de séparation simple sous la barre de titre ── */
+html body .tbar { position: relative; box-shadow: none !important; }
+html body .tbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(236,232,225,.14); pointer-events: none; }
