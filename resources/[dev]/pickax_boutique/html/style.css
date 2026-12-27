@@ -680,3 +680,14 @@ html body .search input::placeholder, html body .sbox input::placeholder { color
 html body .search svg, html body .sbox svg { position: absolute !important; left: 14px !important; top: 50% !important; transform: translateY(-50%); width: 16px !important; height: 16px !important; stroke: var(--acc) !important; pointer-events: none; }
 html body .search::before, html body .sbox::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--acc); z-index: 1; }
 html body .search:focus-within, html body .sbox:focus-within { background: linear-gradient(180deg, #2e2e2e, #1f1f1f) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 -2px 0 var(--acc) !important; }
+
+/* ── Valorant : toutes les coupures du même côté (coin haut-droit uniquement) ── */
+html body #root { clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%) !important; }
+html body .nav button { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%) !important; }
+html body .coins, html body .pill { clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%) !important; }
+html body .x, html body .close, html body .tb-r > button:last-child { clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%) !important; }
+html body .search, html body .sbox { clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%) !important; }
+html body .sort button, html body .sorts button, html body .chips button, html body .chip { clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%) !important; }
+html body .card { clip-path: polygon(0 0, calc(100% - var(--v-cut)) 0, 100% var(--v-cut), 100% 100%, 0 100%) !important; }
+html body .mini, html body .buy, html body .btn.pri, html body .btn, html body .gbtn { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%) !important; }
+html body .modal, html body .mbox, html body #modal > div { clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%) !important; }
