@@ -622,3 +622,27 @@ html body .tb-l h1 em, html body .hero h1 em, html body .hero h1 { color: var(--
 html body .coins { border-radius: 0 !important; }
 html body .card .pic { clip-path: none; }
 html body .nav button .ico { width: 28px; height: 28px; }
+
+/* ── Valorant : dégradés et détails de finition ── */
+html body #root { background: radial-gradient(120% 60% at 0% 0%, rgba(var(--acc-rgb), .05), transparent 55%), linear-gradient(180deg, #181818, #101010) !important; }
+html body #root::before { width: 100% !important; background: linear-gradient(90deg, var(--acc) 0, var(--acc) 160px, rgba(var(--acc-rgb), .25) 420px, transparent 75%) !important; }
+html body .side { background: linear-gradient(180deg, rgba(var(--acc-rgb), .09), transparent 260px), linear-gradient(180deg, #1b1b1b, #121212) !important; }
+html body .nav button.on { background: linear-gradient(90deg, rgba(var(--acc-rgb), .32), rgba(var(--acc-rgb), .06) 70%, transparent) !important; }
+html body .nav button.on .ico { background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 82%, #fff), color-mix(in srgb, var(--acc) 75%, #000)) !important; }
+html body .coins { background: linear-gradient(135deg, #2a2a2a, #1b1b1b) !important; box-shadow: inset 0 -2px 0 var(--acc), inset 0 1px 0 rgba(255,255,255,.07) !important; }
+html body .coins i { background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 80%, #fff), color-mix(in srgb, var(--acc) 70%, #000)) !important; }
+html body .card { background: linear-gradient(180deg, #2a2a2a 0, #1e1e1e 45%, #181818 100%) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.07) !important; }
+html body .card:hover { background: linear-gradient(180deg, #323232 0, #242424 45%, #1c1c1c 100%) !important; }
+html body .card::before { background: linear-gradient(180deg, var(--acc), color-mix(in srgb, var(--acc) 40%, transparent)) !important; }
+html body .card .pic { background: linear-gradient(160deg, rgba(var(--acc-rgb), .13) 0, rgba(var(--acc-rgb), .03) 45%, transparent 70%), repeating-linear-gradient(135deg, rgba(255,255,255,.03) 0 2px, transparent 2px 10px), linear-gradient(180deg, #161616, #0f0f0f) !important; box-shadow: inset 0 -1px 0 rgba(255,255,255,.06); }
+html body .card .pic::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, var(--acc), transparent 60%); }
+html body .card .pic { position: relative; }
+html body .mini, html body .buy, html body .btn.pri { background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 88%, #fff) 0%, var(--acc) 45%, color-mix(in srgb, var(--acc) 68%, #000) 100%) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.28) !important; }
+html body .pill { background: linear-gradient(180deg, #0d0d0d, #161616) !important; box-shadow: inset 0 -2px 0 var(--acc), inset 0 1px 0 rgba(0,0,0,.6) !important; }
+html body .pill.short { box-shadow: inset 0 -2px 0 rgba(255,255,255,.18) !important; }
+html body .sort button, html body .sorts button, html body .chips button { background: linear-gradient(180deg, #2a2a2a, #1d1d1d) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.06) !important; }
+html body .sort button.on, html body .sorts button.on, html body .chips button.on { background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 88%, #fff), var(--acc) 50%, color-mix(in srgb, var(--acc) 68%, #000)) !important; }
+html body .search, html body .sbox { background: linear-gradient(180deg, #232323, #191919) !important; }
+html body .x, html body .close, html body .tb-r > button:last-child { background: linear-gradient(180deg, #2a2a2a, #1d1d1d) !important; }
+html body .tb-l h1, html body .hero h1 { background: linear-gradient(180deg, #fff, #b9b5ae); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+html body ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--acc), color-mix(in srgb, var(--acc) 55%, #000)); }
