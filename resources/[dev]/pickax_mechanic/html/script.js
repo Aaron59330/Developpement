@@ -10,9 +10,9 @@ const toast = (m, bad) => { const t = $('toast'); t.textContent = m; t.style.bor
 /* ═════════════════ Diagnostic ═════════════════ */
 function renderDiag() {
   const d = D.data, tool = d.tool;
-  $('ttl').textContent = `Diagnostic — ${D.name}`; $('sub').textContent = `Plaque ${d.plate} · ${d.km} km au compteur`; $('logo').textContent = '🔧';
+  $('ttl').textContent = `Diagnostic — ${D.name}`; $('sub').textContent = `Plaque ${d.plate} · ${d.km} km au compteur`; $('logo').innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a4 4 0 0 0 5 5l-9 9-3-3 9-9a4 4 0 0 0-2-2z"/></svg>`;
   const avg = Math.round(d.order.reduce((s, k) => s + d.cond[k], 0) / d.order.length);
-  $('body').innerHTML = `<div class="top"><span class="chip">État général : ${avg} %</span>${tool ? `<span class="chip" style="${tool.have ? '' : 'color:var(--bad)'}">Outil : ${esc(tool.item)} ${tool.have ? '✓' : '✗ manquant'}</span>` : ''}<span class="mut" style="align-self:center">Les pièces s'achètent au magasin de pièces — stock limité.</span></div>
+  $('body').innerHTML = `<div class="top"><span class="chip">État général : ${avg} %</span>${tool ? `<span class="chip" style="${tool.have ? '' : 'color:var(--bad)'}">Outil : ${esc(tool.item)} ${tool.have ? 'OK' : 'manquant'}</span>` : ''}<span class="mut" style="align-self:center">Les pièces s'achètent au magasin de pièces — stock limité.</span></div>
   <div class="grid">${d.order.map(k => { const c = d.components[k], p = d.cond[k], rep = d.repairs[k]; return `<div class="card"><h4><span class="ic">${c.icon}</span>${esc(c.label)}<span style="margin-left:auto;color:${col(p)}">${p} %</span></h4>
     <div class="pbar"><i style="width:${p}%;background:${col(p)}"></i></div>
     ${rep ? `<div class="parts">${rep.parts.map(x => `<div><span>${esc(x.label)} ×${x.need}</span><span class="${x.have >= x.need ? 'ok' : 'bad'}">${x.have} en poche</span></div>`).join('')}</div>
@@ -36,7 +36,7 @@ function updateDiag(data) { if (D && D.kind === 'diag') { D.data = data; renderD
 function fmtT(s) { return s >= 60 ? Math.ceil(s / 60) + ' min' : s + ' s'; }
 function renderShop() {
   const d = D.data;
-  $('ttl').textContent = d.label; $('sub').textContent = `Solde ${d.account === 'bank' ? 'banque' : 'espèces'} : ${d.balance.toLocaleString('fr-FR')} $ — stock partagé entre tous les mécaniciens`; $('logo').textContent = '📦';
+  $('ttl').textContent = d.label; $('sub').textContent = `Solde ${d.account === 'bank' ? 'banque' : 'espèces'} : ${d.balance.toLocaleString('fr-FR')} $ — stock partagé entre tous les mécaniciens`; $('logo').innerHTML = `<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3 8 4v10l-8 4-8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/></svg>`;
   $('body').innerHTML = `<div class="shop">${d.parts.map(p => `<div class="part ${p.stock <= 0 ? 'out' : ''}"><div><b>${esc(p.label)}</b><div class="mut">${p.price.toLocaleString('fr-FR')} $ l'unité · tu en as ${p.have}</div></div>
     <div><div class="mut">Stock ${p.stock} / ${p.max}</div><div class="stk"><i style="width:${p.stock / p.max * 100}%;background:${p.stock <= 0 ? '#f28b82' : p.stock / p.max < .3 ? '#f1c40f' : 'var(--a)'}"></i></div></div>
     <div class="mut">${p.stock <= 0 ? '<span class="bad">Rupture</span><br>' : ''}${p.nextIn != null ? `+${p.amount} dans ${fmtT(p.nextIn)}` : 'stock plein'}</div>

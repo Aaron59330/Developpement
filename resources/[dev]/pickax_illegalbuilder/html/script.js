@@ -181,7 +181,7 @@ const Placement = {
     const el = document.getElementById('placement'), t = this.targets[this.i], c = getPath(t.root, t.path);
     const has = c && c.x != null;
     el.innerHTML = `<div class="eyebrow">Mode placement · ${this.i + 1}/${this.targets.length}</div><b>${esc(t.label)}</b>
-      <div class="coords ${has ? 'ok' : ''}">${has ? `✔ ${c.x}, ${c.y}, ${c.z}` : '⚠ position non définie'}</div>
+      <div class="coords ${has ? 'ok' : ''}">${has ? `${c.x}, ${c.y}, ${c.z}` : 'position non définie'}</div>
       <div class="dots">${this.targets.map((x, k) => { const cc = getPath(x.root, x.path); return `<i class="${cc && cc.x != null ? 'set' : ''} ${k === this.i ? 'cur' : ''}"></i>`; }).join('')}</div>
       <div class="keys"><span><kbd>Entrée</kbd> Enregistrer ma position ici</span><span><kbd>←</kbd><kbd>→</kbd> Changer de cible</span><span><kbd>Retour</kbd> Revenir au menu</span></div>`;
     el.classList.remove('hidden');
@@ -1103,7 +1103,7 @@ const Builder = {
     return `<div class="card"><div class="card-h"><div class="t">${ic('shirt', 17)} Tenue obligatoire (laboratoire)</div>${this.fC('Laboratoire : tenue exigée', `${base}.outfit.enabled`, { r: 1 })}</div>
       ${this.v(`${base}.outfit.enabled`) ? `<div class="grid3">${this.fN('Rayon du laboratoire autour du point (m)', `${base}.outfit.radius`, { min: 3, max: 100 })}</div>${row('male', 'Tenue homme')}${row('female', 'Tenue femme')}
         <div class="row mt"><button class="primary" data-a="outfitCapture" data-v="${base}">${ic('shirt', 15)} Capturer ma tenue actuelle</button></div>
-        <div class="hint mt-s">Habille ton personnage avec la tenue exigée (combinaison, masque, gilet…) puis clique : elle remplace la tenue du <b>sexe de ton personnage</b>. Retire avec ✕ les pièces qui ne comptent pas. Sans cette tenue, le joueur ne peut pas utiliser le poste de travail et <b>s'intoxique</b> dans le rayon du laboratoire : s'il n'est pas soigné avec l'antidote, il finit par mourir.</div>` : '<div class="hint">Aucune tenue exigée.</div>'}</div>`;
+        <div class="hint mt-s">Habille ton personnage avec la tenue exigée (combinaison, masque, gilet…) puis clique : elle remplace la tenue du <b>sexe de ton personnage</b>. Retire avec × les pièces qui ne comptent pas. Sans cette tenue, le joueur ne peut pas utiliser le poste de travail et <b>s'intoxique</b> dans le rayon du laboratoire : s'il n'est pas soigné avec l'antidote, il finit par mourir.</div>` : '<div class="hint">Aucune tenue exigée.</div>'}</div>`;
   },
 
   plantCard(base) {

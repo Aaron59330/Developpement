@@ -14,7 +14,7 @@ const T = { steps: [], i: 0, skippable: true, reward: false, done: null,
       <div class="body"><div class="ico">${esc(s.icon)}</div><div><div class="step">ÉTAPE ${this.i + 1} / ${n}</div><h1>${esc(s.title)}</h1><p class="t">${esc(s.text)}</p>
         ${s.keys && s.keys.length ? `<div class="keys">${s.keys.map(k => `<div class="key"><kbd>${esc(k[0])}</kbd><span>${esc(k[1])}</span></div>`).join('')}</div>` : ''}
         ${s.bullets && s.bullets.length ? `<ul>${s.bullets.map(b => `<li>${esc(b)}</li>`).join('')}</ul>` : ''}
-        ${last && this.done && this.done.reward ? `<div class="reward">🎁 Récompense reçue : ${this.rewardText(this.done.reward)}</div>` : ''}</div></div>
+        ${last && this.done && this.done.reward ? `<div class="reward">Récompense reçue : ${this.rewardText(this.done.reward)}</div>` : ''}</div></div>
       <div class="foot"><div class="dots">${this.steps.map((_, k) => `<b class="${k === this.i ? 'on' : ''}"></b>`).join('')}</div>
         ${this.skippable && !last ? '<button class="ghost" data-a="skip">Passer</button>' : ''}${this.i > 0 ? '<button data-a="prev">Précédent</button>' : ''}
         <button class="primary" data-a="${last ? 'end' : 'next'}">${last ? (this.reward ? 'Terminer et recevoir ma récompense' : 'Commencer à jouer') : 'Suivant'}</button></div></div>`;

@@ -274,7 +274,7 @@ const Placement = {
     const el = document.getElementById('placement'), t = this.targets[this.i], c = getPath(t.root, t.path);
     const has = c && c.x != null;
     el.innerHTML = `<div class="eyebrow">Mode placement · ${this.i + 1}/${this.targets.length}</div><b>${esc(t.label)}</b>
-      <div class="coords ${has ? 'ok' : ''}">${has ? `✔ ${c.x}, ${c.y}, ${c.z}` : '⚠ position non définie'}</div>
+      <div class="coords ${has ? 'ok' : ''}">${has ? `${c.x}, ${c.y}, ${c.z}` : 'position non définie'}</div>
       <div class="dots">${this.targets.map((x, k) => { const cc = getPath(x.root, x.path); return `<i class="${cc && cc.x != null ? 'set' : ''} ${k === this.i ? 'cur' : ''}"></i>`; }).join('')}</div>
       <div class="keys"><span><kbd>Entrée</kbd> Enregistrer ma position ici</span><span><kbd>←</kbd><kbd>→</kbd> Changer de cible</span><span><kbd>Retour</kbd> Revenir au menu</span></div>`;
     el.classList.remove('hidden');
@@ -671,7 +671,7 @@ const Builder = {
   /* Onglet Personnaliser (commun à tous les builders) : blip · marker · couleur des menus */
   tab_custom() {
     const b = this.cur.job.blip, s = this.cur.job.settings;
-    const status = b.enabled && !(b.coords && b.coords.x != null) ? chip('⚠ position manquante : le blip ne s\'affichera pas', 'bad nodot') : (b.enabled ? chip('Blip actif', 'ok') : chip('Désactivé', 'mute'));
+    const status = b.enabled && !(b.coords && b.coords.x != null) ? chip('position manquante : le blip ne s\'affichera pas', 'bad nodot') : (b.enabled ? chip('Blip actif', 'ok') : chip('Désactivé', 'mute'));
     return BBMap.customizeTab({ noun: 'de ce job',
       blip: BBMap.blipCard({ base: 'job.blip', b, title: 'Blip du job sur la carte', labelHint: 'Par défaut : nom du job', hint: status, defSprite: 478,
         extra: `<div class="mt">${coordField('job.blip.coords', b.coords, { tp: true })}</div>` }),
@@ -685,7 +685,7 @@ const Builder = {
   tab_points() {
     const pts = this.cur.points, types = this.catalog.pointTypes, sel = pts[this.activePoint];
     return `<div class="pts"><div><button data-a="placeStart" style="width:100%;margin-bottom:10px">${ic('pin', 15)} Mode placement</button><div class="addgrid">${Object.entries(types).filter(([k, t]) => !t.hidden && this.pointAllowed(k)).map(([k, t]) => `<button class="sm" data-a="addPoint" data-v="${k}">${ic(POINT_ICON[k], 14)} ${esc(t.label)}</button>`).join('')}</div><p class="hint" style="margin-bottom:12px">Le menu se réduit : tu te déplaces librement et tu enregistres chaque position avec <b>Entrée</b>.</p>
-      ${pts.map((p, i) => `<div class="pt ${i === this.activePoint ? 'active' : ''}" data-a="selPoint" data-v="${i}">${tile(p.type === 'garage' ? KIND_ICON[(p.data || {}).kind || 'car'] : POINT_ICON[p.type])}<div style="flex:1;min-width:0"><b>${esc(p.label || types[p.type].label)}</b><small>${esc(types[p.type].label)}${this.pointAllowed(p.type) ? '' : ' · ⚠ non disponible pour ce métier'}${p.type === 'garage' ? ' · ' + esc(((this.catalog.garageKinds || {})[(p.data || {}).kind || 'car'] || {}).label || '') : ''}${p.coords && p.coords.x != null ? '' : ' · ⚠ position manquante'}</small></div></div>`).join('') || '<p class="hint">Aucun point. Ajoute un garage, vestiaire, armurerie, coffre, boss ou boutique.</p>'}</div>
+      ${pts.map((p, i) => `<div class="pt ${i === this.activePoint ? 'active' : ''}" data-a="selPoint" data-v="${i}">${tile(p.type === 'garage' ? KIND_ICON[(p.data || {}).kind || 'car'] : POINT_ICON[p.type])}<div style="flex:1;min-width:0"><b>${esc(p.label || types[p.type].label)}</b><small>${esc(types[p.type].label)}${this.pointAllowed(p.type) ? '' : ' · non disponible pour ce métier'}${p.type === 'garage' ? ' · ' + esc(((this.catalog.garageKinds || {})[(p.data || {}).kind || 'car'] || {}).label || '') : ''}${p.coords && p.coords.x != null ? '' : ' · position manquante'}</small></div></div>`).join('') || '<p class="hint">Aucun point. Ajoute un garage, vestiaire, armurerie, coffre, boss ou boutique.</p>'}</div>
       <div>${sel ? this.pointEditor(sel, this.activePoint) : emptyState('pin', 'Aucun point sélectionné', 'Sélectionne ou ajoute un point à gauche.')}</div></div>
       <p class="hint" style="margin-top:14px">Style des markers de tout le job (forme, taille, animation) : onglet <b>Général → Apparence du job</b>. Chaque point peut en plus avoir son propre style, en bas de son éditeur.</p>`;
   },
@@ -708,7 +708,7 @@ const Builder = {
         <div class="grid2">${fld('Type', `<select data-path="${base}.data.kind" data-t="s" data-kindsel="${i}">${Object.entries(kinds).map(([k, v]) => `<option value="${k}" ${kind === k ? 'selected' : ''}>${esc(v.label)}</option>`).join('')}</select>`)}
         <p class="hint" style="align-self:end">Les véhicules proposés et le rangement dépendent du type : un garage de bateaux n'accepte que des bateaux. Place la sortie dans l'eau pour les bateaux, sur une piste / un héliport pour les aéronefs.</p></div></div>
         <div class="card"><div class="card-h"><div class="t">Sortie des véhicules</div></div>${coordField(base + '.data.spawn', d.spawn, { tp: true })}</div>
-        <div class="card"><div class="card-h"><div class="t">${ic('login', 16)} Rangement des véhicules</div>${d.store ? (d.store.coords && d.store.coords.x != null ? chip('Point de rangement placé', 'ok') : chip('⚠ position à placer', 'bad nodot')) : chip('⚠ obligatoire', 'bad nodot')}</div>
+        <div class="card"><div class="card-h"><div class="t">${ic('login', 16)} Rangement des véhicules</div>${d.store ? (d.store.coords && d.store.coords.x != null ? chip('Point de rangement placé', 'ok') : chip('position à placer', 'bad nodot')) : chip('obligatoire', 'bad nodot')}</div>
           ${d.store ? `<p class="hint" style="margin-bottom:12px">Le joueur arrive <b>au volant</b> sur ce marker et appuie sur <b>E</b> : le véhicule est rangé (type : ${esc((kinds[kind] || {}).label || '')}, comme le garage). Seuls les véhicules du service sont acceptés (plaque du job), sauf option contraire.</p>
             <div class="mb">${coordField(base + '.data.store.coords', d.store.coords, { tp: true })}</div>
             <div class="grid3 mt">${fld('Rayon du marker (m)', `<input type="number" min="2" max="20" step="0.5" data-path="${base}.data.store.radius" data-t="n" value="${d.store.radius ?? 5}">`)}
@@ -726,7 +726,7 @@ const Builder = {
       body = `<div class="card"><div class="card-h"><div class="t">Tenues</div></div><p class="hint" style="margin-bottom:14px">Change de tenue sur ton perso (builder fermé avec Échap), rouvre le builder puis clique <b>Capturer</b> : la tenue est enregistrée pour le genre de ton perso. Capture aussi avec un perso de l'autre genre pour couvrir les deux.</p>
         ${(d.outfits || []).map((o, k) => `<div class="form-row" style="grid-template-columns:1.3fr 1fr auto auto">
           ${fld('Nom de la tenue', `<input data-path="${base}.data.outfits.${k}.label" value="${esc(o.label)}">`)}${fld('Grade min.', this.gradeSelect(`${base}.data.outfits.${k}.min_grade`, o.min_grade))}
-          <button data-a="capture" data-v="${base}.data.outfits.${k}">Capturer ${chip((o.male ? 'H✓' : 'H✗') + ' ' + (o.female ? 'F✓' : 'F✗'), 'nodot mute')}</button>${rowDel(base + '.data.outfits', k)}</div>`).join('')}
+          <button data-a="capture" data-v="${base}.data.outfits.${k}">Capturer ${chip((o.male ? 'H oui' : 'H non') + ' ' + (o.female ? 'F oui' : 'F non'), 'nodot mute')}</button>${rowDel(base + '.data.outfits', k)}</div>`).join('')}
         ${addBtn(base + '.data.outfits', 'outfit', 'Tenue')}</div>`;
     } else if (p.type === 'armory') {
       body = `<div class="card"><div class="card-h"><div class="t">Objets / armes disponibles</div></div>${(d.items || []).map((it, k) => `<div class="form-row" style="grid-template-columns:1.2fr 1.2fr 70px 90px 1fr auto">
@@ -2342,7 +2342,7 @@ const Ems = {
     const P = this.pat.patient, E = this.pat.entries, adm = this.d.perms.admin;
     return `<div class="card"><div class="card-h"><div class="t">${ic('user', 16)} ${esc(P.firstname + ' ' + P.lastname)}</div><div class="row" style="gap:8px">${P.blood ? chip('Groupe ' + P.blood, 'info') : chip('Groupe inconnu', 'mute')}</div></div>
       <div class="grid3"><div class="stat"><div class="eyebrow">Naissance</div><div class="s" style="font-size:14px;color:var(--text)">${esc(P.birthdate || '—')}</div></div><div class="stat"><div class="eyebrow">Entrées</div><div class="v">${E.length}</div></div><div class="stat"><div class="eyebrow">Soins payés</div><div class="v">${money(this.pat.paid)}</div></div></div>
-      ${P.allergies ? `<p class="hint mt" style="color:var(--danger)">⚠ Allergies : ${esc(P.allergies)}</p>` : ''}
+      ${P.allergies ? `<p class="hint mt" style="color:var(--danger)">Allergies : ${esc(P.allergies)}</p>` : ''}
       <p class="hint mt" style="white-space:pre-wrap">${esc(P.notes || 'Aucune note.')}</p>
       <div class="row wrap mt"><button data-a="patEdit">${ic('edit', 15)} Modifier</button>${this.d.perms.care ? `<button data-a="patCare">${ic('dollar', 15)} Facturer un soin</button>` : ''}${adm ? `<button class="danger" data-a="patDel">${ic('trash', 15)} Supprimer</button>` : ''}</div></div>
       <div class="card"><div class="card-h"><div class="t">Ajouter une entrée</div></div>

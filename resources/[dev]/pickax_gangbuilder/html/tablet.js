@@ -163,7 +163,7 @@ const Tablet = {
       svg += `<g class="zone" data-a="tsel" data-v="${t.id}"><circle cx="${X(t.x)}" cy="${Y(t.y)}" r="${r}" fill="${col}" fill-opacity="${t.mine ? .38 : .24}" stroke="${t.id === this.sel ? '#fff' : col}" stroke-width="${t.id === this.sel ? 3 : 2}" ${t.attacker ? 'stroke-dasharray="6 4"' : ''}/>
         <text class="lbl" x="${X(t.x)}" y="${Y(t.y) + r + 15}" text-anchor="middle">${esc(t.label)}</text></g>`;
     }
-    if (o) svg += `<g><circle cx="${X(o.x)}" cy="${Y(o.y)}" r="${Math.max(12, o.radius * sc)}" fill="#fbbf24" fill-opacity=".18" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 4"/><text class="lbl" x="${X(o.x)}" y="${Y(o.y) + 4}" text-anchor="middle">📦 ${esc(o.label)}</text></g>`;
+    if (o) svg += `<g><circle cx="${X(o.x)}" cy="${Y(o.y)}" r="${Math.max(12, o.radius * sc)}" fill="#fbbf24" fill-opacity=".18" stroke="#fbbf24" stroke-width="2" stroke-dasharray="4 4"/><text class="lbl" x="${X(o.x)}" y="${Y(o.y) + 4}" text-anchor="middle">${esc(o.label)}</text></g>`;
     const row = t => `<div class="tb-row ${t.id === this.sel ? 'tb-sel' : ''}" style="cursor:pointer;border-radius:12px;padding:10px" data-a="tsel" data-v="${t.id}">
       <i style="width:12px;height:12px;border-radius:50%;background:${t.ownerColor || '#6b7280'};flex:none"></i>
       <div class="g"><b>${esc(t.label)}${t.level > 1 ? ` <span class="tb-chip inf" style="margin-left:4px">Niv. ${t.level}</span>` : ''}</b><small>${t.owner ? (t.mine ? 'À nous' : esc(t.ownerLabel)) : 'Libre'} · +${money(t.income)} / ${t.incomeEvery} min${t.nextIncome != null && t.mine ? ` · prochain dans ${this.cd(t.nextIncome)}` : ''}</small></div>

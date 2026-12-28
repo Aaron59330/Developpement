@@ -479,7 +479,7 @@ const ChasePanel = new (class extends PanelBase {
     const cat = this.vehCat || (d.vehicles.find(v => v.model === me.vehicle) || {}).category || cats[0];
     const bar = (l, v) => `<div class="mini"><span>${l}</span><div class="bar"><i style="width:${v}%"></i></div></div>`;
     const left = this.pickLeft(), picking = left > 0;
-    const players = m.players.map(p => `<div class="item"><div class="tile">${ic(p.role === 'runner' ? 'target' : 'car')}</div><div class="grow"><b>${esc(p.name)}${p.host ? ' ★' : ''}</b><small>${esc((d.vehicles.find(v => v.model === p.vehicle) || {}).label || p.vehicle)}</small></div>${chip(p.role === 'runner' ? 'Fugitif' : 'Poursuivant', p.role === 'runner' ? 'warn' : 'info')}</div>`).join('');
+    const players = m.players.map(p => `<div class="item"><div class="tile">${ic(p.role === 'runner' ? 'target' : 'car')}</div><div class="grow"><b>${esc(p.name)}${p.host ? ' (hôte)' : ''}</b><small>${esc((d.vehicles.find(v => v.model === p.vehicle) || {}).label || p.vehicle)}</small></div>${chip(p.role === 'runner' ? 'Fugitif' : 'Poursuivant', p.role === 'runner' ? 'warn' : 'info')}</div>`).join('');
     const banner = picking ? `<div class="pickbanner"><div><b>Choisis ton véhicule !</b><small>La partie ne peut pas être lancée pendant ce temps.</small></div><span id="pickcd">${Math.ceil(left / 1000)}</span><div class="pickbar"><i id="pickbar" style="width:${Math.min(100, left / (d.cfg.pickTime * 10))}%"></i></div></div>` : '';
     const canStart = m.runners === 1 && m.chasers >= 1 && !picking;
     const hero = `<div class="gx-hero plain">${banner}<div class="gx-ph"><small>Ton véhicule</small></div>
