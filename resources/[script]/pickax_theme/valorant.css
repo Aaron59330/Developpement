@@ -127,3 +127,10 @@ html body .nav-item, html body .nav:not(:has(.nav-item)):not(:has(.nav)) { backg
 html body .nav-item.active, html body .nav-item.on, html body .nav.on:not(:has(.nav-item)) { background: linear-gradient(180deg, #2c2c2d, #202021) !important; box-shadow: inset 3px 0 0 var(--v-ac) !important; }
 html body .nav-item.active::before, html body .nav-item.on::before { display: none !important; }
 html body .nav-item .grow, html body .nav-item b { font-weight: 700; }
+
+/* ═════ Plus de logo : un titre texte (attribut title) dans le même style que la boutique ═════ */
+html body img[data-pk-logo]:not(.ld-logo) { display: none !important; }
+html body .cn-logo:has(img[data-pk-logo]), html body .top > img[data-pk-logo] { display: none !important; }
+html body .logo-only { display: flex !important; align-items: center; justify-content: flex-start !important; width: 100% !important; box-sizing: border-box; min-height: 56px; padding: 0 4px 0 14px !important; margin: 0 0 6px !important; position: relative; text-align: left !important; }
+html body .logo-only::before { content: ''; width: 3px; height: 26px; background: var(--v-ac); margin-right: 12px; flex: none; }
+html body .logo-only::after { content: attr(title); color: var(--v-txt); font-size: 17px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; line-height: 1.15; white-space: normal; }
