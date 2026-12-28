@@ -134,3 +134,8 @@ html body .cn-logo:has(img[data-pk-logo]), html body .top > img[data-pk-logo] { 
 html body .logo-only { display: flex !important; align-items: center; justify-content: flex-start !important; width: 100% !important; box-sizing: border-box; min-height: 56px; padding: 0 4px 0 14px !important; margin: 0 0 6px !important; position: relative; text-align: left !important; }
 html body .logo-only::before { content: ''; width: 3px; height: 26px; background: var(--v-ac); margin-right: 12px; flex: none; }
 html body .logo-only::after { content: attr(title); color: var(--v-txt); font-size: 17px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; line-height: 1.15; white-space: normal; }
+
+/* ═════ Séparateur vertical menu gauche / contenu (comme la boutique) ═════ */
+html body .shell .side, html body .shell aside, html body .shell .sidebar { position: relative !important; border: 0 !important; }
+html body .shell .side::after, html body .shell aside::after, html body .shell .sidebar::after { content: '' !important; position: absolute; top: 0; bottom: 0; right: 0; width: 1px; background: rgba(236,232,225,.14) !important; pointer-events: none; display: block !important; clip-path: none !important; }
+html body .shell .side::before, html body .shell aside::before, html body .shell .sidebar::before { content: '' !important; position: absolute; top: 0; bottom: 0; right: 0; width: 2px; background: linear-gradient(180deg, transparent 0, rgba(var(--v-acr), 0) 15%, var(--v-ac) 50%, rgba(var(--v-acr), 0) 85%, transparent 100%) !important; pointer-events: none; z-index: 1; display: block !important; clip-path: none !important; }
