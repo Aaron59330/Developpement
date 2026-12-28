@@ -113,3 +113,17 @@ html body .nav:not(:has(.nav-item)):not(:has(.nav)):hover { background: linear-g
 html body .nav.on:not(:has(.nav-item)) { background: linear-gradient(90deg, rgba(var(--v-acr), .30), rgba(var(--v-acr), .06) 70%, transparent) !important; color: #fff !important; }
 html body .nav svg { width: 18px; height: 18px; flex: none; }
 html body .nav .n { margin-left: auto; padding: 2px 8px; background: var(--v-ac) !important; color: #fff !important; border-radius: 0 !important; font-size: 11px; }
+
+/* ═════ Élément de menu identique à la boutique : pastille d'icône carrée + titre ═════ */
+html body .nav-item svg, html body .nav:not(:has(.nav-item)) > span:first-child svg, html body .nav:not(:has(.nav-item)) > svg {
+  width: 28px !important; height: 28px !important; padding: 6px !important; box-sizing: border-box; flex: none;
+  background: rgba(236,232,225,.07) !important; color: #b9b5ae !important; border-radius: 0 !important;
+}
+html body .nav-item:hover svg, html body .nav:hover svg { color: var(--v-txt) !important; }
+html body .nav-item.active svg, html body .nav-item.on svg, html body .nav.on svg {
+  background: linear-gradient(135deg, color-mix(in srgb, var(--v-ac) 82%, #fff), color-mix(in srgb, var(--v-ac) 75%, #000)) !important; color: #fff !important;
+}
+html body .nav-item, html body .nav:not(:has(.nav-item)):not(:has(.nav)) { background: linear-gradient(180deg, #232324, #1a1a1b) !important; min-height: 48px; border-radius: 0 !important; }
+html body .nav-item.active, html body .nav-item.on, html body .nav.on:not(:has(.nav-item)) { background: linear-gradient(180deg, #2c2c2d, #202021) !important; box-shadow: inset 3px 0 0 var(--v-ac) !important; }
+html body .nav-item.active::before, html body .nav-item.on::before { display: none !important; }
+html body .nav-item .grow, html body .nav-item b { font-weight: 700; }
