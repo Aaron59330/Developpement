@@ -325,13 +325,11 @@ window.addEventListener('message', function (e) {
     music: P('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'),
     box: P('<path d="m12 3 8 4v10l-8 4-8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/>'),
     gun: P('<path d="M3 8h15l3 2v3h-8l-1 4H7l1-4H3Z"/>'),
+    link: '<svg viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>',
     dot: '<svg viewBox="0 0 24 24" style="visibility:hidden"></svg>'
   };
   var MAP = [
-    [/arme|weapon|munition/, 'gun'], [/amende|facture|bill/, 'list'], [/fouill|cherch|recherche|poudre|test/, 'search'], [/menott|cuff|attach|corde|ligot/, 'lock'], [/escort|porter|traîn|suivre|marche/, 'walk'],
-    [/identit|carte|papier|permis|licen/, 'card'], [/v[eê]tement|tenue|habit|masque|chapeau|lunette/, 'shirt'], [/argent|money|banque|payer|vendre|achat|prix|\$/, 'money'], [/v[eé]hicule|voiture|moto|garage|plaque|coffre|moteur|capot/, 'car'],
-    [/police|fdo|lspd|justice|alerte|appel/, 'shield'], [/soin|r[eé]anim|heal|m[eé]decin|ems|sant[eé]|soigner|blessure/, 'heal'], [/t[eé]l[eé]phone|appeler|sms/, 'phone'], [/cl[eé]|verrou|serrure|ouvrir|fermer/, 'key'],
-    [/entreprise|soci[eé]t[eé]|gang|organisation|recrut|promouvoir|r[eé]trograd|virer|patron/, 'team'], [/m[eé]tier|travail|job/, 'job'], [/interaction|emote|danse|animation|musique|son/, 'music'], [/inventaire|objet|item|give|donner/, 'box'], [/joueur|citoyen|personne|invit/, 'user']
+    [/pousser|push/, 'car'], [/c[âa]ble|remorqu|attach|tow/, 'link']
   ];
   var strip = function (s) { return String(s == null ? '' : s).replace(/~[a-z]~/gi, '').replace(/\s+/g, ' ').trim(); };
   var icon = function (t) { var l = strip(t).toLowerCase(); for (var i = 0; i < MAP.length; i++) if (MAP[i][0].test(l)) return IC[MAP[i][1]]; return IC.dot; };
