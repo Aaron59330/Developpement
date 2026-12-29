@@ -95,3 +95,29 @@ html body #app .slot.has { background: rgba(26,23,38,.72) !important; }
 html body #app .rail { top: -88px !important; }
 html body #app .head-right .search { top: -62px !important; }
 html body #app .rail button svg { width: 18px !important; height: 18px !important; min-width: 18px; }
+
+/* ═════ Panneau central : tenue (6 + 6 emplacements), quantité et boutons d'action ═════ */
+html body #app .panel.center .panel-head { display: none !important; }
+html body #app .cloth-col { gap: 6px !important; }
+html body #app .cloth-col .slot[data-cloth="torso"], html body #app .cloth-col .slot[data-cloth="arms"] { display: none !important; }
+html body #app .cloth-col .slot { width: 84px !important; height: 84px !important; }
+html body #app .cloth-col .slot img.ghost-icon { width: 50px; height: 50px; opacity: .35; }
+html body #app .cloth-col.l { left: 24px !important; }
+html body #app .cloth-col.r { right: 24px !important; }
+html body #app .cloth-col { top: 100px !important; }
+html body #app .tenue-row, html body #app #tenue-row { left: 50% !important; transform: translateX(-50%); top: 40px !important; }
+html body #app #outfit-drop { display: none !important; }
+html body #app .slot.outfit { width: 84px !important; height: 84px !important; }
+html body #app .act-row { position: absolute; left: 0; right: 0; top: 650px; display: flex; justify-content: center; gap: 6px; }
+html body #app .act-row button { height: 36px; min-width: 100px; padding: 0 16px; border: 0 !important; border-radius: 0 !important; background: rgba(24,20,38,.72) !important; color: var(--ref-cream) !important; font-size: 16px; letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
+html body #app .act-row button:hover { background: rgba(247,142,168,.25) !important; }
+html body #app .amount-box { left: 50% !important; right: auto !important; transform: translateX(-50%); top: 610px !important; flex-direction: column; }
+html body #app .amount input { width: 90px !important; height: 34px !important; font-size: 18px !important; }
+html body #app .slot.sel { border-color: var(--ref-pink) !important; box-shadow: inset 0 0 0 1px var(--ref-pink) !important; }
+html body #app .cloth-col { top: 56px !important; }
+html body #app .cloth-col .slot { margin: 0; }
+html body #app .amount-box { top: 700px !important; }
+html body #app .act-row { top: 748px !important; }
+html body #app .act-row { top: 693px !important; }
+html body #app .act-row { top: 640px !important; } 
+html body #app .amount-box { top: 590px !important; }

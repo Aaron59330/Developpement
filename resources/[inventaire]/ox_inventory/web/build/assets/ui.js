@@ -190,6 +190,11 @@
           <div class="cloth-col r" data-role="cloth-r"></div>
           <div id="outfit-drop"><span>Glisse ta tenue ici</span></div>
         </div>
+        <div class="act-row" data-role="act-row">
+          <button type="button" data-role="act-use">Utiliser</button>
+          <button type="button" data-role="act-give">Donner</button>
+          <button type="button" data-role="act-drop">Jeter</button>
+        </div>
       </section>
 
       <section class="panel right" id="panel-right">
@@ -562,7 +567,7 @@
     const mk = (key, parent) => {
       const idx = base + CLOTH_KEYS.indexOf(key);
       const el = createSlotEl();
-      el._i = idx; el._side = 'left'; el._cloth = key;
+      el._i = idx; el._side = 'left'; el._cloth = key; el.dataset.cloth = key;
       el.classList.add('cloth');
       ui.clothSlots[idx] = el;
       parent.appendChild(el);
@@ -1217,6 +1222,19 @@
     v = isNaN(v) || v < 0 ? 0 : Math.floor(v);
     amountInput.value = v;
     state.itemAmount = v;
+  });
+  /* Boutons d'action (Utiliser / Donner / Jeter) : agissent sur la dernière case d'objet cliquée dans l'inventaire du joueur */
+  let selItem = null;
+  app.addEventListener('click', e => {
+    const el = e.target.closest('.slot');
+    if (!el || el._side === undefined) return;
+    const { item, inventory } = slotInfo(el);
+    document.querySelectorAll('.slot.sel').forEach(x => x.classList.toggle('sel', false));
+    if (inventory === 'player' && hasItem(item)) { selItem = item; el.classList.add('sel'); } else { selItem = null; }
+  });
+  [['act-use', 'use'], ['act-give', 'give'], ['act-drop', 'drop']].forEach(([role, action]) => {
+    const btn = $('[data-role=' + role + ']');
+    if (btn) btn.addEventListener('click', () => { if (selItem && hasItem(selItem)) ctxAction(selItem, { action }); });
   });
   $('[data-role=amount-minus]').addEventListener('click', () => { state.itemAmount = Math.max(0, state.itemAmount - 1); amountInput.value = state.itemAmount; });
   $('[data-role=amount-plus]').addEventListener('click', () => { state.itemAmount += 1; amountInput.value = state.itemAmount; });
