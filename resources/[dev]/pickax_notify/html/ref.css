@@ -1,0 +1,15 @@
+/* ═════ Notifications — style « violet nuit / rose » (CSS uniquement). Retirer ref.css de index.html pour revenir à l'ancien rendu. ═════ */
+:root { --rf-pink: #f78ea8; --rf-cream: #f6ede7; --rf-bg: rgba(24,20,42,.94); }
+html body .notification { background: var(--rf-bg) !important; border: 1px solid rgba(255,255,255,.08) !important; border-radius: 3px !important; box-shadow: 0 8px 30px rgba(0,0,0,.5) !important; padding: 0 !important; font-family: 'Poppins', 'Segoe UI', sans-serif !important; overflow: hidden; }
+html body .notification::before { display: none !important; }
+html body .notification::after { height: 2px !important; background: var(--rf-pink) !important; border-radius: 0 !important; }
+html body .notification .notify-header { display: flex !important; align-items: center; gap: 10px; padding: 14px 16px 4px 16px !important; margin: 0 !important; border: 0 !important; background: none !important; font-size: 15px !important; font-weight: 800 !important; letter-spacing: .03em; text-transform: uppercase; color: var(--rf-cream) !important; }
+html body .notification .notify-header::before { content: ''; width: 3px; height: 18px; background: var(--rf-pink); flex: none; }
+html body .notification .notify-header .notify-icon { display: none !important; }
+html body .notification .notify-header .notify-subject { display: none; }
+html body .notification .notify-message { padding: 4px 16px 14px 16px !important; font-size: 13px !important; font-weight: 500 !important; line-height: 1.45 !important; color: #fff !important; }
+html body .notification .notify-message .key, html body .help-prompt .hp-key, html body .help-prompt .key { background: var(--rf-cream) !important; color: #1c1530 !important; border: 0 !important; border-radius: 999px !important; font-weight: 700 !important; }
+html body .notification.repeated .notify-repeat { background: var(--rf-pink) !important; color: #1c1530 !important; border-radius: 999px !important; }
+html body .help-prompt { color: var(--rf-cream) !important; font-weight: 600; background: rgba(24,20,42,.78); padding: 10px 16px !important; border-radius: 3px; }
+html body .help-prompt .hp-dot { background: var(--rf-pink) !important; box-shadow: none !important; }
+html body .notification .red { color: #f73929 !important; } html body .notification .green { color: #11d454 !important; }

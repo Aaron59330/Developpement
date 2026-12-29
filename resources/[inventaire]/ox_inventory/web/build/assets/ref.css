@@ -1,0 +1,62 @@
+/* ═════ Inventaire — style « violet nuit / rose » (CSS uniquement) ═════
+   Couleur rose : --ref-pink. Police : Bebas Neue. Pour revenir à l'ancien aspect : retirer ref.css de index.html. */
+@font-face { font-family: 'Bebas'; src: url('../fonts/BebasNeue.ttf') format('truetype'); font-display: swap; }
+html body #app {
+  --ref-pink: #f78ea8; --ref-cream: #f6ede7; --ref-bg: rgba(30,23,50,.62); --ref-bg2: rgba(44,34,70,.70); --ref-line: rgba(255,255,255,.12);
+  --slot-bg: var(--ref-bg); --slot-border: var(--ref-line); --accent: var(--ref-pink); --accent-2: var(--ref-pink);
+  font-family: 'Bebas', 'Bebas Neue', Impact, sans-serif; color: var(--ref-cream);
+  background: radial-gradient(ellipse at 50% 40%, rgba(24,16,44,.25), rgba(10,6,22,.55)); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px);
+}
+html body #logo, html body #app #logo { display: none !important; }
+html body #app * { font-family: 'Bebas', 'Bebas Neue', Impact, sans-serif !important; letter-spacing: .02em; }
+html body #app .panel-title h2 { font-size: 27px; font-weight: 400; text-transform: uppercase; text-shadow: none; letter-spacing: .01em; color: var(--ref-cream); }
+html body #app .panel-title > :first-child, html body #app .panel-title .ico, html body #app .panel-title svg { color: #1c1530; }
+html body #app .panel-title > :first-child { background: var(--ref-cream) !important; border: 0 !important; border-radius: 4px !important; }
+html body #app .panel-title > :first-child svg { stroke: #1c1530 !important; }
+html body #app .weight-text { font-size: 14px; font-weight: 400; text-transform: uppercase; text-shadow: none; color: var(--ref-cream); }
+html body #app .weight-text small { color: var(--ref-cream); font-size: 14px; font-weight: 400; opacity: .8; }
+html body #app .weight-bar { display: block !important; height: 2px !important; background: rgba(255,255,255,.22) !important; border-radius: 0 !important; }
+html body #app .weight-bar i { background: var(--ref-pink) !important; }
+/* cases */
+html body #app .slot { border-radius: 0 !important; background: var(--ref-bg) !important; border: 1px solid var(--ref-line) !important; box-shadow: none !important; }
+html body #app .slot:hover { background: rgba(247,142,168,.14) !important; border-color: var(--ref-pink) !important; }
+html body #app .slot.over { background: rgba(247,142,168,.26) !important; border-color: var(--ref-pink) !important; }
+html body #app .slot .count, html body #app .slot .num, html body #app .slot .price { font-size: 14px; font-weight: 400; color: var(--ref-cream); text-shadow: 0 1px 2px rgba(0,0,0,.6); }
+html body #app .slot .label { font-size: 13px; font-weight: 400; text-transform: uppercase; color: var(--ref-cream); letter-spacing: .03em; }
+html body #app .slot .rar { opacity: .5; }
+html body #app .slot .dur { height: 2px; }
+/* boutons de filtre (rail) et champs */
+html body #app .rail button { clip-path: none !important; border-radius: 0 !important; width: 38px; height: 38px; background: var(--ref-bg2) !important; border: 1px solid var(--ref-line) !important; color: var(--ref-cream) !important; }
+html body #app .rail button:hover { background: rgba(247,142,168,.25) !important; }
+html body #app .rail button.active { background: var(--ref-cream) !important; color: #1c1530 !important; border-color: var(--ref-cream) !important; }
+html body #app .search input, html body #app .amount, html body #app .amount-box, html body #app .amount input, html body #app .tenue-slot { background: var(--ref-bg2) !important; border: 1px solid var(--ref-line) !important; border-radius: 0 !important; color: var(--ref-cream) !important; box-shadow: none !important; }
+html body #app .search input { font-size: 14px; }
+html body #app .amount button { background: transparent !important; color: var(--ref-cream) !important; }
+html body #app .amount-label { color: var(--ref-cream) !important; font-size: 16px; }
+html body #app .ctx-list, html body #app .ctx-item { border-radius: 0 !important; }
+html body #app .ctx-list { background: rgba(24,18,42,.92) !important; border: 1px solid var(--ref-line) !important; }
+html body #app .ctx-item:hover { background: rgba(247,142,168,.2) !important; }
+/* barre de défilement rose fine */
+html body #app ::-webkit-scrollbar { width: 3px; height: 3px; }
+html body #app ::-webkit-scrollbar-track { background: transparent; }
+html body #app ::-webkit-scrollbar-thumb { background: var(--ref-pink); border-radius: 0; }
+html body #app button, html body #app .btn { border-radius: 0 !important; }
+
+/* ── gabarit mesuré sur la référence (cases 100 px à l'écran = 84 px dans la scène, écart 4 px) ── */
+html body #app { --slot-bg: rgba(24,20,38,.72); --accent: #f78ea8; --accent-light: #f78ea8; --accent-dark: #d9708c; --accent-rgb: 247,142,168; --accent-light-rgb: 247,142,168; }
+html body #app .grid, html body #app .hotrow { grid-template-columns: repeat(5, 84px) !important; column-gap: 3.4px !important; row-gap: 3.4px !important; }
+html body #app .slot, html body #app .tenue-slot { width: 84px !important; height: 84px !important; background: rgba(24,20,38,.72) !important; border: 1px solid rgba(255,255,255,.14) !important; }
+html body #app .slot img.pic { width: 50px; height: 50px; }
+html body #app .panel, html body #app .panel-head, html body #app .grid-wrap, html body #app .grid, html body #app .hotrow, html body #app .cloth-area, html body #app .tenue-row { background: transparent !important; box-shadow: none !important; border-color: transparent !important; }
+html body #app .slot *:not(.dur):not(.dur *):not(.rar):not(img), html body #app .head-right *, html body #app .panel-title h2 { color: var(--ref-cream) !important; }
+html body #app .slot .count, html body #app .slot .num, html body #app .slot .price { font-size: 14px; top: 4px; }
+html body #app .slot .label { font-size: 13px; bottom: 4px; }
+html body #app .panel-title h2 { font-size: 26px; }
+html body #app .weight-text, html body #app .weight-text small { font-size: 13px; }
+html body #app .grid::-webkit-scrollbar { width: 3px; } html body #app .grid::-webkit-scrollbar-thumb { background: #f79bb2; }
+html body #app .search input { background: rgba(24,20,38,.72) !important; }
+html body #app .rail button svg { width: 17px; height: 17px; }
+html body #app .slot, html body #app .tenue-slot, html body #app .search input, html body #app .amount, html body #app .amount-box { background-image: none !important; }
+html body #app .slot svg, html body #app .slot svg * { fill: var(--ref-cream) !important; stroke: none !important; }
+html body #app .slot.has { background: rgba(48,36,72,.62) !important; }
+html body #app .amount-box, html body #app .amount { background-color: rgba(24,20,38,.72) !important; }
