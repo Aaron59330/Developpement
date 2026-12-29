@@ -799,3 +799,68 @@ html body #root .wheel-hub { border-radius: 50% !important; border: 6px solid #1
 html body #root .wheel-hub.off { background: #4a4a52 !important; color: #bbb !important; }
 html body #root .wheel-stage { clip-path: none !important; }
 html body #root .wheel .wline { border-radius: 0 !important; }
+
+/* ═════ STYLE « LIQUID GLASS » (verre dépoli façon iOS / macOS) — pour revenir au style Valorant, supprimer tout ce bloc ═════ */
+html body {
+  --g-fill: rgba(255,255,255,.10); --g-fill2: rgba(255,255,255,.06); --g-line: rgba(255,255,255,.26);
+  --g-blur: blur(30px) saturate(180%);
+  --g-shine: inset 0 1px 0 rgba(255,255,255,.55), inset 0 -1px 0 rgba(255,255,255,.08), inset 0 0 0 1px rgba(255,255,255,.14);
+  --g-txt: #ffffff; --g-mut: rgba(255,255,255,.62);
+}
+/* fenêtre */
+html body #root { background: linear-gradient(135deg, rgba(255,255,255,.20), rgba(255,255,255,.07) 45%, rgba(255,255,255,.12)) !important; -webkit-backdrop-filter: var(--g-blur); backdrop-filter: var(--g-blur); border-radius: 32px !important; box-shadow: var(--g-shine), 0 30px 80px rgba(0,0,0,.45) !important; clip-path: none !important; color: var(--g-txt); }
+html body #root *, html body #modal * { clip-path: none !important; }
+/* tous les blocs : verre */
+html body #root .side, html body #root .tbar, html body #root .card, html body #root .panel, html body #root .coins, html body #root .pill, html body #root .tools, html body #root .tbl, html body #root .promo, html body #root .info, html body #root .chip {
+  background: linear-gradient(160deg, rgba(255,255,255,.16), rgba(255,255,255,.06)) !important; border-radius: 22px !important; box-shadow: var(--g-shine) !important; -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+}
+html body #root .side { background: rgba(255,255,255,.05) !important; border-radius: 0 !important; box-shadow: inset -1px 0 0 rgba(255,255,255,.16) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html body #root .tbar { background: transparent !important; border-radius: 0 !important; box-shadow: inset 0 -1px 0 rgba(255,255,255,.16) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+html body #root .tbar::before, html body #root .tbar::after, html body #root .side::before, html body #root .side::after, html body #root .tb-l h1::before, html body #root .coins::after { display: none !important; }
+/* menu gauche */
+html body #root .nav button, html body #root .foot button { background: transparent !important; border-radius: 16px !important; box-shadow: none !important; color: var(--g-txt) !important; }
+html body #root .nav button:hover { background: rgba(255,255,255,.10) !important; }
+html body #root .nav button.on { background: linear-gradient(160deg, rgba(255,255,255,.30), rgba(255,255,255,.12)) !important; box-shadow: var(--g-shine) !important; }
+html body #root .nav .ico { background: rgba(255,255,255,.14) !important; border-radius: 10px !important; color: #fff !important; }
+html body #root .nav button.on .ico { background: linear-gradient(135deg, color-mix(in srgb, var(--acc) 85%, #fff), var(--acc)) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.5); }
+/* textes : plus d'uppercase agressif, lisible */
+html body #root h1, html body #root h2, html body #root h3, html body #root .tb-l h1 { text-transform: none !important; letter-spacing: -.01em !important; font-weight: 700 !important; color: #fff !important; text-shadow: 0 1px 12px rgba(0,0,0,.25); }
+html body #root .sub, html body #root small, html body #root .cap, html body #root .nav-t, html body #root .meta { color: var(--g-mut) !important; }
+/* boutons */
+html body #root .btn, html body #root button.pri, html body #root .btn.pri { border-radius: 999px !important; text-transform: none !important; letter-spacing: 0 !important; font-weight: 700; background: linear-gradient(160deg, rgba(255,255,255,.28), rgba(255,255,255,.10)) !important; box-shadow: var(--g-shine) !important; color: #fff !important; }
+html body #root .btn.pri, html body #root button.pri { background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 90%, #fff), color-mix(in srgb, var(--acc) 80%, #000)) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 8px 22px rgba(var(--acc-rgb), .35) !important; }
+html body #root .xbtn, html body #root .x { border-radius: 50% !important; background: rgba(255,255,255,.16) !important; box-shadow: var(--g-shine) !important; }
+/* recherche + champs */
+html body #root .search, html body #root .sbox, html body #root input, html body #root select { background: rgba(255,255,255,.12) !important; border-radius: 999px !important; box-shadow: var(--g-shine) !important; color: #fff !important; text-transform: none !important; letter-spacing: 0 !important; }
+html body #root .search::before, html body #root .sbox::before { display: none !important; }
+html body #root input::placeholder { color: rgba(255,255,255,.5) !important; }
+/* articles */
+html body #root .card { padding-bottom: 4px; }
+html body #root .card .art, html body #root .card .pic { border-radius: 18px !important; overflow: hidden; }
+html body #root .price, html body #root .coins b { color: #fff !important; }
+/* barre de défilement */
+html body #root .scroll::-webkit-scrollbar { width: 10px; }
+html body #root .scroll::-webkit-scrollbar-track { background: transparent !important; border: 0 !important; }
+html body #root .scroll::-webkit-scrollbar-thumb { background: rgba(255,255,255,.38) !important; border: 2px solid transparent !important; background-clip: padding-box !important; border-radius: 999px !important; }
+/* roulette : reste ronde */
+html body #root .wheel, html body #root .wheel-hub { border-radius: 50% !important; }
+html body #root .wheel-hub { color: #fff !important; }
+
+/* Liquid glass — corrections */
+html body #root .side .nav, html body #root .nav, html body #root .side .cap, html body #root .scroll, html body #root .hero, html body #root .sec { background: transparent !important; box-shadow: none !important; }
+html body #root .card .pic { background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(255,255,255,.08)) !important; border-radius: 18px !important; margin: 8px 8px 0; }
+html body #root .card .pic svg, html body #root .card .pic .art { color: rgba(255,255,255,.55) !important; }
+html body #root .tools { margin: 4px 22px 0 22px !important; padding: 8px 14px !important; }
+html body #root .tools button { background: rgba(255,255,255,.12) !important; border-radius: 999px !important; text-transform: none !important; letter-spacing: 0 !important; color: #fff !important; box-shadow: var(--g-shine) !important; }
+html body #root .tools button.on { background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 90%, #fff), color-mix(in srgb, var(--acc) 80%, #000)) !important; }
+html body #root .tb-l h1, html body #root h1 { -webkit-text-fill-color: #fff !important; background: none !important; -webkit-background-clip: border-box !important; opacity: 1 !important; filter: none !important; font-size: 22px !important; }
+html body #root .hero h1, html body #root .hero h2 { font-size: 26px !important; }
+html body #root .hero h1::after, html body #root .hero::after, html body #root h1::after { display: none !important; }
+html body #root .coins, html body #root .pill { border-radius: 999px !important; }
+html body #root .nav button .lb b, html body #root .nav button { text-transform: none !important; letter-spacing: 0 !important; font-size: 14px !important; }
+html body #root .nav-t, html body #root .side .cap { text-transform: none !important; letter-spacing: .02em !important; font-size: 12px !important; }
+html body #root .card button, html body #root .card .pri, html body #root .scroll button.pri { border-radius: 999px !important; text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; }
+html body #root .card .pri, html body #root .card button.pri { background: linear-gradient(160deg, color-mix(in srgb, var(--acc) 90%, #fff), color-mix(in srgb, var(--acc) 80%, #000)) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.6) !important; }
+html body #root .sub, html body #root .hero .sub { text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; }
+html body #root .nav button { justify-content: flex-start !important; text-align: left !important; }
+html body #root .nav button .lb { text-align: left !important; }
