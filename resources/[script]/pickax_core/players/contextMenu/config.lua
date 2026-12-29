@@ -137,7 +137,7 @@ ConfigContextMenu = {
     ItemCrocheter = "lockpick",
 
     Menu = {
-        UseNUI = false, -- false = dessin natif d'origine ; true = menu dessiné par pickax_ui (icônes, couleur du serveur)
+        UseNUI = true, -- false = dessin natif d'origine ; true = menu dessiné par pickax_ui (icônes, couleur du serveur)
         HoverBar = false, -- barre d'accent à gauche de la ligne survolée (dessin natif)
         RoundedCorners = true, -- true = bords arrondis ; false = apparence par défaut (ancien dessin natif)
         CornerRadius = 8, -- Rayon des coins en pixels (si RoundedCorners = true)

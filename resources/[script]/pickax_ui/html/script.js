@@ -325,7 +325,7 @@ window.addEventListener('message', function (e) {
     music: P('<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>'),
     box: P('<path d="m12 3 8 4v10l-8 4-8-4V7z"/><path d="m4 7 8 4 8-4M12 11v10"/>'),
     gun: P('<path d="M3 8h15l3 2v3h-8l-1 4H7l1-4H3Z"/>'),
-    dot: P('<circle cx="12" cy="12" r="3.500"/>')
+    dot: '<svg viewBox="0 0 24 24" style="visibility:hidden"></svg>'
   };
   var MAP = [
     [/arme|weapon|munition/, 'gun'], [/amende|facture|bill/, 'list'], [/fouill|cherch|recherche|poudre|test/, 'search'], [/menott|cuff|attach|corde|ligot/, 'lock'], [/escort|porter|traîn|suivre|marche/, 'walk'],
@@ -351,7 +351,7 @@ window.addEventListener('message', function (e) {
         var top = ((it.y - m.y) * 100) / 1 * (1) / (m.h || 1);
         var cls = 'cr' + (it.hovered && it.enabled ? ' hov' : '') + (it.open ? ' open' : '') + (it.enabled === false ? ' off' : '') + (it.kind === 'text' ? ' txt' : '');
         var lead = it.kind === 'check' ? '<span class="bx' + (it.checked ? ' on' : '') + '"></span>' : (it.kind === 'text' ? '' : icon(it.text));
-        var html = '<div class="' + cls + '" style="top:calc(' + ((it.y - m.y) * 100) + 'vh + 0px);height:' + (it.h * 100) + 'vh">' + lead + '<span class="l">' + gta(it.text) + '</span>' + (it.right ? '<span class="rt">' + gta(it.right) + '</span>' : '') + (it.kind === 'sub' ? CHEV : '') + '</div>';
+        var html = '<div class="' + cls + '" style="top:calc(' + ((it.y - m.y) * 100) + 'vh + 0px);height:' + (it.h * 100) + 'vh">' + lead + '<span class="l">' + gta(it.text) + '</span>' + (it.right ? '<span class="rt">' + gta(it.right) + '</span>' : '') + ((it.kind === 'sub' || it.arrow) ? CHEV : '') + '</div>';
         if (it.sep) html += '<div class="sp" style="top:calc(' + ((it.y - m.y + it.h + 0.0055) * 100) + 'vh)"></div>';
         return html;
       }).join('');

@@ -893,7 +893,7 @@ function CtxPush(pool)
                 local sep = false
                 for _, sp in ipairs(m.separators) do if sp.index == k then sep = true break end end
                 items[#items + 1] = { y = ctxRound(it.position.y), h = ctxRound(it.height), text = it.text and it.text.title or '', right = it.rightText and it.rightText.title or nil,
-                    kind = kind, enabled = it.enabled ~= false, hovered = it.hovered == true, open = (it.submenu and it.submenu:Visible()) or false, checked = it.checked == true, sep = sep }
+                    kind = kind, enabled = it.enabled ~= false, hovered = it.hovered == true, open = (it.submenu and it.submenu:Visible()) or false, checked = it.checked == true, sep = sep, arrow = it.rightSprite ~= nil }
             end
             local title
             if m.parent then
