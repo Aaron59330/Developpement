@@ -915,3 +915,54 @@ html body #root:not(.zz):not(.zy):not(.zx) .card, html body #root:not(.zz):not(.
 html body #root:not(.zz):not(.zy):not(.zx) .card h3, html body #root:not(.zz):not(.zy):not(.zx) .nav button, html body #root:not(.zz):not(.zy):not(.zx) .nav .lb b, html body #root:not(.zz):not(.zy):not(.zx) .cap { text-transform: uppercase !important; letter-spacing: .05em !important; }
 html body #root:not(.zz):not(.zy):not(.zx) .tbar img { display: none !important; }
 html body #root:not(.zz):not(.zy):not(.zx) .nav button.on { background: linear-gradient(90deg, rgba(255,255,255,.1), transparent) !important; box-shadow: inset 2px 0 0 var(--acc) !important; }
+
+/* ═════ REFONTE « CUSTOMISATION » : panneau collé à gauche pleine hauteur, rail d'icônes, tris en sous-onglets ═════ */
+html body #root:not(.zz):not(.zy):not(.zx) { inset: auto !important; left: 22px !important; top: 22px !important; bottom: 22px !important; margin: 0 !important; width: 760px !important; max-width: 96vw !important; height: auto !important; grid-template-columns: 90px 1fr !important; grid-template-rows: auto minmax(0,1fr) !important; background: rgba(12,11,13,.8) !important; animation: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx)::before { display: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .tbar { grid-column: 1 / -1; grid-row: 1; padding: 14px 22px 10px !important; height: auto !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .tb-r { gap: 10px; }
+html body #root:not(.zz):not(.zy):not(.zx) .coins { height: 36px; padding: 0 14px !important; gap: 9px; }
+html body #root:not(.zz):not(.zy):not(.zx) .coins small { display: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .coins b { font-size: 14px; font-weight: 800; } html body #root:not(.zz):not(.zy):not(.zx) .coins .c, html body #root:not(.zz):not(.zy):not(.zx) .coins img { width: 20px; height: 20px; }
+html body #root:not(.zz):not(.zy):not(.zx) .xbtn { width: 36px; height: 36px; }
+/* rail */
+html body #root:not(.zz):not(.zy):not(.zx) .side { grid-column: 1; grid-row: 2; padding: 0 !important; overflow-y: auto !important; overflow-x: hidden; }
+html body #root:not(.zz):not(.zy):not(.zx) .side .cap { display: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .side .foot { display: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav { display: flex !important; flex-direction: column; gap: 0 !important; padding: 0 !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav button { flex-direction: column !important; justify-content: center !important; align-items: center !important; gap: 7px !important; height: 84px !important; padding: 0 !important; text-align: center !important; font-size: 10px !important; letter-spacing: .1em !important; position: relative; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav button .ico { width: 24px !important; height: 24px !important; display: grid !important; place-items: center; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav button .ico svg { width: 22px !important; height: 22px !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav .lb { display: flex; flex-direction: column; align-items: center; text-align: center !important; font-size: 10px !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav .lb b { font-size: 10px !important; font-weight: 700 !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav .lb small { display: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav .n { position: absolute; top: 14px; right: 20px; min-width: 15px; height: 15px; font-size: 9px !important; display: grid; place-items: center; padding: 0 3px; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav button:not(.bd-wrap) .n:not(.bd) { display: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav .n.bd:empty, html body #root:not(.zz):not(.zy):not(.zx) .nav .n.bd[data-z="0"] { display: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav button.on { box-shadow: inset 2px 0 0 var(--acc) !important; }
+/* contenu */
+html body #root:not(.zz):not(.zy):not(.zx) .main { grid-column: 2; grid-row: 2; padding: 0 22px 18px 10px !important; min-height: 0; }
+html body #root:not(.zz):not(.zy):not(.zx) .hero { padding: 4px 0 6px !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .hero .wm, html body #root:not(.zz):not(.zy):not(.zx) .hero .hi, html body #root:not(.zz):not(.zy):not(.zx) .hero p { display: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .hero h1 { font-size: 10.5px !important; font-weight: 700 !important; letter-spacing: .12em !important; color: rgba(255,255,255,.4) !important; padding-left: 9px; border-left: 3px solid var(--acc); line-height: 1; margin: 6px 0 4px; }
+html body #root:not(.zz):not(.zy):not(.zx) .hero h1 span { display: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .hero h1 em { color: rgba(255,255,255,.4) !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .tools { padding: 6px 0 12px !important; gap: 8px !important; flex-wrap: wrap; }
+html body #root:not(.zz):not(.zy):not(.zx) .search { flex: 1 1 100%; height: 38px; }
+html body #root:not(.zz):not(.zy):not(.zx) .sort { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 6px; flex: 1 1 100%; }
+html body #root:not(.zz):not(.zy):not(.zx) .sort button { width: 100%; height: 36px !important; text-align: center; }
+html body #root:not(.zz):not(.zy):not(.zx) .tools .sp { display: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .count { margin-left: auto; }
+html body #root:not(.zz):not(.zy):not(.zx) .scroll { padding: 0 !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .pic { aspect-ratio: 16 / 9 !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .info { padding: 10px 12px 12px !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .price { gap: 8px; }
+html body #root:not(.zz):not(.zy):not(.zx) .mini { height: 34px; padding: 0 12px !important; font-size: 11px !important; }
+/* barre « payer » du panier */
+html body #root:not(.zz):not(.zy):not(.zx) .foot-pay, html body #root:not(.zz):not(.zy):not(.zx) .cartbar { background: transparent !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .tb-l::before, html body #root:not(.zz):not(.zy):not(.zx) .tb-l::after, html body #root:not(.zz):not(.zy):not(.zx) .tb-l > *::before, html body #root:not(.zz):not(.zy):not(.zx) .tb-l > *::after { display: none !important; content: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .tb-l { border-left: 3px solid var(--acc) !important; padding-left: 12px !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .tb-l h1 { display: flex; flex-direction: column; font-size: 21px !important; line-height: 1.1; margin: 0; }
+html body #root:not(.zz):not(.zy):not(.zx) .tb-l h1 em { font-size: 10.5px; color: rgba(255,255,255,.4) !important; letter-spacing: .1em; }
+html body #root:not(.zz):not(.zy):not(.zx) .tb-l h1 span { order: 0; }
