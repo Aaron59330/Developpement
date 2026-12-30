@@ -124,3 +124,4 @@ html body #app .amount-box { top: 590px !important; }
 /* quantité : centrée au-dessus des boutons d'action (centre du panneau Tenue = 574 + 221) */
 html body #app .amount-box { left: 795px !important; top: 712px !important; transform: translateX(-50%) !important; }
 html body #app .amount input { width: 80px !important; height: 36px !important; }
+html body #app .head-right .search { top: -45px !important; right: 190px !important; }
