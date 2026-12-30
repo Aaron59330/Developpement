@@ -125,3 +125,36 @@ html body #app .amount-box { top: 590px !important; }
 html body #app .amount-box { left: 795px !important; top: 712px !important; transform: translateX(-50%) !important; }
 html body #app .amount input { width: 80px !important; height: 36px !important; }
 html body #app .head-right .search { top: -45px !important; right: 190px !important; }
+
+/* ═════ Refonte « contour seul » : aucun fond derrière les cases, ni derrière les panneaux ═════ */
+html body #app { background: none !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; --ref-pink: #1f8bff; --accent: #1f8bff; --accent-light: #5aa9ff; --accent-dark: #1670d0; --accent-rgb: 31,139,255; --accent-light-rgb: 90,169,255; --slot-bg: transparent; }
+html body #app .panel, html body #app .panel-head, html body #app .cloth-col, html body #app .center, html body #app .grid { background: none !important; box-shadow: none !important; backdrop-filter: none !important; }
+html body #app .slot, html body #app .slot:not(.has), html body #app .slot.has {
+  background: none !important; background-image: none !important; box-shadow: none !important; border: 1.5px solid rgba(255,255,255,.38) !important; border-radius: 8px !important; backdrop-filter: none !important;
+}
+html body #app .slot:hover { border-color: #fff !important; box-shadow: 0 0 0 1px rgba(255,255,255,.5) !important; }
+html body #app .slot.sel, html body #app .slot.over, html body #app .slot.drop { border-color: #1f8bff !important; box-shadow: 0 0 0 1px #1f8bff, inset 0 0 14px rgba(31,139,255,.3) !important; }
+html body #app .slot:not(.has) { border-color: rgba(255,255,255,.22) !important; }
+html body #app .slot *, html body #app .head-right, html body #app .panel-head * { text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 0 8px rgba(0,0,0,.6); }
+html body #app .slot img, html body #app .slot svg { filter: drop-shadow(0 2px 4px rgba(0,0,0,.7)); }
+/* boutons, recherche, quantité : contour seul aussi */
+html body #app .act-row button, html body #app .rail button, html body #app .search, html body #app .search input, html body #app .amount-box input, html body #app .amount input, html body #app .exit, html body #app .exit-btn {
+  background: none !important; box-shadow: none !important; border: 1.5px solid rgba(255,255,255,.38) !important; border-radius: 8px !important; color: #fff !important;
+}
+html body #app .act-row button:hover, html body #app .rail button:hover { border-color: #fff !important; background: rgba(255,255,255,.08) !important; }
+html body #app .act-row button:first-child, html body #app .rail button.on, html body #app .rail button.active { border-color: #1f8bff !important; background: #1f8bff !important; color: #fff !important; }
+html body #app .rail button.on svg, html body #app .rail button.active svg { color: #fff !important; }
+/* barre de poids */
+html body #app .wbar, html body #app .weight-bar, html body #app .head-right .bar { background: rgba(255,255,255,.2) !important; border-radius: 99px !important; }
+html body #app .wbar i, html body #app .weight-bar i, html body #app .head-right .bar i { background: #1f8bff !important; border-radius: 99px !important; }
+html body #app:not(.zz) .rail button:not(.on):not(.active), html body #app:not(.zz) .rail .rb:not(.on):not(.active), html body #app:not(.zz) .panel-head .rail > *:not(.on):not(.active) { background: none !important; color: #fff !important; border: 1.5px solid rgba(255,255,255,.38) !important; }
+html body #app:not(.zz) .rail button:not(.on):not(.active) svg { color: #fff !important; }
+html body #app:not(.zz) .amount-box, html body #app:not(.zz) .amount-box *, html body #app:not(.zz) .amount, html body #app:not(.zz) .amount input { background: none !important; box-shadow: none !important; }
+html body #app:not(.zz) .amount-box input, html body #app:not(.zz) .amount input { border: 1.5px solid rgba(255,255,255,.38) !important; border-radius: 8px !important; color: #fff !important; }
+html body #app:not(.zz) .panel-head .ico, html body #app:not(.zz) .head-ico, html body #app:not(.zz) .panel-head > :first-child svg { background: none !important; }
+html body #app:not(.zz) .panel-head .ico, html body #app:not(.zz) .head-ico { border: 1.5px solid rgba(255,255,255,.38) !important; border-radius: 8px !important; color: #fff !important; }
+html body #app:not(.zz) .search, html body #app:not(.zz) .search * { background: none !important; }
+html body:before, html body #app::before, html body #app::after { background: none !important; display: none !important; }
+html body #app:not(.zz):not(.zy) .panel-title > :first-child { background: none !important; border: 1.5px solid rgba(255,255,255,.38) !important; border-radius: 8px !important; color: #fff !important; }
+html body #app:not(.zz):not(.zy) .panel-title > :first-child svg { color: #fff !important; }
+html body #app:not(.zz):not(.zy) .rail button.active { background: #1f8bff !important; border-color: #1f8bff !important; color: #fff !important; }
