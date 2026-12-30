@@ -966,3 +966,27 @@ html body #root:not(.zz):not(.zy):not(.zx) .tb-l { border-left: 3px solid var(--
 html body #root:not(.zz):not(.zy):not(.zx) .tb-l h1 { display: flex; flex-direction: column; font-size: 21px !important; line-height: 1.1; margin: 0; }
 html body #root:not(.zz):not(.zy):not(.zx) .tb-l h1 em { font-size: 10.5px; color: rgba(255,255,255,.4) !important; letter-spacing: .1em; }
 html body #root:not(.zz):not(.zy):not(.zx) .tb-l h1 span { order: 0; }
+
+/* centrage du texte + cartes plus propres */
+html body #root:not(.zz):not(.zy):not(.zx) .hero { justify-content: center !important; text-align: center; }
+html body #root:not(.zz):not(.zy):not(.zx) .hero h1 { border-left: 0 !important; padding: 0 !important; width: 100%; text-align: center; font-size: 12px !important; letter-spacing: .2em !important; margin: 10px 0 2px; }
+html body #root:not(.zz):not(.zy):not(.zx) .hero h1::before, html body #root:not(.zz):not(.zy):not(.zx) .hero h1::after { content: ''; display: inline-block; width: 28px; height: 3px; background: var(--acc); vertical-align: middle; margin: 0 12px; }
+html body #root:not(.zz):not(.zy):not(.zx) .hero .ht { justify-content: center; width: 100%; }
+html body #root:not(.zz):not(.zy):not(.zx) .tools { justify-content: center !important; align-items: center; }
+html body #root:not(.zz):not(.zy):not(.zx) .search { max-width: 380px; } html body #root:not(.zz):not(.zy):not(.zx) .search input { text-align: center; }
+html body #root:not(.zz):not(.zy):not(.zx) .count { display: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .sort button { text-align: center !important; justify-content: center !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card { text-align: center !important; display: flex; flex-direction: column; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .info { display: flex; flex-direction: column; align-items: center; text-align: center !important; gap: 2px; padding: 12px 12px 14px !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card h3, html body #root:not(.zz):not(.zy):not(.zx) .card .meta { text-align: center !important; width: 100%; margin: 0; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .price { display: flex; flex-direction: column; align-items: center; gap: 10px; width: 100%; margin-top: 8px; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .pill { justify-content: center; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .addq { width: 100%; display: block; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .mini { width: 100% !important; height: 38px !important; display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 12px !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .tb-l h1 { text-align: left; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav button, html body #root:not(.zz):not(.zy):not(.zx) .nav .lb, html body #root:not(.zz):not(.zy):not(.zx) .nav .lb b { text-align: center !important; justify-content: center !important; align-items: center !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav button { height: 82px !important; gap: 8px !important; padding: 0 !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav button .ico, html body #root:not(.zz):not(.zy):not(.zx) .nav button .lb { margin: 0 !important; padding: 0 !important; flex: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav button .ico { background: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .pic { aspect-ratio: 2 / 1 !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .tb-l > :not(h1) { display: none !important; }
