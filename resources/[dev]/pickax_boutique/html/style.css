@@ -1012,3 +1012,24 @@ html body #root:not(.zz):not(.zy):not(.zx) .card .pic { display: grid !important
 html body #root:not(.zz):not(.zy):not(.zx) .card .pic svg.art { position: static !important; inset: auto !important; transform: none !important; margin: 0 !important; }
 html body #root:not(.zz):not(.zy):not(.zx) .card, html body #root:not(.zz):not(.zy):not(.zx) .card .pic, html body #root:not(.zz):not(.zy):not(.zx) .card .info { border-color: transparent !important; }
 html body #root:not(.zz):not(.zy):not(.zx) .card .info { border-top: 0 !important; }
+
+/* épuration finale des cartes */
+html body #root:not(.zz):not(.zy):not(.zx) .card, html body #root:not(.zz):not(.zy):not(.zx) .card *, html body #root:not(.zz):not(.zy):not(.zx) .card::before, html body #root:not(.zz):not(.zy):not(.zx) .card::after, html body #root:not(.zz):not(.zy):not(.zx) .card *::before { box-shadow: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .info::before, html body #root:not(.zz):not(.zy):not(.zx) .card .info::after, html body #root:not(.zz):not(.zy):not(.zx) .card .pic::after { display: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card { background: rgba(255,255,255,.045) !important; transition: background .15s; padding: 0 !important; overflow: hidden; }
+html body #root:not(.zz):not(.zy):not(.zx) .card:hover { background: rgba(255,255,255,.08) !important; box-shadow: inset 0 -2px 0 var(--acc) !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .pic { background: rgba(0,0,0,.28) !important; aspect-ratio: 16 / 9 !important; min-height: 0; margin: 0 !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .info { padding: 14px 14px 14px !important; gap: 0 !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card h3 { font-size: 14px !important; margin: 0 0 3px !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .meta { font-size: 10px !important; margin: 0 0 12px !important; opacity: .6; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .price { margin: 0 !important; gap: 12px !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .pill { font-size: 16px !important; padding: 0 !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .mini { height: 36px !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .search, html body #root:not(.zz):not(.zy):not(.zx) .search input, html body #root:not(.zz):not(.zy):not(.zx) .search:focus-within { border: 0 !important; outline: 0 !important; box-shadow: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .search input { text-align: left !important; padding-left: 8px; }
+html body #root:not(.zz):not(.zy):not(.zx) .scroll { padding: 0 2px 8px !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .grid { padding: 0 !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .pic { background: transparent !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card, html body #root:not(.zz):not(.zy):not(.zx) .card .info { background: #1a1a1f !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card:hover, html body #root:not(.zz):not(.zy):not(.zx) .card:hover .info { background: #202027 !important; }
+html body #root:not(.zz):not(.zy):not(.zx) { background: rgba(14,14,17,.97) !important; }
