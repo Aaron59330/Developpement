@@ -93,6 +93,8 @@ files {
     'html/atelier.css',
     'html/atelier.js',
     'html/labexp.css',
+    'html/tuning.css',
+    'html/fonts/*.ttf',
     'html/labexp.js',
     'html/script.js',
     'html/dlogs-ui.js',
