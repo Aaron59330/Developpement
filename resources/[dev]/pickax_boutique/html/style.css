@@ -917,7 +917,7 @@ html body #root:not(.zz):not(.zy):not(.zx) .tbar img { display: none !important;
 html body #root:not(.zz):not(.zy):not(.zx) .nav button.on { background: linear-gradient(90deg, rgba(255,255,255,.1), transparent) !important; box-shadow: inset 2px 0 0 var(--acc) !important; }
 
 /* ═════ REFONTE « CUSTOMISATION » : panneau collé à gauche pleine hauteur, rail d'icônes, tris en sous-onglets ═════ */
-html body #root:not(.zz):not(.zy):not(.zx) { inset: auto !important; left: 22px !important; top: 22px !important; bottom: 22px !important; margin: 0 !important; width: 760px !important; max-width: 96vw !important; height: auto !important; grid-template-columns: 90px 1fr !important; grid-template-rows: auto minmax(0,1fr) !important; background: rgba(12,11,13,.8) !important; animation: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) { inset: 0 !important; margin: auto !important; width: min(1400px, 96vw) !important; height: min(780px, 92vh) !important; grid-template-columns: 110px 1fr !important; grid-template-rows: auto minmax(0,1fr) !important; background: rgba(12,11,13,.8) !important; animation: none !important; }
 html body #root:not(.zz):not(.zy):not(.zx)::before { display: none !important; }
 html body #root:not(.zz):not(.zy):not(.zx) .tbar { grid-column: 1 / -1; grid-row: 1; padding: 14px 22px 10px !important; height: auto !important; }
 html body #root:not(.zz):not(.zy):not(.zx) .tb-r { gap: 10px; }
@@ -948,13 +948,13 @@ html body #root:not(.zz):not(.zy):not(.zx) .hero h1 { font-size: 10.5px !importa
 html body #root:not(.zz):not(.zy):not(.zx) .hero h1 span { display: none !important; }
 html body #root:not(.zz):not(.zy):not(.zx) .hero h1 em { color: rgba(255,255,255,.4) !important; }
 html body #root:not(.zz):not(.zy):not(.zx) .tools { padding: 6px 0 12px !important; gap: 8px !important; flex-wrap: wrap; }
-html body #root:not(.zz):not(.zy):not(.zx) .search { flex: 1 1 100%; height: 38px; }
-html body #root:not(.zz):not(.zy):not(.zx) .sort { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 6px; flex: 1 1 100%; }
-html body #root:not(.zz):not(.zy):not(.zx) .sort button { width: 100%; height: 36px !important; text-align: center; }
+html body #root:not(.zz):not(.zy):not(.zx) .search { flex: 1 1 320px; max-width: 420px; height: 38px; }
+html body #root:not(.zz):not(.zy):not(.zx) .sort { display: grid !important; grid-template-columns: repeat(3, auto); gap: 6px; flex: 0 0 auto; }
+html body #root:not(.zz):not(.zy):not(.zx) .sort button { width: 100%; height: 36px !important; text-align: center; min-width: 150px; }
 html body #root:not(.zz):not(.zy):not(.zx) .tools .sp { display: none !important; }
 html body #root:not(.zz):not(.zy):not(.zx) .count { margin-left: auto; }
 html body #root:not(.zz):not(.zy):not(.zx) .scroll { padding: 0 !important; }
-html body #root:not(.zz):not(.zy):not(.zx) .grid { grid-template-columns: repeat(2, 1fr) !important; gap: 10px !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .grid { grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important; gap: 12px !important; }
 html body #root:not(.zz):not(.zy):not(.zx) .card .pic { aspect-ratio: 16 / 9 !important; }
 html body #root:not(.zz):not(.zy):not(.zx) .card .info { padding: 10px 12px 12px !important; }
 html body #root:not(.zz):not(.zy):not(.zx) .card .price { gap: 8px; }
