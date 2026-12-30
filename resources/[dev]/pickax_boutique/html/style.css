@@ -990,3 +990,25 @@ html body #root:not(.zz):not(.zy):not(.zx) .nav button .ico, html body #root:not
 html body #root:not(.zz):not(.zy):not(.zx) .nav button .ico { background: none !important; }
 html body #root:not(.zz):not(.zy):not(.zx) .card .pic { aspect-ratio: 2 / 1 !important; }
 html body #root:not(.zz):not(.zy):not(.zx) .tb-l > :not(h1) { display: none !important; }
+
+/* nettoyage : plus d'icônes pièces ni de logo, fond plus sombre */
+html body #root:not(.zz):not(.zy):not(.zx) { background: rgba(10,10,12,.88) !important; background-image: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .main { background: transparent !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .tbar, html body #root:not(.zz):not(.zy):not(.zx) .tb-l, html body #root:not(.zz):not(.zy):not(.zx) .tb-l * { background: none !important; background-image: none !important; box-shadow: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .tb-l h1 { margin: 0; }
+html body #root:not(.zz):not(.zy):not(.zx) .coins .c, html body #root:not(.zz):not(.zy):not(.zx) .coins img, html body #root:not(.zz):not(.zy):not(.zx) .coins > span:first-child { display: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .coins { padding: 0 16px !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .coins small { display: inline !important; margin-right: 8px; font-size: 10px; }
+html body #root:not(.zz):not(.zy):not(.zx) .coins > div { display: flex; align-items: center; gap: 8px; }
+html body #root:not(.zz):not(.zy):not(.zx) .pill i, html body #root:not(.zz):not(.zy):not(.zx) .pill img { display: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .pill::after { content: 'PTS'; margin-left: 6px; font-size: 10px; font-weight: 700; letter-spacing: .12em; color: var(--acc); }
+html body #root:not(.zz):not(.zy):not(.zx) .card .pic { background: rgba(255,255,255,.03) !important; background-image: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .pic svg.art { opacity: .25 !important; width: 56px !important; height: 56px !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card { background: rgba(255,255,255,.04) !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .info { background: transparent !important; border-top: 1px solid rgba(255,255,255,.06) !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .search { border: 0 !important; background: rgba(255,255,255,.06) !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .side { background: rgba(0,0,0,.4) !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .pic { display: grid !important; place-items: center !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .pic svg.art { position: static !important; inset: auto !important; transform: none !important; margin: 0 !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card, html body #root:not(.zz):not(.zy):not(.zx) .card .pic, html body #root:not(.zz):not(.zy):not(.zx) .card .info { border-color: transparent !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .info { border-top: 0 !important; }
