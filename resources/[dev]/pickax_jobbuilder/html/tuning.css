@@ -61,3 +61,43 @@
 #root.tuning .tun-cam button { width: 76px; height: 58px; border: 0 !important; border-radius: 0 !important; background: transparent !important; color: rgba(255,255,255,.5) !important; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font-size: 8.5px !important; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; box-shadow: none !important; }
 #root.tuning .tun-cam button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 #root.tuning .tun-cam button.active { background: var(--tp) !important; color: #fff !important; }
+
+/* ═════ Amélioration : cohérence « pro », nuancier propre, barre caméra ═════ */
+html body #root.tuning .tun-panel { border-radius: 14px !important; background: rgba(11,13,18,.9) !important; border: 1px solid rgba(255,255,255,.07) !important; box-shadow: 0 24px 70px rgba(0,0,0,.5) !important; }
+html body #root.tuning .tun-head { padding: 18px 24px 14px !important; }
+html body #root.tuning .tun-head h1 { font-size: 20px !important; letter-spacing: .08em !important; text-transform: uppercase !important; font-weight: 800 !important; }
+html body #root.tuning .tun-head .ttl { border-left: 3px solid var(--tp); border-radius: 2px; }
+html body #root.tuning .tun-head p { font-size: 12px !important; text-transform: none !important; letter-spacing: .02em !important; color: rgba(255,255,255,.5) !important; display: flex; align-items: center; gap: 8px; }
+html body #root.tuning .tun-head .plate, html body #root.tuning .tun-head .plate * { border: 0 !important; text-decoration: none !important; box-shadow: none !important; background: rgba(255,255,255,.08) !important; color: #cfd6e6 !important; padding: 2px 8px !important; border-radius: 5px !important; font-size: 11px !important; letter-spacing: .08em !important; }
+html body #root.tuning .tun-cart { border-radius: 10px; background: rgba(255,255,255,.06); height: 40px; }
+html body #root.tuning .tun-tabs { background: rgba(0,0,0,.28); border-right: 1px solid rgba(255,255,255,.05) !important; }
+html body #root.tuning .tun-tabs button { font-size: 10.5px !important; text-transform: uppercase !important; letter-spacing: .1em !important; font-weight: 700 !important; }
+html body #root.tuning .tun-tabs button.active { background: rgba(31,139,255,.12) !important; }
+html body #root.tuning .tun-subs { gap: 8px !important; padding: 6px 24px 12px 14px !important; }
+html body #root.tuning .tun-subs button { border-radius: 8px !important; background: rgba(255,255,255,.05) !important; text-transform: none !important; font-size: 13px !important; font-weight: 650 !important; letter-spacing: .01em !important; height: 38px !important; }
+html body #root.tuning .tun-subs button:hover { background: rgba(255,255,255,.09) !important; }
+html body #root.tuning .tun-subs button.active { background: var(--tp) !important; color: #fff !important; box-shadow: 0 6px 16px rgba(31,139,255,.28) !important; }
+html body #root.tuning .tun-body { padding: 6px 24px 16px 14px !important; }
+html body #root.tuning .tun-sec { font-size: 11px; margin: 14px 0 10px; color: rgba(255,255,255,.5); border-left-width: 2px; }
+/* ligne de palette : intitulé + nom de la teinte */
+html body #root.tuning .tun-row.col { background: rgba(255,255,255,.03) !important; border: 1px solid rgba(255,255,255,.05) !important; border-radius: 12px !important; padding: 14px 16px !important; }
+html body #root.tuning .tun-row.col .tun-lbl { margin-bottom: 12px; }
+html body #root.tuning .tun-row.col .tun-lbl b { font-size: 12px !important; letter-spacing: .1em; color: rgba(255,255,255,.55) !important; }
+html body #root.tuning .tun-nm { flex-direction: row !important; align-items: baseline; gap: 10px !important; }
+html body #root.tuning .tun-nm small { font-size: 14px !important; color: #fff !important; font-weight: 700; }
+html body #root.tuning .tun-grid { grid-template-columns: repeat(auto-fill, 36px) !important; gap: 8px !important; padding: 0 !important; }
+html body #root.tuning .sw, html body #root.tuning button.sw { width: 36px !important; height: 36px !important; min-height: 0 !important; padding: 0 !important; border-radius: 8px !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.12) !important; border: 0 !important; background-image: none !important; position: relative; transition: transform .1s; }
+html body #root.tuning .sw:hover { transform: scale(1.1); outline: 0 !important; z-index: 2; }
+html body #root.tuning .sw.on { box-shadow: 0 0 0 2px #0b0d12, 0 0 0 4px var(--tp) !important; outline: 0 !important; transform: scale(1.04); }
+html body #root.tuning .tun-row { border-radius: 10px !important; }
+html body #root.tuning .stepper .icon, html body #root.tuning .stepper button { border-radius: 8px !important; background: rgba(255,255,255,.06) !important; }
+html body #root.tuning .stepper .sv { background: rgba(255,255,255,.04) !important; border-radius: 8px !important; padding: 6px 8px !important; }
+html body #root.tuning .sw-tg span, html body #root.tuning .sw-tg span::after { border-radius: 99px !important; }
+/* pied */
+html body #root.tuning .tun-foot { border-top: 1px solid rgba(255,255,255,.06) !important; padding: 14px 24px 18px 0 !important; }
+html body #root.tuning .tun-foot .cancel { font-size: 13px !important; text-transform: none !important; letter-spacing: 0 !important; }
+html body #root.tuning .tun-foot button.primary { border-radius: 10px !important; font-size: 14px !important; text-transform: none !important; letter-spacing: .01em !important; height: 46px !important; box-shadow: 0 8px 22px rgba(31,139,255,.3) !important; }
+/* barre caméra : pilule en bas, centrée sur la zone libre */
+html body #root.tuning .tun-cam { top: auto !important; bottom: 28px; left: calc(22px + 680px + (100vw - 702px) / 2) !important; margin-left: -190px !important; border-radius: 14px; padding: 5px; gap: 4px; background: rgba(11,13,18,.88); border: 1px solid rgba(255,255,255,.08); }
+html body #root.tuning .tun-cam button { width: 74px !important; height: 54px !important; border-radius: 10px !important; font-size: 10.5px !important; text-transform: none !important; letter-spacing: .02em !important; font-weight: 650 !important; }
+html body #root.tuning .tun-cam button.active { box-shadow: 0 6px 16px rgba(31,139,255,.3) !important; }
