@@ -1,54 +1,63 @@
-/* ═════ Menu de customisation (atelier mécano) — style « graphite violet / rose vif » (CSS uniquement) ═════ */
-@font-face { font-family: 'Rajdhani'; font-weight: 600; src: url('fonts/Rajdhani-600.ttf') format('truetype'); font-display: swap; }
-@font-face { font-family: 'Rajdhani'; font-weight: 700; src: url('fonts/Rajdhani-700.ttf') format('truetype'); font-display: swap; }
-#root.tuning { --tp: #fe5fa2; --tp-soft: rgba(254,95,162,.16); --t1: #24242f; --t2: #1e1d2a; --t3: #2b2b36; --tl: rgba(255,255,255,.07); }
-#root.tuning, #root.tuning * { font-family: 'Rajdhani', 'Segoe UI', sans-serif !important; letter-spacing: .02em; }
-#root.tuning .tun-panel { left: 22px !important; right: auto !important; top: 12px !important; bottom: 12px !important; width: 700px !important; max-width: 94vw; border-radius: 0 !important; background: var(--t1) !important; box-shadow: 0 20px 60px rgba(0,0,0,.45) !important; border: 0 !important; display: grid !important; grid-template-columns: 86px 1fr; grid-template-rows: auto 1fr auto; overflow: hidden; }
+/* ═════ Menu de customisation (atelier mécano) — style sombre translucide, accent bleu ═════ */
+#root.tuning { --tp: #1f8bff; --tl: rgba(255,255,255,.08); }
+#root.tuning, #root.tuning * { font-family: 'PJS', 'Segoe UI', 'Montserrat', sans-serif !important; letter-spacing: .02em; }
+#root.tuning .tun-panel { left: 22px !important; right: auto !important; top: 22px !important; bottom: 22px !important; width: 680px !important; max-width: 94vw; border-radius: 0 !important; background: rgba(12,11,13,.8) !important; box-shadow: none !important; border: 0 !important; display: grid !important; grid-template-columns: 90px 1fr; grid-template-rows: auto auto 1fr auto; overflow: hidden; }
 /* en-tête */
-#root.tuning .tun-head { grid-column: 1 / -1; background: var(--t1) !important; border: 0 !important; padding: 12px 18px 10px !important; display: flex; align-items: center; border-bottom: 1px solid var(--tl) !important; }
+#root.tuning .tun-head { grid-column: 1 / -1; grid-row: 1; background: transparent !important; border: 0 !important; padding: 14px 22px 10px !important; display: flex; align-items: center; justify-content: space-between; }
 #root.tuning .tun-head::after { display: none !important; }
-#root.tuning .tun-head > :first-child:not(.ttl) { display: none !important; }
-#root.tuning .tun-head .ttl { display: flex; flex-direction: column-reverse; gap: 0; }
-#root.tuning .tun-head h1 { font-size: 22px !important; font-weight: 700 !important; text-transform: uppercase; color: var(--tp) !important; letter-spacing: .06em !important; line-height: 1.05; }
-#root.tuning .tun-head p { margin: 0 !important; font-size: 12px !important; text-transform: uppercase; color: rgba(255,255,255,.55) !important; letter-spacing: .08em; }
-#root.tuning .tun-head .plate { background: none !important; color: rgba(255,255,255,.55) !important; padding: 0 !important; font: 600 12px 'Rajdhani', sans-serif !important; letter-spacing: .08em; }
-#root.tuning .tun-head button.icon { border-radius: 0 !important; background: rgba(255,255,255,.08) !important; border: 0 !important; width: 34px; height: 34px; }
-/* rail d'onglets vertical à gauche */
-#root.tuning .tun-tabs { grid-column: 1; grid-row: 2 / 4; display: flex !important; flex-direction: column; gap: 0 !important; padding: 0 !important; background: #1f1d2b; border: 0 !important; }
-#root.tuning .tun-tabs button { height: 76px !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; color: rgba(255,255,255,.55) !important; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; font-size: 12px !important; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; box-shadow: none !important; }
-#root.tuning .tun-tabs button em { font-size: 20px !important; filter: none !important; transform: none !important; display: grid; place-items: center; }
+#root.tuning .tun-head .ttl { border-left: 3px solid var(--tp); padding-left: 12px; }
+#root.tuning .tun-head h1 { font-size: 21px !important; font-weight: 800 !important; text-transform: uppercase; color: #fff !important; letter-spacing: .05em !important; line-height: 1.1; margin: 0; }
+#root.tuning .tun-head p { margin: 1px 0 0 !important; font-size: 10.5px !important; text-transform: uppercase; color: rgba(255,255,255,.4) !important; letter-spacing: .08em; display: block; }
+#root.tuning .tun-head .plate { background: none !important; color: rgba(255,255,255,.3) !important; padding: 0 0 0 6px !important; font-size: 10.5px !important; }
+#root.tuning .tun-cart { display: flex; align-items: center; gap: 9px; height: 36px; padding: 0 16px; background: rgba(255,255,255,.08); font-weight: 700; font-size: 14px; color: #fff; }
+#root.tuning .tun-cart svg { width: 15px; height: 15px; color: var(--tp); }
+#root.tuning .tun-cart i { font-style: normal; background: var(--tp); color: #fff; font-size: 10px; min-width: 16px; height: 16px; display: grid; place-items: center; border-radius: 3px; }
+/* rail vertical */
+#root.tuning .tun-tabs { grid-column: 1; grid-row: 2 / 4; display: flex !important; flex-direction: column; gap: 0 !important; padding: 0 !important; background: rgba(0,0,0,.35); border: 0 !important; }
+#root.tuning .tun-tabs button { position: relative; height: 86px !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; color: rgba(255,255,255,.42) !important; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px; font-size: 10px !important; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; box-shadow: none !important; }
+#root.tuning .tun-tabs button em { display: grid; place-items: center; font-style: normal; filter: none !important; transform: none !important; }
 #root.tuning .tun-tabs button svg { width: 22px; height: 22px; }
-#root.tuning .tun-tabs button:hover { background: rgba(255,255,255,.05) !important; color: #fff !important; }
-#root.tuning .tun-tabs button.active { background: linear-gradient(90deg, rgba(255,255,255,.14), rgba(255,255,255,.04)) !important; color: #fff !important; box-shadow: inset 3px 0 0 var(--tp) !important; }
+#root.tuning .tun-tabs button:hover { color: #fff !important; }
+#root.tuning .tun-tabs button.active { background: linear-gradient(90deg, rgba(255,255,255,.1), transparent) !important; color: #fff !important; box-shadow: inset 2px 0 0 var(--tp) !important; }
 #root.tuning .tun-tabs button.active em { color: var(--tp); }
+#root.tuning .tun-tabs .bdg { position: absolute; top: 20px; right: 22px; font-style: normal; background: var(--tp); color: #fff; font-size: 9px; min-width: 15px; height: 15px; display: grid; place-items: center; border-radius: 3px; }
+/* sous-onglets */
+#root.tuning .tun-subs { grid-column: 2; grid-row: 2; display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 4px 22px 10px 8px; }
+#root.tuning .tun-subs button { height: 36px; border: 0 !important; border-radius: 0 !important; background: transparent !important; color: rgba(255,255,255,.55) !important; font-size: 12.5px !important; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; box-shadow: none !important; }
+#root.tuning .tun-subs button:hover { color: #fff !important; }
+#root.tuning .tun-subs button.active { background: var(--tp) !important; color: #fff !important; }
 /* contenu */
-#root.tuning .tun-body { grid-column: 2; grid-row: 2; padding: 14px 18px !important; background: var(--t1); }
-#root.tuning .tun-row { background: transparent !important; border: 0 !important; border-radius: 0 !important; padding: 10px 6px !important; margin: 0 !important; border-bottom: 1px solid var(--tl) !important; }
-#root.tuning .tun-lbl b { font-size: 16px !important; font-weight: 700; text-transform: none; color: #fff; }
-#root.tuning .tun-nm small, #root.tuning .price { color: rgba(255,255,255,.5) !important; font-size: 13px !important; background: none !important; border: 0 !important; padding: 0 !important; }
-#root.tuning .tun-lbl svg, #root.tuning .tun-lbl .tile, #root.tuning .tun-lbl > :first-child:not(.tun-nm) { display: none !important; }
-#root.tuning .stepper { width: 230px; grid-template-columns: 28px 1fr 28px; }
-#root.tuning .stepper .icon { background: transparent !important; border: 0 !important; border-radius: 0 !important; color: rgba(255,255,255,.6) !important; width: 28px !important; height: 28px !important; }
+#root.tuning .tun-body { grid-column: 2; grid-row: 3; padding: 4px 22px 14px 10px !important; background: transparent !important; overflow-y: auto; }
+#root.tuning .tun-sec { font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.4); padding-left: 9px; border-left: 3px solid var(--tp); margin: 10px 0 8px; line-height: 1; }
+#root.tuning .tun-row { background: transparent !important; border: 0 !important; border-radius: 0 !important; padding: 9px 4px !important; margin: 0 !important; }
+#root.tuning .tun-lbl b { font-size: 12.5px !important; font-weight: 800; color: #fff; text-transform: uppercase; letter-spacing: .03em; }
+#root.tuning .tun-nm small, #root.tuning .price { color: rgba(255,255,255,.45) !important; font-size: 11px !important; background: none !important; border: 0 !important; padding: 0 !important; font-weight: 500; }
+#root.tuning .tun-nm { display: flex; flex-direction: column; gap: 1px; }
+#root.tuning .tun-lbl .tun-ic, #root.tuning .tun-lbl > svg { display: none !important; }
+#root.tuning .stepper { width: 250px; grid-template-columns: 28px 1fr 28px; }
+#root.tuning .stepper .icon { background: transparent !important; border: 0 !important; border-radius: 0 !important; color: rgba(255,255,255,.55) !important; width: 28px !important; height: 28px !important; }
 #root.tuning .stepper .icon:hover { color: var(--tp) !important; }
-#root.tuning .stepper .sv { background: transparent !important; border: 0 !important; border-radius: 0 !important; font-size: 15px !important; font-weight: 700; color: #fff; }
-#root.tuning .stepper .sv small { color: rgba(255,255,255,.55) !important; font-size: 13px !important; }
-#root.tuning .pips i { border-radius: 0 !important; }
-#root.tuning .pips i.on { background: var(--tp) !important; }
-#root.tuning .tun-grid { grid-template-columns: repeat(auto-fill, 30px) !important; gap: 6px !important; }
-#root.tuning .sw { width: 30px !important; height: 30px !important; border-radius: 0 !important; border: 0 !important; }
+#root.tuning .stepper .sv { background: transparent !important; border: 0 !important; border-radius: 0 !important; font-size: 12.5px !important; font-weight: 800; color: #fff; }
+#root.tuning .stepper .sv small { color: rgba(255,255,255,.5) !important; font-size: 11px !important; }
+#root.tuning .pips i { border-radius: 0 !important; } #root.tuning .pips i.on { background: var(--tp) !important; }
+#root.tuning .tun-row.col .tun-lbl { margin-bottom: 8px; }
+#root.tuning .tun-grid { grid-template-columns: repeat(auto-fill, 28px) !important; gap: 6px !important; margin-top: 2px; padding-left: 4px; }
+#root.tuning .sw { width: 28px !important; height: 28px !important; border-radius: 0 !important; border: 0 !important; }
 #root.tuning .sw:hover { transform: none; outline: 2px solid rgba(255,255,255,.6); }
 #root.tuning .sw.on { outline: 2px solid #fff; box-shadow: none !important; }
-#root.tuning .sw-tg span { border-radius: 0 !important; } #root.tuning .sw-tg span::after { border-radius: 0 !important; }
+#root.tuning .sw-tg span, #root.tuning .sw-tg span::after { border-radius: 0 !important; }
 #root.tuning .sw-tg input:checked + span { background: var(--tp) !important; }
-#root.tuning .hint, #root.tuning p.hint { color: rgba(255,255,255,.5) !important; font-size: 13px; }
-#root.tuning .card { background: var(--t2) !important; border: 0 !important; border-radius: 0 !important; }
-/* pied : total + bouton payer */
-#root.tuning .tun-foot { grid-column: 2; grid-row: 3; background: #21222d !important; border: 0 !important; padding: 12px 18px !important; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
-#root.tuning .tun-foot small { color: rgba(255,255,255,.5) !important; text-transform: uppercase; font-size: 12px !important; letter-spacing: .08em; }
-#root.tuning .tun-foot b { font-size: 24px !important; color: #fff; }
-#root.tuning .tun-foot button.primary { flex: 1; max-width: 330px; height: 46px; border-radius: 0 !important; border: 0 !important; background: var(--tp) !important; color: #fff !important; font-size: 17px !important; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; box-shadow: none !important; }
+#root.tuning .hint, #root.tuning p.hint { color: rgba(255,255,255,.4) !important; font-size: 11px; }
+#root.tuning .card { background: rgba(255,255,255,.05) !important; border: 0 !important; border-radius: 0 !important; }
+#root.tuning .tun-body::-webkit-scrollbar { width: 4px; } #root.tuning .tun-body::-webkit-scrollbar-thumb { background: var(--tp); }
+/* pied */
+#root.tuning .tun-foot { grid-column: 1 / -1; grid-row: 4; background: transparent !important; border: 0 !important; padding: 12px 22px 18px 0 !important; display: flex; align-items: center; gap: 22px; }
+#root.tuning .tun-foot .cancel { width: 90px; height: 40px; background: transparent !important; border: 0 !important; color: rgba(255,255,255,.45) !important; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; display: flex; align-items: center; justify-content: center; gap: 5px; box-shadow: none !important; }
+#root.tuning .tun-foot button.primary { flex: 1; height: 42px; border-radius: 0 !important; border: 0 !important; background: var(--tp) !important; color: #fff !important; font-size: 12px !important; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; box-shadow: none !important; }
 #root.tuning .tun-foot button.primary:disabled { opacity: .35; }
 #root.tuning button[data-a=revert] { background: rgba(255,255,255,.08) !important; border: 0 !important; border-radius: 0 !important; text-transform: uppercase; letter-spacing: .08em; }
-#root.tuning .tun-grid { grid-template-columns: repeat(auto-fill, 26px) !important; gap: 4px !important; }
-#root.tuning .sw { width: 26px !important; height: 26px !important; }
-#root.tuning .tun-body > .tun-row.col .tun-lbl { margin-bottom: 4px; }
+/* barre caméra */
+#root.tuning .tun-cam { position: fixed; top: 22px; left: 50%; margin-left: -150px; display: flex; background: rgba(12,11,13,.8); z-index: 2; }
+#root.tuning .tun-cam button { width: 76px; height: 58px; border: 0 !important; border-radius: 0 !important; background: transparent !important; color: rgba(255,255,255,.5) !important; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; font-size: 8.5px !important; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; box-shadow: none !important; }
+#root.tuning .tun-cam button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+#root.tuning .tun-cam button.active { background: var(--tp) !important; color: #fff !important; }

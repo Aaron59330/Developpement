@@ -179,6 +179,19 @@ NuiLocal['tuning:cam'] = function(args, cb)
     cb({ ok = true })
 end
 
+NuiLocal['tuning:view'] = function(args, cb)
+    local a = active
+    if a then
+        local h = GetEntityHeading(a.veh)
+        local v = args[1]
+        if v == 'front' then a.angle, a.pitch, a.dist = -h, 10.0, a.minDist * 1.5
+        elseif v == 'side' then a.angle, a.pitch, a.dist = 90.0 - h, 8.0, a.minDist * 1.6
+        elseif v == 'wide' then a.angle, a.pitch, a.dist = -h + 35.0, 22.0, a.maxDist
+        elseif v == 'rear' then a.angle, a.pitch, a.dist = 180.0 - h, 10.0, a.minDist * 1.5 end
+    end
+    cb({ ok = true })
+end
+
 NuiLocal['tuning:revert'] = function(_, cb)
     local a = active
     if not a then return cb({ ok = false }) end

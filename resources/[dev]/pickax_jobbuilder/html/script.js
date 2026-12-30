@@ -2126,7 +2126,7 @@ const colName = id => (GTA_COLORS.find(c => c[0] === id) || [id, 'Couleur ' + id
 const Tuning = {
   d: null, cur: null, tab: 'perf', waiting: false, drag: null, last: 0,
 
-  open(d, pid) { this.d = d; this.pid = pid; this.cur = clone(d.state); this.tab = 'perf'; this.waiting = false; this.render(); },
+  open(d, pid) { this.d = d; this.pid = pid; this.cur = clone(d.state); this.tab = 'paint'; this.sub = 'main'; this.view = 'front'; this.waiting = false; this.render(); },
 
   changes() {
     const out = [];
@@ -2193,7 +2193,34 @@ const Tuning = {
     return `<div class="tun-row"><div class="tun-lbl">${tunIc(key)}<div class="tun-nm"><b>${esc(label)}</b></div></div><input type="color" data-path="tuning.color" data-tcolor="${key}" value="${hex}" style="width:64px;height:34px;padding:0;border-radius:8px"></div>`;
   },
 
+  sec(t) { return `<div class="tun-sec">${esc(t)}</div>`; },
+
   tabBody() {
+    const d = this.d, c = this.cur, t = this.tab, u = this.sub || 'main';
+    if (t === 'paint') {
+      if (u === 'main') return this.sec('Couleur principale') + this.palette('color1', 'Couleur');
+      if (u === 'sec') return this.sec('Couleur secondaire') + this.palette('color2', 'Couleur');
+      if (u === 'pearl') return this.sec('Nacrage') + this.palette('pearlescentColor', 'Couleur');
+      if (u === 'wheels') return `${this.sec('Jantes')}${this.stepper('wheels', 'Type de jantes', d.vehicle.bike ? [[6, 'Moto']] : WHEEL_TYPES)}
+        ${this.stepper('modFrontWheels', d.vehicle.bike ? 'Jantes avant' : 'Jantes', this.modList('modFrontWheels') || [[-1, 'Origine']])}
+        ${d.vehicle.bike ? this.stepper('modBackWheels', 'Jantes arrière', this.modList('modBackWheels') || [[-1, 'Origine']]) : ''}${this.sec('Couleur des jantes')}${this.palette('wheelColor', 'Couleur')}`;
+      if (u === 'tint') return this.sec('Vitres') + this.stepper('windowTint', 'Vitres teintées', TINTS.map((n, i) => [i, n]));
+      if (u === 'smoke') return `${this.sec('Fumée de pneus')}${this.toggle('modSmokeEnabled', 'Fumée de pneus')}${c.modSmokeEnabled ? this.colorInput('tyreSmokeColor', 'Couleur de la fumée') : ''}`;
+      if (u === 'xenon') return `${this.sec('Xénon')}${this.toggle('modXenon', 'Phares xénon')}${c.modXenon ? this.stepper('xenonColor', 'Couleur des phares', XENON, { price: false }) : ''}`;
+    }
+    if (t === 'extras') {
+      const rows = [];
+      if (d.mods.modLivery) rows.push(this.stepper('modLivery', 'Livrée', this.modList('modLivery')));
+      else if (d.mods.livery && d.mods.livery.n > 0) rows.push(this.stepper('livery', 'Livrée', Array.from({ length: d.mods.livery.n }, (_, i) => [i, `Livrée ${i + 1}`])));
+      rows.push(this.stepper('plateIndex', 'Style de plaque', PLATE_STYLES.map((n, i) => [i, n])));
+      return this.sec('Extras') + rows.join('');
+    }
+    if (t === 'lights') return `${this.sec('Néons')}<div class="tun-row col"><div class="tun-lbl">${tunIc('neonEnabled')}<div class="tun-nm"><b>Néons</b>${this.priceTag('neonEnabled')}</div></div><div class="neon-grid">${['Gauche', 'Droite', 'Avant', 'Arrière'].map((n, i) => `<label class="chk"><input type="checkbox" data-a="neon" data-i="${i}" ${(c.neonEnabled || [])[i] ? 'checked' : ''}> ${n}</label>`).join('')}</div></div>
+      ${this.colorInput('neonColor', 'Couleur des néons')}`;
+    return this.tabBody0();
+  },
+
+  tabBody0() {
     const d = this.d, c = this.cur, t = this.tab;
     if (t === 'perf') return `${PERF_MODS.filter(([k]) => d.mods[k]).map(([k, l]) => this.stepper(k, l, this.modList(k), { price: false }).replace('<div class="tun-lbl"><b>', `<div class="tun-lbl"><b>`)).join('')}
       ${this.toggle('modTurbo', 'Turbo')}<p class="hint">Les niveaux de performance sont facturés selon le niveau choisi.</p>`;
@@ -2220,13 +2247,19 @@ const Tuning = {
 
   render() {
     const d = this.d, q = this.quote(), n = this.changes().length;
-    const tabs = [['perf', tsv('cog'), 'Perf.'], ['body', tsv('car'), 'Carrosserie'], ['wheels', tsv('wheel'), 'Roues'], ['paint', tsv('drop'), 'Peinture'], ['lights', tsv('bulb'), 'Éclairage'], ['sum', tsv('receipt'), 'Devis']];
+    const tabs = [['body', tsv('car'), 'Carross.'], ['extras', tsv('spark'), 'Extras'], ['paint', tsv('drop'), 'Peinture'], ['lights', tsv('bulb'), 'Néons'], ['perf', tsv('cog'), 'Perfo'], ['sum', tsv('receipt'), 'Panier']];
+    const subs = [['main', 'Principale'], ['sec', 'Secondaire'], ['pearl', 'Nacré'], ['wheels', 'Jantes'], ['tint', 'Vitres'], ['smoke', 'Fumée'], ['xenon', 'Xénon']];
+    const views = [['front', 'Avant', 'M12 19V5M5 12l7-7 7 7'], ['side', 'Côté', 'M5 12h14M12 5l7 7-7 7'], ['wide', 'Large', 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z'], ['rear', 'Arrière', 'M12 5v14M5 12l7 7 7-7'], ['free', 'Libre', 'M12 2v20M2 12h20M12 2l-3 3M12 2l3 3M12 22l-3-3M12 22l3-3M2 12l3-3M2 12l3 3M22 12l-3-3M22 12l-3 3']];
+    if (!this.sub) this.sub = 'main'; if (!this.view) this.view = 'front';
     $root.classList.remove('corner'); $root.classList.add('tuning');
-    $root.innerHTML = `<div class="tun-view" id="tun-view"></div><div class="tun-panel">
-      <div class="tun-head">${tile('wrench', 'lg')}<div class="ttl"><h1>${esc(d.vehicle.name || 'Véhicule')}</h1><p><span class="plate">${esc(d.vehicle.plate)}</span> ${esc(d.jobLabel)}</p></div><button class="icon" data-a="close" title="Fermer">${ic('x', 16)}</button></div>
-      <div class="tun-tabs">${tabs.map(([k, i, l]) => `<button class="${this.tab === k ? 'active' : ''}" data-a="tab" data-v="${k}"><em>${i}</em><span>${l}</span></button>`).join('')}</div>
+    $root.innerHTML = `<div class="tun-view" id="tun-view"></div>
+      <div class="tun-cam">${views.map(([k, l, ph]) => `<button class="${this.view === k ? 'active' : ''}" data-a="view" data-v="${k}"><svg viewBox="0 0 24 24"><path d="${ph}"/></svg><span>${l}</span></button>`).join('')}</div>
+      <div class="tun-panel">
+      <div class="tun-head"><div class="ttl"><h1>Customisation</h1><p>${esc(d.vehicle.name || 'Véhicule')} <span class="plate">${esc(d.vehicle.plate)}</span></p></div><div class="tun-cart">${ic('cart', 14)}<i>${n}</i><b>${money(q.total)}</b></div></div>
+      <div class="tun-tabs">${tabs.map(([k, i, l]) => `<button class="${this.tab === k ? 'active' : ''}" data-a="tab" data-v="${k}"><em>${i}</em><span>${l}</span>${k === 'sum' && n ? `<i class="bdg">${n}</i>` : ''}</button>`).join('')}</div>
+      ${this.tab === 'paint' ? `<div class="tun-subs">${subs.map(([k, l]) => `<button class="${this.sub === k ? 'active' : ''}" data-a="sub" data-v="${k}">${l}</button>`).join('')}</div>` : ''}
       <div class="tun-body">${this.waiting ? `<div class="empty">${tile('clock')}<h2>En attente du client…</h2><p>Le client doit accepter et payer la facture à l'écran (60 s).</p></div>` : this.tabBody()}</div>
-      <div class="tun-foot"><div><small>Total</small><b>${money(q.total)}</b><small>${n} modification(s)</small></div><button class="primary" data-a="validate" ${n === 0 || this.waiting ? 'disabled' : ''}>${ic('check', 15)} Valider</button></div></div>`;
+      <div class="tun-foot"><button class="cancel" data-a="close">${ic('x', 12)} Annuler</button><button class="primary" data-a="validate" ${n === 0 || this.waiting ? 'disabled' : ''}>${ic('check', 14)} Payer ${money(q.total)}</button></div></div>`;
     const v = document.getElementById('tun-view');
     v.onmousedown = e => { this.drag = { x: e.clientX, y: e.clientY }; };
     v.onmousemove = e => { if (!this.drag) return; const now = Date.now(); if (now - this.last < 35) return; this.last = now; rpc('tuning:cam', e.clientX - this.drag.x, e.clientY - this.drag.y, 0); this.drag = { x: e.clientX, y: e.clientY }; };
@@ -2238,6 +2271,8 @@ const Tuning = {
     const a = el.dataset.a, k = el.dataset.k, d = this.d;
     switch (a) {
       case 'tab': this.tab = el.dataset.v; return this.render();
+      case 'sub': this.sub = el.dataset.v; return this.render();
+      case 'view': this.view = el.dataset.v; if (el.dataset.v !== 'free') rpc('tuning:view', el.dataset.v); return this.render();
       case 'step': {
         let list;
         if (k === 'wheels') list = d.vehicle.bike ? [[6, 'Moto']] : WHEEL_TYPES;
@@ -2276,7 +2311,7 @@ const Tuning = {
     this.tc = setTimeout(() => {             // pas de re-rendu pendant le choix de couleur (le sélecteur se fermerait)
       rpc('tuning:preview', key, rgb);
       const q = this.quote(), n = this.changes().length, f = document.querySelector('.tun-foot');
-      if (f) { f.querySelector('b').textContent = money(q.total); f.querySelector('small:last-child').textContent = n + ' modification(s)'; f.querySelector('button').disabled = n === 0; }
+      if (f) { const b = f.querySelector('button.primary'); b.lastChild.textContent = ' Payer ' + money(q.total); b.disabled = n === 0; const ct = document.querySelector('.tun-cart'); if (ct) { ct.querySelector('b').textContent = money(q.total); ct.querySelector('i').textContent = n; } }
     }, 90);
   },
 
