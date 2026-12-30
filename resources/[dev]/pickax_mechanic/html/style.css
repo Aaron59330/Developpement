@@ -39,3 +39,41 @@ header{background:transparent !important;border-bottom:1px solid #343436 !import
 .btn{background:linear-gradient(180deg,#2fd470,#17a653) !important;color:#fff !important;border:0 !important;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 2px 6px rgba(0,0,0,.4) !important;border-radius:4px !important;font-weight:800 !important}
 .btn[disabled],.btn.off,.btn.dis{background:linear-gradient(180deg,#3b3b3d,#262628) !important;box-shadow:inset 0 0 0 1px #404043 !important;color:#a9a9ae !important}
 .pbar,.bar{background:#17171a !important}
+
+/* ═════ Refonte « pro » : sombre, plat, accent bleu ═════ */
+html body{--bg:#0d1016 !important;--bg2:#141821 !important}
+html body .win{width:min(1060px,94vw) !important;background:#0d1016 !important;border:1px solid rgba(255,255,255,.07) !important;border-radius:12px !important;box-shadow:0 30px 90px rgba(0,0,0,.65) !important}
+html body header{padding:18px 22px !important;border-bottom:1px solid rgba(255,255,255,.06) !important;background:linear-gradient(90deg,rgba(var(--pk-accent-rgb,0,164,255),.10),transparent 55%) !important}
+html body .logo{width:44px !important;height:44px !important;border-radius:10px !important;background:var(--a) !important;color:#fff !important;box-shadow:none !important}
+html body .logo svg{width:22px;height:22px}
+html body #ttl{font-size:19px;font-weight:750;letter-spacing:-.01em}
+html body #sub{display:block;margin-top:2px;color:var(--mut);font-size:12.5px}
+html body .x{border-radius:8px !important;background:rgba(255,255,255,.06) !important;box-shadow:none !important}
+html body #body{padding:20px 22px !important}
+html body .top{margin-bottom:18px;gap:8px}
+html body .chip{background:rgba(255,255,255,.05) !important;color:#cfd6e6 !important;border-radius:8px !important;padding:7px 12px !important;font-weight:600 !important}
+html body .grid{grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+html body .card{position:relative;background:#141821 !important;border:1px solid rgba(255,255,255,.06) !important;border-radius:10px !important;box-shadow:none !important;padding:16px 16px 16px 20px !important;overflow:hidden}
+html body .card::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c,var(--a))}
+html body .card h4{font-size:15px;font-weight:700}
+html body .card h4 span:last-child{font-size:20px !important;font-weight:800;letter-spacing:-.02em}
+html body .ic{width:34px !important;height:34px !important;border-radius:9px !important;background:rgba(255,255,255,.05) !important;box-shadow:none !important}
+html body .pbar{height:8px !important;border-radius:99px !important;background:rgba(255,255,255,.07) !important;margin:14px 0 12px !important}
+html body .pbar i{border-radius:99px}
+html body .parts{margin:0 0 14px !important;padding-top:10px;border-top:1px dashed rgba(255,255,255,.08);font-size:12.5px;color:#aeb6c9}
+html body .btn{border-radius:8px !important;font-weight:650 !important}
+html body .btn.pri{width:100%;height:40px;background:var(--a) !important;color:#fff !important;box-shadow:0 6px 16px rgba(var(--pk-accent-rgb,0,164,255),.22) !important;text-transform:none !important}
+html body .btn.pri[disabled]{background:rgba(255,255,255,.06) !important;color:#6b7388 !important;box-shadow:none !important;cursor:not-allowed}
+html body .btn.ghost{background:rgba(255,255,255,.06) !important;color:#dfe5f2 !important;box-shadow:none !important}
+html body .part{grid-template-columns:1fr 160px 140px 170px !important;background:#141821 !important;border:1px solid rgba(255,255,255,.06) !important;border-radius:10px !important;box-shadow:none !important;padding:14px 16px !important}
+html body .part input{background:#0a0d13 !important;border:1px solid rgba(255,255,255,.08) !important;border-radius:8px !important;height:38px}
+html body .stk{height:6px !important;border-radius:99px !important;background:rgba(255,255,255,.07) !important}
+html body .stk i{border-radius:99px}
+html body .toast{background:#141821 !important;border:1px solid rgba(255,255,255,.08) !important;border-radius:10px !important;box-shadow:0 12px 30px rgba(0,0,0,.5) !important}
+html body .mgbox{background:#0d1016 !important;border:1px solid rgba(255,255,255,.08) !important;border-radius:12px !important}
+html body .mghead b{color:#fff !important;font-size:18px}
+html body .tbar{height:6px !important;border-radius:99px !important}
+html body .bigbtn{border-radius:10px !important;border:0 !important;background:var(--a) !important;color:#fff !important}
+html body .part .btn{background:var(--a) !important;color:#fff !important;border:0 !important;height:38px;padding:0 18px;box-shadow:none !important}
+html body .part .btn[disabled]{background:rgba(255,255,255,.06) !important;color:#6b7388 !important}
+html body .part input{text-align:center}

@@ -571,7 +571,7 @@ html body .price .pill s.old { color: #7d7e85; font-weight: 600; font-size: 11.5
 html body .mini, html body .card .mini, html body .price .mini { height: 38px !important; }
 html body .pill.short, html body .price .pill.short { border: 1px solid rgba(255,255,255,.1) !important; }
 
-/* ═════ Refonte « interface Valorant » : angles coupés, bleu nuit, texte blanc cassé, accent en détails (CSS seulement) ═════ */
+/* ═════ Refonte « interface Pickax » : angles coupés, bleu nuit, texte blanc cassé, accent en détails (CSS seulement) ═════ */
 html body { --v-bg: #131313; --v-bg2: #181818; --v-card: #212121; --v-line: rgba(236,232,225,.12); --v-txt: #ece8e1; --v-mut: #8d8d8d; --v-cut: 14px; }
 html body *, html body *::before, html body *::after { border-radius: 0 !important; }
 html body #root { background: var(--v-bg) !important; border: 0 !important; box-shadow: 0 30px 90px rgba(0,0,0,.55) !important; clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 28px 100%, 0 calc(100% - 28px)); color: var(--v-txt); }
@@ -623,7 +623,7 @@ html body .coins { border-radius: 0 !important; }
 html body .card .pic { clip-path: none; }
 html body .nav button .ico { width: 28px; height: 28px; }
 
-/* ── Valorant : dégradés et détails de finition ── */
+/* ── Pickax : dégradés et détails de finition ── */
 html body #root { background: radial-gradient(120% 60% at 0% 0%, rgba(var(--acc-rgb), .05), transparent 55%), linear-gradient(180deg, #181818, #101010) !important; }
 html body #root::before { width: 100% !important; background: linear-gradient(90deg, var(--acc) 0, var(--acc) 160px, rgba(var(--acc-rgb), .25) 420px, transparent 75%) !important; }
 html body .side { background: linear-gradient(180deg, rgba(var(--acc-rgb), .09), transparent 260px), linear-gradient(180deg, #1b1b1b, #121212) !important; }
@@ -647,7 +647,7 @@ html body .x, html body .close, html body .tb-r > button:last-child { background
 html body .tb-l h1, html body .hero h1 { background: linear-gradient(180deg, #fff, #b9b5ae); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
 html body ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, var(--acc), color-mix(in srgb, var(--acc) 55%, #000)); }
 
-/* ── Valorant : finitions UI ── */
+/* ── Pickax : finitions UI ── */
 html body #root { padding: 0; }
 html body .tb-l h1 { font-size: 22px !important; letter-spacing: .14em !important; position: relative; padding-left: 16px; }
 html body .tb-l h1::before { content: ''; position: absolute; left: 0; top: 4px; bottom: 4px; width: 4px; background: var(--acc); clip-path: polygon(0 0, 100% 0, 100% 70%, 0 100%); }
@@ -673,7 +673,7 @@ html body .card { animation: vIn .35s both; }
 html body .card:nth-child(2) { animation-delay: .04s } html body .card:nth-child(3) { animation-delay: .08s } html body .card:nth-child(4) { animation-delay: .12s }
 html body .card:nth-child(5) { animation-delay: .16s } html body .card:nth-child(6) { animation-delay: .2s } html body .card:nth-child(7) { animation-delay: .24s } html body .card:nth-child(8) { animation-delay: .28s }
 
-/* ── Valorant : barre de recherche ── */
+/* ── Pickax : barre de recherche ── */
 html body .search, html body .sbox { position: relative; height: 40px !important; padding: 0 !important; border: 0 !important; background: linear-gradient(180deg, #262626, #1a1a1a) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.07), inset 0 -2px 0 rgba(255,255,255,.12) !important; clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px)) !important; transition: box-shadow .2s, background .2s; }
 html body .search input, html body .sbox input { background: transparent !important; border: 0 !important; border-bottom: 0 !important; box-shadow: none !important; height: 100% !important; width: 100% !important; padding: 0 16px 0 44px !important; font-size: 13px !important; letter-spacing: .06em; text-transform: uppercase; color: var(--v-txt) !important; outline: 0 !important; }
 html body .search input::placeholder, html body .sbox input::placeholder { color: #7d7d7d !important; letter-spacing: .12em; font-weight: 600; }
@@ -681,7 +681,7 @@ html body .search svg, html body .sbox svg { position: absolute !important; left
 html body .search::before, html body .sbox::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--acc); z-index: 1; }
 html body .search:focus-within, html body .sbox:focus-within { background: linear-gradient(180deg, #2e2e2e, #1f1f1f) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.1), inset 0 -2px 0 var(--acc) !important; }
 
-/* ── Valorant : toutes les coupures du même côté (coin haut-droit uniquement) ── */
+/* ── Pickax : toutes les coupures du même côté (coin haut-droit uniquement) ── */
 html body #root { clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 28px, 100% 100%, 0 100%) !important; }
 html body .nav button { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%) !important; }
 html body .coins, html body .pill { clip-path: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%) !important; }
@@ -692,7 +692,7 @@ html body .card { clip-path: polygon(0 0, calc(100% - var(--v-cut)) 0, 100% var(
 html body .mini, html body .buy, html body .btn.pri, html body .btn, html body .gbtn { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%) !important; }
 html body .modal, html body .mbox, html body #modal > div { clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%) !important; }
 
-/* ── Valorant : palette affinée (graphite neutre + crème, accent en détails) ── */
+/* ── Pickax : palette affinée (graphite neutre + crème, accent en détails) ── */
 html body #root { background: linear-gradient(180deg, #1a1a1b 0, #121213 100%) !important; }
 html body #root::after { content: ''; position: absolute; right: 6px; bottom: 6px; width: 14px; height: 14px; border-right: 2px solid var(--acc); border-bottom: 2px solid var(--acc); opacity: .7; pointer-events: none; z-index: 5; }
 html body #root::before { height: 3px !important; background: linear-gradient(90deg, var(--acc) 0, var(--acc) 120px, rgba(var(--acc-rgb), .35) 360px, rgba(236,232,225,.08) 70%, transparent) !important; }
@@ -723,7 +723,7 @@ html body .hero p, html body .tb-l p { color: #7e7e80 !important; }
 html body .hero h1::after { background: linear-gradient(90deg, var(--acc), rgba(var(--acc-rgb), .0)) !important; width: 90px; }
 html body .grid { border-top: 1px solid rgba(236,232,225,.07) !important; }
 
-/* ── Valorant : suppression des bordures ── */
+/* ── Pickax : suppression des bordures ── */
 html body #root, html body #root *:not(.pill):not(.search):not(.sbox):not(.coins):not(.card):not(.mini):not(.buy):not(.btn):not(.gbtn) { border-color: transparent !important; border-style: none !important; outline: 0 !important; }
 html body .grid { border: 0 !important; box-shadow: none !important; }
 html body .side { border-right: 0 !important; }
@@ -733,7 +733,7 @@ html body .cap::after { background: transparent !important; }
 html body .search, html body .sbox { box-shadow: inset 0 1px 0 rgba(255,255,255,.07) !important; }
 html body .search:focus-within, html body .sbox:focus-within { box-shadow: inset 0 -2px 0 var(--acc) !important; }
 
-/* ── Valorant : plus aucune bordure (fenêtre, panier, historique, modales, champs) ── */
+/* ── Pickax : plus aucune bordure (fenêtre, panier, historique, modales, champs) ── */
 html body #root *, html body #root *::before, html body #root *::after, html body #modal *, html body #modal, html body #toasts * { border: 0 !important; outline: 0 !important; }
 html body .btn, html body .gbtn, html body .row, html body .panel, html body .sheet, html body .modal, html body .mbox, html body .idcard, html body .deved, html body .contents, html body .chip, html body .xbtn, html body .cfbox, html body .cartwrap, html body .offers, html body .ofi, html body input, html body textarea, html body select { box-shadow: none !important; }
 html body .btn:not(.pri), html body .gbtn, html body .xbtn, html body .chip, html body .row, html body .panel, html body .idcard, html body .deved, html body .contents, html body .ofi { background: linear-gradient(180deg, #262627, #1b1b1c) !important; }
@@ -741,12 +741,12 @@ html body input:not([type=range]):not([type=checkbox]), html body textarea, html
 html body .sheet, html body #modal > div { background: linear-gradient(180deg, #1d1d1e, #121213) !important; }
 html body .search, html body .sbox { box-shadow: none !important; }
 
-/* ── Valorant : coins droits (plus aucune coupure) ── */
+/* ── Pickax : coins droits (plus aucune coupure) ── */
 html body #root, html body #root *, html body #modal, html body #modal * { clip-path: none !important; }
 html body .card::after, html body #root::after, html body .tb-l h1::before { display: none !important; }
 html body .tb-l h1 { padding-left: 0 !important; }
 
-/* ── Valorant : trait de séparation simple sous la barre de titre ── */
+/* ── Pickax : trait de séparation simple sous la barre de titre ── */
 html body .tbar { position: relative; box-shadow: none !important; }
 html body .tbar::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: rgba(236,232,225,.14); pointer-events: none; }
 html body .tbar::before { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, transparent 0, rgba(var(--acc-rgb), .0) 15%, var(--acc) 50%, rgba(var(--acc-rgb), .0) 85%, transparent 100%); pointer-events: none; z-index: 1; }
@@ -755,12 +755,12 @@ html body .tb-l h1::before { content: ''; display: block !important; position: a
 html body .tb-l h1::before { clip-path: none !important; border-radius: 0 !important; width: 3px !important; -webkit-text-fill-color: initial; }
 html body #root *::before, html body #root *::after { clip-path: none !important; }
 
-/* ── Valorant : séparateur vertical menu / contenu ── */
+/* ── Pickax : séparateur vertical menu / contenu ── */
 html body .side { position: relative; }
 html body .side::after { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 1px; background: rgba(236,232,225,.14); pointer-events: none; }
 html body .side::before { content: ''; position: absolute; top: 0; bottom: 0; right: 0; width: 2px; background: linear-gradient(180deg, transparent 0, rgba(var(--acc-rgb), 0) 15%, var(--acc) 50%, rgba(var(--acc-rgb), 0) 85%, transparent 100%); pointer-events: none; z-index: 1; }
 
-/* ── Valorant : barre de défilement épaisse, propre, centrée à droite des articles ── */
+/* ── Pickax : barre de défilement épaisse, propre, centrée à droite des articles ── */
 html body .scroll { padding-right: 12px !important; }
 html body .scroll::-webkit-scrollbar { width: 18px !important; }
 html body .scroll::-webkit-scrollbar-track { background: rgba(236,232,225,.08) !important; background-clip: padding-box; border: 8px solid transparent !important; border-radius: 0 !important; margin: 6px 0; }
@@ -800,7 +800,7 @@ html body #root .wheel-hub.off { background: #4a4a52 !important; color: #bbb !im
 html body #root .wheel-stage { clip-path: none !important; }
 html body #root .wheel .wline { border-radius: 0 !important; }
 
-/* ═════ STYLE « LIQUID GLASS » (verre dépoli façon iOS / macOS) — pour revenir au style Valorant, supprimer tout ce bloc ═════ */
+/* ═════ STYLE « LIQUID GLASS » (verre dépoli façon iOS / macOS) — pour revenir au style Pickax, supprimer tout ce bloc ═════ */
 html body {
   --g-fill: rgba(255,255,255,.10); --g-fill2: rgba(255,255,255,.06); --g-line: rgba(255,255,255,.26);
   --g-blur: blur(30px) saturate(180%);
