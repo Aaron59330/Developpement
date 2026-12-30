@@ -139,3 +139,66 @@ html body .logo-only::after { content: attr(title); color: var(--v-txt); font-si
 html body .shell .side, html body .shell aside, html body .shell .sidebar { position: relative !important; border: 0 !important; }
 html body .shell .side::after, html body .shell aside::after, html body .shell .sidebar::after { content: '' !important; position: absolute; top: 0; bottom: 0; right: 0; width: 1px; background: rgba(236,232,225,.14) !important; pointer-events: none; display: block !important; clip-path: none !important; }
 html body .shell .side::before, html body .shell aside::before, html body .shell .sidebar::before { content: '' !important; position: absolute; top: 0; bottom: 0; right: 0; width: 2px; background: linear-gradient(180deg, transparent 0, rgba(var(--v-acr), 0) 15%, var(--v-ac) 50%, rgba(var(--v-acr), 0) 85%, transparent 100%) !important; pointer-events: none; z-index: 1; display: block !important; clip-path: none !important; }
+
+/* ═════════════════════════════════════════════════════════════════════════════
+   STYLE « PRO » : sombre, plat, touche de bleu (couleur d'accent du serveur). CSS seulement.
+   Pour revenir au style précédent : supprimer ce bloc (jusqu'à la fin du fichier).
+   ═════════════════════════════════════════════════════════════════════════════ */
+html body {
+  --v-bg: #0b0d12; --v-bg2: #10131a; --v-card: #151922; --v-line: rgba(255,255,255,.07); --v-txt: #e9edf5; --v-mut: #8a92a6;
+  --p-r: 10px; --p-r2: 8px;
+}
+/* fenêtres */
+html body .shell, html body .win, html body .box, html body #dlg, html body .modal, html body .sheet, html body .dialog, html body .popup, html body .mgbox, html body .mbox, html body .mdl {
+  background: #0d1016 !important; border: 1px solid rgba(255,255,255,.06) !important; border-radius: var(--p-r) !important; box-shadow: 0 24px 70px rgba(0,0,0,.6) !important;
+}
+html body .side, html body aside, html body .sidebar { background: #0a0c11 !important; }
+html body .shell .head::after { background: linear-gradient(90deg, var(--v-ac), transparent 40%) !important; height: 1px !important; opacity: .7; }
+/* cartes / lignes */
+html body .card, html body .panel, html body .item, html body .row, html body .stat, html body .tile, html body .tag, html body .box2, html body .cell, html body .rec, html body .group, html body .grp {
+  background: #141821 !important; border: 1px solid rgba(255,255,255,.05) !important; border-radius: var(--p-r2) !important; box-shadow: none !important;
+}
+html body .card:hover, html body .item:hover, html body .row:hover, html body .it:hover { background: #181d28 !important; border-color: rgba(var(--v-acr), .35) !important; }
+/* navigation */
+html body .nav-item, html body .nav:not(:has(.nav-item)):not(:has(.nav)) {
+  background: transparent !important; border-radius: var(--p-r2) !important; color: #9aa3b8 !important; text-transform: none; letter-spacing: .01em; font-size: 13.5px; font-weight: 600; min-height: 44px; box-shadow: none !important;
+}
+html body .nav-item:hover, html body .nav:not(:has(.nav-item)):not(:has(.nav)):hover { background: rgba(255,255,255,.04) !important; color: #fff !important; }
+html body .nav-item.active, html body .nav-item.on, html body .nav.on:not(:has(.nav-item)) { background: rgba(var(--v-acr), .12) !important; color: #fff !important; box-shadow: inset 3px 0 0 var(--v-ac) !important; }
+html body .nav-item svg, html body .nav:not(:has(.nav-item)) > span:first-child svg, html body .nav:not(:has(.nav-item)) > svg { background: rgba(255,255,255,.05) !important; border-radius: 7px !important; color: #aab3c8 !important; }
+html body .nav-item.active svg, html body .nav-item.on svg, html body .nav.on svg { background: var(--v-ac) !important; color: #fff !important; }
+/* onglets / puces */
+html body .tabs > *, html body .tab, html body .seg > *, html body .chips > *, html body .chip, html body .tun-tabs > * {
+  background: rgba(255,255,255,.04) !important; border-radius: var(--p-r2) !important; color: #aab3c8 !important; text-transform: none; letter-spacing: .01em; font-size: 13px; font-weight: 600; box-shadow: none !important;
+}
+html body .tabs > *:hover, html body .tab:hover, html body .seg > *:hover, html body .chip:hover { background: rgba(255,255,255,.08) !important; color: #fff !important; }
+html body .tabs > .on, html body .tabs > .active, html body .tab.on, html body .tab.active, html body .seg > .on, html body .seg > .active, html body .chip.on, html body .chip.active, html body .chips > .on { background: var(--v-ac) !important; color: #fff !important; box-shadow: none !important; }
+/* boutons */
+html body button, html body .btn { border-radius: var(--p-r2) !important; text-transform: none !important; letter-spacing: .01em !important; font-weight: 650; font-size: 13.5px !important; }
+html body .btn, html body button.btn, html body .sec, html body .ghost { background: rgba(255,255,255,.06) !important; color: #dfe5f2 !important; box-shadow: none !important; border: 1px solid rgba(255,255,255,.06) !important; }
+html body .btn:hover, html body .ghost:hover { background: rgba(255,255,255,.1) !important; }
+html body .btn.pri, html body .btn.primary, html body .pri, html body .primary, html body .go, html body button.pri { background: var(--v-ac) !important; border: 0 !important; color: #fff !important; text-shadow: none !important; box-shadow: 0 6px 18px rgba(var(--v-acr), .25) !important; }
+html body .btn.pri:hover, html body .pri:hover, html body .primary:hover, html body .go:hover { filter: brightness(1.1); }
+html body .btn.bad, html body .btn.del, html body .btn.danger { background: rgba(239,68,68,.16) !important; color: #ff8a8a !important; border: 1px solid rgba(239,68,68,.3) !important; }
+html body .x, html body .close, html body .cn-x, html body .xbtn { background: rgba(255,255,255,.06) !important; border-radius: var(--p-r2) !important; }
+/* champs */
+html body input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]), html body textarea, html body select {
+  background: #0a0d13 !important; border: 1px solid rgba(255,255,255,.08) !important; border-radius: var(--p-r2) !important; color: #e9edf5 !important;
+}
+html body input:focus, html body textarea:focus, html body select:focus { border-color: var(--v-ac) !important; box-shadow: 0 0 0 3px rgba(var(--v-acr), .18) !important; }
+html body input::placeholder, html body textarea::placeholder { color: #6b7388 !important; letter-spacing: 0; }
+/* barres */
+html body .pbar, html body .gauge, html body .progress, html body #progress { border-radius: 99px !important; background: rgba(255,255,255,.08) !important; }
+html body .pbar > i, html body .pbar > div, html body .progress > div { background: var(--v-ac) !important; border-radius: 99px !important; }
+/* titres */
+html body h1, html body h2, html body .ttl, html body .title { text-transform: none; letter-spacing: -.01em; font-weight: 750; }
+html body h3 { text-transform: uppercase; letter-spacing: .1em; color: #8a92a6; font-size: 11.5px; font-weight: 700; }
+html body .logo-only::after { text-transform: none; letter-spacing: -.01em; font-size: 18px; }
+html body .logo-only::before { border-radius: 2px; }
+html body .toast { background: #141821 !important; border: 1px solid rgba(255,255,255,.07) !important; border-radius: var(--p-r2) !important; box-shadow: 0 12px 30px rgba(0,0,0,.5), inset 3px 0 0 var(--v-ac) !important; }
+html body ::-webkit-scrollbar { width: 8px; height: 8px; }
+html body ::-webkit-scrollbar-track { background: transparent; border: 0; }
+html body ::-webkit-scrollbar-thumb { background: rgba(255,255,255,.14); border: 0; border-radius: 8px; }
+html body ::-webkit-scrollbar-thumb:hover { background: var(--v-ac); filter: none; }
+html body .shell .side::after, html body .shell aside::after, html body .shell .sidebar::after { background: rgba(255,255,255,.06) !important; width: 1px !important; }
+html body .shell .side::before, html body .shell aside::before, html body .shell .sidebar::before { display: none !important; }
