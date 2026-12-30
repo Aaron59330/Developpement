@@ -864,3 +864,54 @@ html body #root .card .pri, html body #root .card button.pri { background: linea
 html body #root .sub, html body #root .hero .sub { text-transform: none !important; letter-spacing: 0 !important; font-size: 13px !important; }
 html body #root .nav button { justify-content: flex-start !important; text-align: left !important; }
 html body #root .nav button .lb { text-align: left !important; }
+
+/* ═════ STYLE « CUSTOMISATION » (sombre translucide, plat, accent) — même style que le menu de customisation. Pour revenir au verre, supprimer ce bloc ═════ */
+html body #root:not(.zz):not(.zy):not(.zx) { --g-blur: 0px; --fill: rgba(12,11,13,.8); border-radius: 0 !important; background: rgba(12,11,13,.82) !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; border: 0 !important; box-shadow: none !important; color: #fff; font-family: 'PJS','Segoe UI',sans-serif; }
+html body #root:not(.zz):not(.zy):not(.zx) *:not(.zq):not(.zr) { border-radius: 0 !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; text-shadow: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .tbar { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .tbar h1, html body #root:not(.zz):not(.zy):not(.zx) .hero h1 { text-transform: uppercase; font-weight: 800; letter-spacing: .05em; color: #fff !important; font-size: 21px; }
+html body #root:not(.zz):not(.zy):not(.zx) .tbar h1 em, html body #root:not(.zz):not(.zy):not(.zx) .hero h1 em { font-style: normal; color: #fff !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .tb-l { border-left: 3px solid var(--acc); padding-left: 12px; }
+html body #root:not(.zz):not(.zy):not(.zx) .coins { background: rgba(255,255,255,.08) !important; border: 0 !important; box-shadow: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .coins small { text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.45) !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .xbtn { background: rgba(255,255,255,.08) !important; border: 0 !important; box-shadow: none !important; }
+/* menu latéral = rail */
+html body #root:not(.zz):not(.zy):not(.zx) .side { background: rgba(0,0,0,.35) !important; border: 0 !important; box-shadow: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .side::before, html body #root:not(.zz):not(.zy):not(.zx) .side::after { display: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .side .brand { display: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .cap { font-size: 10.5px !important; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; color: rgba(255,255,255,.4) !important; text-align: left !important; padding: 0 0 0 9px !important; border-left: 3px solid var(--acc); margin: 18px 16px 8px !important; line-height: 1; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav { align-items: stretch !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav button { justify-content: flex-start !important; text-align: left !important; height: 48px; margin: 0 !important; padding: 0 18px !important; background: transparent !important; border: 0 !important; box-shadow: none !important; color: rgba(255,255,255,.5) !important; font-size: 12.5px; font-weight: 800; text-transform: uppercase; letter-spacing: .06em; width: 100% !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav button:hover { color: #fff !important; background: rgba(255,255,255,.04) !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav button.on { color: #fff !important; background: linear-gradient(90deg, rgba(255,255,255,.1), transparent) !important; box-shadow: inset 2px 0 0 var(--acc) !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav button .ico { background: transparent !important; border: 0 !important; box-shadow: none !important; color: rgba(255,255,255,.5) !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav button.on .ico { color: var(--acc) !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav .lb { text-align: left !important; } html body #root:not(.zz):not(.zy):not(.zx) .nav .lb small { text-transform: none; font-weight: 500; opacity: .5; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav .n { background: var(--acc) !important; color: #fff !important; }
+/* contenu */
+html body #root:not(.zz):not(.zy):not(.zx) .main { background: transparent !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .hero { background: transparent !important; border: 0 !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .hero p { font-size: 10.5px; letter-spacing: .12em; color: rgba(255,255,255,.4) !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .tools { background: transparent !important; border: 0 !important; box-shadow: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .search { background: rgba(255,255,255,.07) !important; border: 0 !important; box-shadow: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .search input { background: transparent !important; color: #fff !important; text-transform: uppercase; letter-spacing: .06em; font-size: 12px; }
+html body #root:not(.zz):not(.zy):not(.zx) .sort button { background: transparent !important; border: 0 !important; box-shadow: none !important; color: rgba(255,255,255,.55) !important; font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; height: 36px; padding: 0 16px; }
+html body #root:not(.zz):not(.zy):not(.zx) .sort button:hover { color: #fff !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .sort button.on { background: var(--acc) !important; color: #fff !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .count { color: rgba(255,255,255,.4) !important; text-transform: uppercase; letter-spacing: .1em; font-size: 11px; }
+html body #root:not(.zz):not(.zy):not(.zx) .card { background: rgba(255,255,255,.05) !important; border: 0 !important; box-shadow: none !important; transform: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card:hover { background: rgba(255,255,255,.09) !important; box-shadow: inset 0 -2px 0 var(--acc) !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .pic { background: rgba(0,0,0,.35) !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .info { background: transparent !important; border: 0 !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card h3 { text-transform: uppercase; font-weight: 800; font-size: 13px; letter-spacing: .04em; color: #fff !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card .meta { color: rgba(255,255,255,.4) !important; text-transform: uppercase; font-size: 10.5px; letter-spacing: .08em; }
+html body #root:not(.zz):not(.zy):not(.zx) .pill { background: transparent !important; border: 0 !important; box-shadow: none !important; color: #fff !important; font-weight: 800; }
+html body #root:not(.zz):not(.zy):not(.zx) .mini, html body #root:not(.zz):not(.zy):not(.zx) button.primary, html body #root:not(.zz):not(.zy):not(.zx) .buy { background: var(--acc) !important; color: #fff !important; border: 0 !important; box-shadow: none !important; text-transform: uppercase; font-weight: 800; letter-spacing: .08em; }
+html body #root:not(.zz):not(.zy):not(.zx) button:not(.xbtn):not(.mini):not(.on) { box-shadow: none; }
+html body #root:not(.zz):not(.zy):not(.zx) .scroll::-webkit-scrollbar { width: 4px; } html body #root:not(.zz):not(.zy):not(.zx) .scroll::-webkit-scrollbar-thumb { background: var(--acc); }
+html body #root:not(.zz):not(.zy):not(.zx) .coin, html body #root:not(.zz):not(.zy):not(.zx) .coins .c, html body #root:not(.zz):not(.zy):not(.zx) .coins img { border-radius: 50% !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .wheel, html body #root:not(.zz):not(.zy):not(.zx) .wheel *, html body #root:not(.zz):not(.zy):not(.zx) .wheel-hub { border-radius: 50% !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card, html body #root:not(.zz):not(.zy):not(.zx) .card .info, html body #root:not(.zz):not(.zy):not(.zx) .search, html body #root:not(.zz):not(.zy):not(.zx) .coins { border: 0 !important; outline: 0 !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .card h3, html body #root:not(.zz):not(.zy):not(.zx) .nav button, html body #root:not(.zz):not(.zy):not(.zx) .nav .lb b, html body #root:not(.zz):not(.zy):not(.zx) .cap { text-transform: uppercase !important; letter-spacing: .05em !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .tbar img { display: none !important; }
+html body #root:not(.zz):not(.zy):not(.zx) .nav button.on { background: linear-gradient(90deg, rgba(255,255,255,.1), transparent) !important; box-shadow: inset 2px 0 0 var(--acc) !important; }
