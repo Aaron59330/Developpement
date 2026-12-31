@@ -164,6 +164,7 @@
     <div id="backdrop"></div>
     <div id="stage">
       <img id="logo" src="assets/logo.png" alt="" onerror="this.style.display='none'">
+      <div id="brand"><b>${esc(((window.INVENTORY_THEME || {}).brand) || ((window.PICKAX_SERVER || {}).short) || 'BLUEBAY')}</b><small>${esc(((window.INVENTORY_THEME || {}).sub) || 'ROLEPLAY')}</small></div>
       <section class="panel left" id="panel-left">
         <div class="panel-head">
           <div class="panel-title"><div class="hex">${ICON.user}</div><h2 data-role="title"></h2></div>
@@ -192,9 +193,10 @@
         </div>
         <div class="weap" id="weap"><div class="weap-h">Armes</div><div class="weap-l"></div></div>
         <div class="act-row" data-role="act-row">
-          <button type="button" data-role="act-use">Utiliser</button>
-          <button type="button" data-role="act-give">Donner</button>
-          <button type="button" data-role="act-drop">Jeter</button>
+          <button type="button" data-role="act-use"><svg viewBox="0 0 24 24"><path d="M6 3h12l4 6-10 12L2 9z"/><path d="M2 9h20M9 3l3 6 3-6M12 21 9 9M12 21l3-12"/></svg><span>Utiliser</span></button>
+          <button type="button" data-role="act-give"><svg viewBox="0 0 24 24"><path d="M3 15h4l3 2h5a2 2 0 0 0 0-4h-3M7 14l4-3 5 1M12 4v6M9.5 6.5 12 4l2.5 2.5"/><path d="M3 14v6h4"/></svg><span>Donner</span></button>
+          <button type="button" data-role="act-rename"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16zM13 7l4 4"/></svg><span>Renommer</span></button>
+          <button type="button" data-role="act-drop"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg><span>Jeter</span></button>
         </div>
       </section>
 
@@ -1249,15 +1251,15 @@
     document.querySelectorAll('.slot.sel').forEach(x => x.classList.toggle('sel', false));
     if (inventory === 'player' && hasItem(item)) { selItem = item; el.classList.add('sel'); } else { selItem = null; }
   });
-  [['act-use', 'use'], ['act-give', 'give'], ['act-drop', 'drop']].forEach(([role, action]) => {
+  [['act-use', 'use'], ['act-give', 'give'], ['act-rename', 'rename'], ['act-drop', 'drop']].forEach(([role, action]) => {
     const btn = $('[data-role=' + role + ']');
     if (btn) btn.addEventListener('click', () => { if (selItem && hasItem(selItem)) ctxAction(selItem, { action }); });
   });
   /* =====================================================================
    *  Paramètres de l'inventaire (couleur, arrondi, police…) + panneau d'armes
    * ===================================================================== */
-  const SET_DEF = { accent: '#4c8dff', alpha: 100, radius: '9', font: 'modern', blur: true, labels: true, weights: true, weapons: true };
-  const SET_KEY = 'inv_settings_v1';
+  const SET_DEF = { accent: '#2f6bff', alpha: 100, radius: '7', font: 'modern', blur: true, labels: true, weights: true, weapons: false };
+  const SET_KEY = 'inv_settings_v2';
   const SET_COLORS = ['#4c8dff', '#22c1c3', '#7c5cff', '#2ecc71', '#f5a524', '#ff5d73', '#ff7ac6', '#e5e7eb'];
   let SET = Object.assign({}, SET_DEF);
   try { Object.assign(SET, JSON.parse(localStorage.getItem(SET_KEY) || '{}')); } catch (e) { }
