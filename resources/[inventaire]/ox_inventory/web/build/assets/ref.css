@@ -315,3 +315,10 @@ html body #app:not(.zz) .search:focus-within, html body #app:not(.zz) .search:fo
 #set-panel .sp-seg button.on { background: rgba(var(--ia-rgb), .1) !important; box-shadow: inset 0 0 0 1px rgba(var(--ia-rgb), .35) !important; }
 #set-panel .sp-tg input:checked + i { background: rgba(var(--ia-rgb), .4) !important; }
 html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv) .slot *:not(.dur):not(.dur *):not(.rar):not(img):not(.label):not(.num) { color: rgba(255,255,255,.85) !important; filter: none !important; }
+
+/* ═════ Recherche : plus grande, texte plus lisible ═════ */
+html body #app .head-right .search, html body #app .panel.left .search, html body #app .panel.right .search { width: 300px !important; height: 42px !important; top: -52px !important; border-radius: 10px !important; }
+html body #app .head-right .search input { height: 42px !important; line-height: 42px !important; padding-left: 44px !important; font-size: 14px !important; font-weight: 500 !important; color: #fff !important; letter-spacing: .01em !important; }
+html body #app .head-right .search input::placeholder { color: rgba(255,255,255,.42) !important; font-size: 14px; font-weight: 400; }
+html body #app .head-right .search svg { left: 15px !important; width: 17px !important; height: 17px !important; opacity: .55; }
+html body #app .head-right .search:focus-within svg { opacity: .9; }
