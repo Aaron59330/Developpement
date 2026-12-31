@@ -158,3 +158,30 @@ html body:before, html body #app::before, html body #app::after { background: no
 html body #app:not(.zz):not(.zy) .panel-title > :first-child { background: none !important; border: 1.5px solid rgba(255,255,255,.38) !important; border-radius: 8px !important; color: #fff !important; }
 html body #app:not(.zz):not(.zy) .panel-title > :first-child svg { color: #fff !important; }
 html body #app:not(.zz):not(.zy) .rail button.active { background: #1f8bff !important; border-color: #1f8bff !important; color: #fff !important; }
+
+/* ═════ Refonte « cases pleines, contour sombre » (pro : bleu nuit + accent bleu) ═════ */
+html body #app:not(.zz):not(.zy):not(.zx) { background: radial-gradient(ellipse at 50% 45%, rgba(8,11,18,.35), rgba(4,6,10,.7)) !important; -webkit-backdrop-filter: blur(6px) !important; backdrop-filter: blur(6px) !important; }
+html body #app:not(.zz):not(.zy):not(.zx) .panel { background: rgba(11,14,20,.78) !important; border: 1px solid rgba(255,255,255,.05) !important; border-radius: 14px !important; box-shadow: 0 20px 60px rgba(0,0,0,.45) !important; backdrop-filter: blur(10px) !important; padding: 0 !important; }
+html body #app:not(.zz):not(.zy):not(.zx) .panel-head { background: none !important; }
+html body #app:not(.zz):not(.zy):not(.zx) .slot,
+html body #app:not(.zz):not(.zy):not(.zx) .slot:not(.has),
+html body #app:not(.zz):not(.zy):not(.zx) .slot.has {
+  background: linear-gradient(180deg, #181c27, #121620) !important; border: 2px solid #07090d !important; border-radius: 9px !important;
+  box-shadow: inset 0 0 0 1px rgba(255,255,255,.05), 0 2px 6px rgba(0,0,0,.35) !important; transition: background .12s, box-shadow .12s;
+}
+html body #app:not(.zz):not(.zy):not(.zx) .slot.has { background: linear-gradient(180deg, #1d2230, #141824) !important; }
+html body #app:not(.zz):not(.zy):not(.zx) .slot:hover { background: linear-gradient(180deg, #232a3b, #181d2b) !important; border-color: #07090d !important; box-shadow: inset 0 0 0 1px rgba(31,139,255,.7), 0 2px 8px rgba(0,0,0,.4) !important; }
+html body #app:not(.zz):not(.zy):not(.zx) .slot.sel, html body #app:not(.zz):not(.zy):not(.zx) .slot.over, html body #app:not(.zz):not(.zy):not(.zx) .slot.drop { border-color: #07090d !important; box-shadow: inset 0 0 0 2px #1f8bff, 0 0 14px rgba(31,139,255,.25) !important; background: linear-gradient(180deg, #1c2a44, #131c30) !important; }
+html body #app:not(.zz):not(.zy):not(.zx) .slot .count, html body #app:not(.zz):not(.zy):not(.zx) .slot .num { color: #8fb9ff !important; }
+html body #app:not(.zz):not(.zy):not(.zx) .slot .label { color: #e7ecf6 !important; }
+html body #app:not(.zz):not(.zy):not(.zx) .cloth-col .slot { background: linear-gradient(180deg, #151925, #0f121b) !important; }
+html body #app:not(.zz):not(.zy):not(.zx) .cloth-col .slot svg { color: rgba(255,255,255,.28) !important; }
+/* boutons / recherche / quantité : champs pleins */
+html body #app:not(.zz):not(.zy):not(.zx) .search, html body #app:not(.zz):not(.zy):not(.zx) .search *:not(svg), html body #app:not(.zz):not(.zy):not(.zx) .amount-box input, html body #app:not(.zz):not(.zy):not(.zx) .amount input { background: #0c0f16 !important; }
+html body #app:not(.zz):not(.zy):not(.zx) .search, html body #app:not(.zz):not(.zy):not(.zx) .amount-box input, html body #app:not(.zz):not(.zy):not(.zx) .amount input, html body #app:not(.zz):not(.zy):not(.zx) .act-row button:not(:first-child), html body #app:not(.zz):not(.zy):not(.zx) .rail button:not(.active):not(.on), html body #app:not(.zz):not(.zy):not(.zx) .panel-title > :first-child { background: #121620 !important; border: 2px solid #07090d !important; box-shadow: inset 0 0 0 1px rgba(255,255,255,.06) !important; border-radius: 9px !important; color: #e7ecf6 !important; }
+html body #app:not(.zz):not(.zy):not(.zx) .act-row button:first-child, html body #app:not(.zz):not(.zy):not(.zx) .rail button.active { background: #1f8bff !important; border: 2px solid #0a4a96 !important; box-shadow: none !important; color: #fff !important; border-radius: 9px !important; }
+html body #app:not(.zz):not(.zy):not(.zx) .act-row button:hover:not(:first-child), html body #app:not(.zz):not(.zy):not(.zx) .rail button:hover:not(.active) { background: #1a2030 !important; }
+html body #app:not(.zz):not(.zy):not(.zx) .head-right .bar, html body #app:not(.zz):not(.zy):not(.zx) .wbar { background: #07090d !important; }
+html body #app:not(.zz):not(.zy):not(.zx) .panel { background: none !important; border: 0 !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+html body #app:not(.zz):not(.zy):not(.zx) .panel-title > :first-child, html body #app:not(.zz):not(.zy):not(.zx) .panel-title > :first-child * { color: #e7ecf6 !important; stroke: currentColor; }
+html body #app:not(.zz):not(.zy):not(.zx) .panel-title > :first-child svg { opacity: 1 !important; }
