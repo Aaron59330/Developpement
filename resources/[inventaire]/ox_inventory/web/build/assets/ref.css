@@ -347,3 +347,13 @@ html body #app .weight-bar { width: 72px !important; }
 html body #app .head-right .weight-text { justify-content: flex-start !important; gap: 0; }
 html body #app .weight-bar { width: 93px !important; height: 9px !important; margin-top: 7px !important; background-image: radial-gradient(circle at 4.5px 4.5px, rgba(255,255,255,.14) 3.6px, transparent 4.1px) !important; background-size: 14px 9px !important; }
 html body #app .weight-bar i { background-image: radial-gradient(circle at 4.5px 4.5px, rgb(var(--ia-rgb)) 3.6px, transparent 4.1px) !important; background-size: 14px 9px !important; }
+
+/* ═════ Cases : centre clair transparent, bords plus sombres ═════ */
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .slot, html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .slot:not(.has), html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .slot.has, html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .cloth-col .slot {
+  background-color: transparent !important;
+  background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,.17) 0%, rgba(255,255,255,.1) 40%, rgba(255,255,255,.035) 100%) !important; }
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .slot:hover { background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,.24) 0%, rgba(255,255,255,.14) 40%, rgba(255,255,255,.05) 100%) !important; }
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .slot.sel { background-image: radial-gradient(circle at 50% 50%, rgba(var(--ia-rgb),.3) 0%, rgba(var(--ia-rgb),.16) 45%, rgba(var(--ia-rgb),.05) 100%) !important; }
+html body #app .panel.right .weight-bar, html body #app .panel.left .weight-bar { margin-left: 0 !important; margin-right: auto !important; float: none !important; align-self: flex-start; }
+html body #app .panel.right .head-right { text-align: left !important; }
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .slot, html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .slot:not(.has), html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .slot.has, html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .cloth-col .slot { background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,.24) 0%, rgba(255,255,255,.13) 45%, rgba(255,255,255,.04) 100%) !important; }
