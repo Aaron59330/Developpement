@@ -370,3 +370,9 @@ html body #app .grid-wrap .rail button.active svg { color: #fff !important; stro
 html body #app .grid-wrap .rail button.active::after { content: ''; position: absolute; top: 12px; bottom: 12px; width: 2px; border-radius: 2px; background: rgb(var(--ia-rgb)); }
 html body #app .panel.left .grid-wrap .rail button.active::after { left: -9px; }
 html body #app .panel.right .grid-wrap .rail button.active::after { right: -9px; }
+
+/* ═════ Stockage : 10 points, remplissage par paliers, couleur selon la charge ═════ */
+html body #app .weight-bar { width: 127px !important; height: 9px !important; margin-top: 8px !important; background-image: radial-gradient(circle at 3.5px 4.5px, rgba(255,255,255,.13) 3.5px, transparent 3.9px) !important; background-size: 13px 9px !important; background-position: 0 0 !important; overflow: hidden !important; }
+html body #app .weight-bar i { max-width: 100%; background-image: radial-gradient(circle at 3.5px 4.5px, rgb(var(--wc, var(--ia-rgb))) 3.5px, transparent 3.9px) !important; background-size: 13px 9px !important; transition: width .3s ease; }
+html body #app .head-right .weight-text { font-size: 12px !important; letter-spacing: .01em; }
+html body #app .head-right .weight-text small { font-size: 12px !important; }

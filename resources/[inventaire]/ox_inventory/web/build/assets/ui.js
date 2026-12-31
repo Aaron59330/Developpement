@@ -619,7 +619,10 @@
       const p3 = n => String(Math.round(n)).padStart(3, '0');
       u.weight.innerHTML = `${p3(total / 1000)} kg <small>/ ${p3(inv.maxWeight / 1000)} kg</small>`;
       u.barWrap.style.display = 'block';
-      u.bar.style.width = `${Math.min(100, (total / inv.maxWeight) * 100)}%`;
+      const pct = Math.min(1, total / inv.maxWeight);
+      const nDots = total > 0 ? Math.max(1, Math.round(pct * 10)) : 0;
+      u.bar.style.width = `${nDots * 13}px`;
+      u.barWrap.style.setProperty('--wc', pct >= .9 ? '240,98,98' : pct >= .7 ? '245,184,74' : '');
     } else {
       u.weight.textContent = '';
       u.barWrap.style.display = 'none';
