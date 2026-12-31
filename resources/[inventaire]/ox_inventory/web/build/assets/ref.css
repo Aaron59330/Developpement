@@ -263,55 +263,25 @@ html body #app .set-hint { display: none; }
 #set-panel .sp-row:has(.sp-sw) { flex-direction: column; align-items: flex-start; gap: 10px; padding: 12px 0; }
 #set-panel .sp-sw button { width: 30px; height: 30px; }
 
-/* ═════ Style « Lunali » : fenêtre vitrée bleu nuit, tenue + silhouette au centre, barre rapide sous le centre ═════ */
-html body #app:not(.zz) { background: rgba(3,6,12,.4) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; --ia: #2f6bff; }
-html body #app #stage { isolation: isolate; }
-html body #app #stage::before { content: ''; position: absolute; left: 40px; top: 38px; width: 1510px; height: 810px; z-index: -1; border-radius: 18px; background: linear-gradient(160deg, rgba(16,40,82,.72), rgba(9,20,40,.82) 55%, rgba(7,13,26,.88)); border: 1px solid rgba(255,255,255,.1); box-shadow: 0 30px 90px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.06); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px); }
-html body #app #brand { position: absolute; left: 92px; top: 64px; display: flex; flex-direction: column; line-height: 1; pointer-events: none; }
-html body #app #brand b { font-size: 24px; font-weight: 800; letter-spacing: .02em; text-transform: uppercase; color: rgb(var(--ia-rgb)); filter: brightness(1.35); text-shadow: 0 0 18px rgba(var(--ia-rgb), .45); }
-html body #app #brand small { margin-top: 6px; font-size: 9.5px; font-weight: 600; letter-spacing: .5em; color: rgba(225,232,245,.65); }
-/* cases : bleu-gris doux, coins légers */
-html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .slot, html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .slot:not(.has), html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .slot.has { background-image: none !important; background-color: rgba(44,58,88,calc(.38 * var(--is-alpha))) !important; border: 1px solid rgba(255,255,255,.045) !important; box-shadow: inset 0 1px 0 rgba(255,255,255,.04) !important; }
-html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .slot.has { background-color: rgba(58,74,108,calc(.5 * var(--is-alpha))) !important; }
-html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .slot:hover { background-color: rgba(70,90,130,.55) !important; box-shadow: inset 0 0 0 1px rgba(var(--ia-rgb), .6) !important; }
-html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .slot.sel { background-color: rgba(var(--ia-rgb), .26) !important; border-color: rgba(var(--ia-rgb), .9) !important; box-shadow: 0 0 0 1px rgba(var(--ia-rgb), .5), 0 0 16px rgba(var(--ia-rgb), .3) !important; }
-html body #app .slot .count { color: #dbe6ff !important; filter: none !important; font-size: 9.5px !important; font-weight: 700 !important; }
-html body #app .slot .label { font-size: 9px !important; font-weight: 600 !important; color: rgba(225,232,245,.7) !important; }
-/* en-têtes de panneaux : petit libellé + poids, sans pastille */
-html body #app .panel-title > :first-child { display: none !important; }
-html body #app .panel-title h2 { font-size: 10.5px !important; font-weight: 750 !important; letter-spacing: .14em !important; color: rgba(225,232,245,.75) !important; }
-html body #app .panel-title h2::after { display: none !important; }
-html body #app .panel.left .panel-head, html body #app .panel.right .panel-head { border-bottom: 1px solid rgba(255,255,255,.1); }
-html body #app .weight-text, html body #app .weight-text small { font-size: 10.5px !important; color: rgba(225,232,245,.6) !important; }
-html body #app .weight-bar { height: 2px !important; }
-/* défilement fin bleu */
-html body #app .grid::-webkit-scrollbar { width: 3px !important; } html body #app .grid::-webkit-scrollbar-thumb { background: rgb(var(--ia-rgb)) !important; border-radius: 3px; } html body #app .grid::-webkit-scrollbar-track { background: rgba(255,255,255,.06); }
-/* actions : icônes carrées en haut, centrées */
-html body #app .act-row { top: 62px !important; left: 574px !important; width: 442px !important; display: flex !important; justify-content: center !important; gap: 8px !important; height: auto !important; }
-html body #app .act-row button { width: 70px !important; height: 58px !important; flex-direction: column !important; gap: 5px !important; display: flex !important; align-items: center !important; justify-content: center !important; background: rgba(44,58,88,.5) !important; border: 1px solid rgba(255,255,255,.07) !important; border-radius: 8px !important; box-shadow: none !important; color: #e7ecf6 !important; padding: 0 !important; }
-html body #app .act-row button svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-html body #app .act-row button span { font-size: 9px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
-html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .act-row button:first-child { background: rgba(var(--ia-rgb), .22) !important; border-color: rgba(var(--ia-rgb), .7) !important; }
-html body #app .act-row button:hover { background: rgba(70,90,130,.6) !important; }
-html body #app .amount-box { left: 1030px !important; top: 70px !important; }
-/* centre : silhouette entre les deux colonnes de tenue */
-html body #app .cloth-area::before { content: ''; position: absolute; left: 50%; top: 40px; width: 150px; height: 470px; transform: translateX(-50%); opacity: .55; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 300'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%236f87b4'/><stop offset='1' stop-color='%232a3b5e'/></linearGradient></defs><g fill='url(%23g)'><circle cx='50' cy='22' r='15'/><path d='M38 40h24l14 10 8 58-9 3-6-38-3 52 2 70-8 56h-10l-4-62-4 62H42l-8-56 2-70-3-52-6 38-9-3 8-58z'/></g></svg>") center / contain no-repeat; pointer-events: none; }
-html body #app .cloth-col .slot { background-color: rgba(44,58,88,.34) !important; }
-/* barre rapide (1-5) sous le centre */
-html body #app .panel.left .hotrow { position: absolute !important; left: 495px !important; top: 628px !important; width: 440px !important; display: grid !important; grid-template-columns: repeat(5, 1fr); gap: 6px; }
-html body #app .panel.left .hotrow .slot { width: auto !important; height: 78px !important; }
-/* sortie / paramètres */
-html body #app #exit-btn { left: 1500px !important; top: 56px !important; width: 34px !important; height: 34px !important; padding: 0 !important; font-size: 0 !important; border-radius: 50% !important; display: grid !important; place-items: center; background: rgba(255,255,255,.08) !important; border: 0 !important; }
-html body #app #exit-btn svg { width: 16px; height: 16px; }
-#set-btn { left: 66px !important; top: 790px !important; bottom: auto !important; background: rgba(44,58,88,.5) !important; border: 1px solid rgba(255,255,255,.08) !important; box-shadow: none !important; height: 36px !important; font-size: 11.5px !important; }
-html body #app .act-row { left: 0 !important; top: -58px !important; }
-html body #app .amount-box { left: 1056px !important; top: 66px !important; }
-html body #app .act-row button { width: 96px !important; }
-html body #app .panel.left .hotrow { top: 612px !important; }
-html body #app .panel.left .hotrow .slot { height: 74px !important; }
-html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .search, html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .search *:not(svg), html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .rail button:not(.active):not(.on), html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .amount-box input, html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .amount input { background: rgba(44,58,88,.42) !important; border: 1px solid rgba(255,255,255,.07) !important; box-shadow: none !important; border-radius: 8px !important; color: #e7ecf6 !important; }
+/* ═════ Version épurée : graphite neutre, bleu en détail seulement, disposition d'origine ═════ */
+html body #app #brand { display: none !important; }
+html body #app { --ia: #3b82f6; --ia-rgb: 59,130,246; }
+html body #app:not(.zz) { background: rgba(5,6,9,.55) !important; -webkit-backdrop-filter: blur(5px) !important; backdrop-filter: blur(5px) !important; }
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .slot, html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .slot:not(.has), html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .slot.has {
+  background-image: none !important; background-color: rgba(24,25,29,.82) !important; border: 1px solid rgba(255,255,255,.07) !important; box-shadow: none !important; border-radius: 6px !important; }
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .slot.has { background-color: rgba(34,36,42,.9) !important; }
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .slot:hover { background-color: rgba(46,48,56,.95) !important; border-color: rgba(255,255,255,.22) !important; box-shadow: none !important; }
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .slot.sel { background-color: rgba(34,36,42,.95) !important; border-color: rgb(var(--ia-rgb)) !important; box-shadow: none !important; }
+html body #app .slot .count { color: #fff !important; filter: none !important; font-size: 10px !important; }
+html body #app .slot .label { color: rgba(255,255,255,.75) !important; font-size: 10px !important; }
+html body #app .cloth-col .slot { background-color: rgba(20,21,25,.75) !important; }
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .search, html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .search *:not(svg), html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .rail button:not(.active):not(.on), html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .amount-box input, html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .act-row button:not(:first-child) { background: rgba(24,25,29,.85) !important; border: 1px solid rgba(255,255,255,.08) !important; box-shadow: none !important; border-radius: 6px !important; }
 html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .search *:not(svg) { border: 0 !important; background: none !important; }
-html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .rail button.active { background: rgba(var(--ia-rgb), .22) !important; border: 1px solid rgba(var(--ia-rgb), .7) !important; }
-html body #app .cloth-area::before { opacity: .42 !important; width: 170px !important; background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 300'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%238aa3d1'/><stop offset='1' stop-color='%23283a5e'/></linearGradient></defs><g fill='url(%23g)'><ellipse cx='60' cy='20' rx='13' ry='16'/><path d='M52 34h16v9c10 3 22 7 28 14 4 8 5 30 5 48-3 3-8 3-11 0l-2-34-4 6 1 52c1 14-1 30-4 40H39c-3-10-5-26-4-40l1-52-4-6-2 34c-3 3-8 3-11 0 0-18 1-40 5-48 6-7 18-11 28-14z'/><path d='M40 168h19l-1 104c0 8-3 18-3 22h-12c-1-8-1-14 0-22zM61 168h19l4 104c1 8 1 14 0 22H72c0-4-3-14-3-22z'/></g></svg>") center / contain no-repeat !important; }
-html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv) .act-row button:not(:first-child) { background: rgba(44,58,88,.5) !important; border: 1px solid rgba(255,255,255,.07) !important; box-shadow: none !important; border-radius: 8px !important; }
-html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv) .act-row button:first-child { border-radius: 8px !important; border-width: 1px !important; }
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .act-row button:first-child, html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .rail button.active { background: rgba(59,130,246,.18) !important; border: 1px solid rgba(59,130,246,.6) !important; border-radius: 6px !important; }
+html body #app .panel-title > :first-child { display: none !important; }
+html body #app .panel-title h2 { font-size: 12px !important; letter-spacing: .14em !important; color: #fff !important; }
+html body #app .panel-title h2::after { width: 14px; height: 2px; }
+html body #app .act-row button { flex-direction: row !important; gap: 8px !important; width: auto !important; height: 40px !important; padding: 0 16px !important; display: inline-flex !important; align-items: center; justify-content: center; }
+html body #app .act-row button svg { width: 16px !important; height: 16px !important; fill: none !important; stroke: currentColor !important; stroke-width: 1.8; }
+html body #app .act-row button svg * { fill: none !important; stroke: currentColor !important; }
+html body #app .act-row button span { font-size: 12.5px; font-weight: 650; letter-spacing: .01em; text-transform: none; }
