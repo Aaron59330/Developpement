@@ -299,3 +299,19 @@ html body #app .head-right .weight-text { display: flex !important; justify-cont
 html body #app .head-right .weight-text small { font-weight: 500 !important; color: rgba(255,255,255,.5) !important; }
 html body #app .weight-bar { height: 8px !important; margin-top: 6px !important; border-radius: 99px !important; background: rgba(255,255,255,.07) !important; border: 1px solid rgba(255,255,255,.06); overflow: hidden; }
 html body #app .weight-bar i { display: block; height: 100% !important; border-radius: 99px !important; background: linear-gradient(90deg, #2563eb, #60a5fa) !important; box-shadow: 0 0 8px rgba(59,130,246,.45); transition: width .35s; }
+
+/* ═════ Détails bleus : fins, discrets ═════ */
+html body #app { --ia-soft: rgba(var(--ia-rgb), .55); }
+html body #app .weight-bar { height: 3px !important; border: 0 !important; background: rgba(255,255,255,.08) !important; margin-top: 8px !important; }
+html body #app .weight-bar i { background: var(--ia-soft) !important; box-shadow: none !important; }
+html body #app .panel-title h2::after { width: 12px !important; height: 1px !important; background: var(--ia-soft) !important; }
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv) .rail button.active, html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv) .act-row button:first-child { background: rgba(var(--ia-rgb), .07) !important; border: 1px solid rgba(var(--ia-rgb), .4) !important; color: #fff !important; box-shadow: none !important; }
+html body #app .rail button.active svg, html body #app .act-row button:first-child svg { color: rgba(var(--ia-rgb), 1) !important; stroke: rgb(var(--ia-rgb)) !important; filter: brightness(1.25); }
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .slot.sel { border-color: rgba(var(--ia-rgb), .5) !important; background-color: rgba(var(--ia-rgb), .06) !important; box-shadow: none !important; }
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw) .slot:hover { border-color: rgba(255,255,255,.18) !important; }
+html body #app .slot .count { color: rgba(255,255,255,.85) !important; font-weight: 600 !important; }
+html body #app .slot .num { color: rgba(255,255,255,.45) !important; }
+html body #app:not(.zz) .search:focus-within, html body #app:not(.zz) .search:focus-within * { border-color: rgba(var(--ia-rgb), .4) !important; }
+#set-panel .sp-seg button.on { background: rgba(var(--ia-rgb), .1) !important; box-shadow: inset 0 0 0 1px rgba(var(--ia-rgb), .35) !important; }
+#set-panel .sp-tg input:checked + i { background: rgba(var(--ia-rgb), .4) !important; }
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv) .slot *:not(.dur):not(.dur *):not(.rar):not(img):not(.label):not(.num) { color: rgba(255,255,255,.85) !important; filter: none !important; }
