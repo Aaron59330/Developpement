@@ -343,3 +343,5 @@ html body #app .panel-head .panel-title { transform: none !important; }
 html body #app .head-right .search, html body #app .panel.left .search, html body #app .panel.right .search { top: -40px !important; }
 html body #app .head-right .weight-text { position: relative; top: 6px; justify-content: space-between !important; }
 html body #app .weight-bar { margin-top: 10px !important; }
+html body #app .weight-bar { width: 72px !important; }
+html body #app .head-right .weight-text { justify-content: flex-start !important; gap: 0; }
