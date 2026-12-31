@@ -621,7 +621,7 @@
       u.barWrap.style.display = 'block';
       const pct = Math.min(1, total / inv.maxWeight);
       const nDots = total > 0 ? Math.max(1, Math.round(pct * 10)) : 0;
-      u.bar.style.width = `${nDots * 13}px`;
+      u.bar.style.width = `${pct * 100}%`;
       u.barWrap.style.setProperty('--wc', pct >= .9 ? '240,98,98' : pct >= .7 ? '245,184,74' : '');
     } else {
       u.weight.textContent = '';

@@ -376,3 +376,8 @@ html body #app .weight-bar { width: 127px !important; height: 9px !important; ma
 html body #app .weight-bar i { max-width: 100%; background-image: radial-gradient(circle at 3.5px 4.5px, rgb(var(--wc, var(--ia-rgb))) 3.5px, transparent 3.9px) !important; background-size: 13px 9px !important; transition: width .3s ease; }
 html body #app .head-right .weight-text { font-size: 12px !important; letter-spacing: .01em; }
 html body #app .head-right .weight-text small { font-size: 12px !important; }
+
+/* ═════ Stockage : grande ligne arrondie sur toute la largeur ═════ */
+html body #app .weight-bar { width: 100% !important; height: 8px !important; margin-top: 8px !important; border-radius: 99px !important; overflow: hidden !important; background-image: none !important; background-color: rgba(255,255,255,.08) !important; border: 1px solid rgba(255,255,255,.05) !important; box-sizing: border-box; }
+html body #app .weight-bar i { height: 100% !important; border-radius: 99px !important; background-image: none !important; background-color: rgb(var(--wc, var(--ia-rgb))) !important; background-image: linear-gradient(90deg, rgba(255,255,255,0), rgba(255,255,255,.22)) !important; background-size: 100% 100% !important; transition: width .35s ease; }
+html body #app .head-right .weight-text { justify-content: space-between !important; }
