@@ -331,3 +331,11 @@ html body #app .weight-bar i { border-radius: 0 !important; background: rgb(var(
 html body #app .head-right .weight-text { font-size: 11.5px !important; }
 html body #app .weight-bar { -webkit-mask: none !important; mask: none !important; background-color: transparent !important; background-image: radial-gradient(circle at 3px 3px, rgba(255,255,255,.14) 2.4px, transparent 2.9px) !important; background-size: 11px 6px !important; background-repeat: repeat-x !important; }
 html body #app .weight-bar i { background-color: transparent !important; background-image: radial-gradient(circle at 3px 3px, rgb(var(--ia-rgb)) 2.4px, transparent 2.9px) !important; background-size: 11px 6px !important; background-repeat: repeat-x !important; }
+
+/* titre posé juste au-dessus de la barre, sur la ligne du poids */
+html body #app .panel-head .panel-title { transform: translateY(31px); }
+html body #app .panel-title h2::after { display: none !important; }
+html body #app .head-right .weight-text { justify-content: flex-end !important; }
+html body #app .weight-bar { margin-top: 6px !important; }
+html body #app .panel-head .panel-title { transform: translateY(27px); }
+html body #app .head-right .weight-text small { margin-left: 5px; }
