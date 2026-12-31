@@ -285,3 +285,17 @@ html body #app .act-row button { flex-direction: row !important; gap: 8px !impor
 html body #app .act-row button svg { width: 16px !important; height: 16px !important; fill: none !important; stroke: currentColor !important; stroke-width: 1.8; }
 html body #app .act-row button svg * { fill: none !important; stroke: currentColor !important; }
 html body #app .act-row button span { font-size: 12.5px; font-weight: 650; letter-spacing: .01em; text-transform: none; }
+
+/* ═════ Catégories sur les côtés, recherche alignée, barre de stockage ═════ */
+html body #app:not(.zz) .grid-wrap .rail { top: 2px !important; width: 44px !important; flex-direction: column !important; gap: 8px !important; align-items: stretch !important; }
+html body #app:not(.zz) .panel.left .grid-wrap .rail { left: -62px !important; right: auto !important; }
+html body #app:not(.zz) .panel.right .grid-wrap .rail { left: auto !important; right: -62px !important; }
+html body #app:not(.zz) .grid-wrap .rail button { width: 44px !important; height: 44px !important; border-radius: 10px !important; }
+html body #app:not(.zz) .grid-wrap .rail button svg { width: 19px !important; height: 19px !important; }
+html body #app .head-right .search, html body #app .panel.left .search, html body #app .panel.right .search { right: 0 !important; left: auto !important; top: -44px !important; width: 210px !important; height: 34px !important; }
+html body #app .head-right .search input { padding-left: 34px !important; font-size: 12px !important; }
+html body #app .head-right .search svg { left: 11px !important; width: 14px; height: 14px; opacity: .6; }
+html body #app .head-right .weight-text { display: flex !important; justify-content: space-between; align-items: baseline; font-size: 12px !important; font-weight: 650 !important; color: #fff !important; height: 18px; }
+html body #app .head-right .weight-text small { font-weight: 500 !important; color: rgba(255,255,255,.5) !important; }
+html body #app .weight-bar { height: 8px !important; margin-top: 6px !important; border-radius: 99px !important; background: rgba(255,255,255,.07) !important; border: 1px solid rgba(255,255,255,.06); overflow: hidden; }
+html body #app .weight-bar i { display: block; height: 100% !important; border-radius: 99px !important; background: linear-gradient(90deg, #2563eb, #60a5fa) !important; box-shadow: 0 0 8px rgba(59,130,246,.45); transition: width .35s; }
