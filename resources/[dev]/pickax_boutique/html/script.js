@@ -121,10 +121,11 @@ const cartLines = () => S.cart.map(l => ({ l, it: itemIn(l.cat, l.idx) })).filte
 const subtotal = () => cartLines().reduce((n, x) => n + effPrice(x.l.cat, x.it) * x.l.qty, 0);
 const discounted = p => Math.max(0, Math.floor(p * (100 - S.pct) / 100 + 0.5));
 const finalTotal = () => cartLines().reduce((n, x) => n + discounted(effPrice(x.l.cat, x.it)) * x.l.qty, 0);
-function addToCart(c, idx) {
+function addToCart(c, idx, qty) {
   const it = itemIn(c, idx); if (!it) return;
-  const line = S.cart.find(l => l.cat === c && l.idx === it.idx);
-  if (line) { if (line.qty >= maxQty(c)) return toast('Quantité maximale atteinte pour cet article'); line.qty++; } else S.cart.push({ cat: c, idx: it.idx, qty: 1 });
+  qty = Math.max(1, Math.floor(Number(qty) || 1));
+  const line = S.cart.find(l => l.cat === c && l.idx === it.idx), max = maxQty(c);
+  if (line) { if (line.qty >= max) return toast('Quantité maximale atteinte pour cet article'); line.qty = Math.min(max, line.qty + qty); } else S.cart.push({ cat: c, idx: it.idx, qty: Math.min(max, qty) });
   saveCart(); toast(`${it.name} ajouté au panier`, 'ok'); refreshBadge();
 }
 const refreshBadge = () => { const b = document.getElementById('cartBadge'); if (b) { b.textContent = cartCount(); b.style.display = cartCount() ? '' : 'none'; } };
@@ -136,35 +137,34 @@ function brand() {
   const mark = logo ? `<img src="${esc(logo)}" alt="" onerror="this.replaceWith(Object.assign(document.createElement('span'),{className:'fb',textContent:'${esc((sv.short || 'B')[0])}'}))">` : `<span class="fb">${esc((sv.short || 'B')[0])}</span>`;
   return `<div class="brand"><div class="mark">${mark}</div><div class="bt"><b>${esc(sv.name || 'Boutique')}</b><span>Boutique officielle</span></div></div>`;
 }
+const GROUPS = [
+  { label: 'Offres', cats: ['daily'] },
+  { label: 'Véhicules', cats: ['vehicle', 'moto', 'other'] },
+  { label: 'Équipement', cats: ['weapon'] },
+  { label: 'Contenus', cats: ['crate', 'pack', 'vip'] },
+  { label: 'Business', cats: ['business'] },
+];
 function sidebar(cats) {
-  const nav = (id, icon, label, extra, color) => `<button class="${S.view === id ? 'on' : ''}" data-a="view" data-v="${id}" style="--cc:${color || 'var(--pk-accent,#fdc27d)'}"><span class="ico">${ic(icon, 19)}</span><span class="lb">${label}</span>${extra || ''}</button>`;
-  return `<aside class="side">${brand()}
-    <div class="cap">Catégories</div>
-    <nav class="nav">${cats.map(x => `<button class="${S.view === 'shop' && x.id === S.cat ? 'on' : ''}" data-a="cat" data-id="${x.id}" style="--cc:${x.color}"><span class="ico">${ic(x.icon, 19)}</span><span class="lb"><b>${esc(x.label)}</b><small>${(S.data[x.id] || []).length} article${(S.data[x.id] || []).length > 1 ? 's' : ''}</small></span><span class="n">${(S.data[x.id] || []).length}</span></button>`).join('')}
-      <div class="cap" style="margin-top:14px">Mon compte</div>
-      ${nav('cart', 'cart', 'Panier', `<span class="n bd" id="cartBadge" style="${cartCount() ? '' : 'display:none'}">${cartCount()}</span>`, 'var(--pk-accent,#fdc27d)')}
-      ${S.data.wheel ? nav('wheel', 'gift', 'Roulette du jour', S.data.wheel.left > 0 ? '<span class="n bd">1</span>' : '', '#e5a23c') : ''}
-      ${nav('history', 'hist', 'Historique', '', 'var(--pk-accent,#fdc27d)')}
-      ${nav('codes', 'tag', 'Codes & parrainage', '', 'var(--pk-accent,#fdc27d)')}
-      ${S.data.staff ? nav('admin', 'shield', 'Gestion', '', 'var(--pk-accent,#fdc27d)') : ''}</nav>
-    <div class="foot">${S.data.boutiqueId ? `<div class="idcard"><small>Mon code boutique</small><b>#${esc(S.data.boutiqueId)}</b><span>Unique, lié à ton compte</span></div>` : ''}${S.data.link ? `<button data-a="link"><span class="ico">${ic('link', 16)}</span> Acheter des coins</button>` : ''}${S.data.staff ? `<button data-a="classic"><span class="ico">${ic('gear', 16)}</span> Ancien menu</button>` : ''}</div></aside>`;
+  const cnt = id => id === 'daily' ? (S.data.daily || []).length : (S.data[id] || []).length;
+  const tab = x => `<button class="tb ${S.view === 'shop' && !S.q && x.id === S.cat ? 'on' : ''}" data-a="cat" data-id="${x.id}">${ic(x.icon, 15)}<span>${esc(x.label)}</span><em>${cnt(x.id)}</em></button>`;
+  const acc = (id, icon, label, extra) => `<button class="tb ic1 ${S.view === id ? 'on' : ''}" data-a="view" data-v="${id}" title="${label}">${ic(icon, 16)}${extra || ''}</button>`;
+  const groups = GROUPS.map(g => { const list = g.cats.map(id => cats.find(c => c.id === id)).filter(Boolean); return list.length ? `<div class="tg">${list.map(tab).join('')}</div>` : ''; }).join('');
+  return `<nav class="tabs"><div class="tl">${groups}</div><div class="tr">
+    ${acc('cart', 'cart', 'Panier', `<em class="bd" id="cartBadge" style="${cartCount() ? '' : 'display:none'}">${cartCount()}</em>`)}
+    ${S.data.wheel ? acc('wheel', 'gift', 'Roulette', S.data.wheel.left > 0 ? '<em class="bd">1</em>' : '') : ''}
+    ${acc('history', 'hist', 'Historique')}${acc('codes', 'tag', 'Codes')}${S.data.staff ? acc('admin', 'shield', 'Gestion') : ''}
+    ${S.data.boutiqueId ? `<span class="idc">#${esc(S.data.boutiqueId)}</span>` : ''}</div></nav>`;
 }
 const coinsBox = () => `<div class="coins"><span class="c">C</span><div><small>Mon solde</small><b id="pts">${fmt(S.points)}</b></div></div><button class="xbtn" data-a="close" title="Fermer (Échap)">${ic('x')}</button>`;
-const heroBar = (icon, title, sub, color) => `<div class="hero"><div class="wm">${ic(icon)}</div><div class="ht"><div class="hi" style="--cc:${color}">${ic(icon, 26)}</div><div><h1><span>BOUTIQUE</span> <em>${esc(String(title).toUpperCase())}</em>${S.data && S.data.boutiqueId ? `<b class="hcode"><small>CODE</small> #${esc(S.data.boutiqueId)}</b>` : ''}</h1><p>${esc(String(sub).toUpperCase())}</p></div></div></div>`;
+const heroBar = (icon, title, sub) => `<div class="phead"><div class="pi">${ic(icon, 22)}</div><div class="pt"><h1>${esc(title)}</h1><p>${esc(sub)}</p></div></div>`;
 
 
 function topbar() {
   const sv = window.PICKAX_SERVER || {}, logo = window.PICKAX_LOGO;
   const mark = logo ? `<img src="${esc(logo)}" alt="" onerror="this.style.display='none'">` : '';
-  return `<header class="tbar"><div class="tb-l">${mark}<h1><span>BOUTIQUE</span> <em>${esc(String(sv.short || sv.name || '').toUpperCase())}</em></h1>${S.data && S.data.boutiqueId ? `<div class="tb-code"><small>CODE</small><b>${esc(S.data.boutiqueId)}</b></div>` : ''}</div>
-    <div class="tb-r">${S.data && S.data.link ? `<button class="gbtn" data-a="link">${ic('link', 16)}Acheter des coins</button>` : ''}${coinsBox()}</div></header>`;
-}
-function offersStrip() {
-  const items = (S.data && S.data.daily) || [], d = dailyD();
-  if (!items.length || S.cat === 'daily') return '';
-  const cards = items.slice(0, 4).map(it => { const k = it._cat, p = effPrice(k, it);
-    return `<div class="of" data-a="open" data-c="${k}" data-i="${it.idx}"><div class="ofp">${picHtml(k, it, '')}</div><div class="ofi"><b>${esc(it.name)}</b><span class="ofx"><i></i>${fmt(p)}${p < it.price ? ` <s>${fmt(it.price)}</s>` : ''}</span></div>${d ? `<em>-${d}%</em>` : ''}</div>`; }).join('');
-  return `<div class="offers"><div class="ofh"><span>${ic('flame', 16)} OFFRES DU JOUR${d ? ` <b>-${d} %</b>` : ''}</span><button data-a="cat" data-id="daily">Voir toute la sélection</button></div><div class="ofl">${cards}</div></div>`;
+  const q = S.view === 'shop' ? `<label class="search">${ic('search', 17)}<input id="q" placeholder="Rechercher dans toute la boutique…" value="${esc(S.q)}" autocomplete="off" spellcheck="false">${S.q ? `<button class="qclr" data-a="clearQ" title="Effacer">${ic('x', 14)}</button>` : ''}</label>` : '<span></span>';
+  return `<header class="tbar"><div class="tb-l">${mark}<div class="tt"><b>Boutique</b><small>${esc(sv.name || sv.short || '')}</small></div></div>${q}
+    <div class="tb-r">${S.data && S.data.link ? `<button class="gbtn" data-a="link">${ic('link', 16)}<span>Acheter des coins</span></button>` : ''}${coinsBox()}</div></header>`;
 }
 // petit bouton « Panel gestion » (staff uniquement) en bas à droite : ouvre la page Gestion
 const gestionBtn = () => (S.data && S.data.staff && S.view !== 'admin') ? `<button class="gestbtn" data-a="view" data-v="admin" title="Ouvrir le panel de gestion">${ic('shield', 14)}<span>Panel gestion</span></button>` : '';
@@ -178,32 +178,60 @@ function render() {
   else if (S.view === 'history') main = viewHistory();
   else if (S.view === 'codes') main = viewCodes();
   else if (S.view === 'admin' && S.data.staff) main = viewAdmin();
-  else main = S.cat === 'daily' ? viewDaily() : viewShop();
+  else main = (S.cat === 'daily' && !S.q) ? viewDaily() : viewShop();
   $root.innerHTML = topbar() + sidebar(cats) + `<section class="main">${main}</section>` + (S.paying ? payOverlay() : '') + gestionBtn();
+  autoSelect();
 }
 
+/* descriptions : celle du serveur si elle existe, sinon un texte clair généré à partir de la fiche de l'article */
+function descOf(k, it) {
+  if (it.desc && String(it.desc).trim()) return String(it.desc).trim();
+  const n = (it.contents || []).length;
+  switch (k) {
+    case 'vehicle': return `Voiture « ${it.name} » (modèle ${it.model}). Une fois achetée, elle est livrée directement dans ton garage et reste à toi définitivement.`;
+    case 'moto': return `Deux-roues « ${it.name} » (modèle ${it.model}). Livré dans ton garage après l'achat, il t'appartient définitivement.`;
+    case 'other': return `${it.vtype === 'boat' ? 'Bateau' : it.vtype === 'aircraft' ? 'Appareil volant' : 'Véhicule'} « ${it.name} » (modèle ${it.model}). Livré dans ton garage après l'achat.`;
+    case 'weapon': return `Arme permanente « ${it.name} »${it.balle ? `, fournie avec ${it.balle} munitions` : ''}. Elle est ajoutée à ton inventaire dès l'achat et ne disparaît pas à ta mort.`;
+    case 'crate': return `Caisse surprise : tu reçois un lot aléatoire parmi son contenu${n ? ` (${n} récompense${n > 1 ? 's' : ''} possible${n > 1 ? 's' : ''})` : ''}. Ouverture immédiate après l'achat.`;
+    case 'pack': return `Pack regroupant ${n || 'plusieurs'} élément${n > 1 ? 's' : ''} à prix réduit par rapport à un achat séparé. Tout est livré en une seule fois.`;
+    case 'vip': return `Statut VIP « ${it.name} » : avantages exclusifs (salaire, coins, coffre, récompenses) activés dès l'achat pour la durée indiquée.`;
+    case 'business': return `Entreprise « ${it.name} » clé en main : tu en deviens propriétaire dès l'achat et peux commencer à la gérer immédiatement.`;
+  }
+  return '';
+}
+const deliveryOf = k => ({ vehicle: 'Garage', moto: 'Garage', other: 'Garage', weapon: 'Inventaire', crate: 'Ouverture immédiate', pack: 'Inventaire / compte', vip: 'Activation immédiate', business: 'Compte' }[k] || '—');
+function card(k, it, n) {
+  const p = effPrice(k, it), d = p < it.price;
+  return `<div class="card${S.sheetTarget && S.sheetTarget.c === k && Number(S.sheetTarget.i) === it.idx ? ' sel' : ''}" data-a="open" data-c="${k}" data-i="${it.idx}" style="animation-delay:${Math.min(n, 12) * 0.025}s">${picHtml(k, it, tagOf(it, k))}${d ? `<span class="dtag">-${dailyD()}%</span>` : ''}
+    <div class="info"><h3>${esc(it.name)}</h3><div class="meta">${esc(metaOf(it, k))}</div>
+    <div class="price"><span class="pill ${S.points < p ? 'short' : ''}"><i></i>${fmt(p)}${d ? ` <s class="old">${fmt(it.price)}</s>` : ''}</span>
+    <button class="mini" data-a="addcart" data-c="${k}" data-i="${it.idx}" title="Ajouter au panier">${ic('cart', 16)}</button></div></div></div>`;
+}
 function viewShop() {
-  const c = cat(), items = filtered();
-  $root.style.setProperty('--cc', c.color);
+  const q = S.q.trim().toLowerCase(), c = cat();
+  let items, head;
+  if (q) {
+    items = [];
+    CATS.forEach(ct => { if (ct.id !== 'daily') (S.data[ct.id] || []).forEach(it => { if (String(it.name).toLowerCase().includes(q) || String(it.model || '').toLowerCase().includes(q) || descOf(ct.id, it).toLowerCase().includes(q)) items.push(Object.assign({}, it, { _cat: ct.id })); }); });
+    head = `<div class="phead"><div class="pi">${ic('search', 22)}</div><div class="pt"><h1>Résultats</h1><p>« ${esc(S.q.trim())} » dans toute la boutique</p></div><span class="count">${items.length} résultat${items.length > 1 ? 's' : ''}</span></div>`;
+  } else {
+    items = filtered().map(it => Object.assign({}, it, { _cat: S.cat }));
+    head = `<div class="phead"><div class="pi">${ic(c.icon, 22)}</div><div class="pt"><h1>${esc(c.label)}</h1><p>${esc(c.sub)}</p></div><span class="count">${items.length} article${items.length > 1 ? 's' : ''}</span></div>`;
+  }
+  if (S.afford) items = items.filter(it => effPrice(it._cat, it) <= S.points);
+  if (q) items.sort((a, b) => S.sort === 'priceDesc' ? b.price - a.price : S.sort === 'name' ? String(a.name).localeCompare(String(b.name), 'fr') : a.price - b.price);
   const sorts = [['price', 'Prix croissant'], ['priceDesc', 'Prix décroissant'], ['name', 'Nom A-Z']];
-  return heroBar(c.icon, c.label, c.sub, c.color) + offersStrip() +
-    `<div class="tools"><label class="search">${ic('search', 16)}<input id="q" placeholder="Rechercher un article…" value="${esc(S.q)}"></label>
-      <div class="sort">${sorts.map(o => `<button class="${S.sort === o[0] ? 'on' : ''}" data-a="sort" data-v="${o[0]}">${o[1]}</button>`).join('')}</div><div class="sp"></div><span class="count">${items.length} article${items.length > 1 ? 's' : ''}</span></div>
-      <div class="scroll"><div class="grid">${items.length ? items.map((it, n) => `<div class="card" data-a="open" data-i="${it.idx}" style="animation-delay:${Math.min(n, 12) * 0.03}s">${picHtml(S.cat, it, tagOf(it))}
-        <div class="info"><h3>${esc(it.name)}</h3><div class="meta">${esc(metaOf(it))}</div><div class="price"><span class="pill ${S.points < it.price ? 'short' : ''}"><i></i>${fmt(it.price)}</span>
-        <span class="addq"><button class="mini" data-a="addcart" data-c="${S.cat}" data-i="${it.idx}" title="Ajouter au panier">${ic('cart', 16)}</button></span></div></div></div>`).join('') : '<div class="empty" style="grid-column:1/-1">Aucun article ne correspond à ta recherche.</div>'}</div></div>`;
+  return `<div class="split"><div class="lft">` + head + `<div class="tools"><div class="sort">${sorts.map(o => `<button class="${S.sort === o[0] ? 'on' : ''}" data-a="sort" data-v="${o[0]}">${o[1]}</button>`).join('')}</div><div class="sp"></div>
+    <button class="tgl ${S.afford ? 'on' : ''}" data-a="afford"><i></i>Dans mes moyens</button></div>
+    <div class="scroll"><div class="grid">${items.length ? items.map((it, n) => card(it._cat, it, n)).join('') : '<div class="empty" style="grid-column:1/-1">Aucun article ne correspond.</div>'}</div></div></div><aside class="detail" id="detail"></aside></div>`;
 }
 
 function fmtClock(s) { s = Math.max(0, Math.floor(s)); const p = n => String(n).padStart(2, '0'); return `${p(Math.floor(s / 3600))}:${p(Math.floor(s % 3600 / 60))}:${p(s % 60)}`; }
 function viewDaily() {
-  const c = cat(), items = S.data.daily || [], d = dailyD();
-  $root.style.setProperty('--cc', c.color);
-  return heroBar(c.icon, c.label, c.sub, c.color) +
+  const items = S.data.daily || [], d = dailyD();
+  return `<div class="split"><div class="lft">` + heroBar('flame', 'Boutique du jour', 'Une sélection qui change chaque jour, avec une remise') +
     `<div class="tools"><div class="dayinfo">${ic('clock', 16)} Nouvelle sélection dans <b id="dcd">${fmtClock(S.dayEnds - Date.now() / 1000)}</b></div><div class="sp"></div>${d ? `<span class="count dbadge">-${d} % sur toute la sélection</span>` : ''}</div>
-    <div class="scroll"><div class="grid">${items.map((it, n) => { const k = it._cat, p = effPrice(k, it);
-      return `<div class="card" data-a="open" data-c="${k}" data-i="${it.idx}" style="animation-delay:${Math.min(n, 12) * 0.03}s">${picHtml(k, it, tagOf(it, k))}${d ? `<span class="dtag">-${d}%</span>` : ''}
-        <div class="info"><h3>${esc(it.name)}</h3><div class="meta">${esc(metaOf(it, k))}</div><div class="price"><span class="pill ${S.points < p ? 'short' : ''}"><i></i>${fmt(p)}${p < it.price ? ` <s class="old">${fmt(it.price)}</s>` : ''}</span>
-        <span class="addq"><button class="mini" data-a="addcart" data-c="${k}" data-i="${it.idx}" title="Ajouter au panier">${ic('cart', 16)}</button></span></div></div></div>`; }).join('')}</div></div>`;
+    <div class="scroll"><div class="grid">${items.map((it, n) => card(it._cat, it, n)).join('')}</div></div></div><aside class="detail" id="detail"></aside></div>`;
 }
 setInterval(() => { const e = document.getElementById('dcd'); if (e && S.dayEnds) e.textContent = fmtClock(S.dayEnds - Date.now() / 1000); }, 1000);
 
@@ -328,20 +356,40 @@ function payOverlay() {
     <div class="pbar"><i style="width:${p.n ? Math.round((p.done ? p.n : p.i - 1) / p.n * 100) : 0}%"></i></div>${p.done ? '<button class="btn pri" data-a="payClose" style="margin-top:16px">Fermer</button>' : '<small>Ne quitte pas la boutique.</small>'}</div></div>`;
 }
 
+S.sq = 1;
 function sheet(it, confirm, c) {
   c = c || S.cat;
-  const ct = CATS.find(x => x.id === c) || cat(), eff = effPrice(c, it), lack = eff - S.points;
-  $modal.innerHTML = `<div class="sheet">${picHtml(c, it, tagOf(it, c))}<div class="body"><span class="kind">${esc(ct.kind)}</span><h2>${esc(it.name)}</h2>
-    <div class="desc ${it.desc ? '' : 'none'}">${it.desc ? esc(it.desc) : 'Aucun descriptif pour le moment.'}</div>
-    ${S.data.dev ? `<div class="deved"><label>Descriptif (visible par tous les joueurs)<textarea id="descText" maxlength="800" rows="4" placeholder="Décris l'article : vitesse, places, particularités…">${esc(it.desc || '')}</textarea></label>
-      <button class="btn" data-a="saveDesc" data-c="${c}" data-i="${it.idx}">${ic('check', 16)} Enregistrer le descriptif</button></div>` : ''}
-    <div class="chips">${it.model && c !== 'pack' && c !== 'crate' && c !== 'business' ? `<span class="chip">Modèle : ${esc(it.model)}</span>` : ''}${it.balle ? `<span class="chip">${esc(it.balle)} munitions</span>` : ''}${it.vtype ? `<span class="chip">${it.vtype === 'boat' ? 'Bateau' : 'Avion'}</span>` : ''}</div>
-    ${(it.contents && it.contents.length) ? `<div class="contents"><b>Contenu</b><ul>${it.contents.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
-    <div class="buy">${lack > 0 ? `<div class="warn">Il te manque ${fmt(lack)} coins.</div>` : ''}<div class="total"><span class="pill ${lack > 0 ? 'short' : ''}"><i></i>${fmt(eff)} coins${eff < it.price ? ` <s class="old">${fmt(it.price)}</s>` : ''}</span><small>Solde : ${fmt(S.points)}</small></div>
-      <div class="btns"><button class="btn" data-a="closeSheet">${confirm ? 'Annuler' : 'Fermer'}</button>${confirm ? `<button class="btn pri" data-a="buy" data-c="${c}" data-i="${it.idx}">Confirmer l'achat</button>` : `<button class="btn" data-a="addcart" data-c="${c}" data-i="${it.idx}" data-close="1">${ic('cart', 16)} Au panier</button><button class="btn pri" data-a="ask" data-c="${c}" data-i="${it.idx}" ${lack > 0 ? 'disabled' : ''}>Acheter</button>`}</div></div></div></div>`;
-  $modal.classList.remove('hidden');
+  const box = document.getElementById('detail'); if (!box) return;
+  const ct = CATS.find(x => x.id === c) || cat(), eff = effPrice(c, it), mq = maxQty(c), qty = Math.min(S.sq || 1, mq), tot = eff * (confirm ? 1 : qty), lack = tot - S.points;
+  const d = eff < it.price, own = !!(it.desc && String(it.desc).trim());
+  const specs = [['Catégorie', ct.label], ['Modèle', (it.model && !['pack', 'crate', 'business', 'vip'].includes(c)) ? it.model : ''], ['Type', c === 'other' ? (it.vtype === 'boat' ? 'Bateau' : it.vtype === 'aircraft' ? 'Avion / hélicoptère' : '') : c === 'moto' ? 'Deux-roues' : c === 'vehicle' ? 'Voiture' : ''], ['Munitions', it.balle || ''], ['Livraison', deliveryOf(c)]].filter(x => x[1]);
+  box.innerHTML = `<div class="dpic">${picHtml(c, it, '')}${d ? `<span class="dtag">-${dailyD()}%</span>` : ''}</div>
+    <div class="dhead"><div><span class="kind">${esc(ct.kind)}</span><h2>${esc(it.name)}</h2></div></div>
+    <div class="dsec"><h4>${ic('tag', 14)} Description</h4><p class="desc">${esc(descOf(c, it))}</p></div>
+    <div class="dsec"><h4>${ic('gear', 14)} Caractéristiques</h4><div class="specs">${specs.map(x => `<div><small>${x[0]}</small><b>${esc(x[1])}</b></div>`).join('')}</div></div>
+    ${(it.contents && it.contents.length) ? `<div class="dsec"><h4>${ic('box', 14)} Contenu</h4><ul class="clist">${it.contents.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
+    ${S.data.dev ? `<div class="dsec deved"><h4>${ic('check', 14)} Descriptif (visible par tous)</h4><textarea id="descText" maxlength="800" rows="2" placeholder="Décris l'article : vitesse, places, particularités…">${own ? esc(it.desc) : ''}</textarea><button class="btn" data-a="saveDesc" data-c="${c}" data-i="${it.idx}">Enregistrer le descriptif</button></div>` : ''}
+    <div class="buyb">
+      <div class="bprice"><span class="pill ${lack > 0 ? 'short' : ''}"><i></i>${fmt(tot)}</span>${d ? `<s class="old">${fmt(it.price * (confirm ? 1 : qty))}</s>` : ''}<small>Solde : ${fmt(S.points)} → ${fmt(Math.max(0, S.points - tot))}</small></div>
+      ${lack > 0 ? `<div class="warn">Il te manque ${fmt(lack)} coins.</div>` : ''}
+      <div class="brow">${(!confirm && mq > 1) ? `<div class="qty"><button data-a="sqty" data-d="-1">${ic('minus', 14)}</button><b>${qty}</b><button data-a="sqty" data-d="1">${ic('plus', 14)}</button></div>` : ''}
+      ${confirm ? `<button class="btn" data-a="open" data-c="${c}" data-i="${it.idx}">Retour</button><button class="btn pri" data-a="buy" data-c="${c}" data-i="${it.idx}" ${lack > 0 ? 'disabled' : ''}>Confirmer l'achat</button>`
+      : `<button class="btn" data-a="addcart" data-c="${c}" data-i="${it.idx}" data-qty="${qty}">${ic('cart', 16)} Panier</button><button class="btn pri" data-a="ask" data-c="${c}" data-i="${it.idx}" ${lack > 0 ? 'disabled' : ''}>Acheter</button>`}</div>
+    </div>`;
+  document.querySelectorAll('.card.sel').forEach(e => e.classList.remove('sel'));
+  document.querySelectorAll('.card').forEach(e => { if (e.dataset.c === c && Number(e.dataset.i) === it.idx) e.classList.add('sel'); });
+}
+/* sélection automatique : le panneau de droite montre toujours un article (celui choisi, sinon le premier de la liste) */
+function autoSelect() {
+  if (!document.getElementById('detail')) return;
+  const cards = [...document.querySelectorAll('.card')];
+  if (!cards.length) { document.getElementById('detail').innerHTML = '<div class="dempty">Aucun article à afficher.</div>'; return; }
+  let t = S.sheetTarget, el = t && cards.find(e => e.dataset.c === t.c && Number(e.dataset.i) === Number(t.i));
+  if (!el) { el = cards[0]; S.sheetTarget = { c: el.dataset.c, i: el.dataset.i }; S.sq = 1; }
+  const it = itemIn(el.dataset.c, el.dataset.i); if (it) sheet(it, false, el.dataset.c);
 }
 const closeSheet = () => { $modal.classList.add('hidden'); $modal.innerHTML = ''; };
+const refreshDetail = () => { const t = S.sheetTarget, it = t && itemIn(t.c, t.i); if (it) sheet(it, false, t.c); };
 
 const sfx = n => { if (window.PKSND) PKSND.play(n); };
 function toast(msg, kind) {
@@ -385,12 +433,15 @@ document.addEventListener('click', async e => {
   if (a !== 'addcart' && a !== 'open' && el.closest('.card') && e.target.closest('.mini')) return;
   switch (a) {
     case 'close': return post('close');
-    case 'cat': S.view = 'shop'; S.cat = el.dataset.id; S.q = ''; return render();
+    case 'cat': S.view = 'shop'; S.cat = el.dataset.id; S.q = ''; S.afford = false; return render();
     case 'view': S.view = el.dataset.v; return S.view === 'shop' ? render() : loadView(S.view);
     case 'sort': S.sort = el.dataset.v; return render();
-    case 'open': { if (e.target.closest('.mini')) return; const k = c || S.cat, it = itemIn(k, i); if (it) sheet(it, false, k); return; }
+    case 'afford': S.afford = !S.afford; return render();
+    case 'clearQ': S.q = ''; render(); { const q = document.getElementById('q'); if (q) q.focus(); } return;
+    case 'sqty': { const d = Number(el.dataset.d) || 0, t = S.sheetTarget; if (!t) return; const it = itemIn(t.c, t.i); if (!it) return; S.sq = Math.max(1, Math.min(maxQty(t.c), (S.sq || 1) + d)); return sheet(it, false, t.c); }
+    case 'open': { if (e.target.closest('.mini')) return; const k = c || S.cat, it = itemIn(k, i); if (it) { if (!el.closest('.detail')) S.sq = 1; S.sheetTarget = { c: k, i }; sheet(it, false, k); } return; }
     case 'closeSheet': return closeSheet();
-    case 'ask': { const it = itemIn(c, i); if (it) sheet(it, true, c); return; }
+    case 'ask': { const it = itemIn(c, i); if (it) { S.sheetTarget = { c, i }; sheet(it, true, c); } return; }
     case 'saveDesc': {
       const it = itemIn(c, i); if (!it) return;
       const text = (document.getElementById('descText') || {}).value || '';
@@ -399,7 +450,7 @@ document.addEventListener('click', async e => {
       else toast((r && r.error) || 'Erreur', 'bad');
       return;
     }
-    case 'addcart': e.stopPropagation(); addToCart(c, i); if (el.dataset.close) closeSheet(); return;
+    case 'addcart': e.stopPropagation(); addToCart(c, i, el.dataset.qty); return;
     case 'link': if (window.invokeNative) window.invokeNative('openUrl', S.data.link); else window.open(S.data.link, '_blank'); return;
     case 'classic': return post('classic');
     case 'buy': {
@@ -407,13 +458,12 @@ document.addEventListener('click', async e => {
       el.disabled = true;
       if (isDaily(c, it.idx)) {      // article de la boutique du jour : passe par le paiement du panier (le serveur applique la remise)
         const r = await post('checkout', { cart: [{ cat: c, idx: it.idx, qty: 1 }], code: '' });
-        closeSheet();
         if (!r || !r.ok) return toast((r && r.error) || 'Paiement impossible', 'bad');
         S.paying = { i: 1, n: r.count, name: '', done: false, single: true };
         return render();
       }
       const r = await post('buy', { cat: c, idx: it.idx });
-      closeSheet();
+      refreshDetail();
       if (r && r.ok) toast(`Achat envoyé : ${it.name}`, 'ok'); else toast((r && r.error) || 'Achat impossible', 'bad');
       return;
     }
@@ -522,7 +572,7 @@ window.addEventListener('message', e => {
     if (di && di.items) { di.items.forEach(x => { const it = ((S.data[x.cat]) || []).find(y => y.idx === Number(x.idx)); if (it) { S.dset[x.cat + ':' + it.idx] = true; S.data.daily.push(Object.assign({}, it, { _cat: x.cat })); } }); S.dayEnds = Date.now() / 1000 + (di.endsIn || 0); if (S.data.daily.length) S.cat = 'daily'; else if (S.cat === 'daily') S.cat = 'vehicle'; } S.points = Number(d.data.points) || 0; S.q = ''; S.view = 'shop'; S.paying = null; $root.classList.remove('hidden'); render(); }
   else if (d.action === 'close') { sfx('close'); $root.classList.add('hidden'); closeSheet(); }
   else if (d.action === 'points' && S.spinning) { S.pendingPoints = Number(d.points) || 0; }
-  else if (d.action === 'points') { const prev = S.points; S.points = Number(d.points) || 0; const el = document.getElementById('pts'); if (el) countTo(el, S.points); if (prev !== S.points && !$modal.classList.contains('hidden')) closeSheet(); }
+  else if (d.action === 'points') { const prev = S.points; S.points = Number(d.points) || 0; const el = document.getElementById('pts'); if (el) countTo(el, S.points); if (prev !== S.points) refreshDetail(); }
   else if (d.action === 'checkoutProgress') { S.paying = Object.assign(S.paying || {}, { i: d.i, n: d.n, name: d.name, done: false }); render(); }
   else if (d.action === 'checkoutDone') { sfx('success'); S.paying = Object.assign(S.paying || { n: 0 }, { done: true, failed: d.failed || 0 }); render(); }
 });
