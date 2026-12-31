@@ -36,3 +36,22 @@ html, body { background: transparent; overflow: hidden; }
 .row .lbl { font-size: 15px; color: var(--muted); letter-spacing: .4px; text-transform: uppercase; flex: 1; }
 .row .state { font-size: 24px; font-weight: 500; text-align: right; transition: color .4s ease; }
 .row .state.up { color: var(--ok); } .row .state.down { color: var(--bad); }
+
+/* ═════ Même style que l'inventaire : graphite, dégradé radial, détails bleus fins ═════ */
+@font-face { font-family: 'PJS'; font-weight: 400 800; font-display: swap; src: url('https://cfx-nui-pickax_theme/fonts/pjs-latin.woff2') format('woff2'); }
+html body * { font-family: 'PJS', 'Segoe UI', sans-serif !important; }
+html body .card { background-color: rgba(14,16,22,.84) !important; background-image: radial-gradient(circle at 35% 50%, rgba(255,255,255,.1) 0%, rgba(255,255,255,.03) 100%) !important; box-shadow: 0 6px 20px rgba(0,0,0,.4) !important; border: 1px solid rgba(255,255,255,.08); border-radius: 10px !important; padding: 10px 16px 10px 12px; }
+html body .card::after { width: 2px !important; height: 44% !important; box-shadow: none !important; opacity: .7; border-radius: 2px !important; }
+html body .srv { overflow: hidden; }
+html body .server { font-size: 18px !important; font-weight: 700; letter-spacing: .01em !important; color: #fff !important; text-shadow: none !important; overflow: hidden; text-overflow: ellipsis; line-height: 1.15; }
+html body .discord { font-size: 11.5px !important; color: rgba(255,255,255,.5) !important; margin-top: 3px !important; }
+html body .chip { font-size: 12px !important; font-weight: 600; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.06); border-radius: 6px; padding: 3px 7px; }
+html body .chip b { font-weight: 600 !important; min-width: 0 !important; }
+html body .chip svg { width: 12px !important; height: 12px !important; opacity: .8; }
+html body .jobicon { background: radial-gradient(circle, rgba(255,255,255,.14), rgba(255,255,255,.04)) !important; border: 1px solid rgba(255,255,255,.1) !important; border-radius: 9px !important; }
+html body .jobname { font-size: 15px !important; font-weight: 700; }
+html body .jobgrade { font-size: 11.5px !important; color: rgba(255,255,255,.5) !important; }
+html body .tag { font-size: 10px !important; font-weight: 700; letter-spacing: .1em !important; border-radius: 6px !important; }
+html body .row { height: 28px !important; }
+html body .row .lbl { font-size: 10.5px !important; letter-spacing: .12em !important; font-weight: 600; color: rgba(255,255,255,.5) !important; }
+html body .row .state { font-size: 15px !important; font-weight: 650 !important; }

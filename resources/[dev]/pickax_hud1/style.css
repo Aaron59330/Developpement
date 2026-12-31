@@ -194,3 +194,22 @@ body {
 .safezone .sz-txt { display: flex; flex-direction: column; line-height: 1.2; }
 .safezone .sz-txt b { color: #4ade80; font-size: 13px; font-weight: 800; letter-spacing: 0.16em; }
 .safezone .sz-txt span { color: #c6c9d2; font-size: 12px; font-weight: 500; }
+
+/* ═════ Même style que l'inventaire : graphite, dégradé radial, détails bleus fins ═════ */
+@font-face { font-family: 'PJS'; font-weight: 400 800; font-display: swap; src: url('https://cfx-nui-pickax_theme/fonts/pjs-latin.woff2') format('woff2'); }
+html body, html body * { font-family: 'PJS', 'Segoe UI', sans-serif; }
+html body .fa-solid, html body .fa-droplet, html body .fa-utensils, html body [class*="fa-"] { font-family: "Font Awesome 6 Free", "Font Awesome 5 Free" !important; }
+html body .hud-element, html body .staff-bar, html body .safezone { background-color: rgba(14,16,22,.84) !important; background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,.14) 0%, rgba(255,255,255,.04) 100%) !important; border: 1px solid rgba(255,255,255,.09); box-shadow: 0 4px 14px rgba(0,0,0,.4) !important; }
+html body .hud-circle { box-shadow: none !important; }
+html body .hud-circle circle:first-child { stroke: rgba(255,255,255,.12) !important; stroke-width: 3 !important; }
+html body .hud-circle .progress { stroke-width: 3 !important; stroke-linecap: round; }
+html body .hud-icon { font-size: 13px; color: rgba(255,255,255,.85); }
+html body .hh-bar { height: 12px; border-radius: 99px; background: rgba(14,16,22,.6); border: 1px solid rgba(255,255,255,.1); box-sizing: border-box; }
+html body .hh-fill, html body .hh-ghost { border-radius: 99px; }
+html body .hh-fill { box-shadow: none !important; background: var(--hh-color); }
+html body .hh-ticks { display: none; }
+html body .hh-val { font-size: 9px !important; font-weight: 700 !important; letter-spacing: .04em; right: 8px; }
+html body .hh-icon { width: 9px; height: 9px; left: 7px; }
+html body .staff-bar { border-radius: 10px !important; font-size: 13px; }
+html body .staff-bar::before { height: 1px; opacity: .6; }
+html body .safezone { border-radius: 10px !important; }
