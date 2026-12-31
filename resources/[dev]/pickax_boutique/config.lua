@@ -2,7 +2,7 @@ Config = {}
 
 -- Couleur principale de la boutique (boutons, traits, détails) au format #RRGGBB, ex. '#ff4655' (rouge), '#00a4ff' (bleu), '#22c55e' (vert).
 -- Laisse '' pour utiliser la couleur globale du serveur (pickax_core/config.lua → AccentColor).
-Config.AccentColor = '#a78bfa'
+Config.AccentColor = '#4c8dff'
 
 Config.CheckoutSpacing = 3000        -- ms entre deux articles du panier (laisse le temps aux véhicules d'être livrés au garage)
 Config.MaxCartItems    = 30          -- articles maximum dans un panier (quantités comprises)
