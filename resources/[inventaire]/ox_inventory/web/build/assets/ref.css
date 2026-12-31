@@ -322,3 +322,12 @@ html body #app .head-right .search input { height: 42px !important; line-height:
 html body #app .head-right .search input::placeholder { color: rgba(255,255,255,.42) !important; font-size: 14px; font-weight: 400; }
 html body #app .head-right .search svg { left: 15px !important; width: 17px !important; height: 17px !important; opacity: .55; }
 html body #app .head-right .search:focus-within svg { opacity: .9; }
+
+/* ═════ Barre de stockage : rangée de ronds qui se remplissent ═════ */
+html body #app .weight-bar { height: 6px !important; margin-top: 8px !important; background: none !important; border: 0 !important; border-radius: 0 !important; overflow: hidden !important;
+  background-color: rgba(255,255,255,.12) !important;
+  -webkit-mask: radial-gradient(circle at 3px 3px, #000 2.4px, transparent 2.9px) 0 0 / 11px 6px repeat-x; mask: radial-gradient(circle at 3px 3px, #000 2.4px, transparent 2.9px) 0 0 / 11px 6px repeat-x; }
+html body #app .weight-bar i { border-radius: 0 !important; background: rgb(var(--ia-rgb)) !important; box-shadow: none !important; }
+html body #app .head-right .weight-text { font-size: 11.5px !important; }
+html body #app .weight-bar { -webkit-mask: none !important; mask: none !important; background-color: transparent !important; background-image: radial-gradient(circle at 3px 3px, rgba(255,255,255,.14) 2.4px, transparent 2.9px) !important; background-size: 11px 6px !important; background-repeat: repeat-x !important; }
+html body #app .weight-bar i { background-color: transparent !important; background-image: radial-gradient(circle at 3px 3px, rgb(var(--ia-rgb)) 2.4px, transparent 2.9px) !important; background-size: 11px 6px !important; background-repeat: repeat-x !important; }
