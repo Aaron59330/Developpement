@@ -383,3 +383,19 @@ html body #app .weight-bar i { height: 100% !important; border-radius: 99px !imp
 html body #app .head-right .weight-text { justify-content: space-between !important; }
 html body #app .panel.left .panel-head, html body #app .panel.right .panel-head { width: 430px !important; }
 html body #app .panel.left .head-right, html body #app .panel.right .head-right { width: 430px !important; right: auto !important; left: 0 !important; box-sizing: border-box; }
+
+/* ═════ Boutons (Paramètres, Utiliser/Donner/Renommer/Jeter, Exit, quantité) : même style que les cases ═════ */
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .act-row button, html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .act-row button:not(:first-child), html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) #exit-btn, html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .amount-box input, html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .amount input, html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) #set-btn {
+  background-color: transparent !important; background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,.2) 0%, rgba(255,255,255,.11) 45%, rgba(255,255,255,.035) 100%) !important;
+  border: 1px solid rgba(255,255,255,.08) !important; border-radius: 10px !important; box-shadow: none !important; color: rgba(255,255,255,.88) !important; transition: border-color .15s, color .15s, transform .15s; }
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .act-row button:hover, html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) #exit-btn:hover, html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) #set-btn:hover { border-color: rgba(255,255,255,.22) !important; color: #fff !important; background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,.27) 0%, rgba(255,255,255,.15) 45%, rgba(255,255,255,.05) 100%) !important; }
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .act-row button:first-child { background-image: radial-gradient(circle at 50% 50%, rgba(var(--ia-rgb), .3) 0%, rgba(var(--ia-rgb), .16) 45%, rgba(var(--ia-rgb), .05) 100%) !important; border-color: rgba(var(--ia-rgb), .5) !important; color: #fff !important; }
+html body #app .act-row button { height: 42px !important; padding: 0 18px !important; font-size: 13px !important; }
+html body #app .act-row button svg { stroke: currentColor !important; }
+html body #app .act-row button:first-child svg { stroke: #fff !important; filter: none !important; }
+html body #app .amount-box input { color: #fff !important; font-weight: 650; text-align: center; }
+#set-btn { left: 24px !important; bottom: 22px !important; top: auto !important; height: 42px !important; padding: 0 18px 0 14px !important; font-size: 13px !important; font-weight: 600; gap: 10px; border-radius: 10px; }
+#set-btn svg { width: 18px; height: 18px; color: rgba(255,255,255,.8); }
+html body #app .act-row button svg { width: 17px !important; height: 17px !important; min-width: 17px; flex: none; }
+html body #app .amount-box { border: 0 !important; background: none !important; box-shadow: none !important; }
+html body #app .amount-box input { width: 100px !important; height: 42px !important; }
