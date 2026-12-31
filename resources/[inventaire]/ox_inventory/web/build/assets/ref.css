@@ -357,3 +357,16 @@ html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .slot.sel {
 html body #app .panel.right .weight-bar, html body #app .panel.left .weight-bar { margin-left: 0 !important; margin-right: auto !important; float: none !important; align-self: flex-start; }
 html body #app .panel.right .head-right { text-align: left !important; }
 html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .slot, html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .slot:not(.has), html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .slot.has, html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .cloth-col .slot { background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,.24) 0%, rgba(255,255,255,.13) 45%, rgba(255,255,255,.04) 100%) !important; }
+
+/* ═════ Catégories : boutons doux, dégradé comme les cases, repère bleu fin sur l'actif ═════ */
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .grid-wrap .rail { gap: 10px !important; padding: 8px !important; width: 60px !important; background: rgba(255,255,255,.03) !important; border: 1px solid rgba(255,255,255,.06) !important; border-radius: 16px !important; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .panel.left .grid-wrap .rail { left: -78px !important; }
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .panel.right .grid-wrap .rail { right: -78px !important; }
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .grid-wrap .rail button { position: relative; width: 42px !important; height: 42px !important; border-radius: 11px !important; border: 1px solid rgba(255,255,255,.06) !important; background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.14), rgba(255,255,255,.04)) !important; color: rgba(255,255,255,.6) !important; transition: color .15s, border-color .15s, background .15s, transform .15s; }
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .grid-wrap .rail button svg { width: 19px !important; height: 19px !important; color: inherit !important; stroke: currentColor !important; stroke-width: 1.7 !important; filter: none !important; }
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .grid-wrap .rail button:hover { color: #fff !important; border-color: rgba(255,255,255,.2) !important; transform: scale(1.05); background: radial-gradient(circle at 50% 50%, rgba(255,255,255,.2), rgba(255,255,255,.06)) !important; }
+html body #app:not(.zz):not(.zy):not(.zx):not(.zw):not(.zv):not(.zu) .grid-wrap .rail button.active { color: #fff !important; border-color: rgba(var(--ia-rgb), .45) !important; background: radial-gradient(circle at 50% 50%, rgba(var(--ia-rgb), .26), rgba(var(--ia-rgb), .06)) !important; }
+html body #app .grid-wrap .rail button.active svg { color: #fff !important; stroke: #fff !important; }
+html body #app .grid-wrap .rail button.active::after { content: ''; position: absolute; top: 12px; bottom: 12px; width: 2px; border-radius: 2px; background: rgb(var(--ia-rgb)); }
+html body #app .panel.left .grid-wrap .rail button.active::after { left: -9px; }
+html body #app .panel.right .grid-wrap .rail button.active::after { right: -9px; }
