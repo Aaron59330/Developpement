@@ -190,6 +190,7 @@
           <div class="cloth-col r" data-role="cloth-r"></div>
           <div id="outfit-drop"><span>Glisse ta tenue ici</span></div>
         </div>
+        <div class="weap" id="weap"><div class="weap-h">Armes</div><div class="weap-l"></div></div>
         <div class="act-row" data-role="act-row">
           <button type="button" data-role="act-use">Utiliser</button>
           <button type="button" data-role="act-give">Donner</button>
@@ -231,6 +232,20 @@
 
       <button id="exit-btn" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 9 6 6M15 9l-6 6"/></svg>Exit</button>
       <button id="help-btn" type="button" title="Contrôles utiles">${ICON.help}</button>
+      <button id="set-btn" type="button" title="Paramètres de l'inventaire"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 0 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 0 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 0 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 0 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1Z"/></svg><span>Paramètres</span></button>
+      <div id="set-panel"><div class="sp-box">
+        <div class="sp-head"><b>Paramètres de l'inventaire</b><button type="button" data-set="close">×</button></div>
+        <div class="sp-row"><label>Couleur d'accent</label><div class="sp-sw" data-set-colors></div></div>
+        <div class="sp-row"><label>Couleur personnalisée</label><input type="color" data-set-input="accent"></div>
+        <div class="sp-row"><label>Opacité des cases</label><input type="range" min="20" max="100" data-set-input="alpha"></div>
+        <div class="sp-row"><label>Arrondi des cases</label><div class="sp-seg" data-set-seg="radius"><button data-v="2">Carré</button><button data-v="9">Doux</button><button data-v="18">Rond</button></div></div>
+        <div class="sp-row"><label>Police</label><div class="sp-seg" data-set-seg="font"><button data-v="modern">Moderne</button><button data-v="cond">Condensée</button></div></div>
+        <div class="sp-row"><label>Flou du jeu en arrière-plan</label><label class="sp-tg"><input type="checkbox" data-set-input="blur"><i></i></label></div>
+        <div class="sp-row"><label>Afficher le nom des objets</label><label class="sp-tg"><input type="checkbox" data-set-input="labels"><i></i></label></div>
+        <div class="sp-row"><label>Afficher le poids sur les cases</label><label class="sp-tg"><input type="checkbox" data-set-input="weights"><i></i></label></div>
+        <div class="sp-row"><label>Panneau d'armes</label><label class="sp-tg"><input type="checkbox" data-set-input="weapons"><i></i></label></div>
+        <div class="sp-foot"><button type="button" data-set="reset">Réinitialiser</button></div>
+      </div></div>
     </div>
     <div id="drag-ghost"><img alt=""><span></span></div>
     <div id="tooltip"></div>
@@ -620,6 +635,7 @@
     renderHead('left'); renderHead('right');
     renderSlots('left'); renderSlots('right');
     renderHotbar();
+    scheduleWeapons();
   }
 
   function setPaymentUI() {
@@ -685,6 +701,7 @@
         }
       }
       if (state.right.type === 'crafting') renderSlots('right');
+      scheduleWeapons();
     }
     if (p.itemCount) {
       for (const [name, n] of Object.entries(p.itemCount)) {
@@ -1236,6 +1253,61 @@
     const btn = $('[data-role=' + role + ']');
     if (btn) btn.addEventListener('click', () => { if (selItem && hasItem(selItem)) ctxAction(selItem, { action }); });
   });
+  /* =====================================================================
+   *  Paramètres de l'inventaire (couleur, arrondi, police…) + panneau d'armes
+   * ===================================================================== */
+  const SET_DEF = { accent: '#4c8dff', alpha: 100, radius: '9', font: 'modern', blur: true, labels: true, weights: true, weapons: true };
+  const SET_KEY = 'inv_settings_v1';
+  const SET_COLORS = ['#4c8dff', '#22c1c3', '#7c5cff', '#2ecc71', '#f5a524', '#ff5d73', '#ff7ac6', '#e5e7eb'];
+  let SET = Object.assign({}, SET_DEF);
+  try { Object.assign(SET, JSON.parse(localStorage.getItem(SET_KEY) || '{}')); } catch (e) { }
+  const hexRgb = h => { const m = /^#?([\da-f]{2})([\da-f]{2})([\da-f]{2})$/i.exec(h || ''); return m ? [parseInt(m[1], 16), parseInt(m[2], 16), parseInt(m[3], 16)] : [76, 141, 255]; };
+  function applySettings() {
+    const [r, g, b] = hexRgb(SET.accent);
+    app.style.setProperty('--ia', SET.accent); app.style.setProperty('--ia-rgb', `${r},${g},${b}`);
+    app.style.setProperty('--is-alpha', String(SET.alpha / 100)); app.style.setProperty('--is-r', SET.radius + 'px');
+    app.classList.toggle('set-cond', SET.font === 'cond'); app.classList.toggle('set-noblur', !SET.blur);
+    app.classList.toggle('set-nolabels', !SET.labels); app.classList.toggle('set-noweights', !SET.weights); app.classList.toggle('set-noweap', !SET.weapons);
+    const P = $('#set-panel');
+    P.querySelectorAll('[data-set-input]').forEach(i => { const k = i.dataset.setInput; if (i.type === 'checkbox') i.checked = !!SET[k]; else i.value = SET[k]; });
+    P.querySelectorAll('[data-set-seg]').forEach(g2 => g2.querySelectorAll('button').forEach(bt => bt.classList.toggle('on', String(SET[g2.dataset.setSeg]) === bt.dataset.v)));
+    P.querySelectorAll('[data-set-colors] button').forEach(bt => bt.classList.toggle('on', bt.dataset.c.toLowerCase() === String(SET.accent).toLowerCase()));
+    try { localStorage.setItem(SET_KEY, JSON.stringify(SET)); } catch (e) { }
+  }
+  (function initSettings() {
+    const P = $('#set-panel');
+    P.querySelector('[data-set-colors]').innerHTML = SET_COLORS.map(c => `<button type="button" data-c="${c}" style="background:${c}"></button>`).join('');
+    P.addEventListener('click', e => {
+      const c = e.target.closest('[data-set-colors] button'); if (c) { SET.accent = c.dataset.c; applySettings(); return; }
+      const sg = e.target.closest('[data-set-seg] button'); if (sg) { SET[sg.parentElement.dataset.setSeg] = sg.dataset.v; applySettings(); return; }
+      const act = e.target.closest('[data-set]'); if (act) { if (act.dataset.set === 'reset') { SET = Object.assign({}, SET_DEF); applySettings(); } else P.classList.remove('open'); return; }
+      if (e.target === P) P.classList.remove('open');
+    });
+    P.addEventListener('input', e => { const i = e.target.closest('[data-set-input]'); if (!i) return; const k = i.dataset.setInput; SET[k] = i.type === 'checkbox' ? i.checked : (k === 'alpha' ? Number(i.value) : i.value); applySettings(); });
+    $('#set-btn').addEventListener('click', () => { P.classList.toggle('open'); renderWeapons(); });
+    applySettings();
+  })();
+
+  const WEAP_MELEE = /KNIFE|BAT|CROWBAR|HAMMER|NIGHTSTICK|MACHETE|BOTTLE|GOLFCLUB|HATCHET|WRENCH|FLASHLIGHT|KNUCKLE|SWITCHBLADE|POOLCUE|DAGGER|BATTLEAXE|STONE_HATCHET/;
+  const WEAP_PRIMARY = /RIFLE|SMG|SHOTGUN|SNIPER|MG$|MINIGUN|CARBINE|MUSKET|PUMPSHOTGUN|ASSAULT|COMBATMG|GUSENBERG|MICROSMG|MINISMG|PDW/;
+  const WEAP_TYPES = [['Principale', it => WEAP_PRIMARY.test(it.name) && !WEAP_MELEE.test(it.name)], ['Secondaire', it => !WEAP_PRIMARY.test(it.name) && !WEAP_MELEE.test(it.name)], ['Mêlée', it => WEAP_MELEE.test(it.name)]];
+  let weapT = null;
+  function renderWeapons() {
+    const box = $('#weap'); if (!box) return;
+    const items = (state.left.items || []).filter(it => hasItem(it) && /^WEAPON_/i.test(it.name));
+    const ammo = (state.left.items || []).filter(it => hasItem(it) && /^ammo/i.test(it.name)).reduce((n, it) => n + (it.count || 0), 0);
+    box.querySelector('.weap-h').innerHTML = `Armes<small>${ammo} munitions</small>`;
+    box.querySelector('.weap-l').innerHTML = WEAP_TYPES.map(([lab, f]) => {
+      const it = items.find(f);
+      if (!it) return `<div class="wp empty"><span class="wp-t">${lab}</span><span class="wp-n">Aucune arme</span></div>`;
+      const dur = it.durability !== undefined ? Math.max(0, Math.min(100, Math.round(it.durability))) : null;
+      const am = it.metadata && it.metadata.ammo !== undefined ? it.metadata.ammo : null;
+      return `<button type="button" class="wp" data-slot="${it.slot}"><span class="wp-t">${lab}</span><img src="${imageOf(it) || XMARK}" alt=""><span class="wp-n">${esc(it.label || it.name)}</span><span class="wp-m">${am !== null ? am + ' mun.' : ''}${dur !== null ? (am !== null ? ' · ' : '') + dur + ' %' : ''}</span>${dur !== null ? `<i class="wp-d"><b style="width:${dur}%"></b></i>` : ''}</button>`;
+    }).join('');
+  }
+  function scheduleWeapons() { clearTimeout(weapT); weapT = setTimeout(renderWeapons, 80); }
+  $('#weap').addEventListener('click', e => { const b = e.target.closest('.wp[data-slot]'); if (!b) return; const it = state.left.items[Number(b.dataset.slot) - 1]; if (hasItem(it)) ctxAction(it, { action: 'use' }); });
+
   $('[data-role=amount-minus]').addEventListener('click', () => { state.itemAmount = Math.max(0, state.itemAmount - 1); amountInput.value = state.itemAmount; });
   $('[data-role=amount-plus]').addEventListener('click', () => { state.itemAmount += 1; amountInput.value = state.itemAmount; });
 
